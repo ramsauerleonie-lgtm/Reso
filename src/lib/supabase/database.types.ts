@@ -80,6 +80,36 @@ export type Database = {
           },
         ];
       };
+      bookmarks: {
+        Row: {
+          created_at: string;
+          target_id: string;
+          target_type: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          target_id: string;
+          target_type: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          target_id?: string;
+          target_type?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "bookmarks_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       class_memberships: {
         Row: {
           class_id: string;
@@ -264,6 +294,182 @@ export type Database = {
           },
         ];
       };
+      content_translations: {
+        Row: {
+          body: string | null;
+          content_id: string;
+          learning_goals: string[];
+          locale: string;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body?: string | null;
+          content_id: string;
+          learning_goals?: string[];
+          locale: string;
+          title: string;
+        };
+        Update: {
+          body?: string | null;
+          content_id?: string;
+          learning_goals?: string[];
+          locale?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "content_translations_content_id_fkey";
+            columns: ["content_id"];
+            isOneToOne: false;
+            referencedRelation: "module_contents";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      exercise_responses: {
+        Row: {
+          answer: NonNullable<Json>;
+          created_at: string;
+          exercise_id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          answer: NonNullable<Json>;
+          created_at?: string;
+          exercise_id: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          answer?: NonNullable<Json>;
+          created_at?: string;
+          exercise_id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "exercise_responses_exercise_id_fkey";
+            columns: ["exercise_id"];
+            isOneToOne: false;
+            referencedRelation: "exercises";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "exercise_responses_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      exercise_translations: {
+        Row: {
+          definition: NonNullable<Json>;
+          exercise_id: string;
+          locale: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          definition: NonNullable<Json>;
+          exercise_id: string;
+          locale: string;
+        };
+        Update: {
+          definition?: NonNullable<Json>;
+          exercise_id?: string;
+          locale?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "exercise_translations_exercise_id_fkey";
+            columns: ["exercise_id"];
+            isOneToOne: false;
+            referencedRelation: "exercises";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      exercises: {
+        Row: {
+          content_id: string;
+          created_at: string;
+          id: string;
+          position: number;
+          type: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          content_id: string;
+          created_at?: string;
+          id?: string;
+          position: number;
+          type: string;
+          updated_at?: string;
+        };
+        Update: {
+          content_id?: string;
+          created_at?: string;
+          id?: string;
+          position?: number;
+          type?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "exercises_content_id_fkey";
+            columns: ["content_id"];
+            isOneToOne: false;
+            referencedRelation: "module_contents";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      learning_events: {
+        Row: {
+          content_id: string;
+          id: number;
+          kind: string;
+          occurred_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          content_id: string;
+          id?: never;
+          kind: string;
+          occurred_at?: string;
+          user_id: string;
+        };
+        Update: {
+          content_id?: string;
+          id?: never;
+          kind?: string;
+          occurred_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "learning_events_content_id_fkey";
+            columns: ["content_id"];
+            isOneToOne: false;
+            referencedRelation: "module_contents";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "learning_events_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       license_class_assignments: {
         Row: {
           class_id: string;
@@ -271,6 +477,7 @@ export type Database = {
           disabled_by: string | null;
           enabled_at: string;
           enabled_by: string | null;
+          first_enabled_at: string;
           id: string;
           license_id: string;
         };
@@ -281,6 +488,7 @@ export type Database = {
           disabled_by?: string | null;
           enabled_at?: string;
           enabled_by?: string | null;
+          first_enabled_at?: string;
           id?: string;
           license_id: string;
         };
@@ -290,6 +498,7 @@ export type Database = {
           disabled_by?: string | null;
           enabled_at?: string;
           enabled_by?: string | null;
+          first_enabled_at?: string;
           id?: string;
           license_id?: string;
         };
@@ -433,6 +642,297 @@ export type Database = {
             columns: ["user_id"];
             isOneToOne: false;
             referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      media_assets: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          duration_seconds: number | null;
+          id: string;
+          kind: string;
+          locale: string | null;
+          mime_type: string;
+          size_bytes: number | null;
+          storage_path: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          duration_seconds?: number | null;
+          id?: string;
+          kind: string;
+          locale?: string | null;
+          mime_type: string;
+          size_bytes?: number | null;
+          storage_path: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          duration_seconds?: number | null;
+          id?: string;
+          kind?: string;
+          locale?: string | null;
+          mime_type?: string;
+          size_bytes?: number | null;
+          storage_path?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "media_assets_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      module_contents: {
+        Row: {
+          audience: string;
+          captions_asset_id: string | null;
+          created_at: string;
+          duration_seconds: number | null;
+          id: string;
+          is_required: boolean;
+          kind: string;
+          media_asset_id: string | null;
+          module_id: string;
+          position: number;
+          status: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          audience?: string;
+          captions_asset_id?: string | null;
+          created_at?: string;
+          duration_seconds?: number | null;
+          id?: string;
+          is_required?: boolean;
+          kind: string;
+          media_asset_id?: string | null;
+          module_id: string;
+          position: number;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          audience?: string;
+          captions_asset_id?: string | null;
+          created_at?: string;
+          duration_seconds?: number | null;
+          id?: string;
+          is_required?: boolean;
+          kind?: string;
+          media_asset_id?: string | null;
+          module_id?: string;
+          position?: number;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "module_contents_captions_asset_id_fkey";
+            columns: ["captions_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "module_contents_media_asset_id_fkey";
+            columns: ["media_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "module_contents_module_id_fkey";
+            columns: ["module_id"];
+            isOneToOne: false;
+            referencedRelation: "modules";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      module_notes: {
+        Row: {
+          body: string;
+          module_id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          module_id: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          body?: string;
+          module_id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "module_notes_module_id_fkey";
+            columns: ["module_id"];
+            isOneToOne: false;
+            referencedRelation: "modules";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "module_notes_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      module_translations: {
+        Row: {
+          description: string | null;
+          intro: string | null;
+          learning_goals: string[];
+          locale: string;
+          module_id: string;
+          reflection_questions: string[];
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          description?: string | null;
+          intro?: string | null;
+          learning_goals?: string[];
+          locale: string;
+          module_id: string;
+          reflection_questions?: string[];
+          title: string;
+        };
+        Update: {
+          description?: string | null;
+          intro?: string | null;
+          learning_goals?: string[];
+          locale?: string;
+          module_id?: string;
+          reflection_questions?: string[];
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "module_translations_module_id_fkey";
+            columns: ["module_id"];
+            isOneToOne: false;
+            referencedRelation: "modules";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      module_unlocks: {
+        Row: {
+          available_from: string;
+          class_id: string | null;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          module_id: string;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          available_from: string;
+          class_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          module_id: string;
+          user_id?: string | null;
+        };
+        Update: {
+          available_from?: string;
+          class_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          module_id?: string;
+          user_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "module_unlocks_class_id_fkey";
+            columns: ["class_id"];
+            isOneToOne: false;
+            referencedRelation: "classes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "module_unlocks_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "module_unlocks_module_id_fkey";
+            columns: ["module_id"];
+            isOneToOne: false;
+            referencedRelation: "modules";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "module_unlocks_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      modules: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_placeholder: boolean;
+          position: number;
+          program_id: string;
+          status: string;
+          unlock_after_days: number | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_placeholder?: boolean;
+          position: number;
+          program_id: string;
+          status?: string;
+          unlock_after_days?: number | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_placeholder?: boolean;
+          position?: number;
+          program_id?: string;
+          status?: string;
+          unlock_after_days?: number | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "modules_program_id_fkey";
+            columns: ["program_id"];
+            isOneToOne: false;
+            referencedRelation: "programs";
             referencedColumns: ["id"];
           },
         ];
@@ -599,6 +1099,90 @@ export type Database = {
             columns: ["created_by"];
             isOneToOne: false;
             referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      program_translations: {
+        Row: {
+          audience_label: string | null;
+          description: string | null;
+          locale: string;
+          program_id: string;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          audience_label?: string | null;
+          description?: string | null;
+          locale: string;
+          program_id: string;
+          title: string;
+        };
+        Update: {
+          audience_label?: string | null;
+          description?: string | null;
+          locale?: string;
+          program_id?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "program_translations_program_id_fkey";
+            columns: ["program_id"];
+            isOneToOne: false;
+            referencedRelation: "programs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      programs: {
+        Row: {
+          audience: string;
+          content_locale: string;
+          created_at: string;
+          id: string;
+          product_id: string;
+          scene: string;
+          slug: string;
+          sort_order: number;
+          status: string;
+          unlock_mode: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          audience: string;
+          content_locale?: string;
+          created_at?: string;
+          id?: string;
+          product_id: string;
+          scene: string;
+          slug: string;
+          sort_order?: number;
+          status?: string;
+          unlock_mode?: string;
+          updated_at?: string;
+        };
+        Update: {
+          audience?: string;
+          content_locale?: string;
+          created_at?: string;
+          id?: string;
+          product_id?: string;
+          scene?: string;
+          slug?: string;
+          sort_order?: number;
+          status?: string;
+          unlock_mode?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "programs_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: true;
+            referencedRelation: "products";
             referencedColumns: ["id"];
           },
         ];
@@ -883,6 +1467,52 @@ export type Database = {
           },
         ];
       };
+      user_progress: {
+        Row: {
+          completed_at: string | null;
+          content_id: string;
+          position_seconds: number;
+          started_at: string;
+          status: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          completed_at?: string | null;
+          content_id: string;
+          position_seconds?: number;
+          started_at?: string;
+          status: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          completed_at?: string | null;
+          content_id?: string;
+          position_seconds?: number;
+          started_at?: string;
+          status?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "user_progress_content_id_fkey";
+            columns: ["content_id"];
+            isOneToOne: false;
+            referencedRelation: "module_contents";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "user_progress_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       user_roles: {
         Row: {
           expires_at: string | null;
@@ -1053,12 +1683,27 @@ export type Database = {
       admin_grant_role: { Args: { p_role: string; p_school?: string; p_user: string }; Returns: string };
       admin_renew_license: { Args: { p_license: string; p_months?: number }; Returns: string };
       admin_revoke_role: { Args: { p_user_role_id: string }; Returns: undefined };
+      admin_set_module_unlock: {
+        Args: { p_available_from: string; p_class: string; p_module: string; p_user: string };
+        Returns: undefined;
+      };
+      admin_set_program_unlock_mode: { Args: { p_mode: string; p_program: string }; Returns: undefined };
       admin_update_license: {
         Args: { p_ends_at: string; p_license: string; p_max_seats: number; p_notes: string; p_status: string };
         Returns: undefined;
       };
       can_add_students: { Args: { p_class: string }; Returns: Json };
       check_class_code: { Args: { p_client_key: string; p_code: string }; Returns: Json };
+      class_learning_overview: {
+        Args: { p_class: string };
+        Returns: {
+          last_activity_on: string;
+          modules_completed: number;
+          modules_total: number;
+          program_id: string;
+          student_id: string;
+        }[];
+      };
       collect_license_reminders: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -1071,6 +1716,13 @@ export type Database = {
         }[];
       };
       consume_student_access_code: { Args: { p_client_key: string; p_code: string }; Returns: Json };
+      content_media: {
+        Args: { p_content: string; p_variant?: string };
+        Returns: {
+          mime_type: string;
+          storage_path: string;
+        }[];
+      };
       create_class: {
         Args: {
           p_ends_on?: string;
@@ -1180,7 +1832,18 @@ export type Database = {
         Returns: string;
       };
       move_student: { Args: { p_membership: string; p_target_class: string }; Returns: string };
+      my_learning_stats: { Args: { p_tz?: string }; Returns: Json };
       my_permissions: { Args: { p_school?: string }; Returns: string[] };
+      my_programs: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          access_since: string;
+          class_name: string;
+          modules_completed: number;
+          modules_total: number;
+          program_id: string;
+        }[];
+      };
       my_roles: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -1188,17 +1851,38 @@ export type Database = {
           school_id: string;
         }[];
       };
+      program_modules: {
+        Args: { p_program: string };
+        Returns: {
+          available_from: string;
+          has_audio: boolean;
+          has_video: boolean;
+          has_workbook: boolean;
+          is_placeholder: boolean;
+          module_id: string;
+          position: number;
+          required_done: number;
+          required_total: number;
+          state: string;
+        }[];
+      };
       rate_limit_hit: {
         Args: { p_bucket: string; p_max: number; p_subject: string; p_window_seconds: number };
         Returns: boolean;
+      };
+      record_progress: {
+        Args: { p_completed?: boolean; p_content: string; p_position_seconds?: number };
+        Returns: Json;
       };
       redeem_invitation: { Args: { p_code: string }; Returns: Json };
       redeem_license_code: { Args: { p_code: string }; Returns: Json };
       redeem_parent_link_code: { Args: { p_code: string }; Returns: Json };
       register_student_join: { Args: { p_code_id: string; p_student: string }; Returns: Json };
       remove_student_from_class: { Args: { p_membership: string }; Returns: undefined };
+      reset_progress: { Args: { p_content: string }; Returns: undefined };
       revoke_access_code: { Args: { p_code_id: string }; Returns: undefined };
       revoke_parent_link: { Args: { p_link: string }; Returns: undefined };
+      save_exercise_response: { Args: { p_answer: Json; p_exercise: string }; Returns: string };
       set_class_archived: { Args: { p_archived: boolean; p_class: string }; Returns: undefined };
       set_class_product: { Args: { p_class: string; p_enabled: boolean; p_license: string }; Returns: undefined };
       set_student_access: { Args: { p_enabled: boolean; p_student: string }; Returns: undefined };
