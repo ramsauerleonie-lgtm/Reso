@@ -112,3 +112,4 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Moderation ohne pauschalen Lesezugriff; Aufdecken nur `reveal_author` (global, Meldung, Begründung, Protokoll, Hinweis).
 - Nur Text bis Phase 9; Inhalte nie als HTML rendern. Keine automatischen Sanktionen.
 - Freigegeben (Phase 7): schulübergreifend vorab moderiert · Pseudonym + Moderation · keine 1:1 Erwachsene–Kind · Text zuerst, Projektbereich direkt danach.
+- Freigegeben (Phase 7, nachträglich): Meldungen zu Schüler-1:1 nur globale Moderation · Meldende unsichtbar · max. 3 angeheftet · Einschränkung 1–30 Tage (global/Klassenlehrkraft), keine Automatik · eigene Gruppen nur durch Lehrkräfte, eigene Schule · schulübergreifende Erwachsenenräume · erneute Zustimmung bei neuer Regelversion.

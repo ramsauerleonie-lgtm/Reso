@@ -139,7 +139,7 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 
 ## In Phase 7 getroffen
 Vorab freigegeben (2026-12-13): schulübergreifend nur vorab moderiert · Pseudonym + Moderation · keine 1:1 Erwachsene–Kind · Text zuerst.
-Ohne gesonderte Rückfrage umgesetzt (Freigabe ausstehend):
+Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 1. Meldungen zu privaten Schülernachrichten bearbeitet nur die globale Moderation (nicht die Lehrkraft), Meldungen in Klassen-/Schulräumen auch die zuständigen Lehrkräfte.
 2. Wer meldet, bleibt für die Moderation unsichtbar.
 3. Höchstens 3 angeheftete Beiträge je Raum.
