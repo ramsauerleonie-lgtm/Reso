@@ -45,7 +45,7 @@ Programme/CMS, Check-ins und Reflexionen, Wissen, Fortschritt, Community, Nachri
 3. **Prozentring „Deine Resonanz“ / „Wochenbalance“:** berechnet ausschließlich aus Lernaktivität (erledigte Einheiten/Übungen gegenüber Wochenziel), nie aus Stimmungswerten; Beschriftung entsprechend.
 4. **Schüler-Navigation:** wie Vorlage – Heute · Programme · Wissen · Fortschritt · Profil. Community, Nachrichten, Projekte über „Heute“ und Profil.
 
-## In Phase 3 getroffen – bitte prüfen/freigeben
+## In Phase 3 getroffen – freigegeben 2026-12-13
 1. **Eltern-Verknüpfung (Jugendschutz):** Den Eltern-Code erzeugt nur die Lehrkraft einer *bestätigten* Klasse; Einlösen verbindet sofort (einmalig, max. 30 Tage gültig, protokolliert). Eltern sehen Stammdaten des Kindes, später Lernfortschritt – nie Check-ins/Reflexionen. Alternative: zusätzliche Bestätigung durch das Kind oder die Lehrkraft.
 2. **PIN genau 6 Ziffern** statt „4–6“ laut Vorlage; triviale PINs werden abgelehnt.
 3. **„Auf diesem Gerät angemeldet bleiben“ (Tafel 01) entfällt vorerst:** Die Sitzung bleibt bis zum Abmelden bestehen. Für geteilte Schulgeräte könnte später eine kurze Sitzungsdauer ergänzt werden.

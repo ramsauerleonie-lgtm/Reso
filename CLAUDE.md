@@ -35,6 +35,11 @@ admin (Untergruppen: super_admin, content_manager, support, moderator, school_ad
 - Check-ins/Reflexionen nur einzeln teilbar; keine automatische Freigabe an Lehrkräfte.
 - Prozentringe nur aus Lernaktivität, nie aus Stimmungswerten.
 - Schüler-Tabs: Heute · Programme · Wissen · Fortschritt · Profil.
+- Eltern-Verknüpfung: Code nur von der Lehrkraft einer bestätigten Klasse, Einlösen verbindet sofort (einmalig, ≤ 30 Tage, protokolliert); Eltern sehen nie Check-ins/Reflexionen.
+- Schüler-PIN genau 6 Ziffern (triviale PINs abgelehnt).
+- Klassencode zufällig `XXXX-XXXX` (kein lesbares Muster).
+- Kein „Auf diesem Gerät angemeldet bleiben“ (vorerst).
+- Onboarding-Teilen nur „Jedes Mal entscheiden“ / „Immer privat“ – kein „Mit meinem Trainer teilen“.
 
 ## Programme
 School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Mentale Fitness für Jugendliche (+ „Resonanz Basics“ nur als unveröffentlichter Entwurf). School of Joy: 13 Module (Vorlage zeigt 12 – offen), alle Inhalte über CMS. Bekannte vorläufige Modultitel: 1 Ankommen, 2 Meine Stärken, 3 Gefühle verstehen, 4 Miteinander wachsen. Fehlende Titel/Inhalte **nicht erfinden** → Platzhalter „[Inhalt folgt]“.
