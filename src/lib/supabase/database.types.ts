@@ -2543,6 +2543,711 @@ export type Database = {
           },
         ];
       };
+      project_comments: {
+        Row: {
+          author_id: string | null;
+          body: string;
+          created_at: string;
+          id: string;
+          is_update: boolean;
+          moderated_at: string | null;
+          moderated_by: string | null;
+          project_id: string;
+          status: string;
+          task_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id?: string | null;
+          body: string;
+          created_at?: string;
+          id?: string;
+          is_update?: boolean;
+          moderated_at?: string | null;
+          moderated_by?: string | null;
+          project_id: string;
+          status?: string;
+          task_id?: string | null;
+        };
+        Update: {
+          author_id?: string | null;
+          body?: string;
+          created_at?: string;
+          id?: string;
+          is_update?: boolean;
+          moderated_at?: string | null;
+          moderated_by?: string | null;
+          project_id?: string;
+          status?: string;
+          task_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "project_comments_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_comments_moderated_by_fkey";
+            columns: ["moderated_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_comments_project_id_fkey";
+            columns: ["project_id"];
+            isOneToOne: false;
+            referencedRelation: "projects";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_comments_task_id_fkey";
+            columns: ["task_id"];
+            isOneToOne: false;
+            referencedRelation: "project_tasks";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      project_events: {
+        Row: {
+          id: string;
+          kind: string;
+          occurred_at: string;
+          ref_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: string;
+          kind: string;
+          occurred_at?: string;
+          ref_id: string;
+          user_id: string;
+        };
+        Update: {
+          id?: string;
+          kind?: string;
+          occurred_at?: string;
+          ref_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "project_events_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      project_ideas: {
+        Row: {
+          author_id: string;
+          class_id: string;
+          created_at: string;
+          decided_at: string | null;
+          decided_by: string | null;
+          description: string | null;
+          id: string;
+          note: string | null;
+          project_id: string | null;
+          school_id: string;
+          status: string;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id: string;
+          class_id: string;
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          description?: string | null;
+          id?: string;
+          note?: string | null;
+          project_id?: string | null;
+          school_id: string;
+          status?: string;
+          title: string;
+        };
+        Update: {
+          author_id?: string;
+          class_id?: string;
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          description?: string | null;
+          id?: string;
+          note?: string | null;
+          project_id?: string | null;
+          school_id?: string;
+          status?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "project_ideas_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_ideas_class_id_fkey";
+            columns: ["class_id"];
+            isOneToOne: false;
+            referencedRelation: "classes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_ideas_decided_by_fkey";
+            columns: ["decided_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_ideas_project_id_fkey";
+            columns: ["project_id"];
+            isOneToOne: false;
+            referencedRelation: "projects";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_ideas_school_id_fkey";
+            columns: ["school_id"];
+            isOneToOne: false;
+            referencedRelation: "schools";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      project_materials: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          note: string | null;
+          project_id: string;
+          title: string;
+          url: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          note?: string | null;
+          project_id: string;
+          title: string;
+          url?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          note?: string | null;
+          project_id?: string;
+          title?: string;
+          url?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "project_materials_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_materials_project_id_fkey";
+            columns: ["project_id"];
+            isOneToOne: false;
+            referencedRelation: "projects";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      project_members: {
+        Row: {
+          added_at: string;
+          added_by: string | null;
+          project_id: string;
+          role: string;
+          school_id: string;
+          team_id: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          added_at?: string;
+          added_by?: string | null;
+          project_id: string;
+          role?: string;
+          school_id: string;
+          team_id?: string | null;
+          user_id: string;
+        };
+        Update: {
+          added_at?: string;
+          added_by?: string | null;
+          project_id?: string;
+          role?: string;
+          school_id?: string;
+          team_id?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "project_members_added_by_fkey";
+            columns: ["added_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_members_project_id_fkey";
+            columns: ["project_id"];
+            isOneToOne: false;
+            referencedRelation: "projects";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_members_school_id_fkey";
+            columns: ["school_id"];
+            isOneToOne: false;
+            referencedRelation: "schools";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_members_team_id_fkey";
+            columns: ["team_id"];
+            isOneToOne: false;
+            referencedRelation: "project_teams";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_members_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      project_milestones: {
+        Row: {
+          created_at: string;
+          done_at: string | null;
+          due_on: string | null;
+          id: string;
+          project_id: string;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          done_at?: string | null;
+          due_on?: string | null;
+          id?: string;
+          project_id: string;
+          title: string;
+        };
+        Update: {
+          created_at?: string;
+          done_at?: string | null;
+          due_on?: string | null;
+          id?: string;
+          project_id?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "project_milestones_project_id_fkey";
+            columns: ["project_id"];
+            isOneToOne: false;
+            referencedRelation: "projects";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      project_results: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          kind: string;
+          project_id: string;
+          sections: NonNullable<Json>;
+          shared_at: string | null;
+          shared_by: string | null;
+          status: string;
+          summary: string | null;
+          team_id: string | null;
+          title: string;
+          updated_at: string;
+          visibility: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          kind?: string;
+          project_id: string;
+          sections?: NonNullable<Json>;
+          shared_at?: string | null;
+          shared_by?: string | null;
+          status?: string;
+          summary?: string | null;
+          team_id?: string | null;
+          title: string;
+          updated_at?: string;
+          visibility?: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          kind?: string;
+          project_id?: string;
+          sections?: NonNullable<Json>;
+          shared_at?: string | null;
+          shared_by?: string | null;
+          status?: string;
+          summary?: string | null;
+          team_id?: string | null;
+          title?: string;
+          updated_at?: string;
+          visibility?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "project_results_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_results_project_id_fkey";
+            columns: ["project_id"];
+            isOneToOne: false;
+            referencedRelation: "projects";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_results_shared_by_fkey";
+            columns: ["shared_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_results_team_id_fkey";
+            columns: ["team_id"];
+            isOneToOne: false;
+            referencedRelation: "project_teams";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      project_schools: {
+        Row: {
+          created_at: string;
+          decided_at: string | null;
+          id: string;
+          invited_by: string | null;
+          owner_approved_at: string | null;
+          owner_approved_by: string | null;
+          partner_approved_at: string | null;
+          partner_approved_by: string | null;
+          partner_lead_id: string | null;
+          project_id: string;
+          school_id: string;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          decided_at?: string | null;
+          id?: string;
+          invited_by?: string | null;
+          owner_approved_at?: string | null;
+          owner_approved_by?: string | null;
+          partner_approved_at?: string | null;
+          partner_approved_by?: string | null;
+          partner_lead_id?: string | null;
+          project_id: string;
+          school_id: string;
+          status?: string;
+        };
+        Update: {
+          created_at?: string;
+          decided_at?: string | null;
+          id?: string;
+          invited_by?: string | null;
+          owner_approved_at?: string | null;
+          owner_approved_by?: string | null;
+          partner_approved_at?: string | null;
+          partner_approved_by?: string | null;
+          partner_lead_id?: string | null;
+          project_id?: string;
+          school_id?: string;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "project_schools_invited_by_fkey";
+            columns: ["invited_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_schools_owner_approved_by_fkey";
+            columns: ["owner_approved_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_schools_partner_approved_by_fkey";
+            columns: ["partner_approved_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_schools_partner_lead_id_fkey";
+            columns: ["partner_lead_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_schools_project_id_fkey";
+            columns: ["project_id"];
+            isOneToOne: false;
+            referencedRelation: "projects";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_schools_school_id_fkey";
+            columns: ["school_id"];
+            isOneToOne: false;
+            referencedRelation: "schools";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      project_tasks: {
+        Row: {
+          assignee_id: string | null;
+          created_at: string;
+          created_by: string | null;
+          description: string | null;
+          done_at: string | null;
+          done_by: string | null;
+          due_on: string | null;
+          id: string;
+          milestone_id: string | null;
+          project_id: string;
+          status: string;
+          team_id: string | null;
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          assignee_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          done_at?: string | null;
+          done_by?: string | null;
+          due_on?: string | null;
+          id?: string;
+          milestone_id?: string | null;
+          project_id: string;
+          status?: string;
+          team_id?: string | null;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          assignee_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          done_at?: string | null;
+          done_by?: string | null;
+          due_on?: string | null;
+          id?: string;
+          milestone_id?: string | null;
+          project_id?: string;
+          status?: string;
+          team_id?: string | null;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "project_tasks_assignee_id_fkey";
+            columns: ["assignee_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_tasks_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_tasks_done_by_fkey";
+            columns: ["done_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_tasks_milestone_id_fkey";
+            columns: ["milestone_id"];
+            isOneToOne: false;
+            referencedRelation: "project_milestones";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_tasks_project_id_fkey";
+            columns: ["project_id"];
+            isOneToOne: false;
+            referencedRelation: "projects";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "project_tasks_team_id_fkey";
+            columns: ["team_id"];
+            isOneToOne: false;
+            referencedRelation: "project_teams";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      project_teams: {
+        Row: {
+          created_at: string;
+          id: string;
+          name: string;
+          project_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          name: string;
+          project_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          name?: string;
+          project_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "project_teams_project_id_fkey";
+            columns: ["project_id"];
+            isOneToOne: false;
+            referencedRelation: "projects";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      projects: {
+        Row: {
+          class_id: string | null;
+          completed_at: string | null;
+          created_at: string;
+          created_by: string | null;
+          description: string | null;
+          ends_on: string | null;
+          goals: string | null;
+          id: string;
+          is_demo: boolean;
+          school_id: string;
+          starts_on: string | null;
+          status: string;
+          theme: string;
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          class_id?: string | null;
+          completed_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          ends_on?: string | null;
+          goals?: string | null;
+          id?: string;
+          is_demo?: boolean;
+          school_id: string;
+          starts_on?: string | null;
+          status?: string;
+          theme?: string;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          class_id?: string | null;
+          completed_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          ends_on?: string | null;
+          goals?: string | null;
+          id?: string;
+          is_demo?: boolean;
+          school_id?: string;
+          starts_on?: string | null;
+          status?: string;
+          theme?: string;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "projects_class_id_fkey";
+            columns: ["class_id"];
+            isOneToOne: false;
+            referencedRelation: "classes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "projects_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "projects_school_id_fkey";
+            columns: ["school_id"];
+            isOneToOne: false;
+            referencedRelation: "schools";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       role_permissions: {
         Row: {
           permission_key: string;
@@ -3030,6 +3735,11 @@ export type Database = {
     Functions: {
       accept_community_rules: { Args: Record<PropertyKey, never>; Returns: undefined };
       add_class_teacher: { Args: { p_class: string; p_teacher: string }; Returns: undefined };
+      add_project_comment: {
+        Args: { p_body: string; p_project: string; p_task: string; p_update?: boolean };
+        Returns: Json;
+      };
+      add_project_members: { Args: { p_project: string; p_role?: string; p_users: string[] }; Returns: number };
       admin_create_license: {
         Args: {
           p_duration_months?: number;
@@ -3103,6 +3813,21 @@ export type Database = {
           modules_total: number;
           program_id: string;
           student_id: string;
+        }[];
+      };
+      class_project_ideas: {
+        Args: { p_class?: string };
+        Returns: {
+          author_name: string;
+          class_id: string;
+          class_name: string;
+          created_at: string;
+          description: string;
+          id: string;
+          note: string;
+          project_id: string;
+          status: string;
+          title: string;
         }[];
       };
       collect_license_reminders: {
@@ -3207,6 +3932,20 @@ export type Database = {
         };
         Returns: Json;
       };
+      create_project: {
+        Args: {
+          p_add_class?: boolean;
+          p_class: string;
+          p_description: string;
+          p_ends: string;
+          p_goals: string;
+          p_school: string;
+          p_starts: string;
+          p_theme: string;
+          p_title: string;
+        };
+        Returns: string;
+      };
       create_student_access_code: {
         Args: { p_student: string; p_valid_hours?: number };
         Returns: {
@@ -3224,9 +3963,22 @@ export type Database = {
         }[];
       };
       decide_join_request: { Args: { p_approve: boolean; p_membership: string }; Returns: string };
+      decide_project_idea: { Args: { p_accept: boolean; p_idea: string; p_note: string }; Returns: string };
+      decide_project_partnership: {
+        Args: { p_approve: boolean; p_lead?: string; p_partnership: string; p_side: string };
+        Returns: string;
+      };
       delete_class: { Args: { p_class: string; p_confirm_name: string }; Returns: undefined };
       delete_comment: { Args: { p_comment: string }; Returns: undefined };
+      delete_milestone: { Args: { p_milestone: string }; Returns: undefined };
       delete_post: { Args: { p_post: string }; Returns: undefined };
+      delete_project: { Args: { p_confirm_title: string; p_project: string }; Returns: undefined };
+      delete_project_comment: { Args: { p_comment: string }; Returns: undefined };
+      delete_project_material: { Args: { p_material: string }; Returns: undefined };
+      delete_project_result: { Args: { p_result: string }; Returns: undefined };
+      delete_project_task: { Args: { p_task: string }; Returns: undefined };
+      delete_project_team: { Args: { p_team: string }; Returns: undefined };
+      end_project_partnership: { Args: { p_partnership: string }; Returns: undefined };
       enroll_created_student: { Args: { p_class: string; p_student: string }; Returns: string };
       group_feed: {
         Args: { p_before?: string; p_category?: string; p_group: string; p_limit?: number };
@@ -3260,6 +4012,7 @@ export type Database = {
         }[];
       };
       hide_post: { Args: { p_post: string }; Returns: undefined };
+      invite_partner_school: { Args: { p_project: string; p_school: string }; Returns: string };
       leave_conversation: { Args: { p_conversation: string }; Returns: undefined };
       lift_restriction: { Args: { p_restriction: string }; Returns: undefined };
       list_class_join_codes: {
@@ -3332,6 +4085,7 @@ export type Database = {
         Returns: undefined;
       };
       moderate_message: { Args: { p_action: string; p_message: string; p_reason?: string }; Returns: undefined };
+      moderate_project_comment: { Args: { p_action: string; p_comment: string }; Returns: undefined };
       moderation_queue: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -3449,6 +4203,39 @@ export type Database = {
           program_id: string;
         }[];
       };
+      my_project_contexts: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_project_ideas: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          class_name: string;
+          created_at: string;
+          description: string;
+          id: string;
+          note: string;
+          project_id: string;
+          status: string;
+          title: string;
+        }[];
+      };
+      my_projects: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          class_name: string;
+          ends_on: string;
+          id: string;
+          is_owner_school: boolean;
+          my_open_tasks: number;
+          partner_count: number;
+          role: string;
+          school_name: string;
+          status: string;
+          tasks_done: number;
+          tasks_total: number;
+          theme: string;
+          title: string;
+          updated_at: string;
+        }[];
+      };
       my_roles: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -3486,6 +4273,36 @@ export type Database = {
           title_enc: string;
           topics: string[];
           updated_at: string;
+        }[];
+      };
+      partner_lead_candidates: {
+        Args: { p_partnership: string };
+        Returns: {
+          name: string;
+          user_id: string;
+        }[];
+      };
+      partner_school_options: {
+        Args: { p_project: string };
+        Returns: {
+          id: string;
+          name: string;
+        }[];
+      };
+      pending_project_partnerships: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          created_at: string;
+          id: string;
+          owner_approved: boolean;
+          owner_school: string;
+          partner_school: string;
+          partner_school_id: string;
+          project_description: string;
+          project_goals: string;
+          project_id: string;
+          project_title: string;
+          side: string;
         }[];
       };
       post_comments: {
@@ -3541,6 +4358,48 @@ export type Database = {
           state: string;
         }[];
       };
+      project_comments: {
+        Args: { p_project: string; p_task?: string };
+        Returns: {
+          author_name: string;
+          author_school: string;
+          body: string;
+          can_delete: boolean;
+          can_moderate: boolean;
+          created_at: string;
+          id: string;
+          is_me: boolean;
+          is_update: boolean;
+          status: string;
+          task_id: string;
+        }[];
+      };
+      project_detail: { Args: { p_project: string }; Returns: Json };
+      project_member_candidates: {
+        Args: { p_project: string };
+        Returns: {
+          class_name: string;
+          kind: string;
+          name: string;
+          user_id: string;
+        }[];
+      };
+      project_results: {
+        Args: { p_project: string };
+        Returns: {
+          can_edit: boolean;
+          id: string;
+          kind: string;
+          sections: Json;
+          status: string;
+          summary: string;
+          team_id: string;
+          team_name: string;
+          title: string;
+          updated_at: string;
+          visibility: string;
+        }[];
+      };
       rate_limit_hit: {
         Args: { p_bucket: string; p_max: number; p_subject: string; p_window_seconds: number };
         Returns: boolean;
@@ -3553,6 +4412,7 @@ export type Database = {
       redeem_license_code: { Args: { p_code: string }; Returns: Json };
       redeem_parent_link_code: { Args: { p_code: string }; Returns: Json };
       register_student_join: { Args: { p_code_id: string; p_student: string }; Returns: Json };
+      remove_project_member: { Args: { p_project: string; p_user: string }; Returns: undefined };
       remove_student_from_class: { Args: { p_membership: string }; Returns: undefined };
       report_content: { Args: { p_id: string; p_note?: string; p_reason: string; p_type: string }; Returns: string };
       reset_progress: { Args: { p_content: string }; Returns: undefined };
@@ -3561,6 +4421,7 @@ export type Database = {
         Returns: undefined;
       };
       restrict_user: { Args: { p_days: number; p_reason: string; p_user: string }; Returns: string };
+      result_detail: { Args: { p_result: string }; Returns: Json };
       reveal_author: {
         Args: { p_reason: string; p_report: string };
         Returns: {
@@ -3574,6 +4435,40 @@ export type Database = {
       revoke_parent_link: { Args: { p_link: string }; Returns: undefined };
       revoke_share: { Args: { p_share: string }; Returns: undefined };
       save_exercise_response: { Args: { p_answer: Json; p_exercise: string }; Returns: string };
+      save_milestone: {
+        Args: { p_due: string; p_milestone: string; p_project: string; p_title: string };
+        Returns: string;
+      };
+      save_project_material: {
+        Args: { p_material: string; p_note: string; p_project: string; p_title: string; p_url: string };
+        Returns: string;
+      };
+      save_project_result: {
+        Args: {
+          p_kind: string;
+          p_project: string;
+          p_result: string;
+          p_sections: Json;
+          p_summary: string;
+          p_team: string;
+          p_title: string;
+        };
+        Returns: string;
+      };
+      save_project_task: {
+        Args: {
+          p_assignee: string;
+          p_description: string;
+          p_due: string;
+          p_milestone: string;
+          p_project: string;
+          p_task: string;
+          p_team: string;
+          p_title: string;
+        };
+        Returns: string;
+      };
+      save_project_team: { Args: { p_name: string; p_project: string; p_team: string }; Returns: string };
       saved_posts: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -3601,13 +4496,33 @@ export type Database = {
       set_class_archived: { Args: { p_archived: boolean; p_class: string }; Returns: undefined };
       set_class_product: { Args: { p_class: string; p_enabled: boolean; p_license: string }; Returns: undefined };
       set_group_members: { Args: { p_group: string; p_members: string[] }; Returns: undefined };
+      set_member_team: { Args: { p_project: string; p_team: string; p_user: string }; Returns: undefined };
+      set_milestone_done: { Args: { p_done: boolean; p_milestone: string }; Returns: undefined };
+      set_project_status: { Args: { p_project: string; p_status: string }; Returns: undefined };
       set_reaction: { Args: { p_kind: string; p_post: string }; Returns: undefined };
+      set_result_status: { Args: { p_result: string; p_status: string }; Returns: undefined };
       set_school_communication: {
         Args: { p_community: boolean; p_messaging: boolean; p_school: string; p_student_direct: boolean };
         Returns: undefined;
       };
       set_student_access: { Args: { p_enabled: boolean; p_student: string }; Returns: undefined };
+      set_task_status: { Args: { p_status: string; p_task: string }; Returns: undefined };
       share_entry: { Args: { p_entry: string; p_teacher: string; p_type: string }; Returns: string };
+      share_project_result: { Args: { p_result: string; p_visibility: string }; Returns: undefined };
+      shared_results: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          kind: string;
+          project_title: string;
+          shared_at: string;
+          summary: string;
+          team_name: string;
+          theme: string;
+          title: string;
+          visibility: string;
+        }[];
+      };
       shared_with_me: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -3621,6 +4536,7 @@ export type Database = {
         }[];
       };
       start_direct_conversation: { Args: { p_user: string }; Returns: string };
+      submit_project_idea: { Args: { p_class: string; p_description: string; p_title: string }; Returns: string };
       toggle_save: { Args: { p_post: string }; Returns: boolean };
       transfer_class: { Args: { p_class: string; p_name: string; p_school_year: string }; Returns: string };
       unblock_user: { Args: { p_user: string }; Returns: undefined };
@@ -3648,6 +4564,18 @@ export type Database = {
         Returns: undefined;
       };
       update_post: { Args: { p_body: string; p_category: string; p_post: string }; Returns: Json };
+      update_project: {
+        Args: {
+          p_description: string;
+          p_ends: string;
+          p_goals: string;
+          p_project: string;
+          p_starts: string;
+          p_theme: string;
+          p_title: string;
+        };
+        Returns: undefined;
+      };
       update_school: {
         Args: {
           p_archived: boolean;
@@ -3662,6 +4590,7 @@ export type Database = {
         Returns: undefined;
       };
       vote_poll: { Args: { p_option: number; p_post: string }; Returns: undefined };
+      withdraw_project_idea: { Args: { p_idea: string }; Returns: undefined };
     };
     Enums: {
       [_ in never]: never;
