@@ -67,6 +67,14 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 - Rate-Limits: Anlegen 600 Konten/h, Importe 20/h je Lehrkraft, Lizenzcodes einlösen 5/h je Konto.
 - Klassen löschen nur nach Archivierung und Eingabe des Klassennamens (zusätzlicher Bestätigungsdialog).
 
+## Programme, Medien und Lernantworten (Phase 5)
+
+- Inhaltszugriff wird in den Policies entschieden (`private.can_view_*`, `has_product_access`, Freischaltregel) – die Oberfläche zeigt nur an.
+- Medien liegen im **privaten** Bucket `program-media`. `/api/media/[id]` prüft Sitzung und Recht über `content_media` (RLS-Kontext der Person), erst dann erzeugt der Server mit der Service-Rolle eine signierte URL (Video/Audio 3 h, Untertitel 1 h, PDF 10 min) und leitet mit `Cache-Control: private, no-store` weiter. Speicherpfade gelangen nie in den Browser; signierte URLs sind zeitlich begrenzt, aber innerhalb der Gültigkeit weitergebbar (bekannte Grenze, kein DRM).
+- Übungsantworten, Reflexionen in Übungen und Modulnotizen sind nur für die Eigentümer:in lesbar – nicht für Lehrkräfte, Eltern, Support oder Super-Admins (pgTAP-geprüft). Sie fließen nicht in Statistiken; Lehrkräfte sehen nur Modulanzahl und Datum der letzten Aktivität.
+- Antworten werden in der App mit Zod gegen die Übungsdefinition geprüft und in der Datenbank auf Typ und Größe begrenzt. Freitext wird nie als HTML gerendert.
+- Kein Offline-Cache für Medien, Antworten oder Notizen (PWA-Strategie folgt in Phase 12).
+
 ## Rollen und Rechte
 
 - Rollen stehen nur in `user_roles`. Angemeldete Konten haben keine Schreibrechte darauf.
@@ -101,6 +109,7 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 - Die Sperre je Benutzername kann von Dritten ausgelöst werden (15 Minuten). Bewusster Kompromiss zugunsten des Schutzes vor PIN-Erraten.
 - Keine Content-Security-Policy mit Nonces bisher (geplant mit dem Produktions-Deployment).
 - Supabase-eigene Rate-Limits und SMTP müssen im Projekt konfiguriert werden (`supabase/config.jsonc` ist die lokale Vorlage).
+- Signierte Medien-URLs können innerhalb ihrer Gültigkeit weitergegeben werden; Wasserzeichen/DRM sind nicht umgesetzt.
 - Rotation von `STUDENT_PASSWORD_PEPPER` sperrt alle Schüler:innen aus (Wiederherstellung nur über Einmalcodes).
 
 ## Meldung von Sicherheitslücken

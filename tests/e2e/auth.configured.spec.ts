@@ -82,6 +82,27 @@ test("school management and licence areas require a session", async ({ page }) =
   }
 });
 
+test("programme and learning areas require a session", async ({ page }) => {
+  for (const path of [
+    "/de/programs",
+    "/de/programs/discover",
+    "/de/programs/school-of-joy-de/modules/1",
+    "/de/progress",
+    "/de/saved",
+  ]) {
+    await page.goto(path);
+    await expect(page, path).toHaveURL(/\/de\/login/);
+  }
+});
+
+test("protected media is never served without a session", async ({ request }) => {
+  const res = await request.get("/api/media/f0000000-0000-4000-a000-000000000101", { maxRedirects: 0 });
+  expect(res.status()).toBe(401);
+  expect(res.headers()["cache-control"] ?? "").toContain("no-store");
+  const bad = await request.get("/api/media/not-a-uuid", { maxRedirects: 0 });
+  expect([400, 404]).toContain(bad.status());
+});
+
 test("a class code from a QR link is prefilled", async ({ page }) => {
   await page.goto("/de/join?code=abcd-efgh", { waitUntil: "networkidle" });
   await expect(page.getByLabel("Klassencode")).toHaveValue("ABCD-EFGH");

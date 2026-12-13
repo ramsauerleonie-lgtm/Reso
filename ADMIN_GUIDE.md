@@ -59,3 +59,11 @@ Die Bedienung für Lehrkräfte steht unter `/teach`:
 - Für Schüler:innen genügen Vorname oder Kürzel. Importdateien werden nur im Browser gelesen; das Importprotokoll enthält keine Namen.
 - Exportierte Code-Listen vertraulich behandeln und nach dem Verteilen löschen.
 - Die technische Umsetzung allein macht den Betrieb nicht DSGVO-konform. Auftragsverarbeitung, Aufbewahrungsfristen, Informationspflichten gegenüber Schüler:innen und Eltern sowie die Abstimmung mit den Datenschutzbeauftragten der Schulen sind organisatorisch zu regeln.
+
+## Programme und Freischaltung (Phase 5)
+
+- Programme, Module und Inhalte werden bis zum CMS (Phase 9) per Migration gepflegt. Module bleiben Entwürfe, bis Inhalte vorliegen.
+- **Freischaltmodus je Programm:** monatlich (Standard), alle sofort oder manuell – Funktion `admin_set_program_unlock_mode` (Berechtigung `content.manage`).
+- **Einzelne Module früher freischalten** für eine Klasse oder Person: `admin_set_module_unlock(modul, klasse, person, datum)`; Datum leer entfernt die Ausnahme. Jede Änderung wird protokolliert.
+- Monatliche Zählung beginnt mit der ersten Freischaltung des Programms für die Klasse bzw. mit dem Lizenzbeginn. Begonnene Module bleiben verfügbar, solange die Lizenz gültig ist.
+- Übungsantworten und Notizen der Teilnehmenden sind auch für Administrator:innen nicht einsehbar.

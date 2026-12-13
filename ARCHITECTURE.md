@@ -135,3 +135,25 @@ src/
 - **Import:** CSV wird selbst geparst (Trennzeichen-Erkennung, BOM, Anführungszeichen); XLSX über `read-excel-file` (dynamisch geladen, nur im Browser). Kein XLSX-Export (das geprüfte Paket hatte eine bekannte Schwachstelle in einer Abhängigkeit).
 - **Klassen-Tabs** sind Links (`?tab=`), damit jede Ansicht serverseitig mit RLS gerendert wird.
 - **Lizenzlogik** liegt vollständig in der Datenbank (Status, Plätze, Zugriff); die Oberfläche zeigt nur an.
+
+## 12. Umgesetzt in Phase 5 – Programme
+
+```
+src/
+  features/programs/
+    definitions.ts                 Übungstypen, Zod-Definitionen und Antwortprüfung
+    queries.ts                     server-only Abfragen (RLS): Programme, Module, Inhalte, Merkliste, Statistik
+    actions.ts                     Fortschritt, Antworten, Notizen, Merkliste (Server Actions)
+    media-utils.ts                 Zeitformat, Fortsetzen, Medien-URL
+    components/                    Video-/Audioplayer, Workbook, Übungsfelder (Autosave), Verlaufsdiagramm
+  app/api/media/[contentId]/route.ts   Lizenzgeprüfte Weiterleitung auf signierte URLs
+  app/[locale]/(app)/
+    programs, programs/discover, programs/[slug], programs/[slug]/modules,
+    programs/[slug]/modules/[position], programs/[slug]/modules/[position]/[contentId],
+    saved, (learn)/progress, (learn)/today
+```
+
+- **Fortschritt:** Player speichern die Position gedrosselt (alle 15 s, bei Pause und beim Verlassen der Seite), Abschluss am Ende oder per Schaltfläche. Nur Lernende mit eigenem Zugang erzeugen Fortschritt; die Lehrkraft-Vorschau nicht.
+- **Autosave:** Übungen 900 ms nach der letzten Eingabe und beim Verlassen; Notizen beim Verlassen des Feldes. Statusanzeige „Gespeichert“.
+- **Übungsdefinitionen** sind JSON je Sprache; ungültige Definitionen werden nicht angezeigt. Der Übungs-Builder (Phase 9) erzeugt dieselbe Struktur.
+- **Statistik** kommt aus einer Datenbankfunktion (Zeitzone Europe/Berlin), Diagramm mit Recharts und Tabellenansicht.

@@ -137,6 +137,8 @@ export type StudentRow = {
   joinedAt: string;
   accessState: AccessState;
   codeExpiresAt: string | null;
+  /** Lernaktivität (Phase 5): Module abgeschlossen/gesamt über freigeschaltete Programme. */
+  learning: { modulesCompleted: number; modulesTotal: number; lastActivityOn: string | null } | null;
 };
 
 /** Schülerliste (Stammdaten und Zugangsstatus; keine privaten Inhalte). */
@@ -144,7 +146,25 @@ export async function getStudents(classId?: string): Promise<StudentRow[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.rpc("list_students", classId ? { p_class: classId } : {});
   if (error) return [];
+  // Lernaktivität je Klasse (nur Zählwerte und Datum – keine Antworten oder Notizen).
+  const classIds = [...new Set((data ?? []).map((s) => s.class_id))];
+  const overviews = await Promise.all(
+    classIds.map((id) => supabase.rpc("class_learning_overview", { p_class: id }).then((r) => r.data ?? [])),
+  );
+  const learning = new Map<string, { modulesCompleted: number; modulesTotal: number; lastActivityOn: string | null }>();
+  for (const row of overviews.flat()) {
+    const prev = learning.get(row.student_id) ?? { modulesCompleted: 0, modulesTotal: 0, lastActivityOn: null };
+    learning.set(row.student_id, {
+      modulesCompleted: prev.modulesCompleted + row.modules_completed,
+      modulesTotal: prev.modulesTotal + row.modules_total,
+      lastActivityOn:
+        row.last_activity_on && (!prev.lastActivityOn || row.last_activity_on > prev.lastActivityOn)
+          ? row.last_activity_on
+          : prev.lastActivityOn,
+    });
+  }
   return (data ?? []).map((s) => ({
+    learning: learning.get(s.student_id) ?? null,
     membershipId: s.membership_id,
     classId: s.class_id,
     className: s.class_name,

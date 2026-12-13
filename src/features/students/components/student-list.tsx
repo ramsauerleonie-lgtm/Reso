@@ -160,9 +160,27 @@ export function StudentList({ students, classId, moveTargets = [], readOnly }: P
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="hidden text-caption text-muted md:inline">
-                  {t("since", { date: format.dateTime(new Date(s.joinedAt), { dateStyle: "medium" }) })}
-                </span>
+                {s.learning && s.learning.modulesTotal > 0 ? (
+                  <span className="hidden flex-col items-end text-caption text-muted sm:flex">
+                    <span className="text-foreground">
+                      {t("learningProgress", { done: s.learning.modulesCompleted, total: s.learning.modulesTotal })}
+                    </span>
+                    <span>
+                      {s.learning.lastActivityOn
+                        ? t("lastActivity", {
+                            date: format.dateTime(new Date(`${s.learning.lastActivityOn}T12:00:00Z`), {
+                              dateStyle: "medium",
+                              timeZone: "UTC",
+                            }),
+                          })
+                        : t("noActivity")}
+                    </span>
+                  </span>
+                ) : (
+                  <span className="hidden text-caption text-muted md:inline">
+                    {t("since", { date: format.dateTime(new Date(s.joinedAt), { dateStyle: "medium" }) })}
+                  </span>
+                )}
                 <AccessBadge state={s.accessState} />
                 {!readOnly ? <ManageStudentDialog student={s} moveTargets={classId ? moveTargets : []} /> : null}
               </div>

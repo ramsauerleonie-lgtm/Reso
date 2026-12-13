@@ -27,7 +27,7 @@ Ohne Supabase-Werte laufen alle öffentlichen Seiten; Anmeldung und App-Bereiche
 | `npm run db:types` | TypeScript-Typen aus dem Datenbankschema erzeugen |
 
 Interne Seiten in der Entwicklung:
-- `/de/design-system` – Designsystem mit allen Komponenten
+- `/de/design-system` – Designsystem mit allen Komponenten (inkl. Video-/Audioplayer mit erzeugten `[DEMO]`-Medien)
 - `/de/design-system/preview/{student|teacher|parent|private|admin}` – App-Shell je Rolle mit fiktiven Beispieldaten
 
 ## Dokumentation

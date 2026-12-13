@@ -115,7 +115,8 @@
       "illustrations": "Illustrationen",
       "feedback": "Dialoge & Rückmeldungen",
       "loading": "Laden & Leere Zustände",
-      "navigation": "Navigation je Rolle"
+      "navigation": "Navigation je Rolle",
+      "media": "Lernmedien"
     },
     "buttonLabels": {
       "primary": "Code prüfen",
@@ -143,7 +144,10 @@
     "emptyTitle": "Noch keine gespeicherten Inhalte",
     "emptyText": "Tippe auf das Lesezeichen bei einem Theorietext oder einer Übung, um ihn hier zu sammeln.",
     "emptyAction": "Wissen entdecken",
-    "placeholderLogo": "Logo-Platzhalter: Die Originaldatei fehlt noch."
+    "placeholderLogo": "Logo-Platzhalter: Die Originaldatei fehlt noch.",
+    "mediaNote": "Video- und Audioplayer mit technisch erzeugten Demo-Dateien [DEMO] (Ton und Farbfläche, kein offizieller Inhalt). In der App laufen Medien über lizenzgeprüfte, kurz gültige Links.",
+    "mediaVideoTitle": "[DEMO] Videoplayer",
+    "mediaAudioTitle": "[DEMO] Audioplayer"
   },
   "samples": {
     "classCodeLabel": "Klassencode",
@@ -525,7 +529,14 @@
       "pendingText": "Deine Lehrkraft muss deinen Beitritt zu {className} noch bestätigen.",
       "classActive": "Deine Klasse: {className}",
       "emptyTitle": "Noch keine Übungen",
-      "emptyText": "Sobald Programme für dich freigeschaltet sind, findest du hier deine Übung für heute."
+      "emptyText": "Sobald Programme für dich freigeschaltet sind, findest du hier deine Übung für heute.",
+      "assigned": "Heute zugewiesen",
+      "continue": "Weiterlernen",
+      "moduleLine": "Modul {n} · {title}",
+      "titlePending": "Titel folgt",
+      "ringLabel": "Deine Lernwoche",
+      "ringCaption": "diese Woche",
+      "ringText": "{done} von {goal} Lerneinheiten diese Woche – ganz in deinem Tempo."
     },
     "profile": {
       "title": "Profil",
@@ -639,7 +650,8 @@
     "quick": {
       "students": "Schüler verwalten",
       "classes": "Klassen",
-      "products": "Produkte"
+      "products": "Produkte",
+      "programs": "Programme ansehen"
     },
     "classesOverview": "Deine Klassen",
     "tabs": {
@@ -702,7 +714,10 @@
       "usernameLabel": "Benutzername",
       "usernameHint": "Leer lassen, um einen Benutzernamen zu erzeugen.",
       "add": "Anlegen",
-      "importLink": "Liste importieren (CSV/Excel)"
+      "importLink": "Liste importieren (CSV/Excel)",
+      "learningProgress": "{done} von {total} Modulen",
+      "lastActivity": "Zuletzt aktiv: {date}",
+      "noActivity": "Noch keine Lernaktivität"
     },
     "codes": {
       "title": "{count, plural, one {Ein neuer Zugangscode} other {# neue Zugangscodes}}",
@@ -1016,5 +1031,181 @@
       "renewTitle": "Verlängern",
       "renewText": "Verlängert ab dem aktuellen Ablaufdatum (oder ab heute, wenn bereits abgelaufen)."
     }
+  },
+  "programs": {
+    "title": "Programme",
+    "tabsLabel": "Programmansicht",
+    "tabMine": "Meine",
+    "tabDiscover": "Entdecken",
+    "assigned": "Zugewiesen",
+    "ownLicense": "Mit eigener Lizenz",
+    "moreAvailable": "Weitere Programme",
+    "discover": "Programme entdecken",
+    "discoverTitle": "Programme entdecken",
+    "discoverText": "Alle Programme von Resonanz Valley im Überblick.",
+    "filterLabel": "Nach Zielgruppe filtern",
+    "filter": {
+      "all": "Alle",
+      "school": "Schule",
+      "youth": "Jugendliche",
+      "adults": "Erwachsene"
+    },
+    "audience": {
+      "school": "Schule",
+      "youth": "Jugendliche",
+      "adults": "Erwachsene",
+      "all": "Alle"
+    },
+    "noneForFilter": "Für diese Zielgruppe gibt es derzeit kein Programm.",
+    "emptyTitle": "Noch keine Programme",
+    "emptyStudent": "Sobald deine Lehrkraft ein Programm für deine Klasse freischaltet, findest du es hier.",
+    "emptyAdult": "Mit einem Aktivierungscode oder einer Lizenz schaltest du ein Programm frei.",
+    "teacherEmptyTitle": "Programme deiner Klassen",
+    "teacherEmptyText": "Unter „Entdecken“ siehst du alle Programme. Mit einer gültigen Lizenz kannst du Inhalte vorab ansehen und unter „Produkte“ für deine Klassen freischalten.",
+    "redeemLink": "Lizenz oder Code einlösen",
+    "progressLabel": "Fortschritt in {title}",
+    "progressSummary": "{percent} % abgeschlossen · {done} von {total} Modulen",
+    "facts": "Programmdaten",
+    "moduleCount": "{count, plural, =0 {Module folgen} one {# Modul} other {# Module}}",
+    "assignedBadge": "Zugewiesen",
+    "licensedBadge": "Lizenz aktiv",
+    "previewBadge": "Vorschau",
+    "noAccessBadge": "Kein Zugang",
+    "descriptionPending": "[Inhalt folgt] Die Programmbeschreibung wird über das CMS ergänzt.",
+    "noAccessStudent": "Dieses Programm ist für deine Klasse noch nicht freigeschaltet.",
+    "noAccessAdult": "Für dieses Programm brauchst du eine gültige Lizenz oder einen Aktivierungscode.",
+    "start": "Lernen starten",
+    "continue": "Weiterlernen",
+    "viewModules": "Module ansehen",
+    "modulesDone": "{done} von {total} Modulen abgeschlossen",
+    "noModulesTitle": "Module folgen",
+    "noModulesText": "Die Inhalte dieses Programms werden gerade vorbereitet.",
+    "moduleState": {
+      "available": "Verfügbar",
+      "started": "Begonnen",
+      "completed": "Abgeschlossen",
+      "locked": "Gesperrt"
+    },
+    "kind": {
+      "video": "Video",
+      "audio": "Audio",
+      "workbook": "Workbook",
+      "pdf": "PDF",
+      "exercise": "Übung",
+      "text": "Text",
+      "group_task": "Gruppenaufgabe",
+      "closing": "Abschluss"
+    },
+    "status": {
+      "completed": "Abgeschlossen",
+      "next": "Als Nächstes",
+      "started": "Begonnen",
+      "notStarted": "Noch nicht gestartet"
+    },
+    "startNext": "{kind} starten",
+    "module": {
+      "number": "Modul {n}",
+      "placeholderTitle": "Titel folgt",
+      "locked": "Gesperrt",
+      "lockedTitle": "Dieses Modul ist noch gesperrt",
+      "lockedUntil": "Verfügbar ab {date}",
+      "lockedText": "Das Modul wird freigeschaltet, sobald es für dich vorgesehen ist.",
+      "doneOf": "{done} von {total} abgeschlossen",
+      "contents": "Inhalte",
+      "contentPending": "[Inhalt folgt] Die Inhalte dieses Moduls werden über das CMS ergänzt.",
+      "teacherMaterials": "Materialien für Lehrkräfte",
+      "goals": "Lernziele",
+      "reflection": "Fragen zum Nachdenken",
+      "reflectionHint": "Deine Gedanken gehören dir. Du kannst sie unten privat notieren.",
+      "noteLabel": "Meine Notiz zu diesem Modul",
+      "noteHint": "Nur für dich sichtbar. Wird beim Verlassen des Felds gespeichert."
+    },
+    "goalsInUnit": "In dieser Einheit",
+    "forTeachers": "Für Lehrkräfte",
+    "download": "Herunterladen",
+    "backToModule": "Zurück zum Modul",
+    "save": "Merken",
+    "unsave": "Nicht mehr merken",
+    "player": {
+      "play": "Abspielen",
+      "pause": "Pause",
+      "seek": "Position",
+      "timeOf": "{current} von {total}",
+      "mute": "Ton aus",
+      "unmute": "Ton an",
+      "volume": "Lautstärke",
+      "speed": "Wiedergabegeschwindigkeit",
+      "captions": "Untertitel",
+      "fullscreen": "Vollbild",
+      "exitFullscreen": "Vollbild beenden",
+      "back15": "15 Sekunden zurück",
+      "forward15": "15 Sekunden vor",
+      "dimScreen": "Bildschirm beim Hören dimmen",
+      "undim": "Bildschirm wieder aufhellen",
+      "undimHint": "Tippen, um den Bildschirm wieder aufzuhellen",
+      "completeVideo": "Video abschließen",
+      "markComplete": "Als abgeschlossen markieren",
+      "markDone": "Als erledigt markieren",
+      "completed": "Abgeschlossen",
+      "previewHint": "Vorschau – dein Fortschritt wird hier nicht gespeichert.",
+      "unavailable": "Das Medium kann gerade nicht geladen werden. Bitte versuche es später erneut.",
+      "pending": "[Inhalt folgt] Das Medium wird über das CMS ergänzt."
+    },
+    "workbook": {
+      "pageOf": "Seite {current} von {total}",
+      "back": "Zurück",
+      "next": "Weiter",
+      "finish": "Workbook abschließen",
+      "note": "Notiz",
+      "downloadPdf": "PDF herunterladen",
+      "empty": "Dieses Workbook hat noch keine Seiten."
+    },
+    "exercise": {
+      "answerLabel": "Deine Antwort",
+      "saving": "Wird gespeichert …",
+      "saved": "Gespeichert",
+      "privateHint": "Privat – nur du siehst deine Antwort.",
+      "chooseMatch": "Bitte wählen",
+      "finish": "Übung abschließen",
+      "empty": "Diese Übung hat noch keine Aufgaben.",
+      "answeredCount": "{count} von {total} beantwortet"
+    },
+    "savedTitle": "Gespeichert",
+    "savedText": "Inhalte, die du dir gemerkt hast.",
+    "savedEmptyTitle": "Noch nichts gemerkt",
+    "savedEmptyText": "Mit dem Lesezeichen-Symbol merkst du dir Programme, Module und Inhalte.",
+    "savedGroup": {
+      "content": "Inhalte",
+      "module": "Module",
+      "program": "Programme"
+    }
+  },
+  "progress": {
+    "title": "Fortschritt",
+    "streakTitle": "{count, plural, one {# Tag in Resonanz} other {# Tage in Resonanz}}",
+    "streakText": "Tage in Folge mit Lernaktivität.",
+    "streakZero": "Jeder Schritt zählt – wann immer es für dich passt.",
+    "weekLabel": "Diese Woche",
+    "dayActive": "aktiv",
+    "dayInactive": "keine Lernaktivität",
+    "tileModules": "Module abgeschlossen",
+    "tileExercises": "Übungen",
+    "tileUnits": "Lerneinheiten",
+    "balanceTitle": "Wochenbalance",
+    "balanceCaption": "diese Woche",
+    "balanceText": "{done} von {goal} Lerneinheiten",
+    "lastWeek": "letzte Woche {percent} %",
+    "chartTitle": "Dein Verlauf – letzte 7 Tage",
+    "chartCaption": "Abgeschlossene Lerneinheiten pro Tag",
+    "chartTooltip": "{count, plural, =0 {keine Lerneinheit} one {# Lerneinheit} other {# Lerneinheiten}}",
+    "showTable": "Als Tabelle anzeigen",
+    "tableDay": "Tag",
+    "tableCompleted": "Abgeschlossen",
+    "programsTitle": "Meine Programme",
+    "modulesOf": "{done} von {total} Modulen",
+    "noPrograms": "Noch keine Programme freigeschaltet.",
+    "privacyNote": "Berechnet nur aus deiner Lernaktivität – nie aus Stimmungen oder Check-ins. Niemand sonst sieht diese Seite.",
+    "errorTitle": "Fortschritt nicht verfügbar",
+    "errorText": "Bitte versuche es später erneut."
   }
 }

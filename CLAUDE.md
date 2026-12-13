@@ -85,3 +85,12 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Code-Exporte nur im Browser erzeugen (`toCsv` schützt vor Formel-Injektion); Codes nie serverseitig zwischenspeichern.
 - Prettier ist Projektstandard: vor dem Commit `npx prettier --check src tests messages`.
 - Freigegeben (Phase 4): Lehrkraft-angelegte Schülerkonten sofort aktiv (Vorname/Kürzel empfohlen, PIN setzt das Kind selbst) · Platz = aktive Schüler:in in freigeschalteter, nicht archivierter Klasse · Klasse löschen nur archiviert + Namensbestätigung, Schülerkonten bleiben · Code-CSV nur im Browser, kein Passwortarchiv · Lizenz-Aktivierungscodes nur für Erwachsene, Schullizenzen direkt durch Admin.
+
+## Programme & Lernen (Phase 5)
+- Inhaltszugriff nur über `private.can_view_module` / `can_view_content` / `can_learn_content` (Lizenz + Freischaltung). Neue Lerninhalte nie ohne diese Prüfung ausliefern.
+- Medien nur über `/api/media/[id]` (Rechteprüfung `content_media` → kurz gültige signierte URL, `no-store`); Speicherpfade nie an den Client.
+- Übungsantworten, Notizen, Merkliste: nur Eigentümer:in, auch nicht für Admins; nie in Statistiken. Lehrkräfte sehen nur Modulanzahl + letzte Aktivität.
+- Übungsdefinitionen und Antworten über `src/features/programs/definitions.ts` (Zod) prüfen; Freitext nie als HTML rendern.
+- Statistik/Ringe nur aus `learning_events`/`user_progress` (`my_learning_stats`). Keine Strafen, Verlustmeldungen oder Vergleiche.
+- Seiten unter `(app)` rufen vor Datenabfragen `appUser()` auf (sonst bricht das Prerendering ohne Supabase).
+- Fehlende Modultitel/Inhalte als `[PLATZHALTER]`, Demo-Inhalte als `[DEMO]`.

@@ -115,7 +115,8 @@
       "illustrations": "Illustrations",
       "feedback": "Dialogs & feedback",
       "loading": "Loading & empty states",
-      "navigation": "Navigation per role"
+      "navigation": "Navigation per role",
+      "media": "Learning media"
     },
     "buttonLabels": {
       "primary": "Check code",
@@ -143,7 +144,10 @@
     "emptyTitle": "No saved content yet",
     "emptyText": "Tap the bookmark on an article or exercise to collect it here.",
     "emptyAction": "Explore knowledge",
-    "placeholderLogo": "Logo placeholder: the original file is still missing."
+    "placeholderLogo": "Logo placeholder: the original file is still missing.",
+    "mediaNote": "Video and audio players with technically generated demo files [DEMO] (tone and colour field, no official content). In the app, media is served via licence-checked, short-lived links.",
+    "mediaVideoTitle": "[DEMO] Video player",
+    "mediaAudioTitle": "[DEMO] Audio player"
   },
   "samples": {
     "classCodeLabel": "Class code",
@@ -525,7 +529,14 @@
       "pendingText": "Your teacher still needs to confirm that you joined {className}.",
       "classActive": "Your class: {className}",
       "emptyTitle": "No exercises yet",
-      "emptyText": "As soon as programmes are unlocked for you, you will find today's exercise here."
+      "emptyText": "As soon as programmes are unlocked for you, you will find today's exercise here.",
+      "assigned": "Assigned today",
+      "continue": "Continue learning",
+      "moduleLine": "Module {n} · {title}",
+      "titlePending": "Title to follow",
+      "ringLabel": "Your learning week",
+      "ringCaption": "this week",
+      "ringText": "{done} of {goal} learning units this week – at your own pace."
     },
     "profile": {
       "title": "Profile",
@@ -639,7 +650,8 @@
     "quick": {
       "students": "Manage students",
       "classes": "Classes",
-      "products": "Products"
+      "products": "Products",
+      "programs": "View programmes"
     },
     "classesOverview": "Your classes",
     "tabs": {
@@ -702,7 +714,10 @@
       "usernameLabel": "Username",
       "usernameHint": "Leave empty to generate a username.",
       "add": "Add",
-      "importLink": "Import a list (CSV/Excel)"
+      "importLink": "Import a list (CSV/Excel)",
+      "learningProgress": "{done} of {total} modules",
+      "lastActivity": "Last active: {date}",
+      "noActivity": "No learning activity yet"
     },
     "codes": {
       "title": "{count, plural, one {One new access code} other {# new access codes}}",
@@ -1016,5 +1031,181 @@
       "renewTitle": "Renew",
       "renewText": "Extends from the current expiry date (or from today if already expired)."
     }
+  },
+  "programs": {
+    "title": "Programmes",
+    "tabsLabel": "Programme view",
+    "tabMine": "Mine",
+    "tabDiscover": "Discover",
+    "assigned": "Assigned",
+    "ownLicense": "With your own licence",
+    "moreAvailable": "More programmes",
+    "discover": "Discover programmes",
+    "discoverTitle": "Discover programmes",
+    "discoverText": "All Resonanz Valley programmes at a glance.",
+    "filterLabel": "Filter by audience",
+    "filter": {
+      "all": "All",
+      "school": "School",
+      "youth": "Young people",
+      "adults": "Adults"
+    },
+    "audience": {
+      "school": "School",
+      "youth": "Young people",
+      "adults": "Adults",
+      "all": "Everyone"
+    },
+    "noneForFilter": "There is currently no programme for this audience.",
+    "emptyTitle": "No programmes yet",
+    "emptyStudent": "As soon as your teacher unlocks a programme for your class, you'll find it here.",
+    "emptyAdult": "Unlock a programme with an activation code or a licence.",
+    "teacherEmptyTitle": "Your classes' programmes",
+    "teacherEmptyText": "“Discover” shows all programmes. With a valid licence you can preview content and enable it for your classes under “Products”.",
+    "redeemLink": "Redeem a licence or code",
+    "progressLabel": "Progress in {title}",
+    "progressSummary": "{percent} % complete · {done} of {total} modules",
+    "facts": "Programme details",
+    "moduleCount": "{count, plural, =0 {Modules to follow} one {# module} other {# modules}}",
+    "assignedBadge": "Assigned",
+    "licensedBadge": "Licence active",
+    "previewBadge": "Preview",
+    "noAccessBadge": "No access",
+    "descriptionPending": "[Content to follow] The programme description will be added via the CMS.",
+    "noAccessStudent": "This programme hasn't been unlocked for your class yet.",
+    "noAccessAdult": "You need a valid licence or an activation code for this programme.",
+    "start": "Start learning",
+    "continue": "Continue learning",
+    "viewModules": "View modules",
+    "modulesDone": "{done} of {total} modules completed",
+    "noModulesTitle": "Modules to follow",
+    "noModulesText": "The content of this programme is being prepared.",
+    "moduleState": {
+      "available": "Available",
+      "started": "Started",
+      "completed": "Completed",
+      "locked": "Locked"
+    },
+    "kind": {
+      "video": "Video",
+      "audio": "Audio",
+      "workbook": "Workbook",
+      "pdf": "PDF",
+      "exercise": "Exercise",
+      "text": "Text",
+      "group_task": "Group task",
+      "closing": "Closing"
+    },
+    "status": {
+      "completed": "Completed",
+      "next": "Up next",
+      "started": "Started",
+      "notStarted": "Not started yet"
+    },
+    "startNext": "Start {kind}",
+    "module": {
+      "number": "Module {n}",
+      "placeholderTitle": "Title to follow",
+      "locked": "Locked",
+      "lockedTitle": "This module is still locked",
+      "lockedUntil": "Available from {date}",
+      "lockedText": "The module will be unlocked as soon as it is scheduled for you.",
+      "doneOf": "{done} of {total} completed",
+      "contents": "Contents",
+      "contentPending": "[Content to follow] This module's content will be added via the CMS.",
+      "teacherMaterials": "Materials for teachers",
+      "goals": "Learning goals",
+      "reflection": "Questions to reflect on",
+      "reflectionHint": "Your thoughts belong to you. You can note them privately below.",
+      "noteLabel": "My note on this module",
+      "noteHint": "Only visible to you. Saved when you leave the field."
+    },
+    "goalsInUnit": "In this unit",
+    "forTeachers": "For teachers",
+    "download": "Download",
+    "backToModule": "Back to module",
+    "save": "Save",
+    "unsave": "Remove from saved",
+    "player": {
+      "play": "Play",
+      "pause": "Pause",
+      "seek": "Position",
+      "timeOf": "{current} of {total}",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "volume": "Volume",
+      "speed": "Playback speed",
+      "captions": "Subtitles",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "back15": "Back 15 seconds",
+      "forward15": "Forward 15 seconds",
+      "dimScreen": "Dim the screen while listening",
+      "undim": "Brighten the screen",
+      "undimHint": "Tap to brighten the screen again",
+      "completeVideo": "Complete video",
+      "markComplete": "Mark as complete",
+      "markDone": "Mark as done",
+      "completed": "Completed",
+      "previewHint": "Preview – your progress is not saved here.",
+      "unavailable": "The media can't be loaded right now. Please try again later.",
+      "pending": "[Content to follow] The media will be added via the CMS."
+    },
+    "workbook": {
+      "pageOf": "Page {current} of {total}",
+      "back": "Back",
+      "next": "Next",
+      "finish": "Complete workbook",
+      "note": "Note",
+      "downloadPdf": "Download PDF",
+      "empty": "This workbook has no pages yet."
+    },
+    "exercise": {
+      "answerLabel": "Your answer",
+      "saving": "Saving …",
+      "saved": "Saved",
+      "privateHint": "Private – only you can see your answer.",
+      "chooseMatch": "Please choose",
+      "finish": "Complete exercise",
+      "empty": "This exercise has no tasks yet.",
+      "answeredCount": "{count} of {total} answered"
+    },
+    "savedTitle": "Saved",
+    "savedText": "Content you have saved.",
+    "savedEmptyTitle": "Nothing saved yet",
+    "savedEmptyText": "Use the bookmark icon to save programmes, modules and content.",
+    "savedGroup": {
+      "content": "Content",
+      "module": "Modules",
+      "program": "Programmes"
+    }
+  },
+  "progress": {
+    "title": "Progress",
+    "streakTitle": "{count, plural, one {# day in resonance} other {# days in resonance}}",
+    "streakText": "Days in a row with learning activity.",
+    "streakZero": "Every step counts – whenever it suits you.",
+    "weekLabel": "This week",
+    "dayActive": "active",
+    "dayInactive": "no learning activity",
+    "tileModules": "Modules completed",
+    "tileExercises": "Exercises",
+    "tileUnits": "Learning units",
+    "balanceTitle": "Weekly balance",
+    "balanceCaption": "this week",
+    "balanceText": "{done} of {goal} learning units",
+    "lastWeek": "last week {percent} %",
+    "chartTitle": "Your activity – last 7 days",
+    "chartCaption": "Completed learning units per day",
+    "chartTooltip": "{count, plural, =0 {no learning unit} one {# learning unit} other {# learning units}}",
+    "showTable": "Show as table",
+    "tableDay": "Day",
+    "tableCompleted": "Completed",
+    "programsTitle": "My programmes",
+    "modulesOf": "{done} of {total} modules",
+    "noPrograms": "No programmes unlocked yet.",
+    "privacyNote": "Calculated only from your learning activity – never from moods or check-ins. Nobody else sees this page.",
+    "errorTitle": "Progress unavailable",
+    "errorText": "Please try again later."
   }
 }

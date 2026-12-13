@@ -1,8 +1,8 @@
 # PROJECT_STATUS – RESO | Resonanz Valley
 
-**Aktuelle Phase:** 4 – Schulverwaltung (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 5 – Programme · Stand 2026‑12‑13
+**Aktuelle Phase:** 5 – Programme (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 6 – Persönliche Entwicklung · Stand 2026‑12‑13
 
-Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage · **4 Schulverwaltung** · 5 Programme · 6 Persönliche Entwicklung · 7 Community · 8 Eltern/Private · 9 Administration (CMS, Medien, Übungs-Builder) · 10 Integrationen (Ablefy, E-Mail, Benachrichtigungen, KI) · 11 QA · 12 Deployment-Vorbereitung. (In früheren Fassungen dieser Datei stand fälschlich „4 – Programme & Inhalte“.)
+Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage · 4 Schulverwaltung · **5 Programme** · 6 Persönliche Entwicklung · 7 Community · 8 Eltern/Private · 9 Administration (CMS, Medien, Übungs-Builder) · 10 Integrationen (Ablefy, E-Mail, Benachrichtigungen, KI) · 11 QA · 12 Deployment-Vorbereitung. (In früheren Fassungen dieser Datei stand fälschlich „4 – Programme & Inhalte“.)
 
 ## Abgeschlossen
 - Designvorlage analysiert: `03 – Design – Reso.docx` mit 11 Tafeln / 44 Screens, alle visuell geprüft, Farben per Pixelmessung verifiziert.
@@ -49,8 +49,21 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
 - **Admin-Schulen:** `/admin/schools` und `/admin/schools/[id]` (Stammdaten, Status, Klassen, Lizenzen).
 - **Tests:** 114 Unit-Tests (u. a. Import-Parser, Dubletten, CSV-Escaping), 174 pgTAP-Prüfungen (79 neu: Mandanten, Rechte, Platzgrenzen, Ablauf, Verlängerung, Codes, Erinnerungen, Demo-Trennung), 127 E2E-Tests (neu: Weiterleitung der neuen Bereiche, QR-Code-Vorbelegung). Lint, Typecheck, Prettier und Produktions-Build fehlerfrei.
 
-## Offen (Phasen 5–12)
-Programme und Module, Check-ins und Reflexionen, Wissen, Fortschritt, Community, Nachrichten, Eltern-/Privatbereich, CMS/Medien/Übungs-Builder, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung. Nächste Phase: 5 – Programme.
+### Phase 5 – Programme
+- **Datenbank** (Migration `20261213000500_programs.sql`, `DATABASE.md`): Programme (je Produkt, Szene, Zielgruppe, Sprache, Freischaltmodus, Status), Module, Inhalte (Text, Video, Audio, Workbook, PDF, Übung, Gruppenaufgabe, Abschluss; Zielgruppe Lernende/Lehrkräfte/Eltern), Medien im privaten Bucket `program-media`, Übungen mit Definition je Sprache, private Übungsantworten, Fortschritt, Lernereignisse, Notizen, Merkliste, Modulfreischaltungen. Zugriff ausschließlich über `has_product_access` + Freischaltregel in der Datenbank.
+- **Freischaltung:** Standard monatlich (Modul n ab Startdatum + n−1 Monate), alternativ „alle sofort“ oder „manuell“, Ausnahmen je Klasse oder Person (`admin_set_module_unlock`). Zustände Gesperrt · Verfügbar · Begonnen · Abgeschlossen. Einmal begonnene Module bleiben bei gültiger Lizenz erreichbar.
+- **Oberfläche:**
+  - `/programs` (Meine: zugewiesen, eigene Lizenz, weitere) und `/programs/discover` (Filter nach Zielgruppe); Programmdetail mit Szene, Fortschritt, Start/Weiter; Modulliste mit Sperrdatum.
+  - Modulseite: Inhalte mit Status, nächster Schritt, Lernziele, Reflexionsfragen, persönliche Notizen, Lehrkraft-Materialien (nur Vorschau für Lehrkräfte).
+  - Videoplayer (Play/Pause, Spulen, Lautstärke, Untertitel, Geschwindigkeit, Vollbild, Fortsetzen, Abschließen), Audioplayer (Bergszene, goldener Fortschritt, ±15 s, Geschwindigkeit, Hintergrundwiedergabe über Media Session, Bildschirm-dimmen-Modus), Workbook (Seiten, Autosave, Handschrift-Schrift, PDF im Browser + Download), Übungen (Einfach-/Mehrfachauswahl, Freitext, Skala, Checkliste, Zuordnen, Reflexion) mit Autosave.
+  - `/progress` (Tage in Resonanz, Woche Mo–So, Kacheln, Wochenbalance, Verlauf 7 Tage mit Tabellenansicht, meine Programme), `/today` (Lernring, aktuelles Modul „Weiterlernen“), `/saved` (Merkliste).
+  - Lehrkräfte: Programmvorschau aller Module inkl. Lehrkraft-Materialien; Schülerliste zeigt abgeschlossene Module und letzte Lernaktivität (Datum).
+- **Medien:** Auslieferung nur über `/api/media/[id]` – Rechteprüfung in der Datenbank, danach kurz gültige signierte URL (Video/Audio 3 h, PDF 10 min), `Cache-Control: private, no-store`. Pfade erreichen den Browser nie.
+- **Demo-Inhalte:** Module 1–3 von „School of Joy – Deutsch“ im Seed mit `[DEMO]`-Einheiten; Demo-Video/-Audio technisch erzeugt (Sinuston, Farbfläche) unter `public/demo-media/` – nur für Designsystem-Seite und Tests, kein offizieller Inhalt.
+- **Tests:** 125 Unit-Tests (neu: Übungsdefinitionen/Antwortprüfung, Medien-Hilfen, Übungsfelder, Player), 238 pgTAP-Prüfungen (64 neu: Sichtbarkeit, Entwürfe, monatliche/manuelle Freischaltung, Lizenzstatus, gesperrte Konten, Lehrkraft-Vorschau, Fortschritt, Statistik, **Privatheit der Übungsantworten gegenüber Lehrkraft und Super-Admin**, Klassenübersicht, Notizen, Merkliste), 129 E2E-Tests (neu: Weiterleitung der Lernbereiche, Medien-Route ohne Sitzung 401/no-store, axe auf den Playern). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
+
+## Offen (Phasen 6–12)
+Check-ins und Reflexionen, Wissen, Community, Nachrichten, Eltern-/Privatbereich, CMS/Medien/Übungs-Builder, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung. Nächste Phase: 6 – Persönliche Entwicklung.
 
 ## Abweichungen zur Erwartung
 - Statt der 21-seitigen PDF wurde eine Word-Datei mit 11 Tafeln geliefert, die nur die Schüler:innen-Sicht zeigt. Für Lehrkräfte, Eltern, Admin, Community, Ablefy, Support, Abmelde-Dialog gibt es keine Vorlage.
@@ -82,6 +95,17 @@ Programme und Module, Check-ins und Reflexionen, Wissen, Fortschritt, Community,
 8. **Import:** höchstens 200 Zeilen je Import, CSV (Komma/Semikolon/Tab) und XLSX bis 2 MB; das Protokoll speichert nur Zeilennummern und Status, keine Namen.
 9. **Produkte:** Die vier Programme sind als Produkte angelegt; „Resonanz Basics“ nur als unveröffentlichter Entwurf. Englische Produkttitel sind noch die deutschen Namen, bis offizielle Titel vorliegen.
 
+## In Phase 5 getroffen – Freigabe ausstehend
+1. **Basis der monatlichen Freischaltung:** erste Freischaltung des Programms für die Klasse (`first_enabled_at`, bleibt beim Aus-/Einschalten erhalten) bzw. Beginn der persönlichen Lizenz – das frühere Datum zählt. Beim Übertrag ins neue Schuljahr beginnt die neue Klasse neu; bereits begonnene Module bleiben verfügbar.
+2. **Lehrkraft-Vorschau:** Lehrkräfte mit nutzbarer Lizenz sehen alle Module (auch gesperrte) und die Lehrkraft-Materialien; ihre Vorschau zählt nicht als Lernfortschritt.
+3. **Wochenziel = 5** abgeschlossene Einheiten (zentral in `app_settings`, später im CMS änderbar). „Wochenbalance“ und Lernring = erledigt/Ziel, max. 100 %.
+4. **„Tage in Resonanz“**: Folge von Tagen mit mindestens einer abgeschlossenen Einheit; kein Verlust-Hinweis, keine Strafe, kein Vergleich mit anderen.
+5. **Modultitel 5–13** als `[PLATZHALTER]`, alle Module bleiben Entwürfe, bis Inhalte im CMS (Phase 9) vorliegen. Im Seed sind nur Module 1–3 (DE) als Demo veröffentlicht.
+6. **Zuordnungsübung per Auswahlliste** statt Drag-and-drop (tastatur- und screenreadertauglich); Drag-and-drop kann ergänzend folgen.
+7. **Lehrkräfte sehen** je Schüler:in nur Anzahl abgeschlossener Module und das Datum der letzten Lernaktivität – keine Übungsantworten, Notizen oder Reflexionen.
+8. **Eltern-Materialien** sind bis Phase 8 nur für die Inhaltsverwaltung sichtbar.
+9. **Demo-Medien** technisch erzeugt (Ton/Farbfläche), deutlich als `[DEMO]` markiert.
+
 ## Noch offen
 - Modulanzahl School of Joy: Vorlage zeigt 12, Prompt nennt 13. Umsetzung CMS-gesteuert; Seed mit 13 Platzhaltermodulen, bis bestätigt.
 
@@ -98,8 +122,12 @@ Programme und Module, Check-ins und Reflexionen, Wissen, Fortschritt, Community,
 ## Bekannte Einschränkungen
 - **Nicht gegen ein echtes Supabase-Projekt getestet:** Datenbanklogik gegen PostgreSQL 16 + Nachbildung; Supabase Auth (Registrierung, E-Mail-Links, Schüler-Anmeldung) nicht Ende-zu-Ende (kein Docker, GitHub-Releases in dieser Umgebung gesperrt).
 - Demo-Zugang (`/demo`) noch nicht freigeschaltet; die Seite erklärt das.
-- Programme, Wissen, Fortschritt, Benachrichtigungen, Einstellungen, Hilfe, Eltern-Fortschritt, Admin-Inhalte: Platzhalter („Dieser Bereich wird gerade aufgebaut“).
-- Schülerliste: Spalten „Lernfortschritt“ und „letzte Lernaktivität“ sowie Klassen-Tabs „Aktivitäten“/„Projekte“ folgen mit Phase 5 (es gibt noch keine Lerndaten).
+- Wissen, Benachrichtigungen, Einstellungen, Hilfe, Eltern-Programme/-Fortschritt, Admin-Inhalte: Platzhalter („Dieser Bereich wird gerade aufgebaut“).
+- Klassen-Tabs „Aktivitäten“/„Projekte“ folgen mit Phase 7.
+- Programme/Module/Inhalte werden bis Phase 9 (CMS) per Migration bzw. SQL gepflegt; die RPCs für Freischaltregeln (`admin_set_program_unlock_mode`, `admin_set_module_unlock`) existieren bereits, die Oberfläche fehlt.
+- Workbook: Foto-Upload von Arbeitsblättern noch nicht umgesetzt (braucht Speicher-/Löschkonzept für Bilder von Kindern).
+- Autosave von Antworten/Notizen hat keine eigene Ratenbegrenzung (Größe begrenzt: 8 000 bzw. 5 000 Zeichen); Supabase-API-Limits greifen.
+- Medien: Untertitel-Upload, Kapitel und Offline-Speicherung folgen mit CMS bzw. PWA (keine Medien oder Antworten im Offline-Cache).
 - Ablauf-Erinnerungen werden erfasst (`collect_license_reminders`), aber noch nicht versendet (Phase 10, geplanter Aufruf per Cron mit Service-Rolle).
 - Lizenzverwaltung über Ablefy (automatische Anlage beim Kauf) folgt in Phase 10.
 - Rechtstexte (Nutzungsbedingungen, Datenschutzerklärung) sind als [PLATZHALTER] gekennzeichnet; die Einwilligung speichert Version `entwurf-1`.
@@ -108,6 +136,7 @@ Programme und Module, Check-ins und Reflexionen, Wissen, Fortschritt, Community,
 - Mockup-Darstellungen mit KI-Artefakten wurden nicht übernommen (z. B. Logo).
 
 ## Sicherheitsprüfungen
+- Phase 5: Inhalte nur mit Lizenz + Freischaltung, Entwürfe unsichtbar, Medienpfade nur serverseitig, signierte URLs kurz gültig, Übungsantworten/Notizen nur für die Eigentümer:in (auch nicht für Super-Admins), Lehrkraft-Übersicht nur aggregiert (pgTAP + E2E).
 - Phase 4: Mandantentrennung, Platzgrenzen, Lizenzstatus, Demo-Trennung für Lizenzen/Zuordnungen, gesperrte Konten, einmalige Codeanzeige, Rate-Limits beim Anlegen/Import/Einlösen (pgTAP + Unit).
 - Phase 3: automatisierte Prüfungen siehe `SECURITY.md` §Tests (RLS-Abdeckung, anon-Rechte, `search_path`, Rollen-Selbstvergabe, Mandanten- und Demo-Trennung, Code-Hashing/Ablauf/Rate-Limits, Token-Fälschung, Open Redirect). Kein externer Penetrationstest.
 
@@ -125,4 +154,5 @@ Programme und Module, Check-ins und Reflexionen, Wissen, Fortschritt, Community,
 
 ## Nächste Schritte
 1. Supabase-Projekt anlegen (EU-Region), Migrationen einspielen, `.env.local` setzen, ersten Super-Admin vergeben, Abläufe einmal Ende-zu-Ende prüfen.
-2. Phase 5: Programme, Module, Lerneinheiten mit Lizenzprüfung, Fortschritt aus Lernaktivität; Inhalte als gekennzeichnete Platzhalter, bis offizielle Inhalte vorliegen.
+2. Freigabe der Phase-5-Entscheidungen, offizielle Modultitel/Inhalte und Medien bereitstellen.
+3. Phase 6: Persönliche Entwicklung (Check-ins, Reflexionen, Tagebuch, Ziele) – streng privat, nur einzeln teilbar.

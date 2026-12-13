@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/logo";
+import { AudioPlayer } from "@/features/programs/components/audio-player";
+import { VideoPlayer } from "@/features/programs/components/video-player";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
@@ -486,6 +488,33 @@ export function DesignSystemShowcase() {
                   <Link href="/design-system/preview/student/library">{t("designSystem.emptyAction")}</Link>
                 </Button>
               }
+            />
+          </div>
+        </Section>
+
+        <Section id="ds-media" title={t("designSystem.sections.media")}>
+          <p className="mb-4 text-small text-body">{t("designSystem.mediaNote")}</p>
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+            <VideoPlayer
+              contentId="demo-video"
+              src="/demo-media/demo-video.mp4"
+              captionsSrc="/demo-media/demo-video.de.vtt"
+              captionsLang="de"
+              title={t("designSystem.mediaVideoTitle")}
+              durationSeconds={12}
+              initialPosition={0}
+              completed={false}
+              track={false}
+            />
+            <AudioPlayer
+              contentId="demo-audio"
+              src="/demo-media/demo-audio.m4a"
+              title={t("designSystem.mediaAudioTitle")}
+              programTitle="[DEMO]"
+              durationSeconds={12}
+              initialPosition={0}
+              completed={false}
+              track={false}
             />
           </div>
         </Section>

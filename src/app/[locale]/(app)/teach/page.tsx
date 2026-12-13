@@ -1,4 +1,4 @@
-import { ClipboardList, GraduationCap, KeyRound, Package, School, Users } from "lucide-react";
+import { BookOpen, ClipboardList, GraduationCap, KeyRound, Package, School, Users } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { io } from "next/cache";
 import { Link } from "@/i18n/navigation";
@@ -46,6 +46,7 @@ export default async function TeachOverviewPage() {
     { href: "/teach/students", label: t("quick.students"), icon: <GraduationCap aria-hidden /> },
     { href: "/teach/classes", label: t("quick.classes"), icon: <Users aria-hidden /> },
     { href: "/teach/products", label: t("quick.products"), icon: <Package aria-hidden /> },
+    { href: "/programs/discover", label: t("quick.programs"), icon: <BookOpen aria-hidden /> },
   ];
 
   return (
@@ -70,7 +71,7 @@ export default async function TeachOverviewPage() {
         <h2 id="quick" className="mb-3 text-h3">
           {t("quickTitle")}
         </h2>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {quick.map((q) => (
             <Button key={q.href} asChild variant="secondary" size="lg">
               <Link href={q.href}>

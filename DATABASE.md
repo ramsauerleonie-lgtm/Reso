@@ -1,6 +1,6 @@
 # DATABASE – RESO | Resonanz Valley
 
-Stand: Phase 4 (2026-12-13). Quelle der Wahrheit sind die Migrationen in `supabase/migrations/`. TypeScript-Typen werden daraus erzeugt (`npm run db:types` → `src/lib/supabase/database.types.ts`).
+Stand: Phase 5 (2026-12-13). Quelle der Wahrheit sind die Migrationen in `supabase/migrations/`. TypeScript-Typen werden daraus erzeugt (`npm run db:types` → `src/lib/supabase/database.types.ts`).
 
 ## Grundsätze
 
@@ -19,6 +19,7 @@ Stand: Phase 4 (2026-12-13). Quelle der Wahrheit sind die Migrationen in `supaba
 | `20261213000200_tenancy.sql` | Schulen, Schul- und Klassenmitgliedschaften, Klassenlehrkräfte, Eltern-Kind-Verknüpfungen, Profil-Sichtbarkeit, Klassen-RPCs |
 | `20261213000300_access_codes.sql` | Gehashte Zugangscodes (Klassen-, Schüler-Einmal-, Eltern-, Einladungscodes) mit Einlöse-RPCs |
 | `20261213000400_school_management.sql` | Schul-Stammdaten, Klassenzeitraum/Archiv/Übertrag/Löschen, von Lehrkräften angelegte Schülerkonten, Zugangssperre, Importprotokoll, Produkte, Lizenzen, Klassenfreischaltungen, Aktivierungscodes, Ablauf-Erinnerungen |
+| `20261213000500_programs.sql` | Programme, Module, Inhalte, Medien (Bucket `program-media`), Übungen und Antworten, Fortschritt, Lernereignisse, Notizen, Merkliste, Freischaltungen, Lernstatistik |
 
 ## Tabellen
 
@@ -91,6 +92,35 @@ Ein Profil (nur Stammdaten, keine Inhalte) ist sichtbar für
 
 **Mitschüler:innen sehen einander nicht.**
 
+## Programme und Lernen (Phase 5)
+
+| Tabelle | Zweck | Lesen | Schreiben |
+|---|---|---|---|
+| `programs`, `program_translations` | Programm je Produkt (Szene, Zielgruppe, Sprache, `unlock_mode` monthly/all/manual, Status) | veröffentlicht + Zugriff/Vorschau, `content.manage` | nur Migration / `admin_set_program_unlock_mode` |
+| `modules`, `module_translations` | Module (Position, `unlock_after_days`, Platzhalter-Kennzeichen), Intro, Lernziele, Reflexionsfragen | `private.can_view_module` | nur Migration (CMS Phase 9) |
+| `module_contents`, `content_translations` | Einheiten (text/video/audio/workbook/pdf/exercise/group_task/closing), Zielgruppe learner/teacher/parent | `private.can_view_content` | nur Migration |
+| `media_assets` | Medienmetadaten, `storage_path` im privaten Bucket | nur `content.manage` (Pfade nie an Lernende) | nur Migration |
+| `exercises`, `exercise_translations` | Übungstyp + Definition (JSON, Zod-geprüft in der App) | wie Inhalt | nur Migration |
+| `exercise_responses` | Antworten (max. 8 000 Zeichen JSON) | **nur Eigentümer:in** | `save_exercise_response`, löschen eigene |
+| `user_progress`, `learning_events` | Status je Einheit (started/completed, Position) und Ereignisse für die Statistik | nur Eigentümer:in | `record_progress`, `reset_progress` |
+| `module_notes` | persönliche Notiz je Modul (≤ 5 000 Zeichen) | nur Eigentümer:in | eigene, nur für sichtbare Module |
+| `bookmarks` | Merkliste (Programm/Modul/Inhalt) | nur Eigentümer:in | eigene einfügen/löschen |
+| `module_unlocks` | Freischaltung je Klasse **oder** Person ab Datum | `content.manage` | `admin_set_module_unlock` |
+| `license_class_assignments.first_enabled_at` | Beginn der monatlichen Freischaltung je Klasse (wird beim erneuten Einschalten nicht zurückgesetzt) | wie Zuordnung | Trigger/RPC |
+
+Freischaltung (`private.module_available_from`): frühestes Datum aus Regel (Startdatum = `private.program_access_start` + (Position − 1) Monate bzw. `unlock_after_days`; `all` = Startdatum; `manual` = nie), Ausnahmen aus `module_unlocks` und dem ersten Beginn der Person im Modul (Begonnenes bleibt verfügbar). Ohne nutzbare Lizenz oder bei gesperrtem Konto gibt es keinen Zugriff.
+
+| Funktion | Zweck / Prüfung |
+|---|---|
+| `program_modules(p_program)` | Module mit Zustand (locked/available/started/completed), Datum, Medienarten, Pflichteinheiten |
+| `my_programs()` | eigene Programme mit Zugangsbeginn, Klasse, Fortschritt |
+| `content_media(p_content, p_variant)` | Speicherpfad nur bei Lernrecht bzw. Vorschau; nur für den Medien-Endpunkt |
+| `record_progress`, `reset_progress` | nur für lernbare Einheiten; „abgeschlossen“ wird nie herabgestuft |
+| `save_exercise_response` | Antwort prüfen (Objekt, Größe) und speichern; `22023` bei ungültiger Antwort |
+| `my_learning_stats(p_tz)` | Woche, Vorwoche, Wochenziel, Tage in Resonanz, 7-Tage-Verlauf – nur aus `learning_events`/`user_progress` |
+| `class_learning_overview(p_class)` | je Schüler:in Anzahl Module gesamt/abgeschlossen und Datum der letzten Aktivität; nur `can_manage_class`; keine Antworten |
+| `admin_set_program_unlock_mode`, `admin_set_module_unlock` | `content.manage`, protokolliert |
+
 ## Wichtige Funktionen (RPC)
 
 | Funktion | Aufrufbar von | Prüfung |
@@ -140,7 +170,7 @@ Voraussetzungen ohne Docker: PostgreSQL 16 mit `pgcrypto`, `citext` und `pgtap` 
 
 ## Seed
 
-`supabase/seed.sql` enthält ausschließlich fiktive, als `[DEMO]` gekennzeichnete Daten: eine Demo-Schule, eine Lehrkraft, zwei Schüler:innen (eine bestätigt, eine angefragt), ein Elternkonto und eine Demo-Lizenz (School of Joy – Deutsch, 30 Plätze) für die Klasse Demo 7b. Die Konten haben kein Passwort. Niemals in Produktion einspielen.
+`supabase/seed.sql` enthält ausschließlich fiktive, als `[DEMO]` gekennzeichnete Daten: eine Demo-Schule, eine Lehrkraft, zwei Schüler:innen (eine bestätigt, eine angefragt), ein Elternkonto und eine Demo-Lizenz (School of Joy – Deutsch, 30 Plätze) für die Klasse Demo 7b (seit 65 Tagen freigeschaltet → Module 1–3 verfügbar). Module 1–3 enthalten `[DEMO]`-Einheiten (Video, Audio, Workbook, Übungen, Gruppenaufgabe, Lehrkraft-PDF); die Medienpfade `demo/...` müssen im Bucket nicht existieren. Die Konten haben kein Passwort. Niemals in Produktion einspielen.
 
 ## Ersten Super-Admin einrichten
 
