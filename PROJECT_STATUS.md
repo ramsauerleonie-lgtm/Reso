@@ -121,7 +121,7 @@ Wissen, Community, Nachrichten, Eltern-/Privatbereich, CMS/Medien/Übungs-Builde
 
 ## In Phase 6 getroffen
 Vorab freigegeben (2026-12-13): Freitexte zusätzlich verschlüsselt · Teilen mit einer ausgewählten Lehrkraft · allgemeiner Hilfe-Hinweis + Platzhalter · Punkte nur für Lernen und erreichte Ziele.
-Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
+Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 1. Mehrere Check-ins pro Tag möglich (max. 10/Tag), jederzeit bearbeit- und löschbar; Löschen entfernt auch Freigaben und Protokoll.
 2. „Immer privat“ sperrt Teilen auch serverseitig; bestehende Freigaben bleiben bis zum Widerruf.
 3. Lehrkräfte sehen die aktuelle Fassung eines geteilten Eintrags (mit Hinweis „Geändert“).

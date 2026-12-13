@@ -103,3 +103,4 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Punkte/Abzeichen nur aus `learning_events` und `goal_events`; nie aus Check-ins, Reflexionen oder Stimmungswerten; nie Abzüge.
 - Check-in-Werte nie deuten, bewerten oder einfärben („gut/schlecht“); Hilfe-Hinweis allgemein, Hilfsnummern erst nach Bestätigung.
 - Freigegeben (Phase 6): Freitexte verschlüsselt · Teilen mit einer ausgewählten Lehrkraft · Hilfe-Hinweis allgemein + Platzhalter · Punkte nur für Lernen und erreichte Ziele.
+- Freigegeben (Phase 6, nachträglich): bis 10 Check-ins/Tag, bearbeit-/löschbar · Lehrkraft sieht aktuelle Fassung mit „Geändert“ · Stärken/Interessen frei · Punkte 10/25/20, beschreibende Abzeichen · Zertifikate mit CMS.
