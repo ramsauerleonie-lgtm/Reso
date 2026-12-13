@@ -1128,6 +1128,45 @@ export type Database = {
           },
         ];
       };
+      content_versions: {
+        Row: {
+          action: string;
+          created_at: string;
+          created_by: string | null;
+          entity_id: string;
+          entity_type: string;
+          id: string;
+          snapshot: NonNullable<Json>;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          created_at?: string;
+          created_by?: string | null;
+          entity_id: string;
+          entity_type: string;
+          id?: string;
+          snapshot: NonNullable<Json>;
+        };
+        Update: {
+          action?: string;
+          created_at?: string;
+          created_by?: string | null;
+          entity_id?: string;
+          entity_type?: string;
+          id?: string;
+          snapshot?: NonNullable<Json>;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "content_versions_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       conversation_members: {
         Row: {
           conversation_id: string;
@@ -1866,8 +1905,11 @@ export type Database = {
           kind: string;
           locale: string | null;
           mime_type: string;
+          original_name: string | null;
           size_bytes: number | null;
+          status: string;
           storage_path: string;
+          title: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -1878,8 +1920,11 @@ export type Database = {
           kind: string;
           locale?: string | null;
           mime_type: string;
+          original_name?: string | null;
           size_bytes?: number | null;
+          status?: string;
           storage_path: string;
+          title?: string | null;
         };
         Update: {
           created_at?: string;
@@ -1889,8 +1934,11 @@ export type Database = {
           kind?: string;
           locale?: string | null;
           mime_type?: string;
+          original_name?: string | null;
           size_bytes?: number | null;
+          status?: string;
           storage_path?: string;
+          title?: string | null;
         };
         Relationships: [
           {
@@ -2544,6 +2592,7 @@ export type Database = {
         Row: {
           audience: string;
           content_locale: string;
+          cover_asset_id: string | null;
           created_at: string;
           id: string;
           product_id: string;
@@ -2558,6 +2607,7 @@ export type Database = {
         Insert: {
           audience: string;
           content_locale?: string;
+          cover_asset_id?: string | null;
           created_at?: string;
           id?: string;
           product_id: string;
@@ -2571,6 +2621,7 @@ export type Database = {
         Update: {
           audience?: string;
           content_locale?: string;
+          cover_asset_id?: string | null;
           created_at?: string;
           id?: string;
           product_id?: string;
@@ -2582,6 +2633,13 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: "programs_cover_asset_id_fkey";
+            columns: ["cover_asset_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
           {
             foreignKeyName: "programs_product_id_fkey";
             columns: ["product_id"];
@@ -3510,6 +3568,165 @@ export type Database = {
           },
         ];
       };
+      support_attachments: {
+        Row: {
+          created_at: string;
+          id: string;
+          mime_type: string;
+          original_name: string | null;
+          size_bytes: number;
+          status: string;
+          storage_path: string;
+          ticket_id: string;
+          uploaded_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          mime_type: string;
+          original_name?: string | null;
+          size_bytes: number;
+          status?: string;
+          storage_path: string;
+          ticket_id: string;
+          uploaded_by?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          mime_type?: string;
+          original_name?: string | null;
+          size_bytes?: number;
+          status?: string;
+          storage_path?: string;
+          ticket_id?: string;
+          uploaded_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "support_attachments_ticket_id_fkey";
+            columns: ["ticket_id"];
+            isOneToOne: false;
+            referencedRelation: "support_tickets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "support_attachments_uploaded_by_fkey";
+            columns: ["uploaded_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      support_messages: {
+        Row: {
+          author_id: string | null;
+          body: string;
+          created_at: string;
+          id: string;
+          is_internal: boolean;
+          is_staff: boolean;
+          ticket_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id?: string | null;
+          body: string;
+          created_at?: string;
+          id?: string;
+          is_internal?: boolean;
+          is_staff?: boolean;
+          ticket_id: string;
+        };
+        Update: {
+          author_id?: string | null;
+          body?: string;
+          created_at?: string;
+          id?: string;
+          is_internal?: boolean;
+          is_staff?: boolean;
+          ticket_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "support_messages_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "support_messages_ticket_id_fkey";
+            columns: ["ticket_id"];
+            isOneToOne: false;
+            referencedRelation: "support_tickets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      support_tickets: {
+        Row: {
+          assignee_id: string | null;
+          closed_at: string | null;
+          created_at: string;
+          id: string;
+          is_demo: boolean;
+          last_activity_at: string;
+          priority: string;
+          requester_id: string | null;
+          status: string;
+          subject: string;
+          topic: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          assignee_id?: string | null;
+          closed_at?: string | null;
+          created_at?: string;
+          id?: string;
+          is_demo?: boolean;
+          last_activity_at?: string;
+          priority?: string;
+          requester_id?: string | null;
+          status?: string;
+          subject: string;
+          topic: string;
+          updated_at?: string;
+        };
+        Update: {
+          assignee_id?: string | null;
+          closed_at?: string | null;
+          created_at?: string;
+          id?: string;
+          is_demo?: boolean;
+          last_activity_at?: string;
+          priority?: string;
+          requester_id?: string | null;
+          status?: string;
+          subject?: string;
+          topic?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "support_tickets_assignee_id_fkey";
+            columns: ["assignee_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "support_tickets_requester_id_fkey";
+            columns: ["requester_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       user_blocks: {
         Row: {
           blocked_id: string;
@@ -3788,6 +4005,7 @@ export type Database = {
         Returns: Json;
       };
       add_project_members: { Args: { p_project: string; p_role?: string; p_users: string[] }; Returns: number };
+      add_support_message: { Args: { p_body: string; p_internal?: boolean; p_ticket: string }; Returns: string };
       admin_create_license: {
         Args: {
           p_duration_months?: number;
@@ -3841,15 +4059,41 @@ export type Database = {
       admin_grant_role: { Args: { p_role: string; p_school?: string; p_user: string }; Returns: string };
       admin_renew_license: { Args: { p_license: string; p_months?: number }; Returns: string };
       admin_revoke_role: { Args: { p_user_role_id: string }; Returns: undefined };
+      admin_search_users: {
+        Args: { p_limit?: number; p_query?: string; p_role?: string };
+        Returns: {
+          access_disabled: boolean;
+          account_kind: string;
+          created_at: string;
+          display_name: string;
+          id: string;
+          is_demo: boolean;
+          roles: string[];
+          schools: string[];
+          username: string;
+        }[];
+      };
+      admin_set_account_access: { Args: { p_enabled: boolean; p_reason: string; p_user: string }; Returns: undefined };
       admin_set_module_unlock: {
         Args: { p_available_from: string; p_class: string; p_module: string; p_user: string };
         Returns: undefined;
       };
       admin_set_program_unlock_mode: { Args: { p_mode: string; p_program: string }; Returns: undefined };
+      admin_set_setting: { Args: { p_key: string; p_value: Json }; Returns: undefined };
+      admin_settings: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          key: string;
+          updated_at: string;
+          value: Json;
+        }[];
+      };
+      admin_stats: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_update_license: {
         Args: { p_ends_at: string; p_license: string; p_max_seats: number; p_notes: string; p_status: string };
         Returns: undefined;
       };
+      admin_user_detail: { Args: { p_user: string }; Returns: Json };
       block_user: { Args: { p_user: string }; Returns: undefined };
       can_add_students: { Args: { p_class: string }; Returns: Json };
       check_class_code: { Args: { p_client_key: string; p_code: string }; Returns: Json };
@@ -3879,6 +4123,68 @@ export type Database = {
           title: string;
         }[];
       };
+      close_my_support_ticket: { Args: { p_ticket: string }; Returns: undefined };
+      cms_create_media: {
+        Args: { p_kind: string; p_locale?: string; p_mime: string; p_name: string; p_size: number; p_title?: string };
+        Returns: Json;
+      };
+      cms_delete: { Args: { p_entity: string; p_id: string }; Returns: undefined };
+      cms_delete_media: { Args: { p_id: string }; Returns: string };
+      cms_duplicate_module: { Args: { p_id: string }; Returns: string };
+      cms_media_path: {
+        Args: { p_id: string };
+        Returns: {
+          mime_type: string;
+          storage_path: string;
+        }[];
+      };
+      cms_media_ready: { Args: { p_duration?: number; p_id: string }; Returns: undefined };
+      cms_media_usage: { Args: { p_id: string }; Returns: number };
+      cms_reorder: { Args: { p_ids: string[]; p_kind: string; p_parent: string }; Returns: undefined };
+      cms_restore_version: { Args: { p_version: string }; Returns: undefined };
+      cms_save_content: {
+        Args: {
+          p_audience: string;
+          p_captions: string;
+          p_duration: number;
+          p_id: string;
+          p_is_required: boolean;
+          p_kind: string;
+          p_media: string;
+          p_module: string;
+          p_translations: Json;
+        };
+        Returns: string;
+      };
+      cms_save_exercise: {
+        Args: { p_content: string; p_id: string; p_translations: Json; p_type: string };
+        Returns: string;
+      };
+      cms_save_module: {
+        Args: {
+          p_id: string;
+          p_is_placeholder: boolean;
+          p_program: string;
+          p_translations: Json;
+          p_unlock_after_days: number;
+        };
+        Returns: string;
+      };
+      cms_save_program: {
+        Args: {
+          p_audience: string;
+          p_content_locale: string;
+          p_cover: string;
+          p_id: string;
+          p_scene: string;
+          p_slug: string;
+          p_translations: Json;
+          p_unlock_mode: string;
+        };
+        Returns: string;
+      };
+      cms_set_status: { Args: { p_entity: string; p_id: string; p_status: string }; Returns: undefined };
+      cms_update_media: { Args: { p_id: string; p_locale: string; p_title: string }; Returns: undefined };
       collect_license_reminders: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -3900,6 +4206,13 @@ export type Database = {
         }[];
       };
       consume_student_access_code: { Args: { p_client_key: string; p_code: string }; Returns: Json };
+      content_image: {
+        Args: { p_asset: string; p_content: string };
+        Returns: {
+          mime_type: string;
+          storage_path: string;
+        }[];
+      };
       content_media: {
         Args: { p_content: string; p_variant?: string };
         Returns: {
@@ -4011,6 +4324,11 @@ export type Database = {
           student_id: string;
         }[];
       };
+      create_support_attachment: {
+        Args: { p_mime: string; p_name: string; p_size: number; p_ticket: string };
+        Returns: Json;
+      };
+      create_support_ticket: { Args: { p_body: string; p_subject: string; p_topic: string }; Returns: string };
       current_family_impulse: {
         Args: { p_locale?: string };
         Returns: {
@@ -4319,6 +4637,18 @@ export type Database = {
           teacher_name: string;
         }[];
       };
+      my_support_tickets: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          created_at: string;
+          has_staff_reply: boolean;
+          id: string;
+          last_activity_at: string;
+          status: string;
+          subject: string;
+          topic: string;
+        }[];
+      };
       open_shared_entry: {
         Args: { p_share: string };
         Returns: {
@@ -4422,6 +4752,13 @@ export type Database = {
           reactions: Json;
           saved: boolean;
           status: string;
+        }[];
+      };
+      program_cover: {
+        Args: { p_program: string };
+        Returns: {
+          mime_type: string;
+          storage_path: string;
         }[];
       };
       program_modules: {
@@ -4630,6 +4967,40 @@ export type Database = {
       };
       start_direct_conversation: { Args: { p_user: string }; Returns: string };
       submit_project_idea: { Args: { p_class: string; p_description: string; p_title: string }; Returns: string };
+      support_attachment_path: {
+        Args: { p_id: string };
+        Returns: {
+          mime_type: string;
+          original_name: string;
+          storage_path: string;
+        }[];
+      };
+      support_attachment_ready: { Args: { p_id: string }; Returns: undefined };
+      support_queue: {
+        Args: { p_mine?: boolean; p_status?: string };
+        Returns: {
+          assignee_name: string;
+          created_at: string;
+          id: string;
+          is_demo: boolean;
+          last_activity_at: string;
+          priority: string;
+          requester_kind: string;
+          requester_name: string;
+          status: string;
+          subject: string;
+          topic: string;
+          waiting_for_staff: boolean;
+        }[];
+      };
+      support_staff: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          name: string;
+        }[];
+      };
+      support_ticket_detail: { Args: { p_ticket: string }; Returns: Json };
       toggle_save: { Args: { p_post: string }; Returns: boolean };
       transfer_class: { Args: { p_class: string; p_name: string; p_school_year: string }; Returns: string };
       unblock_user: { Args: { p_user: string }; Returns: undefined };
@@ -4680,6 +5051,10 @@ export type Database = {
           p_school: string;
           p_school_type: string;
         };
+        Returns: undefined;
+      };
+      update_support_ticket: {
+        Args: { p_assignee: string; p_priority: string; p_status: string; p_ticket: string };
         Returns: undefined;
       };
       vote_poll: { Args: { p_option: number; p_post: string }; Returns: undefined };
