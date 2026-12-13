@@ -1,8 +1,8 @@
 # PROJECT_STATUS – RESO | Resonanz Valley
 
-**Aktuelle Phase:** 6 – Persönliche Entwicklung (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 7 – Community · Stand 2026‑12‑13
+**Aktuelle Phase:** 7a – Projektbereich (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 8 – Eltern/Private · Stand 2026‑12‑13
 
-Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage · 4 Schulverwaltung · 5 Programme · **6 Persönliche Entwicklung** · 7 Community · 8 Eltern/Private · 9 Administration (CMS, Medien, Übungs-Builder) · 10 Integrationen (Ablefy, E-Mail, Benachrichtigungen, KI) · 11 QA · 12 Deployment-Vorbereitung. (In früheren Fassungen dieser Datei stand fälschlich „4 – Programme & Inhalte“.)
+Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage · 4 Schulverwaltung · 5 Programme · 6 Persönliche Entwicklung · 7 Community · **7a Projekte** · 8 Eltern/Private · 9 Administration (CMS, Medien, Übungs-Builder) · 10 Integrationen (Ablefy, E-Mail, Benachrichtigungen, KI) · 11 QA · 12 Deployment-Vorbereitung. (In früheren Fassungen dieser Datei stand fälschlich „4 – Programme & Inhalte“.)
 
 ## Abgeschlossen
 - Designvorlage analysiert: `03 – Design – Reso.docx` mit 11 Tafeln / 44 Screens, alle visuell geprüft, Farben per Pixelmessung verifiziert.
@@ -83,8 +83,14 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
 - **Oberfläche:** `/community` (Räume), `/community/[groupId]` (Feed mit Kategorien, Seitenweise), Beitrag/Kommentare/Bearbeiten, `/community/new` (eigene Gruppe, Lehrkräfte), Gruppeneinstellungen, `/community/rules`, `/community/saved`, `/messages` (+ neu, Unterhaltung), `/moderation` (Warteschlange, Meldungen, Aufdecken, Einschränkungen), `/notifications` (Hinweise statt Platzhalter), blockierte Personen unter Datenschutz, Schaltflächen je Schule in der Schulverwaltung. Navigation: Community/Nachrichten in der Sidebar und über Header-Symbol (mobil), Ungelesen-Zähler.
 - **Tests:** 153 Unit-Tests (12 neu: Schemas, Beitragskarte inkl. Anonym/Klartext/Meldung, Composer), 389 pgTAP-Prüfungen (94 neu: Raumzugriff je Rolle/Schule/Demo, Regeln, Anonymität, Vorabmoderation, Moderationsgrenzen, Meldungen, Aufdecken, Nachrichtenregeln, Blockieren, Einschränkungen, Schulschalter), 130 E2E-Tests (Weiterleitung der neuen Bereiche ergänzt). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
 
-## Offen (Phasen 7a–12)
-Projektbereich (7a: Aufgaben, Meilensteine, Ergebnisse), Bilder/Anhänge in Community (mit Medienprüfung, Phase 9), Push-Benachrichtigungen, Wissen, Eltern-/Privatbereich, CMS/Medien/Übungs-Builder, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung. Nächste Phase: 7a – Projektbereich, danach 8 – Eltern/Private.
+### Phase 7a – Projektbereich
+- **Datenbank** (Migration `20261213000800_projects.sql`): Projekte (Klasse oder Schule, Thema, Ziele, Zeitraum, Status), Partnerschulen mit Zustimmung beider Schulen, Projektgruppen, Mitglieder (Leitung/Mitglied), Meilensteine, Aufgaben, Material (Text/https-Links), Austausch (Kommentare, Updates), Ergebnisse/Präsentationen (Textabschnitte), Projektideen, Punkte-Ereignisse. Alle Tabellen mit RLS ohne direkte Rechte; Zugriff nur über geprüfte Funktionen mit Grenzen und Audit.
+- **Oberfläche:** `/projects` (aktuelle/abgeschlossene Projekte, freigegebene Ergebnisse aus Klasse/Schule), `/projects/new` (Lehrkräfte, auch aus der Klassenansicht), `/projects/[id]` mit Reitern Überblick · Aufgaben (+ Meilensteine) · Team (Mitglieder, Projektgruppen) · Material · Austausch · Ergebnisse, `/projects/[id]/settings` (Angaben, Status, Partnerschulen, Löschen mit Titelbestätigung), `/projects/results/[id]` (Ergebnis bzw. Präsentationsmodus), `/projects/ideas` (Vorschläge der Schüler:innen, Entscheidung durch Klassenlehrkräfte), `/admin/projects` (Zustimmung der Schuladministration). Einstiege über Heute, Profil, Lehrkraft-Übersicht, Klassenansicht, Sidebar und Administration.
+- **Punkte:** 10 je erledigter eigener Aufgabe, 20 einmalig je abgeschlossenem Projekt (`app_settings`), aus unveränderlichen Ereignissen; keine Abzüge, auch nicht beim Wiederöffnen oder Löschen.
+- **Tests:** 166 Unit-Tests (13 neu: Link-/Abschnitts-/Datumsprüfung, Aufgabenrechte, Filter, Präsentationsmodus, Freigabe-Optionen), 474 pgTAP-Prüfungen (85 neu: Anlegen nur durch Lehrkräfte eigener Klassen, Kandidat:innen nur eigene Schule, kein direkter Tabellenzugriff, Aufgabenrechte, Punkte ohne Abzug, stufenweise Freigabe ohne Namen, Rücknahme bei Bearbeitung, Ideen, Partnerschaften mit beiden Zustimmungen, Vorabmoderation, Ende der Partnerschaft, Demo-Trennung, anon), 130 E2E-Tests (Weiterleitung der Projektbereiche ergänzt). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
+
+## Offen (Phasen 8–12)
+Bilder/Anhänge in Community und Projekten (mit Medienprüfung, Phase 9), Push-Benachrichtigungen, Wissen, Eltern-/Privatbereich, CMS/Medien/Übungs-Builder, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung. Nächste Phase: 8 – Eltern/Private.
 
 ## Abweichungen zur Erwartung
 - Statt der 21-seitigen PDF wurde eine Word-Datei mit 11 Tafeln geliefert, die nur die Schüler:innen-Sicht zeigt. Für Lehrkräfte, Eltern, Admin, Community, Ablefy, Support, Abmelde-Dialog gibt es keine Vorlage.
@@ -150,6 +156,20 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 
 **Offen (Freigabe/Klärung):** Rechtsgrundlage für das Aufdecken anonymer Beiträge (Schule/DSB) · endgültiger Regeltext · Aufbewahrungsdauer von Meldungen und Nachrichten · ggf. automatisches Ausblenden nach mehreren Meldungen · Push-Benachrichtigungen (Phase 12).
 
+## In Phase 7a getroffen
+Vorab freigegeben (2026-12-13): Lehrkräfte legen an + Ideen von Schüler:innen · schulübergreifend nur mit Zustimmung beider Schulen · Ergebnisse stufenweise mit Freigabe · Punkte nur für erledigte Aufgaben (+ einmalig Projektabschluss).
+Ohne gesonderte Rückfrage umgesetzt (Freigabe ausstehend):
+1. Material nur als Text und https-Links; Dateien/Bilder erst mit Medienprüfung (Phase 9).
+2. Für Klasse/Schule freigegebene Ergebnisse zeigen Projekt- und Gruppennamen, aber keine Personennamen. „Schule“ umfasst bei schulübergreifenden Projekten alle beteiligten Schulen.
+3. Ändert eine Schüler:in ein freigegebenes Ergebnis, ist es wieder nur für Mitglieder sichtbar, bis die Lehrkraft erneut freigibt.
+4. Aufgabenpunkte erhält die zuständige Person (bei Aufgaben ohne Zuständigkeit, wer sie erledigt) – nur Lernende, je Aufgabe einmal.
+5. Schüler:innen dürfen Aufgaben und Ergebnisse anlegen; Meilensteine, Material, Projektgruppen, Updates und Mitglieder verwalten nur Projektlehrkräfte. Status, Partnereinladung und Löschen nur Lehrkräfte der Trägerschule; Partner-Lehrkräfte verwalten nur Mitglieder ihrer eigenen Schule.
+6. Zugriff endet automatisch, wenn eine Person die Schule verlässt (nicht mehr aktive Klasse) oder die Partnerschaft endet. Schüler:innen verlassen Projekte nicht selbst (Lehrkraft entfernt).
+7. Eine Community-Einschränkung („nur lesen“) gilt auch in Projekten; die Zustimmung zu den Community-Regeln ist für Projekte nicht nötig.
+8. Klassenlehrkräfte sehen bei Ideen den Anzeigenamen der vorschlagenden Person.
+9. Demo-Schulen können nur mit Demo-Schulen zusammenarbeiten.
+10. Grenzen: 200 Mitglieder, 300 Aufgaben, 30 Meilensteine, 20 Gruppen, 50 Materialien, 100 Ergebnisse, 5 Partnerschulen je Projekt; 20 neue Projekte/Tag je Lehrkraft; 10 offene Ideen bzw. 5 neue/Tag je Schüler:in.
+
 ## Noch offen
 - Modulanzahl School of Joy: Vorlage zeigt 12, Prompt nennt 13. Umsetzung CMS-gesteuert; Seed mit 13 Platzhaltermodulen, bis bestätigt.
 
@@ -168,7 +188,7 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 - **Nicht gegen ein echtes Supabase-Projekt getestet:** Datenbanklogik gegen PostgreSQL 16 + Nachbildung; Supabase Auth (Registrierung, E-Mail-Links, Schüler-Anmeldung) nicht Ende-zu-Ende (kein Docker, GitHub-Releases in dieser Umgebung gesperrt).
 - Demo-Zugang (`/demo`) noch nicht freigeschaltet; die Seite erklärt das.
 - Wissen, Benachrichtigungen, Einstellungen, Hilfe, Eltern-Programme/-Fortschritt, Admin-Inhalte: Platzhalter („Dieser Bereich wird gerade aufgebaut“).
-- Klassen-Tabs „Aktivitäten“/„Projekte“ folgen mit Phase 7.
+- Klassenansicht verlinkt auf „Projekt für diese Klasse“ und die Projektideen; ein eigener Reiter „Aktivitäten“ folgt bei Bedarf.
 - Programme/Module/Inhalte werden bis Phase 9 (CMS) per Migration bzw. SQL gepflegt; die RPCs für Freischaltregeln (`admin_set_program_unlock_mode`, `admin_set_module_unlock`) existieren bereits, die Oberfläche fehlt.
 - Workbook: Foto-Upload von Arbeitsblättern noch nicht umgesetzt (braucht Speicher-/Löschkonzept für Bilder von Kindern).
 - Autosave von Antworten/Notizen hat keine eigene Ratenbegrenzung (Größe begrenzt: 8 000 bzw. 5 000 Zeichen); Supabase-API-Limits greifen.
@@ -203,4 +223,4 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 2. Offizielle Modultitel/Inhalte und Medien bereitstellen.
 3. `PRIVATE_CONTENT_KEYS` erzeugen und sicher verwahren (Verlust = Verlust aller Texte).
 4. Community-Regeltext und Rechtsgrundlage für das Aufdecken mit Schule/DSB klären.
-5. Phase 7a: Projektbereich, danach Phase 8: Eltern/Private.
+5. Phase 8: Eltern/Private.

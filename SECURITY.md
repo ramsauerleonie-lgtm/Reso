@@ -93,6 +93,14 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 - Realtime: Publikation `messages`, Auslieferung durch RLS (`can_read_conversation`, nur sichtbare Nachrichten).
 - Blockieren wirkt nur auf namentliche Inhalte, damit anonyme Beiträge nicht über Blockierungen zuordenbar werden.
 
+## Projekte (Phase 7a)
+
+- Projekttabellen ohne direkte Rechte (RLS an, keine Policies für `authenticated`); Lesen/Schreiben nur über `SECURITY DEFINER`-Funktionen, die `private.project_role` prüfen (Mitgliedschaft + weiterhin aktive Zugehörigkeit zur Schule + Konto nicht gesperrt).
+- Kandidat:innen für Mitgliedschaften nur aus der eigenen Schule (eigene Klassen, Lehrkräfte derselben Schule). Partner-Lehrkräfte verwalten nur Mitglieder ihrer Schule.
+- Schulübergreifend erst nach Zustimmung der Schuladministration beider Schulen (`schools.manage` je Schule, protokolliert); Demo und echte Schulen nie gemischt. Teilnehmende sehen nur Anzeigename und Schule; Beiträge von Schüler:innen sind dort vorab moderiert; keine Nachrichtenwege zwischen Schulen.
+- Freigegebene Ergebnisse (`result_detail`, `shared_results`) enthalten keine Personennamen; Freigabe nur für fertige Ergebnisse durch Projektlehrkräfte (protokolliert).
+- Links nur `https://` (DB-Prüfung + Zod), Ausgabe mit `rel="noopener noreferrer nofollow"`; alle Texte ohne HTML-Interpretation.
+
 ## Rollen und Rechte
 
 - Rollen stehen nur in `user_roles`. Angemeldete Konten haben keine Schreibrechte darauf.

@@ -59,7 +59,7 @@ export default async function AdminOverviewPage() {
           </Link>
         ))}
       </div>
-      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <Button asChild variant="secondary" size="lg">
           <Link href="/admin/schools">{t("toSchools")}</Link>
         </Button>
@@ -71,6 +71,9 @@ export default async function AdminOverviewPage() {
         </Button>
         <Button asChild variant="secondary" size="lg">
           <Link href="/moderation">{t("toModeration")}</Link>
+        </Button>
+        <Button asChild variant="secondary" size="lg">
+          <Link href="/admin/projects">{t("toProjects")}</Link>
         </Button>
       </div>
       <p className="mt-8 max-w-2xl text-small text-muted">{t("privacyNote")}</p>

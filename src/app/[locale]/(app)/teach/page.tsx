@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Users,
   UsersRound,
+  FolderKanban,
 } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { io } from "next/cache";
@@ -62,6 +63,7 @@ export default async function TeachOverviewPage() {
     { href: "/teach/shared", label: t("quick.shared"), icon: <Inbox aria-hidden /> },
     { href: "/community", label: t("quick.community"), icon: <UsersRound aria-hidden /> },
     { href: "/messages", label: t("quick.messages"), icon: <MessagesSquare aria-hidden /> },
+    { href: "/projects", label: t("quick.projects"), icon: <FolderKanban aria-hidden /> },
     { href: "/moderation", label: t("quick.moderation"), icon: <ShieldCheck aria-hidden /> },
   ];
 

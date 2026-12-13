@@ -3,6 +3,7 @@ import {
   Bell,
   BookOpen,
   FileText,
+  FolderKanban,
   GraduationCap,
   House,
   KeyRound,
@@ -74,6 +75,7 @@ export const PRIMARY_NAV: Record<Role, NavItem[]> = {
 export const SECONDARY_NAV: NavItem[] = [
   { key: "community", href: "/community", icon: UsersRound },
   { key: "messages", href: "/messages", icon: MessagesSquare },
+  { key: "projects", href: "/projects", icon: FolderKanban },
   { key: "notifications", href: "/notifications", icon: Bell },
   { key: "settings", href: "/settings", icon: Settings },
   { key: "help", href: "/help", icon: LifeBuoy },

@@ -113,3 +113,11 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Nur Text bis Phase 9; Inhalte nie als HTML rendern. Keine automatischen Sanktionen.
 - Freigegeben (Phase 7): schulübergreifend vorab moderiert · Pseudonym + Moderation · keine 1:1 Erwachsene–Kind · Text zuerst, Projektbereich direkt danach.
 - Freigegeben (Phase 7, nachträglich): Meldungen zu Schüler-1:1 nur globale Moderation · Meldende unsichtbar · max. 3 angeheftet · Einschränkung 1–30 Tage (global/Klassenlehrkraft), keine Automatik · eigene Gruppen nur durch Lehrkräfte, eigene Schule · schulübergreifende Erwachsenenräume · erneute Zustimmung bei neuer Regelversion.
+
+## Projekte (Phase 7a)
+- Projekttabellen nie direkt freigeben; Zugriff nur über RPCs mit `private.project_role` (Mitglied + aktive Schulzugehörigkeit + aktives Konto).
+- Mitglieder nur aus der eigenen Schule der handelnden Lehrkraft; schulübergreifend nur über `decide_project_partnership` (Zustimmung beider Schulen), nie Demo mit echt.
+- Freigegebene Ergebnisse ohne Personennamen; Bearbeitung durch Lernende nimmt die Freigabe zurück.
+- Punkte nur aus `project_events` (Aufgabe 10, Projektabschluss 20), nie Abzüge; keine Noten/Ranglisten in Projekten.
+- Material nur Text/https-Links bis zur Medienprüfung (Phase 9).
+- Freigegeben (Phase 7a): Lehrkräfte legen an + Ideen von Schüler:innen · schulübergreifend mit Zustimmung beider Schulen · Ergebnisse stufenweise mit Freigabe · Punkte nur für erledigte Aufgaben.

@@ -7,7 +7,7 @@ const handleI18nRouting = createMiddleware(routing);
 
 /** Bereiche, die eine Anmeldung voraussetzen (Pfad ohne Locale). */
 const PROTECTED =
-  /^\/(today|checkin|growth|programs|library|progress|saved|profile|notifications|settings|help|teach|family|admin|licenses|community|messages|moderation)(\/|$)/;
+  /^\/(today|checkin|growth|programs|library|progress|saved|profile|notifications|settings|help|teach|family|admin|licenses|community|messages|moderation|projects)(\/|$)/;
 
 /**
  * 1. Locale-Routing (next-intl)

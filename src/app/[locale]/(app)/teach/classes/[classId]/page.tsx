@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { FileUp, KeyRound, Package, UserCheck, Users } from "lucide-react";
+import { FileUp, FolderKanban, KeyRound, Lightbulb, Package, UserCheck, Users } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { Avatar } from "@/components/ui/avatar";
@@ -178,6 +178,18 @@ async function StudentsTab({
             <Link href={`/teach/classes/${classId}/import`}>
               <FileUp aria-hidden />
               {t("importLink")}
+            </Link>
+          </Button>
+          <Button asChild variant="secondary" size="md">
+            <Link href={`/projects/new?class=${classId}`}>
+              <FolderKanban aria-hidden />
+              {t("newProjectLink")}
+            </Link>
+          </Button>
+          <Button asChild variant="secondary" size="md">
+            <Link href="/projects/ideas">
+              <Lightbulb aria-hidden />
+              {t("ideasLink")}
             </Link>
           </Button>
         </div>

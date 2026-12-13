@@ -192,3 +192,18 @@ src/app/[locale]/(app)/
 - Ungelesen-Zähler kommen aus `my_community_status` im App-Layout (Fehler → keine Zähler, Seite lädt trotzdem).
 - Chat: Supabase Realtime `postgres_changes` auf `messages` (RLS) als Auslöser, Inhalte werden immer über die Server Action neu geladen; zusätzlich Abfrage alle 20 s.
 - Zeitangaben absolut (`format.dateTime`, Europe/Vienna), um Hydration-Abweichungen zu vermeiden.
+
+## 15. Umgesetzt in Phase 7a – Projekte
+
+```
+src/features/projects/
+  schemas.ts      Zod, Themen, Status, Grenzen, https-Prüfung, Fortschritt
+  queries.ts      server-only, ausschließlich RPCs
+  actions.ts      Server Actions (Fehlerschlüssel notAllowed, restricted, limitReached, confirmMismatch …)
+  components/     Projektkarte, Formulare, Aufgaben/Meilensteine, Team/Material, Austausch, Ergebnisse/Präsentation, Ideen, Partnerschaften
+src/app/[locale]/(app)/
+  projects/{new,ideas,[projectId]/{settings,results/new},results/[resultId]/edit}, admin/projects
+```
+
+- Projektseite mit Reitern über `?tab=` (Server-Rendering, nur der aktive Reiter lädt Kommentare/Ergebnisse/Kandidat:innen).
+- Präsentationsmodus rein clientseitig aus Textabschnitten (Tastatur ← →); keine Dateien bis zur Medienprüfung.

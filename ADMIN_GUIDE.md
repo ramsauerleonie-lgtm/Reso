@@ -75,3 +75,10 @@ Die Bedienung für Lehrkräfte steht unter `/teach`:
 - **Aufdecken anonymer Beiträge:** nur globale Moderation, nur zu einer Meldung, mit Begründung; wird protokolliert und der Person mitgeteilt. Vor dem Einsatz Rechtsgrundlage mit Schule/DSB klären.
 - **Einschränkungen** (nur lesen) 1–30 Tage, mit Begründung; keine automatischen Sanktionen. Meldende Personen bleiben unsichtbar.
 - Die Community-Regeln sind ein Entwurf und müssen vor dem Einsatz fachlich und rechtlich geprüft werden.
+
+## Schulübergreifende Projekte (Phase 7a)
+
+- Lehrkräfte laden Partnerschulen aus den Projekteinstellungen ein. Die Anfrage erscheint unter **Administration → Schulübergreifende Projekte** (`/admin/projects`) bei der Schuladministration beider Schulen.
+- Die eingeladene Schule benennt beim Zustimmen eine verantwortliche Lehrkraft; diese nimmt Schüler:innen der eigenen Schule auf.
+- Aktiv erst nach beiden Zustimmungen. Beenden können die Projektlehrkräfte und die Schuladministration beider Schulen; Mitglieder der Partnerschule verlieren dann den Zugriff.
+- Teilnehmende sehen voneinander nur Anzeigename und Schule; Beiträge von Schüler:innen werden vorab freigegeben; es gibt keine Nachrichten zwischen Schulen. Vor dem Einsatz die Zusammenarbeit mit den Datenschutzbeauftragten beider Schulen abstimmen.

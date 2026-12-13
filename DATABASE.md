@@ -165,6 +165,24 @@ Migration `20261213000700_community.sql`. Schulen erhalten `community_enabled`, 
 
 Wichtige Funktionen: `accept_community_rules`, `my_groups`, `group_feed`, `create_post`, `update_post`, `delete_post`, `create_comment`, `set_reaction`, `vote_poll`, `report_content`, `block_user`, `moderate_content`, `moderate_message`, `moderation_queue`, `moderation_reports`, `resolve_report`, `reveal_author`, `restrict_user`, `create_group`, `set_group_members`, `my_conversations`, `conversation_messages`, `send_message`, `start_direct_conversation`, `create_group_conversation`, `my_community_status`. Fehlercodes: `RS428` Regeln nicht bestätigt, `RS423` eingeschränkt, `RS429` Rate-Limit.
 
+## Projekte (Phase 7a)
+
+Migration `20261213000800_projects.sql`. Alle Tabellen: RLS ohne Policies für angemeldete Konten – Zugriff nur über Funktionen.
+
+| Tabelle | Zweck |
+|---|---|
+| `projects` | Projekt (Trägerschule, optional Klasse, Thema, Ziele, Zeitraum, Status, Demo) |
+| `project_schools` | Partnerschulen (pending/active/declined/ended, Zustimmung Träger- und Partnerschule, Partner-Lehrkraft) |
+| `project_members`, `project_teams` | Mitglieder (lead/member, Schule, Gruppe), Projektgruppen |
+| `project_milestones`, `project_tasks` | Meilensteine, Aufgaben (Status, Zuständigkeit, Gruppe, Fälligkeit) |
+| `project_materials` | Text/https-Links |
+| `project_comments` | Kommentare/Updates (published/pending/hidden) |
+| `project_results` | Ergebnisse/Präsentationen (Abschnitte als JSON, Entwurf/fertig, Sichtbarkeit members/class/school) |
+| `project_ideas` | Vorschläge von Schüler:innen (offen/angenommen/abgelehnt) |
+| `project_events` | Punkte-Ereignisse (Aufgabe einmal, Projektabschluss einmal je Person), ohne Fremdschlüssel → bleiben beim Löschen |
+
+Wichtige Funktionen: `my_project_contexts`, `create_project`, `update_project`, `set_project_status`, `delete_project` (Titelbestätigung), `my_projects`, `project_detail`, `project_member_candidates`, `add_project_members`, `remove_project_member`, `save_project_team`, `set_member_team`, `save_milestone`, `save_project_task`, `set_task_status`, `save_project_material`, `project_comments`, `add_project_comment`, `moderate_project_comment`, `save_project_result`, `set_result_status`, `share_project_result`, `result_detail`, `shared_results`, `submit_project_idea`, `class_project_ideas`, `decide_project_idea`, `partner_school_options`, `invite_partner_school`, `pending_project_partnerships`, `partner_lead_candidates`, `decide_project_partnership`, `end_project_partnership`. `my_achievements` zählt zusätzlich `project_tasks` und `projects`.
+
 ## Wichtige Funktionen (RPC)
 
 | Funktion | Aufrufbar von | Prüfung |

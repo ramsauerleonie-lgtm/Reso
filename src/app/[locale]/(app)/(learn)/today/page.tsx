@@ -1,4 +1,13 @@
-import { BookOpen, Clock, MessageCircle, MessagesSquare, Sparkles, Users, UsersRound } from "lucide-react";
+import {
+  BookOpen,
+  Clock,
+  FolderKanban,
+  MessageCircle,
+  MessagesSquare,
+  Sparkles,
+  Users,
+  UsersRound,
+} from "lucide-react";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -126,6 +135,12 @@ export default async function TodayPage() {
                 <Link href="/messages">
                   <MessagesSquare aria-hidden />
                   {t("today.messagesOpen")}
+                </Link>
+              </Button>
+              <Button variant="secondary" asChild className="col-span-2">
+                <Link href="/projects">
+                  <FolderKanban aria-hidden />
+                  {t("today.projectsOpen")}
                 </Link>
               </Button>
             </div>

@@ -225,7 +225,15 @@ export async function getTraits(): Promise<Trait[]> {
 export type Badge = { key: string; metric: string; threshold: number; progress: number; earnedAt: string | null };
 export type Achievements = {
   points: number;
-  counts: { contents: number; exercises: number; modules: number; goals: number; learning_days: number };
+  counts: {
+    contents: number;
+    exercises: number;
+    modules: number;
+    goals: number;
+    learning_days: number;
+    project_tasks: number;
+    projects: number;
+  };
   badges: Badge[];
 };
 

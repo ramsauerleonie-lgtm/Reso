@@ -33,6 +33,7 @@ export default async function AchievementsPage() {
               <li>{t("howContent")}</li>
               <li>{t("howModule")}</li>
               <li>{t("howGoal")}</li>
+              <li>{t("howProject")}</li>
               <li>{t("howNever")}</li>
             </ul>
           </section>
