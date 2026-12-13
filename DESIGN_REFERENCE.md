@@ -147,6 +147,8 @@ Lehrkräfte-Dashboard und gesamte Klassen-/Schülerverwaltung · Rollenauswahl �
 
 ## 6. Abweichungen Vorlage ↔ Master-Prompt
 
+Entscheidungen zu Schülerzugang, Teilen, Prozentring und Navigation sind freigegeben, siehe `PROJECT_STATUS.md`.
+
 | Thema | Vorlage | Master-Prompt | Vorschlag |
 |---|---|---|---|
 | Schüler-Navigation | Heute · Programme · Wissen · Fortschritt · Profil | Übersicht · Community · Produkte · Auswertung · Profil | Vorlage übernehmen; Community über „Heute“ erreichbar machen |

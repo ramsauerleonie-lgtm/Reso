@@ -14,12 +14,14 @@ Alle Funktionen des Master-Prompts. Nächste Phase: 2 – Designsystem.
 ## Abweichungen zur Erwartung
 - Statt der 21-seitigen PDF wurde eine Word-Datei mit 11 Tafeln geliefert, die nur die Schüler:innen-Sicht zeigt. Für Lehrkräfte, Eltern, Admin, Community, Ablefy, Support, Abmelde-Dialog gibt es keine Vorlage.
 
-## Entscheidungen, die eine Freigabe brauchen
-1. **Schülerzugang:** Vorlage = Selbstregistrierung mit Klassencode + Alias/PIN; Prompt = persönlicher Zugang über Lehrkraft. Vorschlag: Klassencode + Lehrkraft bestätigt jeden Beitritt (Konto bis dahin `pending`); persönliche Einmalcodes zusätzlich möglich.
-2. **Teilen mit Trainer:** Vorlage bietet „automatisch mit Trainer teilen“. Vorschlag: nur „Jedes Mal entscheiden“ und „Immer privat“; Teilen immer pro Eintrag.
-3. **„Deine Resonanz 72 %“ / „Wochenbalance“:** Vorschlag: aus Lernaktivität berechnen (keine Stimmungswerte), oder ganz weglassen.
-4. **Schüler-Navigation:** Vorlage (Heute · Programme · Wissen · Fortschritt · Profil) statt Prompt (Übersicht · Community · Produkte · Auswertung · Profil). Vorschlag: Vorlage; Community über „Heute“.
-5. **Modulanzahl School of Joy:** 12 (Vorlage) oder 13 (Prompt).
+## Getroffene Entscheidungen (freigegeben 2026-12-13)
+1. **Schülerzugang:** Klassencode + Alias/Benutzername/PIN wie Tafel 01, Konto bleibt `pending`, bis die Lehrkraft den Beitritt bestätigt. Persönliche Einmalcodes durch die Lehrkraft zusätzlich.
+2. **Teilen mit Lehrkraft:** nur Voreinstellungen „Jedes Mal entscheiden“ und „Immer privat“; geteilt wird immer nur einzeln pro Eintrag (protokolliert, widerrufbar). Keine automatische Freigabe.
+3. **Prozentring „Deine Resonanz“ / „Wochenbalance“:** berechnet ausschließlich aus Lernaktivität (erledigte Einheiten/Übungen gegenüber Wochenziel), nie aus Stimmungswerten; Beschriftung entsprechend.
+4. **Schüler-Navigation:** wie Vorlage – Heute · Programme · Wissen · Fortschritt · Profil. Community, Nachrichten, Projekte über „Heute“ und Profil.
+
+## Noch offen
+- Modulanzahl School of Joy: Vorlage zeigt 12, Prompt nennt 13. Umsetzung CMS-gesteuert; Seed mit 13 Platzhaltermodulen, bis bestätigt.
 
 ## Fehlende Materialien / Zugangsdaten
 - Originallogo (SVG) – Platzhalter in Verwendung.

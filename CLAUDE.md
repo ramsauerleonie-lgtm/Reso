@@ -30,6 +30,12 @@ admin (Untergruppen: super_admin, content_manager, support, moderator, school_ad
 - Secrets nur serverseitig (`SUPABASE_SERVICE_ROLE_KEY`, Ablefy, KI). Nie `NEXT_PUBLIC_`.
 - Nie behaupten, die App sei durch Technik allein DSGVO-konform.
 
+## Freigegebene Produktentscheidungen
+- Schülerzugang: Klassencode + Alias/PIN, Beitritt erst nach Bestätigung durch die Lehrkraft; Einmalcodes zusätzlich.
+- Check-ins/Reflexionen nur einzeln teilbar; keine automatische Freigabe an Lehrkräfte.
+- Prozentringe nur aus Lernaktivität, nie aus Stimmungswerten.
+- Schüler-Tabs: Heute · Programme · Wissen · Fortschritt · Profil.
+
 ## Programme
 School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Mentale Fitness für Jugendliche (+ „Resonanz Basics“ nur als unveröffentlichter Entwurf). School of Joy: 13 Module (Vorlage zeigt 12 – offen), alle Inhalte über CMS. Bekannte vorläufige Modultitel: 1 Ankommen, 2 Meine Stärken, 3 Gefühle verstehen, 4 Miteinander wachsen. Fehlende Titel/Inhalte **nicht erfinden** → Platzhalter „[Inhalt folgt]“.
 
