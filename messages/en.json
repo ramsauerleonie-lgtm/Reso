@@ -51,7 +51,10 @@
     "help": "Help & support",
     "signOut": "Sign out",
     "openProfile": "Open profile",
-    "unread": "unread"
+    "unread": "unread",
+    "community": "Community",
+    "messages": "Messages",
+    "messagesUnread": "Messages, {count} unread"
   },
   "signOut": {
     "title": "Do you want to sign out?",
@@ -545,7 +548,11 @@
       "checkinDone": "You've already checked in today.",
       "checkinView": "View check-in",
       "checkinAgain": "Another check-in",
-      "checkinStart": "Start check-in"
+      "checkinStart": "Start check-in",
+      "communityTitle": "Your class community",
+      "communityText": "Share thoughts, ask questions and encourage others – protected and moderated.",
+      "communityOpen": "Community",
+      "messagesOpen": "Messages"
     },
     "profile": {
       "title": "Profile",
@@ -569,7 +576,9 @@
       "licenses": "My licences",
       "linksLabel": "Personal areas",
       "growth": "My growth",
-      "privacy": "Privacy & sharing"
+      "privacy": "Privacy & sharing",
+      "community": "Community",
+      "messages": "Messages"
     }
   },
   "teach": {
@@ -664,7 +673,10 @@
       "classes": "Classes",
       "products": "Products",
       "programs": "View programmes",
-      "shared": "Shared with me"
+      "shared": "Shared with me",
+      "community": "Community",
+      "messages": "Messages",
+      "moderation": "Moderation"
     },
     "classesOverview": "Your classes",
     "tabs": {
@@ -849,7 +861,10 @@
     "codeLabel": "Parent code",
     "submit": "Connect",
     "linked": "Your child is now connected.",
-    "privacyNote": "Later you will see learning progress – no private check-ins or reflections."
+    "privacyNote": "Later you will see learning progress – no private check-ins or reflections.",
+    "communityLabel": "Exchange",
+    "messagesLink": "Messages to teachers",
+    "communityLink": "Parent community"
   },
   "admin": {
     "title": "Administration",
@@ -903,7 +918,10 @@
     "noClasses": "No classes yet.",
     "archived": "Archived",
     "licensesTitle": "Licences ({count})",
-    "noLicenses": "No licences yet."
+    "noLicenses": "No licences yet.",
+    "toModeration": "Moderation",
+    "communicationTitle": "Community & messages",
+    "communicationText": "Controls whether this school uses the community and messages. Changes are logged."
   },
   "demo": {
     "title": "Demo access",
@@ -1549,7 +1567,9 @@
       "rule3": "Every view of a shared entry is shown to you.",
       "rule4": "Your texts are stored encrypted and never used for statistics or AI.",
       "errorTitle": "Not available right now",
-      "errorText": "Please try again later."
+      "errorText": "Please try again later.",
+      "blocksTitle": "Blocked people",
+      "blocksText": "You no longer see named posts from blocked people, and you can no longer send each other direct messages. They are not notified."
     },
     "teacher": {
       "title": "Shared with me",
@@ -1568,6 +1588,466 @@
       "emptyTitle": "Nothing shared with you",
       "emptyText": "Students decide for themselves whether to share single entries. Nothing is shared automatically.",
       "note": "Please treat shared entries confidentially. The student can withdraw sharing at any time; entries are not a basis for assessment."
+    }
+  },
+  "community": {
+    "title": "Community",
+    "subtitle": "Your protected spaces for exchange, questions and encouragement.",
+    "quickLinks": "Community areas",
+    "messagesLink": "Messages",
+    "savedLink": "Saved",
+    "rulesLink": "Rules",
+    "moderationLink": "Moderation",
+    "newGroup": "New group",
+    "emptyTitle": "No group yet",
+    "emptyText": "As soon as you belong to a class or school, you will find your groups here.",
+    "safetyNote": "There are no public profiles and no people search. Only you and the members of each group see its content.",
+    "postCount": "{count, plural, =0 {No posts yet} one {# post} other {# posts}}",
+    "lastActivity": "last {date}",
+    "preModeratedBadge": "Posts are reviewed first",
+    "anonymousAllowed": "Anonymous posts allowed",
+    "postingClosed": "Posting paused",
+    "kinds": {
+      "class": "Class",
+      "school": "School",
+      "program": "Programme group",
+      "custom": "Group",
+      "students_global": "Student community",
+      "teachers": "Teacher community",
+      "parents": "Parent community"
+    },
+    "kindLabels": {
+      "class": "Class group",
+      "school": "School group",
+      "program": "Programme group",
+      "custom": "Own group",
+      "students_global": "Across schools · moderated",
+      "teachers": "Teachers only",
+      "parents": "Parents only"
+    },
+    "kindDescriptions": {
+      "class": "Exchange within your class – with your teachers.",
+      "school": "Exchange within your school.",
+      "program": "Exchange around a programme.",
+      "custom": "A group created by a teacher.",
+      "students_global": "Students from different schools. Every post is reviewed before it appears.",
+      "teachers": "Exchange among teachers.",
+      "parents": "Exchange among parents."
+    },
+    "backToCommunity": "Back to community",
+    "backToGroup": "Back to {name}",
+    "backToPost": "Back to post",
+    "groupSettings": "Group settings",
+    "categoryFilter": "Category",
+    "allCategories": "All",
+    "feedLabel": "Posts",
+    "feedEmptyTitle": "No posts yet",
+    "feedEmptyText": "Be the first – share a thought or ask a question.",
+    "olderPosts": "Older posts",
+    "newestPosts": "Go to newest posts",
+    "postTitle": "Post",
+    "editTitle": "Edit post",
+    "savedTitle": "Saved posts",
+    "savedText": "Only you can see what you saved.",
+    "savedEmptyTitle": "Nothing saved yet",
+    "savedEmptyText": "Tap the bookmark on a post to find it here again.",
+    "newGroupTitle": "New group",
+    "newGroupText": "For example for a project. Members can only be your own students and teachers of your school.",
+    "noSchoolTitle": "No school connected",
+    "noSchoolText": "You can create groups once you belong to a school as a teacher.",
+    "errors": {
+      "notAllowed": "Sorry, that is not possible here.",
+      "invalidInput": "Please check your input.",
+      "rulesRequired": "Please confirm the community rules first.",
+      "restricted": "You cannot write right now (temporary restriction).",
+      "limitReached": "Too many at once right now. Please try again later.",
+      "anonymousNotAllowed": "Anonymous posts are turned off in this group.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "post": {
+      "anonymous": "Anonymous",
+      "anonymousMine": "Anonymous (you)",
+      "you": "You",
+      "unknown": "Member",
+      "teacherBadge": "Teacher",
+      "edited": "edited",
+      "pinned": "Pinned",
+      "pending": "Awaiting review",
+      "pendingText": "Only you can see this post until it is approved.",
+      "more": "More actions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "report": "Report",
+      "hideForMe": "Hide for me",
+      "block": "Block person",
+      "moderation": "Moderation",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "pinnedDone": "Post pinned",
+      "unpinned": "Post unpinned",
+      "modHide": "Hide",
+      "modHidden": "Post hidden",
+      "save": "Save",
+      "unsave": "Remove from saved",
+      "comments": "{count, plural, =0 {No comments} one {# comment} other {# comments}}",
+      "deleted": "Post deleted",
+      "hidden": "Post hidden",
+      "blocked": "Person blocked",
+      "confirm": {
+        "delete": {
+          "title": "Delete post?",
+          "text": "The post will be removed for everyone.",
+          "action": "Delete"
+        },
+        "hide": {
+          "title": "Hide for you?",
+          "text": "The post only disappears for you. If something is wrong, please report it.",
+          "action": "Hide"
+        },
+        "block": {
+          "title": "Block person?",
+          "text": "You will no longer see their named posts, and you cannot send each other direct messages. They will not be notified. You can undo this under “Privacy & sharing”.",
+          "action": "Block"
+        },
+        "remove": {
+          "title": "Hide post?",
+          "text": "The post will no longer be visible to the group. The author receives a notice.",
+          "action": "Hide"
+        }
+      }
+    },
+    "reactions": {
+      "label": "Reactions",
+      "button": "{label}, {count}",
+      "heart": "Heart",
+      "thanks": "Thanks",
+      "strong": "Strong",
+      "idea": "Good idea"
+    },
+    "poll": {
+      "total": "{count, plural, =0 {No votes yet} one {# vote} other {# votes}}",
+      "votes": "{count, plural, one {# vote} other {# votes}}",
+      "closed": "closed",
+      "closesAt": "open until {date}",
+      "resultsAfterVote": "results after you vote"
+    },
+    "composer": {
+      "title": "New post",
+      "category": "Category",
+      "bodyLabel": "Your post",
+      "placeholder": "What would you like to share?",
+      "hint": "Please do not share phone numbers, addresses or other private data.",
+      "anonymous": "Post anonymously",
+      "anonymousHint": "Others see “Anonymous”. If the post is reported, moderators can trace the author (see rules).",
+      "pollAdd": "Add poll",
+      "pollTitle": "Poll",
+      "pollQuestion": "Question",
+      "pollOption": "Answer {n}",
+      "pollAddOption": "Add answer",
+      "pollRemoveOption": "Remove answer {n}",
+      "pollDuration": "Duration",
+      "pollDays": "{count, plural, one {# day} other {# days}}",
+      "pollOpenEnded": "No end",
+      "pollRemove": "Remove poll",
+      "preModerated": "In this group every post is reviewed before it appears.",
+      "editPreModerated": "After editing, the post will be reviewed again.",
+      "submit": "Post",
+      "published": "Post published",
+      "updated": "Post saved",
+      "sentForReview": "Sent for review",
+      "sentForReviewText": "Your post will appear once a moderator has approved it."
+    },
+    "comments": {
+      "title": "{count, plural, one {# comment} other {# comments}}",
+      "empty": "No comments yet.",
+      "label": "Write a comment",
+      "anonymous": "Comment anonymously",
+      "preModerated": "Comments are reviewed before they appear.",
+      "submit": "Comment",
+      "published": "Comment published",
+      "sentForReview": "Comment sent for review",
+      "pending": "Awaiting review",
+      "delete": "Delete",
+      "deleteTitle": "Delete comment?",
+      "deleteText": "The comment will be removed for everyone.",
+      "deleted": "Comment deleted",
+      "report": "Report",
+      "block": "Block",
+      "blockTitle": "Block person?",
+      "blockText": "You will no longer see their named posts and comments, and you cannot send each other direct messages.",
+      "blocked": "Person blocked",
+      "modHide": "Hide",
+      "modHideTitle": "Hide comment?",
+      "modHideText": "The comment will no longer be visible. The author receives a notice.",
+      "modHidden": "Comment hidden"
+    },
+    "report": {
+      "title": "Report content",
+      "intro": "Moderators will review your report. Your name is not shown.",
+      "reasonLabel": "Reason",
+      "reasons": {
+        "bullying": "Bullying or insults",
+        "inappropriate": "Inappropriate content",
+        "personal_data": "Private data (e.g. phone number, address)",
+        "spam": "Spam or advertising",
+        "other": "Something else"
+      },
+      "noteLabel": "Note for moderators",
+      "noteHint": "If you are worried about someone, please also talk directly to a teacher or someone you trust.",
+      "submit": "Send report",
+      "sent": "Thank you for your report",
+      "sentText": "You will get a notice once it has been handled."
+    },
+    "blocked": {
+      "empty": "You have not blocked anyone.",
+      "since": "blocked since {date}",
+      "unblock": "Unblock",
+      "unblockTitle": "Unblock?",
+      "unblockText": "{name} can write to you again, and you will see their posts again.",
+      "unblocked": "Unblocked",
+      "unknown": "Unknown"
+    },
+    "restricted": {
+      "title": "Temporarily restricted",
+      "text": "You cannot write posts, comments or messages until {date}. You can still read. If you have questions, talk to your teacher."
+    },
+    "rules": {
+      "title": "Community rules",
+      "intro": "This keeps the community a safe, friendly place for everyone.",
+      "draft": "[DRAFT] – have this text reviewed educationally and legally before use",
+      "back": "Back to community",
+      "gateTitle": "Before you join in",
+      "gateText": "Please read and confirm the rules. Then you can post, comment and send messages.",
+      "accept": "I have read the rules and agree",
+      "accepted": "Thank you! Enjoy the exchange.",
+      "readAll": "Read all rules",
+      "acceptedVersion": "You have confirmed the rules (version {version}).",
+      "short": {
+        "respect": "Be kind and appreciative – even when you disagree.",
+        "privacy": "Do not share private data – neither yours nor anyone else’s.",
+        "noPressure": "Nobody has to share anything. No comparing, no exposing.",
+        "help": "If something weighs on you: talk to someone you trust.",
+        "anonymity": "Anonymous means others don’t see your name – moderators can trace it if the post is reported.",
+        "moderation": "Posts can be reported, hidden or removed."
+      },
+      "sections": {
+        "respect": {
+          "title": "Respect",
+          "text": "We treat each other kindly and with appreciation. Insults, bullying, threats, discrimination and exposing others have no place here."
+        },
+        "privacy": {
+          "title": "Private stays private",
+          "text": "Do not share phone numbers, addresses, photos or other private data – neither your own nor anyone else’s. Images and attachments are currently not possible."
+        },
+        "noPressure": {
+          "title": "No pressure",
+          "text": "Taking part is voluntary. There are no rankings and no points for posts. Nobody has to share personal feelings."
+        },
+        "help": {
+          "title": "Getting help",
+          "text": "The community does not replace counselling. If you or someone else is not doing well, talk to someone you trust – for example a teacher, your family or the school social worker. You can report content that worries you."
+        },
+        "anonymity": {
+          "title": "Anonymous posts",
+          "text": "If you post anonymously, other members and teachers only see “Anonymous”.\nWho wrote the post is still stored. Only specially authorised moderators can see it – and only if the post was reported, with a stated reason. Every such access is logged, and you receive a notice.\n[DRAFT] The legal basis for this must be confirmed by the school or its data protection officer before use."
+        },
+        "moderation": {
+          "title": "Moderation",
+          "text": "Teachers moderate the groups of their classes and school. In the cross-school student community every post is reviewed before it appears. Posts can be hidden or removed; after repeated violations, writing can be restricted temporarily (at most 30 days). You will be notified each time. Messages never disappear on their own."
+        }
+      }
+    },
+    "groupForm": {
+      "school": "School",
+      "title": "Group name",
+      "description": "Description",
+      "allowAnonymous": "Allow anonymous posts",
+      "allowAnonymousHint": "Members can post as “Anonymous”; moderators can trace the author if a post is reported.",
+      "postingEnabled": "Allow posts",
+      "postingEnabledHint": "When off, only moderators can post (e.g. for announcements).",
+      "preModerated": "Review posts first",
+      "preModeratedHint": "Posts and comments only appear after approval.",
+      "globalAlwaysPre": "This group is always pre-moderated.",
+      "members": "Members",
+      "membersHint": "Only your own students (active classes) and teachers of your school.",
+      "students": "Students",
+      "teachers": "Teachers",
+      "unknown": "No name",
+      "create": "Create group",
+      "saved": "Settings saved",
+      "archive": "Archive group",
+      "archived": "Group archived"
+    },
+    "schoolSettings": {
+      "community": "Community",
+      "communityHint": "Class, school and programme groups of this school.",
+      "messaging": "Messages",
+      "messagingHint": "Class chats and direct messages in the context of this school.",
+      "studentDirect": "Direct messages between students",
+      "studentDirectHint": "Only within the same class. Private messages between adults and students never exist.",
+      "saved": "Settings saved"
+    }
+  },
+  "messages": {
+    "title": "Messages",
+    "subtitle": "Class chats and permitted direct conversations.",
+    "new": "New message",
+    "back": "Back to messages",
+    "emptyTitle": "No conversations yet",
+    "emptyText": "As soon as you belong to a class, you will find your class chat here.",
+    "noMessages": "No messages yet",
+    "unread": "unread",
+    "unknown": "Conversation",
+    "classChat": "Class chat {name}",
+    "classChatText": "All students and teachers of the class can read along.",
+    "groupChatText": "Group chat among teachers.",
+    "directText": "Direct conversation. Messages never disappear on their own.",
+    "safetyNote": "There are no private messages between adults and students here – that is what the class chat is for. You can report inappropriate messages.",
+    "newTitle": "New message",
+    "newTextStudent": "You can write to classmates from your classes.",
+    "newTextAdult": "You can write to people you are connected with through school.",
+    "noContactsTitle": "No contacts available",
+    "noContactsText": "There is nobody you can write to here right now – or your school has turned off direct messages.",
+    "contacts": {
+      "filter": "Filter contacts",
+      "write": "Write",
+      "unknown": "No name",
+      "relation": {
+        "classmate": "Classmate",
+        "colleague": "Teacher",
+        "parent": "Parent",
+        "teacher": "Teacher"
+      }
+    },
+    "chat": {
+      "listLabel": "Message history",
+      "empty": "No messages yet. Write the first one!",
+      "unknown": "Member",
+      "teacherBadge": "Teacher",
+      "hidden": "This message was hidden by moderators.",
+      "more": "More actions",
+      "report": "Report",
+      "modHide": "Hide",
+      "restore": "Show again",
+      "inputLabel": "Message",
+      "placeholder": "Write a message …",
+      "send": "Send",
+      "hint": "Enter sends, Shift + Enter for a new line. Please do not share private data.",
+      "readOnly": "You cannot write in this conversation right now."
+    },
+    "block": {
+      "action": "Block",
+      "title": "Block {name}?",
+      "text": "You will no longer be able to send each other direct messages. They will not be notified.",
+      "done": "Person blocked"
+    }
+  },
+  "moderation": {
+    "title": "Moderation",
+    "subtitleTeacher": "Approvals and reports from the groups and class chats of your classes and school.",
+    "subtitleModerator": "Approvals for the cross-school groups and reported content. You do not automatically see other content.",
+    "noAccessTitle": "No moderation rights",
+    "noAccessText": "Moderation is reserved for teachers and authorised moderators.",
+    "queue": {
+      "title": "Awaiting approval",
+      "empty": "Nothing to review.",
+      "post": "Post",
+      "comment": "Comment",
+      "approve": "Approve",
+      "approved": "Approved",
+      "reject": "Reject",
+      "rejected": "Rejected",
+      "rejectTitle": "Reject?",
+      "rejectText": "The content will not appear. The author receives a notice.",
+      "cancel": "Cancel"
+    },
+    "reports": {
+      "title": "Open reports",
+      "intro": "You only see the reported content, not the person who reported it.",
+      "empty": "No open reports.",
+      "types": {
+        "post": "Post",
+        "comment": "Comment",
+        "message": "Message"
+      },
+      "multiple": "{count} reports",
+      "alreadyHidden": "Already hidden",
+      "contextClassChat": "Class chat {name}",
+      "contextDirect": "Direct message",
+      "noContent": "Content no longer available.",
+      "note": "Note",
+      "openContext": "View in context",
+      "resolutionNote": "Note on the decision",
+      "optional": "optional",
+      "hide": "Hide & resolve",
+      "resolve": "Resolve",
+      "remove": "Remove",
+      "removeTitle": "Remove content?",
+      "removeText": "The content will be permanently removed from the group. The author receives a notice.",
+      "dismiss": "No violation",
+      "dismissed": "Report closed",
+      "done": "Report resolved",
+      "doneHidden": "Hidden and resolved",
+      "doneRemoved": "Removed and resolved",
+      "cancel": "Cancel"
+    },
+    "reveal": {
+      "open": "Reveal author",
+      "title": "Reveal author",
+      "intro": "Only with a justified reason (e.g. risk of harm, serious violation). The access is logged and the person receives a notice. Legal basis: [DRAFT – to be confirmed by the school/data protection officer].",
+      "reason": "Reason",
+      "reasonHint": "At least 10 characters. Stored in the moderation log.",
+      "confirm": "Reveal and log",
+      "unknown": "No name",
+      "kind": {
+        "student": "Student account",
+        "adult": "Adult account"
+      },
+      "logged": "The access has been logged. The details are not stored anywhere else."
+    },
+    "restrictions": {
+      "title": "Restrictions",
+      "intro": "Restricted people can read but temporarily cannot write. They are informed.",
+      "empty": "No active restrictions.",
+      "until": "until {date}",
+      "lift": "Lift",
+      "lifted": "Restriction lifted",
+      "unknown": "No name"
+    },
+    "restrict": {
+      "title": "Restrict temporarily",
+      "student": "Person",
+      "duration": "Duration",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "reason": "Reason",
+      "reasonHint": "At least 10 characters. Will be logged.",
+      "submit": "Restrict",
+      "done": "Restriction saved",
+      "unknown": "No name"
+    }
+  },
+  "notices": {
+    "title": "Notifications",
+    "subtitle": "Notices about your posts, reports and messages.",
+    "emptyTitle": "All quiet",
+    "emptyText": "Notices from moderators and feedback on your reports appear here.",
+    "markRead": "Mark all as read",
+    "unread": "New",
+    "unreadMessages": "{count, plural, one {# unread message} other {# unread messages}}",
+    "openMessages": "Open",
+    "targets": {
+      "post": "Your post",
+      "comment": "Your comment",
+      "message": "Your message"
+    },
+    "kinds": {
+      "approved": "{target} was approved.",
+      "rejected": "{target} was not approved. Please follow the community rules.",
+      "hidden": "{target} was hidden by moderators.",
+      "removed": "{target} was removed by moderators.",
+      "author_revealed": "After a report, moderators traced that {target} was written by you. This was logged.",
+      "restricted": "You cannot write posts, comments or messages until {until}.",
+      "report_handled": "Your report has been handled. Thank you!"
     }
   }
 }

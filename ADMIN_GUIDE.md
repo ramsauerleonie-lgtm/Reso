@@ -67,3 +67,11 @@ Die Bedienung für Lehrkräfte steht unter `/teach`:
 - **Einzelne Module früher freischalten** für eine Klasse oder Person: `admin_set_module_unlock(modul, klasse, person, datum)`; Datum leer entfernt die Ausnahme. Jede Änderung wird protokolliert.
 - Monatliche Zählung beginnt mit der ersten Freischaltung des Programms für die Klasse bzw. mit dem Lizenzbeginn. Begonnene Module bleiben verfügbar, solange die Lizenz gültig ist.
 - Übungsantworten und Notizen der Teilnehmenden sind auch für Administrator:innen nicht einsehbar.
+
+## Community und Moderation (Phase 7)
+
+- **Schalter je Schule** (Schulverwaltung → Schule): Community, Nachrichten, Schüler-1:1-Nachrichten.
+- **Moderation** (`/moderation`): Warteschlange (vorab moderierte Beiträge), Meldungen, Einschränkungen. Lehrkräfte moderieren ihre Klassen-/Schulräume; die globale Moderation (Rolle `moderator` ohne Schulbezug) die schulübergreifenden Räume und gemeldete Inhalte.
+- **Aufdecken anonymer Beiträge:** nur globale Moderation, nur zu einer Meldung, mit Begründung; wird protokolliert und der Person mitgeteilt. Vor dem Einsatz Rechtsgrundlage mit Schule/DSB klären.
+- **Einschränkungen** (nur lesen) 1–30 Tage, mit Begründung; keine automatischen Sanktionen. Meldende Personen bleiben unsichtbar.
+- Die Community-Regeln sind ein Entwurf und müssen vor dem Einsatz fachlich und rechtlich geprüft werden.

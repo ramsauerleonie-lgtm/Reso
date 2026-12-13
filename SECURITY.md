@@ -83,6 +83,16 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 - Teilen: nur einzelne Einträge, nur an eine Lehrkraft einer aktiven Klasse, nur bei „Jedes Mal entscheiden“; jederzeit widerrufbar. Lehrkräfte öffnen Inhalte nur per ausdrücklicher Aktion; jeder Abruf wird protokolliert und der Schüler:in angezeigt.
 - Keine automatische Auswertung von Texten, keine Diagnosen, keine Punkte für Check-ins/Reflexionen, keine Übermittlung an KI-Dienste.
 
+## Community und Nachrichten (Phase 7)
+
+- Alle Community-Tabellen mit RLS; direkte Schreibrechte gibt es nicht, nur geprüfte `SECURITY DEFINER`-Funktionen (Zugriff, Regeln, Einschränkung, Rate-Limit, Schulschalter). Beiträge werden nur über Funktionen gelesen, damit Autor:innen anonymer Beiträge nie an den Client gelangen.
+- Nur Text; Inhalte werden nie als HTML gerendert. Bilder/Anhänge erst mit Medienprüfung (Phase 9).
+- Aufdecken anonymer Autor:innen: nur globale Moderation, nur zu einer offenen Meldung, Begründung ≥ 10 Zeichen, Protokoll + Hinweis an die Person. Rechtsgrundlage muss die Schule/der DSB bestätigen.
+- Moderation hat keinen pauschalen Lesezugriff: Lehrkräfte moderieren nur ihre Klassen-/Schulräume, globale Moderation nur globale Räume und gemeldete Inhalte. Private Nachrichten sieht die Moderation nur bei einer Meldung.
+- Keine privaten 1:1-Unterhaltungen zwischen Erwachsenen und Minderjährigen; Schüler-1:1 nur in derselben Klasse; Demo-Konten erreichen nur Demo-Konten.
+- Realtime: Publikation `messages`, Auslieferung durch RLS (`can_read_conversation`, nur sichtbare Nachrichten).
+- Blockieren wirkt nur auf namentliche Inhalte, damit anonyme Beiträge nicht über Blockierungen zuordenbar werden.
+
 ## Rollen und Rechte
 
 - Rollen stehen nur in `user_roles`. Angemeldete Konten haben keine Schreibrechte darauf.

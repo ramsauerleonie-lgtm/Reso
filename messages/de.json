@@ -51,7 +51,10 @@
     "help": "Hilfe & Support",
     "signOut": "Abmelden",
     "openProfile": "Profil öffnen",
-    "unread": "ungelesen"
+    "unread": "ungelesen",
+    "community": "Community",
+    "messages": "Nachrichten",
+    "messagesUnread": "Nachrichten, {count} ungelesen"
   },
   "signOut": {
     "title": "Möchtest du dich abmelden?",
@@ -545,7 +548,11 @@
       "checkinDone": "Du hast heute schon eingecheckt.",
       "checkinView": "Check-in ansehen",
       "checkinAgain": "Noch einen Check-in",
-      "checkinStart": "Check-in starten"
+      "checkinStart": "Check-in starten",
+      "communityTitle": "Deine Klassengemeinschaft",
+      "communityText": "Teile Gedanken, stelle Fragen und ermutige andere – geschützt und moderiert.",
+      "communityOpen": "Community",
+      "messagesOpen": "Nachrichten"
     },
     "profile": {
       "title": "Profil",
@@ -569,7 +576,9 @@
       "licenses": "Meine Lizenzen",
       "linksLabel": "Persönliche Bereiche",
       "growth": "Meine Entwicklung",
-      "privacy": "Datenschutz & Freigaben"
+      "privacy": "Datenschutz & Freigaben",
+      "community": "Community",
+      "messages": "Nachrichten"
     }
   },
   "teach": {
@@ -664,7 +673,10 @@
       "classes": "Klassen",
       "products": "Produkte",
       "programs": "Programme ansehen",
-      "shared": "Mit mir geteilt"
+      "shared": "Mit mir geteilt",
+      "community": "Community",
+      "messages": "Nachrichten",
+      "moderation": "Moderation"
     },
     "classesOverview": "Deine Klassen",
     "tabs": {
@@ -849,7 +861,10 @@
     "codeLabel": "Eltern-Code",
     "submit": "Verbinden",
     "linked": "Dein Kind ist jetzt verbunden.",
-    "privacyNote": "Du siehst später Lernfortschritte – keine privaten Check-ins oder Reflexionen."
+    "privacyNote": "Du siehst später Lernfortschritte – keine privaten Check-ins oder Reflexionen.",
+    "communityLabel": "Austausch",
+    "messagesLink": "Nachrichten an Lehrkräfte",
+    "communityLink": "Eltern-Community"
   },
   "admin": {
     "title": "Administration",
@@ -903,7 +918,10 @@
     "noClasses": "Noch keine Klassen.",
     "archived": "Archiviert",
     "licensesTitle": "Lizenzen ({count})",
-    "noLicenses": "Noch keine Lizenzen."
+    "noLicenses": "Noch keine Lizenzen.",
+    "toModeration": "Moderation",
+    "communicationTitle": "Community & Nachrichten",
+    "communicationText": "Legt fest, ob diese Schule Community und Nachrichten nutzt. Änderungen werden protokolliert."
   },
   "demo": {
     "title": "Demo-Zugang",
@@ -1549,7 +1567,9 @@
       "rule3": "Jeder Abruf eines geteilten Eintrags wird dir angezeigt.",
       "rule4": "Deine Texte werden verschlüsselt gespeichert und nie für Statistiken oder KI verwendet.",
       "errorTitle": "Gerade nicht verfügbar",
-      "errorText": "Bitte versuche es später erneut."
+      "errorText": "Bitte versuche es später erneut.",
+      "blocksTitle": "Blockierte Personen",
+      "blocksText": "Namentliche Beiträge blockierter Personen werden dir nicht mehr angezeigt, und ihr könnt euch keine 1:1-Nachrichten mehr schreiben. Die Person wird nicht benachrichtigt."
     },
     "teacher": {
       "title": "Mit mir geteilt",
@@ -1568,6 +1588,466 @@
       "emptyTitle": "Nichts mit dir geteilt",
       "emptyText": "Schüler:innen entscheiden selbst, ob sie einzelne Einträge teilen. Es gibt keine automatische Freigabe.",
       "note": "Bitte gehe vertraulich mit geteilten Einträgen um. Die Schüler:in kann die Freigabe jederzeit zurücknehmen; Einträge sind keine Grundlage für Bewertungen."
+    }
+  },
+  "community": {
+    "title": "Community",
+    "subtitle": "Deine geschützten Räume für Austausch, Fragen und Ermutigung.",
+    "quickLinks": "Community-Bereiche",
+    "messagesLink": "Nachrichten",
+    "savedLink": "Gemerkt",
+    "rulesLink": "Regeln",
+    "moderationLink": "Moderation",
+    "newGroup": "Neue Gruppe",
+    "emptyTitle": "Noch keine Gruppe",
+    "emptyText": "Sobald du einer Klasse oder Schule angehörst, findest du hier deine Gruppen.",
+    "safetyNote": "Es gibt keine öffentlichen Profile und keine Personensuche. Inhalte siehst nur du und die Mitglieder der jeweiligen Gruppe.",
+    "postCount": "{count, plural, =0 {Noch keine Beiträge} one {# Beitrag} other {# Beiträge}}",
+    "lastActivity": "zuletzt {date}",
+    "preModeratedBadge": "Beiträge werden vorab geprüft",
+    "anonymousAllowed": "Anonyme Beiträge möglich",
+    "postingClosed": "Beiträge pausiert",
+    "kinds": {
+      "class": "Klasse",
+      "school": "Schule",
+      "program": "Programmgruppe",
+      "custom": "Gruppe",
+      "students_global": "Schüler:innen-Community",
+      "teachers": "Lehrkräfte-Community",
+      "parents": "Eltern-Community"
+    },
+    "kindLabels": {
+      "class": "Klassengruppe",
+      "school": "Schulgruppe",
+      "program": "Programmgruppe",
+      "custom": "Eigene Gruppe",
+      "students_global": "Schulübergreifend · moderiert",
+      "teachers": "Nur Lehrkräfte",
+      "parents": "Nur Eltern"
+    },
+    "kindDescriptions": {
+      "class": "Austausch in deiner Klasse – mit deinen Lehrkräften.",
+      "school": "Austausch in deiner Schule.",
+      "program": "Austausch rund um ein Programm.",
+      "custom": "Eine Gruppe, die eine Lehrkraft angelegt hat.",
+      "students_global": "Schüler:innen aus verschiedenen Schulen. Jeder Beitrag wird vor dem Erscheinen geprüft.",
+      "teachers": "Austausch unter Lehrkräften.",
+      "parents": "Austausch unter Eltern."
+    },
+    "backToCommunity": "Zurück zur Community",
+    "backToGroup": "Zurück zu {name}",
+    "backToPost": "Zurück zum Beitrag",
+    "groupSettings": "Gruppeneinstellungen",
+    "categoryFilter": "Kategorie",
+    "allCategories": "Alle",
+    "feedLabel": "Beiträge",
+    "feedEmptyTitle": "Noch keine Beiträge",
+    "feedEmptyText": "Mach den Anfang – teile einen Gedanken oder stelle eine Frage.",
+    "olderPosts": "Ältere Beiträge",
+    "newestPosts": "Zu den neuesten Beiträgen",
+    "postTitle": "Beitrag",
+    "editTitle": "Beitrag bearbeiten",
+    "savedTitle": "Gemerkte Beiträge",
+    "savedText": "Nur du siehst, was du dir gemerkt hast.",
+    "savedEmptyTitle": "Noch nichts gemerkt",
+    "savedEmptyText": "Tippe bei einem Beitrag auf das Lesezeichen, um ihn hier wiederzufinden.",
+    "newGroupTitle": "Neue Gruppe",
+    "newGroupText": "Zum Beispiel für ein Projekt. Mitglieder können nur deine Schüler:innen und Lehrkräfte deiner Schule sein.",
+    "noSchoolTitle": "Keine Schule verbunden",
+    "noSchoolText": "Gruppen kannst du anlegen, sobald du einer Schule als Lehrkraft angehörst.",
+    "errors": {
+      "notAllowed": "Das ist hier leider nicht möglich.",
+      "invalidInput": "Bitte prüfe deine Eingaben.",
+      "rulesRequired": "Bitte bestätige zuerst die Community-Regeln.",
+      "restricted": "Du kannst gerade nichts schreiben (vorübergehende Einschränkung).",
+      "limitReached": "Gerade sind es zu viele auf einmal. Bitte versuche es später erneut.",
+      "anonymousNotAllowed": "In dieser Gruppe sind anonyme Beiträge ausgeschaltet.",
+      "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+    },
+    "post": {
+      "anonymous": "Anonym",
+      "anonymousMine": "Anonym (du)",
+      "you": "Du",
+      "unknown": "Mitglied",
+      "teacherBadge": "Lehrkraft",
+      "edited": "bearbeitet",
+      "pinned": "Angeheftet",
+      "pending": "Wartet auf Freigabe",
+      "pendingText": "Nur du siehst diesen Beitrag, bis er freigegeben ist.",
+      "more": "Weitere Aktionen",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "report": "Melden",
+      "hideForMe": "Für mich ausblenden",
+      "block": "Person blockieren",
+      "moderation": "Moderation",
+      "pin": "Anheften",
+      "unpin": "Lösen",
+      "pinnedDone": "Beitrag angeheftet",
+      "unpinned": "Beitrag gelöst",
+      "modHide": "Ausblenden",
+      "modHidden": "Beitrag ausgeblendet",
+      "save": "Merken",
+      "unsave": "Nicht mehr merken",
+      "comments": "{count, plural, =0 {Keine Kommentare} one {# Kommentar} other {# Kommentare}}",
+      "deleted": "Beitrag gelöscht",
+      "hidden": "Beitrag ausgeblendet",
+      "blocked": "Person blockiert",
+      "confirm": {
+        "delete": {
+          "title": "Beitrag löschen?",
+          "text": "Der Beitrag wird für alle entfernt.",
+          "action": "Löschen"
+        },
+        "hide": {
+          "title": "Für dich ausblenden?",
+          "text": "Der Beitrag verschwindet nur bei dir. Wenn etwas nicht in Ordnung ist, melde ihn bitte.",
+          "action": "Ausblenden"
+        },
+        "block": {
+          "title": "Person blockieren?",
+          "text": "Du siehst ihre namentlichen Beiträge nicht mehr, und ihr könnt euch keine 1:1-Nachrichten schreiben. Die Person erfährt davon nichts. Du kannst das unter „Datenschutz & Freigaben“ rückgängig machen.",
+          "action": "Blockieren"
+        },
+        "remove": {
+          "title": "Beitrag ausblenden?",
+          "text": "Der Beitrag ist danach für die Gruppe nicht mehr sichtbar. Die verfassende Person erhält einen Hinweis.",
+          "action": "Ausblenden"
+        }
+      }
+    },
+    "reactions": {
+      "label": "Reaktionen",
+      "button": "{label}, {count}",
+      "heart": "Herz",
+      "thanks": "Danke",
+      "strong": "Stark",
+      "idea": "Gute Idee"
+    },
+    "poll": {
+      "total": "{count, plural, =0 {Noch keine Stimmen} one {# Stimme} other {# Stimmen}}",
+      "votes": "{count, plural, one {# Stimme} other {# Stimmen}}",
+      "closed": "beendet",
+      "closesAt": "offen bis {date}",
+      "resultsAfterVote": "Ergebnis nach deiner Stimme"
+    },
+    "composer": {
+      "title": "Neuer Beitrag",
+      "category": "Kategorie",
+      "bodyLabel": "Dein Beitrag",
+      "placeholder": "Was möchtest du teilen?",
+      "hint": "Bitte keine Telefonnummern, Adressen oder anderen privaten Daten.",
+      "anonymous": "Anonym posten",
+      "anonymousHint": "Andere sehen „Anonym“. Bei einer Meldung kann die Moderation die Urheberschaft nachvollziehen (siehe Regeln).",
+      "pollAdd": "Umfrage hinzufügen",
+      "pollTitle": "Umfrage",
+      "pollQuestion": "Frage",
+      "pollOption": "Antwort {n}",
+      "pollAddOption": "Antwort hinzufügen",
+      "pollRemoveOption": "Antwort {n} entfernen",
+      "pollDuration": "Laufzeit",
+      "pollDays": "{count, plural, one {# Tag} other {# Tage}}",
+      "pollOpenEnded": "Ohne Ende",
+      "pollRemove": "Umfrage entfernen",
+      "preModerated": "In dieser Gruppe wird jeder Beitrag vor dem Erscheinen geprüft.",
+      "editPreModerated": "Nach dem Bearbeiten wird der Beitrag erneut geprüft.",
+      "submit": "Posten",
+      "published": "Beitrag veröffentlicht",
+      "updated": "Beitrag gespeichert",
+      "sentForReview": "Zur Prüfung gesendet",
+      "sentForReviewText": "Dein Beitrag erscheint, sobald die Moderation ihn freigegeben hat."
+    },
+    "comments": {
+      "title": "{count, plural, one {# Kommentar} other {# Kommentare}}",
+      "empty": "Noch keine Kommentare.",
+      "label": "Kommentar schreiben",
+      "anonymous": "Anonym kommentieren",
+      "preModerated": "Kommentare werden vor dem Erscheinen geprüft.",
+      "submit": "Kommentieren",
+      "published": "Kommentar veröffentlicht",
+      "sentForReview": "Kommentar zur Prüfung gesendet",
+      "pending": "Wartet auf Freigabe",
+      "delete": "Löschen",
+      "deleteTitle": "Kommentar löschen?",
+      "deleteText": "Der Kommentar wird für alle entfernt.",
+      "deleted": "Kommentar gelöscht",
+      "report": "Melden",
+      "block": "Blockieren",
+      "blockTitle": "Person blockieren?",
+      "blockText": "Du siehst ihre namentlichen Beiträge und Kommentare nicht mehr, und ihr könnt euch keine 1:1-Nachrichten schreiben.",
+      "blocked": "Person blockiert",
+      "modHide": "Ausblenden",
+      "modHideTitle": "Kommentar ausblenden?",
+      "modHideText": "Der Kommentar ist danach nicht mehr sichtbar. Die verfassende Person erhält einen Hinweis.",
+      "modHidden": "Kommentar ausgeblendet"
+    },
+    "report": {
+      "title": "Inhalt melden",
+      "intro": "Die Moderation prüft deine Meldung. Wer gemeldet hat, wird nicht angezeigt.",
+      "reasonLabel": "Grund",
+      "reasons": {
+        "bullying": "Mobbing oder Beleidigung",
+        "inappropriate": "Unangemessener Inhalt",
+        "personal_data": "Private Daten (z. B. Telefonnummer, Adresse)",
+        "spam": "Spam oder Werbung",
+        "other": "Etwas anderes"
+      },
+      "noteLabel": "Hinweis für die Moderation",
+      "noteHint": "Wenn du dir Sorgen um jemanden machst, sprich bitte auch direkt mit einer Lehrkraft oder einer Person, der du vertraust.",
+      "submit": "Meldung senden",
+      "sent": "Danke für deine Meldung",
+      "sentText": "Du bekommst eine Rückmeldung, sobald sie bearbeitet wurde."
+    },
+    "blocked": {
+      "empty": "Du hast niemanden blockiert.",
+      "since": "blockiert seit {date}",
+      "unblock": "Blockierung aufheben",
+      "unblockTitle": "Blockierung aufheben?",
+      "unblockText": "{name} kann dir wieder schreiben, und du siehst wieder ihre Beiträge.",
+      "unblocked": "Blockierung aufgehoben",
+      "unknown": "Unbekannt"
+    },
+    "restricted": {
+      "title": "Vorübergehend eingeschränkt",
+      "text": "Du kannst bis {date} keine Beiträge, Kommentare oder Nachrichten schreiben. Lesen ist weiterhin möglich. Bei Fragen wende dich an deine Lehrkraft."
+    },
+    "rules": {
+      "title": "Community-Regeln",
+      "intro": "So bleibt die Community ein sicherer, freundlicher Ort für alle.",
+      "draft": "[ENTWURF] – Text vor dem Einsatz pädagogisch und rechtlich prüfen lassen",
+      "back": "Zurück zur Community",
+      "gateTitle": "Bevor du mitmachst",
+      "gateText": "Bitte lies die Regeln und bestätige sie. Danach kannst du posten, kommentieren und Nachrichten schreiben.",
+      "accept": "Regeln gelesen und einverstanden",
+      "accepted": "Danke! Viel Freude beim Austausch.",
+      "readAll": "Alle Regeln lesen",
+      "acceptedVersion": "Du hast die Regeln bestätigt (Version {version}).",
+      "short": {
+        "respect": "Sei freundlich und wertschätzend – auch wenn du anderer Meinung bist.",
+        "privacy": "Teile keine privaten Daten – weder deine noch die von anderen.",
+        "noPressure": "Niemand muss etwas teilen. Kein Vergleichen, kein Bloßstellen.",
+        "help": "Wenn dich etwas belastet: Sprich mit einer Person, der du vertraust.",
+        "anonymity": "Anonym heißt: andere sehen deinen Namen nicht – die Moderation kann ihn bei einer Meldung nachvollziehen.",
+        "moderation": "Beiträge können gemeldet, ausgeblendet oder entfernt werden."
+      },
+      "sections": {
+        "respect": {
+          "title": "Respekt",
+          "text": "Wir begegnen uns freundlich und wertschätzend. Beleidigungen, Mobbing, Drohungen, Diskriminierung und Bloßstellen haben hier keinen Platz."
+        },
+        "privacy": {
+          "title": "Privates bleibt privat",
+          "text": "Teile keine Telefonnummern, Adressen, Fotos oder andere private Daten – weder deine eigenen noch die von anderen. Bilder und Anhänge sind derzeit nicht möglich."
+        },
+        "noPressure": {
+          "title": "Kein Druck",
+          "text": "Mitmachen ist freiwillig. Es gibt keine Ranglisten und keine Punkte für Beiträge. Niemand muss persönliche Gefühle teilen."
+        },
+        "help": {
+          "title": "Hilfe holen",
+          "text": "Die Community ersetzt keine Beratung. Wenn es dir oder jemand anderem nicht gut geht, sprich mit einer Person, der du vertraust – zum Beispiel einer Lehrkraft, deiner Familie oder der Schulsozialarbeit. Inhalte, die dich beunruhigen, kannst du melden."
+        },
+        "anonymity": {
+          "title": "Anonyme Beiträge",
+          "text": "Wenn du anonym postest, sehen andere Mitglieder und Lehrkräfte nur „Anonym“.\nGespeichert wird trotzdem, wer den Beitrag geschrieben hat. Nur speziell berechtigte Moderator:innen können das sehen – und nur, wenn der Beitrag gemeldet wurde, mit einer Begründung. Jeder solche Abruf wird protokolliert, und du bekommst einen Hinweis.\n[ENTWURF] Die rechtliche Grundlage dafür muss vor dem Einsatz von Schule bzw. Datenschutzbeauftragten bestätigt werden."
+        },
+        "moderation": {
+          "title": "Moderation",
+          "text": "Lehrkräfte moderieren die Gruppen ihrer Klassen und Schule. In der schulübergreifenden Schüler:innen-Community wird jeder Beitrag vor dem Erscheinen geprüft. Beiträge können ausgeblendet oder entfernt werden; bei wiederholten Verstößen kann das Schreiben vorübergehend (höchstens 30 Tage) eingeschränkt werden. Du wirst dann jeweils benachrichtigt. Nachrichten verschwinden nicht von selbst."
+        }
+      }
+    },
+    "groupForm": {
+      "school": "Schule",
+      "title": "Name der Gruppe",
+      "description": "Beschreibung",
+      "allowAnonymous": "Anonyme Beiträge erlauben",
+      "allowAnonymousHint": "Mitglieder können „Anonym“ posten; die Moderation kann die Urheberschaft bei Meldungen nachvollziehen.",
+      "postingEnabled": "Beiträge erlauben",
+      "postingEnabledHint": "Ausgeschaltet können nur Moderator:innen posten (z. B. für Ankündigungen).",
+      "preModerated": "Beiträge vorab prüfen",
+      "preModeratedHint": "Beiträge und Kommentare erscheinen erst nach Freigabe.",
+      "globalAlwaysPre": "Diese Gruppe ist immer vorab moderiert.",
+      "members": "Mitglieder",
+      "membersHint": "Nur deine eigenen Schüler:innen (aktive Klassen) und Lehrkräfte deiner Schule.",
+      "students": "Schüler:innen",
+      "teachers": "Lehrkräfte",
+      "unknown": "Ohne Namen",
+      "create": "Gruppe anlegen",
+      "saved": "Einstellungen gespeichert",
+      "archive": "Gruppe archivieren",
+      "archived": "Gruppe archiviert"
+    },
+    "schoolSettings": {
+      "community": "Community",
+      "communityHint": "Klassen-, Schul- und Programmgruppen dieser Schule.",
+      "messaging": "Nachrichten",
+      "messagingHint": "Klassenchats und 1:1-Nachrichten im Kontext dieser Schule.",
+      "studentDirect": "1:1-Nachrichten unter Schüler:innen",
+      "studentDirectHint": "Nur innerhalb derselben Klasse. Private Nachrichten zwischen Erwachsenen und Schüler:innen gibt es nie.",
+      "saved": "Einstellungen gespeichert"
+    }
+  },
+  "messages": {
+    "title": "Nachrichten",
+    "subtitle": "Klassenchats und erlaubte 1:1-Unterhaltungen.",
+    "new": "Neue Nachricht",
+    "back": "Zurück zu den Nachrichten",
+    "emptyTitle": "Noch keine Unterhaltungen",
+    "emptyText": "Sobald du einer Klasse angehörst, findest du hier euren Klassenchat.",
+    "noMessages": "Noch keine Nachrichten",
+    "unread": "ungelesen",
+    "unknown": "Unterhaltung",
+    "classChat": "Klassenchat {name}",
+    "classChatText": "Alle Schüler:innen und Lehrkräfte der Klasse lesen mit.",
+    "groupChatText": "Gruppenchat unter Lehrkräften.",
+    "directText": "1:1-Unterhaltung. Nachrichten verschwinden nicht von selbst.",
+    "safetyNote": "Private Nachrichten zwischen Erwachsenen und Schüler:innen gibt es hier nicht – dafür gibt es den Klassenchat. Unangemessene Nachrichten kannst du melden.",
+    "newTitle": "Neue Nachricht",
+    "newTextStudent": "Du kannst Mitschüler:innen aus deinen Klassen schreiben.",
+    "newTextAdult": "Du kannst Personen schreiben, mit denen du über die Schule verbunden bist.",
+    "noContactsTitle": "Keine Kontakte verfügbar",
+    "noContactsText": "Es gibt gerade niemanden, dem du hier schreiben kannst – oder deine Schule hat 1:1-Nachrichten ausgeschaltet.",
+    "contacts": {
+      "filter": "Kontakte filtern",
+      "write": "Schreiben",
+      "unknown": "Ohne Namen",
+      "relation": {
+        "classmate": "Mitschüler:in",
+        "colleague": "Lehrkraft",
+        "parent": "Elternteil",
+        "teacher": "Lehrkraft"
+      }
+    },
+    "chat": {
+      "listLabel": "Nachrichtenverlauf",
+      "empty": "Noch keine Nachrichten. Schreib die erste!",
+      "unknown": "Mitglied",
+      "teacherBadge": "Lehrkraft",
+      "hidden": "Diese Nachricht wurde von der Moderation ausgeblendet.",
+      "more": "Weitere Aktionen",
+      "report": "Melden",
+      "modHide": "Ausblenden",
+      "restore": "Wieder anzeigen",
+      "inputLabel": "Nachricht",
+      "placeholder": "Nachricht schreiben …",
+      "send": "Senden",
+      "hint": "Enter sendet, Umschalt + Enter für eine neue Zeile. Bitte keine privaten Daten teilen.",
+      "readOnly": "In dieser Unterhaltung kannst du gerade nicht schreiben."
+    },
+    "block": {
+      "action": "Blockieren",
+      "title": "{name} blockieren?",
+      "text": "Ihr könnt euch dann keine 1:1-Nachrichten mehr schreiben. Die Person wird nicht benachrichtigt.",
+      "done": "Person blockiert"
+    }
+  },
+  "moderation": {
+    "title": "Moderation",
+    "subtitleTeacher": "Freigaben und Meldungen aus den Gruppen und Klassenchats deiner Klassen und Schule.",
+    "subtitleModerator": "Freigaben für die übergreifenden Gruppen und gemeldete Inhalte. Andere Inhalte siehst du nicht automatisch.",
+    "noAccessTitle": "Keine Moderationsrechte",
+    "noAccessText": "Moderation ist Lehrkräften und berechtigten Moderator:innen vorbehalten.",
+    "queue": {
+      "title": "Warten auf Freigabe",
+      "empty": "Nichts zu prüfen.",
+      "post": "Beitrag",
+      "comment": "Kommentar",
+      "approve": "Freigeben",
+      "approved": "Freigegeben",
+      "reject": "Ablehnen",
+      "rejected": "Abgelehnt",
+      "rejectTitle": "Ablehnen?",
+      "rejectText": "Der Inhalt erscheint nicht. Die verfassende Person erhält einen Hinweis.",
+      "cancel": "Abbrechen"
+    },
+    "reports": {
+      "title": "Offene Meldungen",
+      "intro": "Du siehst nur den gemeldeten Inhalt, nicht die meldende Person.",
+      "empty": "Keine offenen Meldungen.",
+      "types": {
+        "post": "Beitrag",
+        "comment": "Kommentar",
+        "message": "Nachricht"
+      },
+      "multiple": "{count} Meldungen",
+      "alreadyHidden": "Bereits ausgeblendet",
+      "contextClassChat": "Klassenchat {name}",
+      "contextDirect": "1:1-Nachricht",
+      "noContent": "Inhalt nicht mehr vorhanden.",
+      "note": "Hinweis",
+      "openContext": "Im Zusammenhang ansehen",
+      "resolutionNote": "Notiz zur Entscheidung",
+      "optional": "optional",
+      "hide": "Ausblenden & erledigen",
+      "resolve": "Erledigen",
+      "remove": "Entfernen",
+      "removeTitle": "Inhalt entfernen?",
+      "removeText": "Der Inhalt wird dauerhaft aus der Gruppe entfernt. Die verfassende Person erhält einen Hinweis.",
+      "dismiss": "Kein Verstoß",
+      "dismissed": "Meldung geschlossen",
+      "done": "Meldung erledigt",
+      "doneHidden": "Ausgeblendet und erledigt",
+      "doneRemoved": "Entfernt und erledigt",
+      "cancel": "Abbrechen"
+    },
+    "reveal": {
+      "open": "Urheberschaft aufdecken",
+      "title": "Urheberschaft aufdecken",
+      "intro": "Nur bei begründetem Anlass (z. B. Gefährdung, schwerer Verstoß). Der Abruf wird protokolliert, und die Person erhält einen Hinweis. Rechtsgrundlage: [ENTWURF – von Schule/Datenschutzbeauftragten zu bestätigen].",
+      "reason": "Begründung",
+      "reasonHint": "Mindestens 10 Zeichen. Wird im Moderationsprotokoll gespeichert.",
+      "confirm": "Aufdecken und protokollieren",
+      "unknown": "Ohne Namen",
+      "kind": {
+        "student": "Schüler:innenkonto",
+        "adult": "Erwachsenenkonto"
+      },
+      "logged": "Der Abruf wurde protokolliert. Die Angaben werden nicht zusätzlich gespeichert."
+    },
+    "restrictions": {
+      "title": "Einschränkungen",
+      "intro": "Eingeschränkte Personen können lesen, aber vorübergehend nichts schreiben. Sie werden informiert.",
+      "empty": "Keine aktiven Einschränkungen.",
+      "until": "bis {date}",
+      "lift": "Aufheben",
+      "lifted": "Einschränkung aufgehoben",
+      "unknown": "Ohne Namen"
+    },
+    "restrict": {
+      "title": "Vorübergehend einschränken",
+      "student": "Person",
+      "duration": "Dauer",
+      "days": "{count, plural, one {# Tag} other {# Tage}}",
+      "reason": "Begründung",
+      "reasonHint": "Mindestens 10 Zeichen. Wird protokolliert.",
+      "submit": "Einschränken",
+      "done": "Einschränkung gespeichert",
+      "unknown": "Ohne Namen"
+    }
+  },
+  "notices": {
+    "title": "Benachrichtigungen",
+    "subtitle": "Hinweise zu deinen Beiträgen, Meldungen und Nachrichten.",
+    "emptyTitle": "Alles ruhig",
+    "emptyText": "Hier erscheinen Hinweise der Moderation und Rückmeldungen zu deinen Meldungen.",
+    "markRead": "Alle als gelesen markieren",
+    "unread": "Neu",
+    "unreadMessages": "{count, plural, one {# ungelesene Nachricht} other {# ungelesene Nachrichten}}",
+    "openMessages": "Öffnen",
+    "targets": {
+      "post": "Dein Beitrag",
+      "comment": "Dein Kommentar",
+      "message": "Deine Nachricht"
+    },
+    "kinds": {
+      "approved": "{target} wurde freigegeben.",
+      "rejected": "{target} wurde nicht freigegeben. Bitte beachte die Community-Regeln.",
+      "hidden": "{target} wurde von der Moderation ausgeblendet.",
+      "removed": "{target} wurde von der Moderation entfernt.",
+      "author_revealed": "Nach einer Meldung hat die Moderation nachvollzogen, dass {target} von dir stammt. Der Vorgang wurde protokolliert.",
+      "restricted": "Du kannst bis {until} keine Beiträge, Kommentare oder Nachrichten schreiben.",
+      "report_handled": "Deine Meldung wurde bearbeitet. Danke!"
     }
   }
 }

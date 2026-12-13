@@ -75,8 +75,16 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
 - **Hilfe-Hinweis:** allgemein bei Check-in und Reflexionsbuch, Hilfsangebote als `[PLATZHALTER]`. Keine automatische Auswertung von Texten.
 - **Tests:** 141 Unit-Tests (neu: Verschlüsselung inkl. Manipulation/Rotation/Bindung, Validierung, Tagesmittel, Check-in-Ablauf mit Standard „Nur ich“), 295 pgTAP-Prüfungen (57 neu: Eigentümer-Sichtbarkeit gegenüber Mitschüler:in, Lehrkraft, Eltern, Support, Super-Admin, anon; Klartext-Sperre; Teilen nur mit eigener Klassenlehrkraft; Protokoll; Widerruf; Klassenaustritt; „Immer privat“; Grenzen; Punkte ohne Abzüge), 130 E2E-Tests (neu: Weiterleitung aller neuen Bereiche; axe auf Check-in/Werten/Abzeichen im Designsystem). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
 
-## Offen (Phasen 7–12)
-Wissen, Community, Nachrichten, Eltern-/Privatbereich, CMS/Medien/Übungs-Builder, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung. Nächste Phase: 7 – Community.
+### Phase 7 – Community & Nachrichten (nur Text)
+- **Datenbank** (Migration `20261213000700_community.sql`): Gruppen (Klasse, Schule, schulübergreifend Schüler:innen, Lehrkräfte, Eltern, Programm, eigene), Mitgliedschaften, Beiträge mit Kategorien, Kommentare, Reaktionen (Herz, Danke, Stark, Idee), Umfragen, Merken, „Für mich ausblenden“, Community-Regeln mit Zustimmung (Version), Meldungen, Moderationsprotokoll, Einschränkungen, Blockieren, Unterhaltungen (Klasse, 1:1, Gruppe), Nachrichten, Hinweise. Alles mit RLS; Schreiben ausschließlich über geprüfte Funktionen mit Rate-Limits.
+- **Räume:** Klassen- und Schulraum entstehen automatisch; schulübergreifender Schüler:innenraum ist immer vorab moderiert; Lehrkräfte- und Elternräume nur für Erwachsene. Demo-Räume strikt getrennt.
+- **Anonym:** andere sehen „Anonym“; Aufdecken nur durch globale Moderation, nur bei einer Meldung, nur mit Begründung, protokolliert, die Person wird informiert. Blockieren blendet anonyme Beiträge nicht aus (sonst wäre die Person erkennbar) – dafür „Für mich ausblenden“.
+- **Nachrichten:** Klassenchat (Klassenlehrkräfte + Schüler:innen), 1:1 unter Schüler:innen nur in derselben Klasse, 1:1 unter Erwachsenen (gleiche Schule; Eltern ↔ Lehrkraft des eigenen Kindes), keine privaten 1:1 Erwachsene–Kind. Je Schule abschaltbar (Community, Nachrichten, Schüler-1:1). Echtzeit über Supabase Realtime (nur sichtbare Nachrichten, RLS) mit Abfrage alle 20 s als Rückfall. Nutzer:innen können Nachrichten nicht löschen (Beweissicherung bei Meldungen); Moderation kann ausblenden.
+- **Oberfläche:** `/community` (Räume), `/community/[groupId]` (Feed mit Kategorien, Seitenweise), Beitrag/Kommentare/Bearbeiten, `/community/new` (eigene Gruppe, Lehrkräfte), Gruppeneinstellungen, `/community/rules`, `/community/saved`, `/messages` (+ neu, Unterhaltung), `/moderation` (Warteschlange, Meldungen, Aufdecken, Einschränkungen), `/notifications` (Hinweise statt Platzhalter), blockierte Personen unter Datenschutz, Schaltflächen je Schule in der Schulverwaltung. Navigation: Community/Nachrichten in der Sidebar und über Header-Symbol (mobil), Ungelesen-Zähler.
+- **Tests:** 153 Unit-Tests (12 neu: Schemas, Beitragskarte inkl. Anonym/Klartext/Meldung, Composer), 389 pgTAP-Prüfungen (94 neu: Raumzugriff je Rolle/Schule/Demo, Regeln, Anonymität, Vorabmoderation, Moderationsgrenzen, Meldungen, Aufdecken, Nachrichtenregeln, Blockieren, Einschränkungen, Schulschalter), 130 E2E-Tests (Weiterleitung der neuen Bereiche ergänzt). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
+
+## Offen (Phasen 7a–12)
+Projektbereich (7a: Aufgaben, Meilensteine, Ergebnisse), Bilder/Anhänge in Community (mit Medienprüfung, Phase 9), Push-Benachrichtigungen, Wissen, Eltern-/Privatbereich, CMS/Medien/Übungs-Builder, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung. Nächste Phase: 7a – Projektbereich, danach 8 – Eltern/Private.
 
 ## Abweichungen zur Erwartung
 - Statt der 21-seitigen PDF wurde eine Word-Datei mit 11 Tafeln geliefert, die nur die Schüler:innen-Sicht zeigt. Für Lehrkräfte, Eltern, Admin, Community, Ablefy, Support, Abmelde-Dialog gibt es keine Vorlage.
@@ -128,6 +136,19 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 4. Stärken/Interessen sind freie Einträge (keine vorgegebenen Listen, um keine Inhalte zu erfinden).
 5. Abzeichen-Namen sind beschreibend („Erstes Modul“, „7 Lerntage“) und später im CMS änderbar; Punkte: Einheit 10, Modul 25, Ziel 20 (`app_settings`).
 6. Teilnahmezertifikate folgen mit dem CMS (Phase 9).
+
+## In Phase 7 getroffen
+Vorab freigegeben (2026-12-13): schulübergreifend nur vorab moderiert · Pseudonym + Moderation · keine 1:1 Erwachsene–Kind · Text zuerst.
+Ohne gesonderte Rückfrage umgesetzt (Freigabe ausstehend):
+1. Meldungen zu privaten Schülernachrichten bearbeitet nur die globale Moderation (nicht die Lehrkraft), Meldungen in Klassen-/Schulräumen auch die zuständigen Lehrkräfte.
+2. Wer meldet, bleibt für die Moderation unsichtbar.
+3. Höchstens 3 angeheftete Beiträge je Raum.
+4. Einschränkungen (nur lesen) 1–30 Tage; aussprechen dürfen globale Moderation und Klassenlehrkräfte für eigene Schüler:innen; die Person wird informiert. Keine automatischen Sanktionen.
+5. Eigene Gruppen (Projekt-/Programmgruppen) legen nur Lehrkräfte an, Mitglieder nur aus der eigenen Schule.
+6. Lehrkräfte- und Elternräume gibt es zusätzlich schulübergreifend (nur Erwachsene).
+7. Community-Regeln als `[ENTWURF]` (Version „draft-2026-12“), Zustimmung vor dem ersten Beitrag; bei neuer Version erneut.
+
+**Offen (Freigabe/Klärung):** Rechtsgrundlage für das Aufdecken anonymer Beiträge (Schule/DSB) · endgültiger Regeltext · Aufbewahrungsdauer von Meldungen und Nachrichten · ggf. automatisches Ausblenden nach mehreren Meldungen · Push-Benachrichtigungen (Phase 12).
 
 ## Noch offen
 - Modulanzahl School of Joy: Vorlage zeigt 12, Prompt nennt 13. Umsetzung CMS-gesteuert; Seed mit 13 Platzhaltermodulen, bis bestätigt.
@@ -181,4 +202,5 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 1. Supabase-Projekt anlegen (EU-Region), Migrationen einspielen, `.env.local` setzen, ersten Super-Admin vergeben, Abläufe einmal Ende-zu-Ende prüfen.
 2. Offizielle Modultitel/Inhalte und Medien bereitstellen.
 3. `PRIVATE_CONTENT_KEYS` erzeugen und sicher verwahren (Verlust = Verlust aller Texte).
-4. Phase 7: Community (Klassenräume, Beiträge, Moderation).
+4. Community-Regeltext und Rechtsgrundlage für das Aufdecken mit Schule/DSB klären.
+5. Phase 7a: Projektbereich, danach Phase 8: Eltern/Private.

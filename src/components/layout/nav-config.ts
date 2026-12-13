@@ -9,10 +9,12 @@ import {
   LayoutGrid,
   BookOpenText,
   LifeBuoy,
+  MessagesSquare,
   Package,
   Settings,
   User,
   Users,
+  UsersRound,
   type LucideIcon,
 } from "lucide-react";
 import type { Role } from "@/lib/roles";
@@ -70,6 +72,8 @@ export const PRIMARY_NAV: Record<Role, NavItem[]> = {
 
 /** Extra desktop sidebar destinations (Master-Prompt §6 Desktop). */
 export const SECONDARY_NAV: NavItem[] = [
+  { key: "community", href: "/community", icon: UsersRound },
+  { key: "messages", href: "/messages", icon: MessagesSquare },
   { key: "notifications", href: "/notifications", icon: Bell },
   { key: "settings", href: "/settings", icon: Settings },
   { key: "help", href: "/help", icon: LifeBuoy },

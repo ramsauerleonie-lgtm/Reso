@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/features/app/components/page-header";
 import { EditSchoolForm } from "@/features/admin/components/admin-forms";
+import { SchoolCommunicationForm } from "@/features/community/components/group-forms";
 import { LicenseStateBadge } from "@/features/licenses/components/license-ui";
 import { getLicenses, productTitle } from "@/features/licenses/queries";
 import { appUser } from "@/lib/auth/session";
@@ -31,7 +32,9 @@ async function SchoolDetail({ params }: Pick<Props, "params">) {
   const supabase = await createSupabaseServerClient();
   const { data: school } = await supabase
     .from("schools")
-    .select("id, name, country, city, school_type, contact_name, contact_email, is_demo, archived_at")
+    .select(
+      "id, name, country, city, school_type, contact_name, contact_email, is_demo, archived_at, community_enabled, messaging_enabled, student_direct_messages_enabled",
+    )
     .eq("id", schoolId)
     .maybeSingle();
   if (!school) notFound();
@@ -69,6 +72,16 @@ async function SchoolDetail({ params }: Pick<Props, "params">) {
           }}
         />
         <div className="flex flex-col gap-6">
+          <Card className="flex flex-col gap-3">
+            <h2 className="text-h3">{t("communicationTitle")}</h2>
+            <p className="text-small text-body">{t("communicationText")}</p>
+            <SchoolCommunicationForm
+              schoolId={school.id}
+              community={school.community_enabled}
+              messaging={school.messaging_enabled}
+              studentDirect={school.student_direct_messages_enabled}
+            />
+          </Card>
           <section aria-labelledby="school-teachers">
             <h2 id="school-teachers" className="mb-3 text-h3">
               {t("teachersTitle", { count: teachers?.length ?? 0 })}

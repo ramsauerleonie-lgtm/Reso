@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell } from "lucide-react";
+import { Bell, MessagesSquare } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/logo";
@@ -13,11 +13,13 @@ export function AppHeader({
   role,
   userName,
   unreadCount = 0,
+  unreadMessages = 0,
   hrefPrefix = "",
 }: {
   role: Role;
   userName: string;
   unreadCount?: number;
+  unreadMessages?: number;
   hrefPrefix?: string;
 }) {
   const t = useTranslations("nav");
@@ -29,6 +31,19 @@ export function AppHeader({
           <Logo label={tc("logoHome")} />
         </Link>
         <div className="flex items-center gap-1">
+          <Link
+            href={hrefPrefix + "/messages"}
+            aria-label={unreadMessages ? t("messagesUnread", { count: unreadMessages }) : t("messages")}
+            className="relative grid size-11 place-items-center rounded-full text-foreground hover:bg-surface-muted"
+          >
+            <MessagesSquare aria-hidden className="size-6" strokeWidth={1.6} />
+            {unreadMessages ? (
+              <span
+                aria-hidden
+                className="absolute top-2.5 right-2.5 size-2.5 rounded-full border-2 border-background bg-primary"
+              />
+            ) : null}
+          </Link>
           <Link
             href={hrefPrefix + "/notifications"}
             aria-label={unreadCount ? t("notificationsUnread", { count: unreadCount }) : t("notifications")}

@@ -176,3 +176,19 @@ src/
 - Suche im Reflexionsbuch läuft im Browser über die entschlüsselte eigene Liste (Datenbank kennt nur Chiffrat).
 - Lehrkraft-Abrufe sind Server Actions statt Seitenaufrufe, damit Link-Vorabladen keine Protokolleinträge erzeugt.
 - Punkte/Abzeichen werden bei jedem Aufruf aus Ereignissen berechnet (keine speicherbare, manipulierbare Punktzahl).
+
+## 14. Umgesetzt in Phase 7 – Community & Nachrichten
+
+```
+src/features/community/
+  schemas.ts      Zod, Konstanten (Reaktionen, Meldegründe, Regeln, Grenzen)
+  queries.ts      server-only, ausschließlich RPCs
+  actions.ts      Server Actions mit Fehlerschlüsseln (rulesRequired, restricted, limitReached …)
+  components/     Beitragskarte, Composer, Kommentare, Regeln, Chat (Realtime), Moderation, Gruppenformulare
+src/app/[locale]/(app)/
+  community/{[groupId]/{settings,posts/[postId]/edit},new,rules,saved}, messages/{new,[id]}, moderation, notifications
+```
+
+- Ungelesen-Zähler kommen aus `my_community_status` im App-Layout (Fehler → keine Zähler, Seite lädt trotzdem).
+- Chat: Supabase Realtime `postgres_changes` auf `messages` (RLS) als Auslöser, Inhalte werden immer über die Server Action neu geladen; zusätzlich Abfrage alle 20 s.
+- Zeitangaben absolut (`format.dateTime`, Europe/Vienna), um Hydration-Abweichungen zu vermeiden.

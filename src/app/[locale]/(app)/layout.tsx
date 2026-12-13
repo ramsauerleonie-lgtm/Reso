@@ -4,6 +4,7 @@ import { locale as rootLocale } from "next/root-params";
 import { redirect } from "next/navigation";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { AuthedAppShell } from "@/features/app/components/authed-app-shell";
+import { getCommunityStatus } from "@/features/community/queries";
 import { requireUser } from "@/lib/auth/session";
 
 export const metadata = { robots: { index: false, follow: false } };
@@ -27,8 +28,16 @@ async function AppFrame({ children }: { children: React.ReactNode }) {
   if (!user.onboardingCompleted) redirect(`/${locale}/onboarding/privacy`);
   const t = await getTranslations("app.profile.roleNames");
   const meta = user.isDemo ? `${t(user.roleKeys[0] as never)} · DEMO` : t(user.roleKeys[0] as never);
+  // Zähler für Hinweise/Nachrichten; ein Fehler darf die App nicht blockieren.
+  const status = await getCommunityStatus().catch(() => null);
   return (
-    <AuthedAppShell roles={user.roles} userName={user.displayName ?? user.username ?? ""} userMeta={meta}>
+    <AuthedAppShell
+      roles={user.roles}
+      userName={user.displayName ?? user.username ?? ""}
+      userMeta={meta}
+      unreadNotices={status?.unreadNotices ?? 0}
+      unreadMessages={status?.unreadMessages ?? 0}
+    >
       {children}
     </AuthedAppShell>
   );

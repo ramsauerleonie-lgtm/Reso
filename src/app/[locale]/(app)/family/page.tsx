@@ -1,4 +1,4 @@
-import { HeartHandshake } from "lucide-react";
+import { HeartHandshake, MessagesSquare, UsersRound } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Avatar } from "@/components/ui/avatar";
@@ -46,6 +46,20 @@ export default async function FamilyHomePage() {
           <p className="mt-4 text-small text-muted">{t("family.privacyNote")}</p>
         </section>
       )}
+      <nav aria-label={t("family.communityLabel")} className="mt-8 grid gap-3 sm:grid-cols-2">
+        <Button asChild variant="secondary" size="lg">
+          <Link href="/messages">
+            <MessagesSquare aria-hidden />
+            {t("family.messagesLink")}
+          </Link>
+        </Button>
+        <Button asChild variant="secondary" size="lg">
+          <Link href="/community">
+            <UsersRound aria-hidden />
+            {t("family.communityLink")}
+          </Link>
+        </Button>
+      </nav>
     </>
   );
 }

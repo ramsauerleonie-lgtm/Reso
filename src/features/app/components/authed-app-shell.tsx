@@ -11,11 +11,15 @@ export function AuthedAppShell({
   roles,
   userName,
   userMeta,
+  unreadNotices,
+  unreadMessages,
   children,
 }: {
   roles: Role[];
   userName: string;
   userMeta?: string;
+  unreadNotices?: number;
+  unreadMessages?: number;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -25,6 +29,8 @@ export function AuthedAppShell({
       role={roleForPath(pathname, roles)}
       userName={userName}
       userMeta={userMeta}
+      unreadCount={unreadNotices}
+      unreadMessages={unreadMessages}
       onSignOut={async () => {
         await signOutAction();
         // Harte Navigation: verwirft versteckt gehaltene Seiten (<Activity>) mit persönlichen Daten.

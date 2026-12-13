@@ -14,12 +14,21 @@ type SidebarProps = {
   userName: string;
   userMeta?: string;
   unreadCount?: number;
+  unreadMessages?: number;
   hrefPrefix?: string;
   onSignOut: () => void | Promise<void>;
 };
 
 /** Permanent desktop sidebar (lg+), same destinations as the mobile tab bar plus extras. */
-export function Sidebar({ role, userName, userMeta, unreadCount = 0, hrefPrefix = "", onSignOut }: SidebarProps) {
+export function Sidebar({
+  role,
+  userName,
+  userMeta,
+  unreadCount = 0,
+  unreadMessages = 0,
+  hrefPrefix = "",
+  onSignOut,
+}: SidebarProps) {
   const t = useTranslations("nav");
   const tc = useTranslations("common");
   const pathname = usePathname();
@@ -72,7 +81,13 @@ export function Sidebar({ role, userName, userMeta, unreadCount = 0, hrefPrefix 
       </nav>
       <nav aria-label={t("secondaryLabel")} className="mt-6 border-t border-border px-3 pt-4">
         <ul className="flex flex-col gap-1">
-          {secondary.map((i) => renderItem(i, secondary, i.key === "notifications" ? unreadCount : undefined))}
+          {secondary.map((i) =>
+            renderItem(
+              i,
+              secondary,
+              i.key === "notifications" ? unreadCount : i.key === "messages" ? unreadMessages : undefined,
+            ),
+          )}
         </ul>
       </nav>
       <div className="mt-auto border-t border-border p-3">

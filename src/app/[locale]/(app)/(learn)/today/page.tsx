@@ -1,4 +1,4 @@
-import { BookOpen, Clock, MessageCircle, Sparkles, Users } from "lucide-react";
+import { BookOpen, Clock, MessageCircle, MessagesSquare, Sparkles, Users, UsersRound } from "lucide-react";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -104,6 +104,33 @@ export default async function TodayPage() {
             </Button>
           )}
         </Card>
+        {(memberships ?? []).some((m) => m.status === "active") ? (
+          <Card className="flex flex-col gap-3">
+            <div className="flex items-start gap-4">
+              <IconTile tone="green">
+                <UsersRound />
+              </IconTile>
+              <div className="flex flex-col gap-0.5">
+                <h2 className="text-base font-semibold text-foreground">{t("today.communityTitle")}</h2>
+                <p className="text-small text-body">{t("today.communityText")}</p>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <Button variant="secondary" asChild>
+                <Link href="/community">
+                  <UsersRound aria-hidden />
+                  {t("today.communityOpen")}
+                </Link>
+              </Button>
+              <Button variant="secondary" asChild>
+                <Link href="/messages">
+                  <MessagesSquare aria-hidden />
+                  {t("today.messagesOpen")}
+                </Link>
+              </Button>
+            </div>
+          </Card>
+        ) : null}
         {first && current ? (
           <Card className="flex flex-col gap-3">
             <div className="flex items-start gap-4">

@@ -146,6 +146,25 @@ Chiffrat-Spalten akzeptieren nur `rv1.<key>.<iv>.<data>` (`private.is_ciphertext
 | `my_privacy_overview()` | eigene Zählungen und Teilen-Modus |
 | `my_achievements()` | Punkte, Zähler, Abzeichen mit Erreicht-Datum – aus `learning_events` (erster Abschluss je Einheit) und `goal_events` |
 
+## Community und Nachrichten (Phase 7)
+
+Migration `20261213000700_community.sql`. Schulen erhalten `community_enabled`, `messaging_enabled`, `student_direct_messages_enabled` (änderbar nur über `set_school_communication`, `schools.manage`).
+
+| Tabelle | Zweck | Lesen |
+|---|---|---|
+| `community_categories` | Austausch / Motivation / Frage | alle angemeldeten |
+| `community_groups` | Räume (class, school, students_global, teachers, parents, program, custom); `moderation_mode` post/pre | `private.can_access_group` |
+| `community_group_members` | Mitglieder eigener/Programm-Gruppen | nur über Funktionen |
+| `community_posts`, `community_comments` | Beiträge (Status pending/published/rejected/hidden/removed/deleted, anonym), Kommentare | nur über Funktionen (`group_feed`, `post_detail`, `post_comments`) |
+| `community_reactions`, `community_saves`, `community_post_hides` | Reaktionen, Merkliste, „für mich ausblenden“ | eigene / über Funktionen |
+| `community_polls`, `community_poll_votes` | Umfragen | über Funktionen |
+| `community_consents`, `community_restrictions` | Regelzustimmung (Version), Einschränkungen | eigene |
+| `user_blocks` | Blockierungen | eigene |
+| `conversations`, `conversation_members`, `conversation_reads`, `messages` | Klassenchat, 1:1, Gruppe | `can_read_conversation` (Nachrichten nur `visible`) |
+| `content_reports`, `moderation_actions`, `community_notices` | Meldungen, Protokoll, Hinweise | eigene Meldungen/Hinweise; Rest über Moderationsfunktionen |
+
+Wichtige Funktionen: `accept_community_rules`, `my_groups`, `group_feed`, `create_post`, `update_post`, `delete_post`, `create_comment`, `set_reaction`, `vote_poll`, `report_content`, `block_user`, `moderate_content`, `moderate_message`, `moderation_queue`, `moderation_reports`, `resolve_report`, `reveal_author`, `restrict_user`, `create_group`, `set_group_members`, `my_conversations`, `conversation_messages`, `send_message`, `start_direct_conversation`, `create_group_conversation`, `my_community_status`. Fehlercodes: `RS428` Regeln nicht bestätigt, `RS423` eingeschränkt, `RS429` Rate-Limit.
+
 ## Wichtige Funktionen (RPC)
 
 | Funktion | Aufrufbar von | Prüfung |

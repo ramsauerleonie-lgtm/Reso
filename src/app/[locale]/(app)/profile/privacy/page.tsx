@@ -6,13 +6,15 @@ import { PageHeader } from "@/features/app/components/page-header";
 import { BackLink } from "@/features/growth/components/back-link";
 import { ShareList, SharingModeForm } from "@/features/growth/components/privacy-settings";
 import { getMyShares, getPrivacyOverview } from "@/features/growth/queries";
+import { BlockedList } from "@/features/community/components/lists";
+import { getBlocks } from "@/features/community/queries";
 import { appUser } from "@/lib/auth/session";
 
 /** „Datenschutz & Freigaben“ (Tafel 10 #3): Voreinstellung, Zählung, Freigaben und Zugriffsverlauf. */
 export default async function PrivacyPage() {
   const t = await getTranslations("growth.privacy");
   await appUser();
-  const [overview, shares] = await Promise.all([getPrivacyOverview(), getMyShares()]);
+  const [overview, shares, blocks] = await Promise.all([getPrivacyOverview(), getMyShares(), getBlocks()]);
   if (!overview) {
     return <EmptyState icon={<ShieldCheck />} title={t("errorTitle")} description={t("errorText")} />;
   }
@@ -42,6 +44,13 @@ export default async function PrivacyPage() {
           {t("sharesTitle")}
         </h2>
         <ShareList shares={shares} />
+      </section>
+      <section className="flex flex-col gap-3" aria-labelledby="blocks-title">
+        <h2 id="blocks-title" className="text-h3">
+          {t("blocksTitle")}
+        </h2>
+        <p className="text-small text-body">{t("blocksText")}</p>
+        <BlockedList blocks={blocks} />
       </section>
       <Card className="flex flex-col gap-2">
         <h2 className="text-h3">{t("rulesTitle")}</h2>

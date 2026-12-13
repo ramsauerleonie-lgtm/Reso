@@ -11,6 +11,7 @@ type AppShellProps = {
   userName: string;
   userMeta?: string;
   unreadCount?: number;
+  unreadMessages?: number;
   /** Prefix for all nav hrefs (used by the design-system preview). */
   hrefPrefix?: string;
   onSignOut: () => void | Promise<void>;
@@ -21,7 +22,16 @@ type AppShellProps = {
  * Responsive application frame.
  * Mobile: fixed header + fixed bottom tab bar (safe areas). Desktop (lg+): permanent left sidebar.
  */
-export function AppShell({ role, userName, userMeta, unreadCount, hrefPrefix, onSignOut, children }: AppShellProps) {
+export function AppShell({
+  role,
+  userName,
+  userMeta,
+  unreadCount,
+  unreadMessages,
+  hrefPrefix,
+  onSignOut,
+  children,
+}: AppShellProps) {
   const t = useTranslations("common");
   return (
     <div className="min-h-dvh bg-background">
@@ -36,11 +46,18 @@ export function AppShell({ role, userName, userMeta, unreadCount, hrefPrefix, on
         userName={userName}
         userMeta={userMeta}
         unreadCount={unreadCount}
+        unreadMessages={unreadMessages}
         hrefPrefix={hrefPrefix}
         onSignOut={onSignOut}
       />
       <div className="lg:pl-(--sidebar-width)">
-        <AppHeader role={role} userName={userName} unreadCount={unreadCount} hrefPrefix={hrefPrefix} />
+        <AppHeader
+          role={role}
+          userName={userName}
+          unreadCount={unreadCount}
+          unreadMessages={unreadMessages}
+          hrefPrefix={hrefPrefix}
+        />
         <main
           id="main"
           tabIndex={-1}

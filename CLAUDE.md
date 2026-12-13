@@ -104,3 +104,11 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Check-in-Werte nie deuten, bewerten oder einfärben („gut/schlecht“); Hilfe-Hinweis allgemein, Hilfsnummern erst nach Bestätigung.
 - Freigegeben (Phase 6): Freitexte verschlüsselt · Teilen mit einer ausgewählten Lehrkraft · Hilfe-Hinweis allgemein + Platzhalter · Punkte nur für Lernen und erreichte Ziele.
 - Freigegeben (Phase 6, nachträglich): bis 10 Check-ins/Tag, bearbeit-/löschbar · Lehrkraft sieht aktuelle Fassung mit „Geändert“ · Stärken/Interessen frei · Punkte 10/25/20, beschreibende Abzeichen · Zertifikate mit CMS.
+
+## Community & Nachrichten (Phase 7)
+- Beiträge/Kommentare nur über RPCs lesen und schreiben (`group_feed`, `create_post` …); nie `select` auf `community_posts` freigeben – sonst werden anonyme Autor:innen sichtbar.
+- Neue Community-Schreibwege prüfen: Regelzustimmung (`RS428`), Einschränkung (`RS423`), Rate-Limit, Schulschalter, Demo-Trennung.
+- Keine privaten 1:1 Erwachsene–Kind; Schüler-1:1 nur in derselben Klasse. Blockieren nie auf anonyme Inhalte anwenden.
+- Moderation ohne pauschalen Lesezugriff; Aufdecken nur `reveal_author` (global, Meldung, Begründung, Protokoll, Hinweis).
+- Nur Text bis Phase 9; Inhalte nie als HTML rendern. Keine automatischen Sanktionen.
+- Freigegeben (Phase 7): schulübergreifend vorab moderiert · Pseudonym + Moderation · keine 1:1 Erwachsene–Kind · Text zuerst, Projektbereich direkt danach.

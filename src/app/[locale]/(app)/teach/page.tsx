@@ -1,4 +1,16 @@
-import { BookOpen, ClipboardList, GraduationCap, KeyRound, Package, School, Users, Inbox } from "lucide-react";
+import {
+  BookOpen,
+  ClipboardList,
+  GraduationCap,
+  Inbox,
+  KeyRound,
+  MessagesSquare,
+  Package,
+  School,
+  ShieldCheck,
+  Users,
+  UsersRound,
+} from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { io } from "next/cache";
 import { Link } from "@/i18n/navigation";
@@ -48,6 +60,9 @@ export default async function TeachOverviewPage() {
     { href: "/teach/products", label: t("quick.products"), icon: <Package aria-hidden /> },
     { href: "/programs/discover", label: t("quick.programs"), icon: <BookOpen aria-hidden /> },
     { href: "/teach/shared", label: t("quick.shared"), icon: <Inbox aria-hidden /> },
+    { href: "/community", label: t("quick.community"), icon: <UsersRound aria-hidden /> },
+    { href: "/messages", label: t("quick.messages"), icon: <MessagesSquare aria-hidden /> },
+    { href: "/moderation", label: t("quick.moderation"), icon: <ShieldCheck aria-hidden /> },
   ];
 
   return (
