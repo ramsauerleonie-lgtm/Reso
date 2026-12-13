@@ -122,3 +122,12 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Material nur Text/https-Links bis zur Medienprüfung (Phase 9).
 - Freigegeben (Phase 7a): Lehrkräfte legen an + Ideen von Schüler:innen · schulübergreifend mit Zustimmung beider Schulen · Ergebnisse stufenweise mit Freigabe · Punkte nur für erledigte Aufgaben.
 - Freigegeben (Phase 7a, nachträglich): Material nur Text/Links · freigegebene Ergebnisse ohne Namen · Bearbeitung nimmt Freigabe zurück · Aufgabenpunkte an Zuständige · Rechteverteilung Lernende/Lehrkräfte/Trägerschule · Zugriff endet mit Schulwechsel/Partnerende · Einschränkung gilt auch in Projekten · Ideen mit Anzeigename · Demo nur mit Demo · Grenzen laut PROJECT_STATUS.
+
+## Eltern & Private (Phase 8)
+- Eltern nie Rohdaten freigeben (`user_progress`, `learning_events`, Antworten): nur über `my_children`/`child_progress`/`parent_materials` mit `private.assert_parent_of` (Verknüpfung + Rolle + aktive Konten + Demo-Trennung).
+- Eltern-Materialien nur über `can_view_content` (Modul für ein verknüpftes Kind verfügbar); eigene Leseansicht `/family/materials/[id]` ohne Fortschritt.
+- Keine Uhrzeiten, Antworten, Punkte oder Vergleiche in der Elternansicht. Was Eltern sehen, muss in der Transparenzliste des Kindes (`family.transparency`) stehen – Änderungen dort mitpflegen.
+- Impulse nur aus `family_impulses`; ohne Inhalt Platzhalter, nie eigene Texte.
+- Private Teilnehmer:innen: keine Community/Nachrichten/Projekte (`COMMUNITY_ROLES`, `PROJECT_ROLES` in `nav-config.ts`).
+- Freigegeben (Phase 8): Lernfortschritt + Transparenz · Materialien nur aus Programmen des Kindes · Impuls als CMS-Feld + Platzhalter · Private vorerst ohne Community.
+

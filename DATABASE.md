@@ -21,6 +21,7 @@ Stand: Phase 6 (2026-12-13). Quelle der Wahrheit sind die Migrationen in `supaba
 | `20261213000400_school_management.sql` | Schul-Stammdaten, Klassenzeitraum/Archiv/Übertrag/Löschen, von Lehrkräften angelegte Schülerkonten, Zugangssperre, Importprotokoll, Produkte, Lizenzen, Klassenfreischaltungen, Aktivierungscodes, Ablauf-Erinnerungen |
 | `20261213000500_programs.sql` | Programme, Module, Inhalte, Medien (Bucket `program-media`), Übungen und Antworten, Fortschritt, Lernereignisse, Notizen, Merkliste, Freischaltungen, Lernstatistik |
 | `20261213000600_personal_growth.sql` | Check-ins, Reflexionsbuch, Ziele, Stärken/Interessen, Einzelfreigaben + Zugriffsprotokoll, Abzeichen, Resonanzpunkte |
+| `20261213000900_family.sql` | Impulse für den Familienalltag, Eltern-RPCs (Kinder, Lernfortschritt, Eltern-Materialien), Transparenz für Kinder, Eltern-Zugriff in `can_view_content` |
 
 ## Tabellen
 
@@ -182,6 +183,21 @@ Migration `20261213000800_projects.sql`. Alle Tabellen: RLS ohne Policies für a
 | `project_events` | Punkte-Ereignisse (Aufgabe einmal, Projektabschluss einmal je Person), ohne Fremdschlüssel → bleiben beim Löschen |
 
 Wichtige Funktionen: `my_project_contexts`, `create_project`, `update_project`, `set_project_status`, `delete_project` (Titelbestätigung), `my_projects`, `project_detail`, `project_member_candidates`, `add_project_members`, `remove_project_member`, `save_project_team`, `set_member_team`, `save_milestone`, `save_project_task`, `set_task_status`, `save_project_material`, `project_comments`, `add_project_comment`, `moderate_project_comment`, `save_project_result`, `set_result_status`, `share_project_result`, `result_detail`, `shared_results`, `submit_project_idea`, `class_project_ideas`, `decide_project_idea`, `partner_school_options`, `invite_partner_school`, `pending_project_partnerships`, `partner_lead_candidates`, `decide_project_partnership`, `end_project_partnership`. `my_achievements` zählt zusätzlich `project_tasks` und `projects`.
+
+## Eltern (Phase 8)
+
+Migration `20261213000900_family.sql`.
+
+| Tabelle/Funktion | Zweck |
+|---|---|
+| `family_impulses` | Impulse für den Familienalltag (Sprache, Titel, Text, Entwurf/veröffentlicht, Gültigkeit). Lesen: veröffentlicht bzw. `content.manage`; Schreiben nur per RPC |
+| `my_children(locale)` | Verknüpfte Kinder mit Klasse, Schule, Programmen (Module gesamt/abgeschlossen) |
+| `child_progress(child, from, to, locale)` | Programme, abgeschlossene Module mit Datum, Lerneinheiten je Woche (erstmaliger Abschluss, ≤ 52 Wochen) |
+| `parent_materials(child, locale)` | Eltern-Materialien freigeschalteter Module des Kindes |
+| `current_family_impulse(locale)` | Aktueller Impuls (wöchentlich wechselnd) oder leer → Platzhalter |
+| `my_parent_viewers()` | Für Kinder: verbundene Elternkonten |
+| `save_family_impulse`, `delete_family_impulse` | Redaktion (`content.manage`), protokolliert |
+| `private.parent_can_view_module`, `private.assert_parent_of` | Prüfungen (Verknüpfung, Rolle, aktive Konten, Demo-Trennung, Freischaltung beim Kind) |
 
 ## Wichtige Funktionen (RPC)
 

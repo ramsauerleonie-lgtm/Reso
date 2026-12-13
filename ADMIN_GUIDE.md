@@ -82,3 +82,11 @@ Die Bedienung für Lehrkräfte steht unter `/teach`:
 - Die eingeladene Schule benennt beim Zustimmen eine verantwortliche Lehrkraft; diese nimmt Schüler:innen der eigenen Schule auf.
 - Aktiv erst nach beiden Zustimmungen. Beenden können die Projektlehrkräfte und die Schuladministration beider Schulen; Mitglieder der Partnerschule verlieren dann den Zugriff.
 - Teilnehmende sehen voneinander nur Anzeigename und Schule; Beiträge von Schüler:innen werden vorab freigegeben; es gibt keine Nachrichten zwischen Schulen. Vor dem Einsatz die Zusammenarbeit mit den Datenschutzbeauftragten beider Schulen abstimmen.
+
+## Eltern und Impulse (Phase 8)
+
+- Eltern verbinden sich mit einem Eltern-Code der Klassenlehrkraft. Sie sehen Programme, abgeschlossene Module und Lerneinheiten pro Woche – nie Check-ins, Reflexionen, Antworten oder Nachrichten. Das Kind sieht unter **Profil → Datenschutz**, welche Elternkonten verbunden sind.
+- Verbindungen lösen: das Elternteil selbst oder Support mit `users.manage_roles` (protokolliert). Kinder wenden sich an die Lehrkraft.
+- Eltern-Materialien sind Modulinhalte mit Zielgruppe „Eltern“; sie werden sichtbar, sobald das Modul für das Kind freigeschaltet ist.
+- „Impuls für den Familienalltag“: bis zum CMS (Phase 9) per RPC `save_family_impulse` pflegen (Rolle Inhaltsverwaltung). Ohne veröffentlichten Impuls zeigt die App einen gekennzeichneten Platzhalter – keine eigenen Texte erfinden.
+

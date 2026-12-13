@@ -6,7 +6,7 @@ import { Logo } from "@/components/brand/logo";
 import { Avatar } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import type { Role } from "@/lib/roles";
-import { PRIMARY_NAV, SECONDARY_NAV, homeHref, isActive, type NavItem } from "./nav-config";
+import { PRIMARY_NAV, homeHref, isActive, secondaryNavFor, type NavItem } from "./nav-config";
 import { SignOutButton } from "./sign-out-button";
 
 type SidebarProps = {
@@ -34,7 +34,7 @@ export function Sidebar({
   const pathname = usePathname();
   const withPrefix = (items: NavItem[]) => items.map((i) => ({ ...i, href: hrefPrefix + i.href }));
   const primary = withPrefix(PRIMARY_NAV[role]);
-  const secondary = withPrefix(SECONDARY_NAV);
+  const secondary = withPrefix(secondaryNavFor(role));
 
   const renderItem = (item: NavItem, all: NavItem[], badge?: number) => {
     const active = isActive(item, pathname, all);

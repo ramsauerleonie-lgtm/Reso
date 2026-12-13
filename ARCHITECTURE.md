@@ -207,3 +207,19 @@ src/app/[locale]/(app)/
 
 - Projektseite mit Reitern über `?tab=` (Server-Rendering, nur der aktive Reiter lädt Kommentare/Ergebnisse/Kandidat:innen).
 - Präsentationsmodus rein clientseitig aus Textabschnitten (Tastatur ← →); keine Dateien bis zur Medienprüfung.
+
+## 16. Umgesetzt in Phase 8 – Eltern und private Teilnehmer:innen
+
+```
+src/features/family/
+  schemas.ts      Zeiträume, Kindauswahl (?child=), Datums-/Prozenthilfen
+  queries.ts      server-only: my_children, child_progress, parent_materials, Impuls, Transparenz, Material (RLS)
+  actions.ts      Eltern-Code einlösen, Verbindung lösen
+  components/     Kindauswahl, Programmfortschritt, Wochen-Diagramm (Recharts + Tabelle), Lösen-Dialog, Transparenz
+src/app/[locale]/(app)/family/{progress,programs,children,materials/[contentId]}
+```
+
+- Kindauswahl und Zeitraum als Links (`?child=`, `?weeks=`) – serverseitig gerendert, ohne Client-Zustand.
+- Wochen-Diagramm: eine Reihe (Navy), keine Legende, Tooltip, Tabellenansicht; nur Wochenwerte.
+- Eltern nutzen nicht die `/programs`-Routen (Lernbereich); Materialien haben eine eigene Leseansicht ohne Fortschrittsspeicherung.
+- Navigation: `SECONDARY_NAV` mit `roles`; `secondaryNavFor(role)` blendet Community/Nachrichten/Projekte für private Teilnehmer:innen aus; Layouts von `/community` und `/messages` prüfen `COMMUNITY_ROLES`.

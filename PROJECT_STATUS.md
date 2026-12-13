@@ -1,6 +1,6 @@
 # PROJECT_STATUS – RESO | Resonanz Valley
 
-**Aktuelle Phase:** 7a – Projektbereich (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 8 – Eltern/Private · Stand 2026‑12‑13
+**Aktuelle Phase:** 8 – Eltern und private Teilnehmer:innen (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 9 – Administration · Stand 2026‑12‑13
 
 Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage · 4 Schulverwaltung · 5 Programme · 6 Persönliche Entwicklung · 7 Community · **7a Projekte** · 8 Eltern/Private · 9 Administration (CMS, Medien, Übungs-Builder) · 10 Integrationen (Ablefy, E-Mail, Benachrichtigungen, KI) · 11 QA · 12 Deployment-Vorbereitung. (In früheren Fassungen dieser Datei stand fälschlich „4 – Programme & Inhalte“.)
 
@@ -89,8 +89,15 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
 - **Punkte:** 10 je erledigter eigener Aufgabe, 20 einmalig je abgeschlossenem Projekt (`app_settings`), aus unveränderlichen Ereignissen; keine Abzüge, auch nicht beim Wiederöffnen oder Löschen.
 - **Tests:** 166 Unit-Tests (13 neu: Link-/Abschnitts-/Datumsprüfung, Aufgabenrechte, Filter, Präsentationsmodus, Freigabe-Optionen), 474 pgTAP-Prüfungen (85 neu: Anlegen nur durch Lehrkräfte eigener Klassen, Kandidat:innen nur eigene Schule, kein direkter Tabellenzugriff, Aufgabenrechte, Punkte ohne Abzug, stufenweise Freigabe ohne Namen, Rücknahme bei Bearbeitung, Ideen, Partnerschaften mit beiden Zustimmungen, Vorabmoderation, Ende der Partnerschaft, Demo-Trennung, anon), 130 E2E-Tests (Weiterleitung der Projektbereiche ergänzt). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
 
-## Offen (Phasen 8–12)
-Bilder/Anhänge in Community und Projekten (mit Medienprüfung, Phase 9), Push-Benachrichtigungen, Wissen, Eltern-/Privatbereich, CMS/Medien/Übungs-Builder, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung. Nächste Phase: 8 – Eltern/Private.
+### Phase 8 – Eltern und private Teilnehmer:innen
+- **Datenbank** (Migration `20261213000900_family.sql`): `family_impulses` (Impulse für den Familienalltag, nur Redaktion schreibt), Eltern-RPCs `my_children`, `child_progress`, `parent_materials`, `current_family_impulse`, Transparenz-RPC `my_parent_viewers` für Kinder, Redaktions-RPCs `save_family_impulse`/`delete_family_impulse`. `private.can_view_content` erweitert: Eltern lesen Inhalte mit `audience = 'parent'` nur, wenn das Modul für ein aktiv verknüpftes Kind (gleicher Demo-Status, aktive Konten) verfügbar ist – damit funktionieren auch Medien über `/api/media`.
+- **Oberfläche Eltern:** `/family` (Begrüßung, Kindauswahl, Klasse/Schule, Lerneinheiten diese Woche mit 4-Wochen-Diagramm, aktive Programme, Impuls mit [PLATZHALTER]), `/family/progress` (Programme, Lerneinheiten pro Woche mit Zeitraum 4/8/12/26 Wochen, Diagramm + Tabellenansicht, abgeschlossene Module mit Datum, Hinweis „Was du hier siehst“), `/family/programs` (aktive/abgeschlossene Programme, Beschreibung, Eltern-Materialien je Modul), `/family/materials/[id]` (Text, Video, Audio, PDF ohne Fortschritt), `/family/children` (Klasse, Programme, Status, verbunden seit, Verbindung lösen mit Bestätigung, Eltern-Code).
+- **Transparenz für Kinder:** `/profile/privacy` zeigt Schüler:innen die verbundenen Elternkonten und eine Liste „Das sehen sie / Das sehen sie nie“.
+- **Private Teilnehmer:innen:** Lizenzkarte auf „Heute“ (aktive Lizenzen, Gültigkeit, „Lizenzen & Aktivierung“); Community, Nachrichten und Projekte sind für sie ausgeblendet und per Bereichsschutz gesperrt (`COMMUNITY_ROLES`, `PROJECT_ROLES`).
+- **Tests:** 173 Unit-Tests (7 neu: Kindauswahl, Zeiträume, Navigation privater Teilnehmer:innen, Diagramm-Tabelle, Bestätigung beim Lösen), 530 pgTAP-Prüfungen (56 neu: nur eigenes Kind, widerrufene Verknüpfung, Demo-Trennung auch bei Altbestand, Lehrkraft/Kind ohne Elternansicht, keine Antworten/Rohdaten/Uhrzeiten, Zeitraum, Materialien nur freigeschalteter Module, Medienzugriff, Impulse nur veröffentlicht, Redaktionsrechte, Lösen), 130 E2E-Tests (Weiterleitung der Elternbereiche ergänzt). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
+
+## Offen (Phasen 9–12)
+Bilder/Anhänge in Community und Projekten (mit Medienprüfung, Phase 9), Pflege-Oberfläche für Impulse und Eltern-Materialien (CMS, Phase 9), Push-Benachrichtigungen, Wissen, CMS/Medien/Übungs-Builder, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung. Nächste Phase: 9 – Administration.
 
 ## Abweichungen zur Erwartung
 - Statt der 21-seitigen PDF wurde eine Word-Datei mit 11 Tafeln geliefert, die nur die Schüler:innen-Sicht zeigt. Für Lehrkräfte, Eltern, Admin, Community, Ablefy, Support, Abmelde-Dialog gibt es keine Vorlage.
@@ -170,6 +177,17 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 9. Demo-Schulen können nur mit Demo-Schulen zusammenarbeiten.
 10. Grenzen: 200 Mitglieder, 300 Aufgaben, 30 Meilensteine, 20 Gruppen, 50 Materialien, 100 Ergebnisse, 5 Partnerschulen je Projekt; 20 neue Projekte/Tag je Lehrkraft; 10 offene Ideen bzw. 5 neue/Tag je Schüler:in.
 
+## In Phase 8 getroffen
+Vorab freigegeben (2026-12-13): Lernfortschritt + Transparenz für das Kind · Materialien nur aus Programmen des Kindes · Impuls als CMS-Feld mit Platzhalter · private Teilnehmer:innen vorerst ohne Community/Nachrichten.
+Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
+1. Wochenwerte zählen jede Lerneinheit nur beim ersten Abschluss; Zeitraum höchstens 52 Wochen (Oberfläche 4/8/12/26), Wochen beginnen montags (Zeitzone Europe/Vienna).
+2. Abgeschlossene Module erscheinen mit Datum (ohne Uhrzeit); begonnene Module und einzelne Lerneinheiten werden nicht aufgelistet.
+3. Eltern sehen Klasse und Schule des Kindes, aber keine Lehrkräfte oder Mitschüler:innen.
+4. Kinder sehen verbundene Elternkonten, können die Verbindung aber nicht selbst lösen (Jugendschutz) – sie wenden sich an die Lehrkraft; Eltern selbst und Support (`users.manage_roles`) können lösen.
+5. Lehrkräfte sehen Eltern-Materialien nicht automatisch (nur Inhaltsverwaltung), wie bisher.
+6. Impulse wechseln wöchentlich unter den gültigen veröffentlichten Impulsen einer Sprache; Pflege per RPC, Oberfläche im CMS (Phase 9).
+7. Private Teilnehmer:innen sehen auch keine Projekte; Eltern sehen keine Projekte (nur Schule).
+
 ## Noch offen
 - Modulanzahl School of Joy: Vorlage zeigt 12, Prompt nennt 13. Umsetzung CMS-gesteuert; Seed mit 13 Platzhaltermodulen, bis bestätigt.
 
@@ -187,7 +205,7 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 ## Bekannte Einschränkungen
 - **Nicht gegen ein echtes Supabase-Projekt getestet:** Datenbanklogik gegen PostgreSQL 16 + Nachbildung; Supabase Auth (Registrierung, E-Mail-Links, Schüler-Anmeldung) nicht Ende-zu-Ende (kein Docker, GitHub-Releases in dieser Umgebung gesperrt).
 - Demo-Zugang (`/demo`) noch nicht freigeschaltet; die Seite erklärt das.
-- Wissen, Benachrichtigungen, Einstellungen, Hilfe, Eltern-Programme/-Fortschritt, Admin-Inhalte: Platzhalter („Dieser Bereich wird gerade aufgebaut“).
+- Wissen, Benachrichtigungen, Einstellungen, Hilfe, Admin-Inhalte: Platzhalter („Dieser Bereich wird gerade aufgebaut“).
 - Klassenansicht verlinkt auf „Projekt für diese Klasse“ und die Projektideen; ein eigener Reiter „Aktivitäten“ folgt bei Bedarf.
 - Programme/Module/Inhalte werden bis Phase 9 (CMS) per Migration bzw. SQL gepflegt; die RPCs für Freischaltregeln (`admin_set_program_unlock_mode`, `admin_set_module_unlock`) existieren bereits, die Oberfläche fehlt.
 - Workbook: Foto-Upload von Arbeitsblättern noch nicht umgesetzt (braucht Speicher-/Löschkonzept für Bilder von Kindern).
@@ -201,6 +219,7 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 - Mockup-Darstellungen mit KI-Artefakten wurden nicht übernommen (z. B. Logo).
 
 ## Sicherheitsprüfungen
+- Phase 8: Elternansicht nur über RPCs mit `is_parent_of` + aktive Konten + Demo-Trennung; keine Rohdaten (Fortschritt, Ereignisse, Antworten) für Eltern lesbar; Materialien/Medien nur für freigeschaltete Module eines verknüpften Kindes (pgTAP + Unit + E2E).
 - Phase 6: Eigentümer-RLS auf allen persönlichen Tabellen (inkl. Super-Admin/Support ausgeschlossen), Klartext-Sperre per CHECK, AES-GCM mit Bindung an Person/Feld, Teilen nur über geprüfte Funktion, Abrufprotokoll, Grenzen (pgTAP + Unit + E2E).
 - Phase 5: Inhalte nur mit Lizenz + Freischaltung, Entwürfe unsichtbar, Medienpfade nur serverseitig, signierte URLs kurz gültig, Übungsantworten/Notizen nur für die Eigentümer:in (auch nicht für Super-Admins), Lehrkraft-Übersicht nur aggregiert (pgTAP + E2E).
 - Phase 4: Mandantentrennung, Platzgrenzen, Lizenzstatus, Demo-Trennung für Lizenzen/Zuordnungen, gesperrte Konten, einmalige Codeanzeige, Rate-Limits beim Anlegen/Import/Einlösen (pgTAP + Unit).
@@ -223,4 +242,5 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 2. Offizielle Modultitel/Inhalte und Medien bereitstellen.
 3. `PRIVATE_CONTENT_KEYS` erzeugen und sicher verwahren (Verlust = Verlust aller Texte).
 4. Community-Regeltext und Rechtsgrundlage für das Aufdecken mit Schule/DSB klären.
-5. Phase 8: Eltern/Private.
+5. Offizielle Texte für „Impuls für den Familienalltag“ und Eltern-Materialien bereitstellen.
+6. Phase 9: Administration (CMS, Medien, Übungs-Builder, Support, Moderation).

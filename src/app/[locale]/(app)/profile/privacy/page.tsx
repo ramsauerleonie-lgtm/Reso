@@ -8,13 +8,21 @@ import { ShareList, SharingModeForm } from "@/features/growth/components/privacy
 import { getMyShares, getPrivacyOverview } from "@/features/growth/queries";
 import { BlockedList } from "@/features/community/components/lists";
 import { getBlocks } from "@/features/community/queries";
+import { ParentTransparency } from "@/features/family/components/parent-transparency";
+import { getMyParentViewers } from "@/features/family/queries";
 import { appUser } from "@/lib/auth/session";
 
 /** „Datenschutz & Freigaben“ (Tafel 10 #3): Voreinstellung, Zählung, Freigaben und Zugriffsverlauf. */
 export default async function PrivacyPage() {
   const t = await getTranslations("growth.privacy");
-  await appUser();
-  const [overview, shares, blocks] = await Promise.all([getPrivacyOverview(), getMyShares(), getBlocks()]);
+  const user = await appUser();
+  const isStudent = user.accountKind === "student";
+  const [overview, shares, blocks, viewers] = await Promise.all([
+    getPrivacyOverview(),
+    getMyShares(),
+    getBlocks(),
+    isStudent ? getMyParentViewers() : Promise.resolve([]),
+  ]);
   if (!overview) {
     return <EmptyState icon={<ShieldCheck />} title={t("errorTitle")} description={t("errorText")} />;
   }
@@ -45,6 +53,7 @@ export default async function PrivacyPage() {
         </h2>
         <ShareList shares={shares} />
       </section>
+      {isStudent ? <ParentTransparency viewers={viewers} /> : null}
       <section className="flex flex-col gap-3" aria-labelledby="blocks-title">
         <h2 id="blocks-title" className="text-h3">
           {t("blocksTitle")}

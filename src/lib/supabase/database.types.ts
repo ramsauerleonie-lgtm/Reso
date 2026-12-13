@@ -1471,6 +1471,54 @@ export type Database = {
           },
         ];
       };
+      family_impulses: {
+        Row: {
+          active_from: string | null;
+          active_until: string | null;
+          body: string;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          locale: string;
+          status: string;
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active_from?: string | null;
+          active_until?: string | null;
+          body: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          locale: string;
+          status?: string;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          active_from?: string | null;
+          active_until?: string | null;
+          body?: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          locale?: string;
+          status?: string;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "family_impulses_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       goal_events: {
         Row: {
           goal_id: string | null;
@@ -3805,6 +3853,7 @@ export type Database = {
       block_user: { Args: { p_user: string }; Returns: undefined };
       can_add_students: { Args: { p_class: string }; Returns: Json };
       check_class_code: { Args: { p_client_key: string; p_code: string }; Returns: Json };
+      child_progress: { Args: { p_child: string; p_from?: string; p_locale?: string; p_to?: string }; Returns: Json };
       class_learning_overview: {
         Args: { p_class: string };
         Returns: {
@@ -3962,6 +4011,14 @@ export type Database = {
           student_id: string;
         }[];
       };
+      current_family_impulse: {
+        Args: { p_locale?: string };
+        Returns: {
+          body: string;
+          id: string;
+          title: string;
+        }[];
+      };
       decide_join_request: { Args: { p_approve: boolean; p_membership: string }; Returns: string };
       decide_project_idea: { Args: { p_accept: boolean; p_idea: string; p_note: string }; Returns: string };
       decide_project_partnership: {
@@ -3970,6 +4027,7 @@ export type Database = {
       };
       delete_class: { Args: { p_class: string; p_confirm_name: string }; Returns: undefined };
       delete_comment: { Args: { p_comment: string }; Returns: undefined };
+      delete_family_impulse: { Args: { p_id: string }; Returns: undefined };
       delete_milestone: { Args: { p_milestone: string }; Returns: undefined };
       delete_post: { Args: { p_post: string }; Returns: undefined };
       delete_project: { Args: { p_confirm_title: string; p_project: string }; Returns: undefined };
@@ -4145,6 +4203,7 @@ export type Database = {
           user_id: string;
         }[];
       };
+      my_children: { Args: { p_locale?: string }; Returns: Json };
       my_community_status: { Args: Record<PropertyKey, never>; Returns: Json };
       my_conversations: {
         Args: { p_conversation?: string };
@@ -4189,6 +4248,14 @@ export type Database = {
           read_at: string;
           target_type: string;
           until: string;
+        }[];
+      };
+      my_parent_viewers: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          link_id: string;
+          linked_on: string;
+          name: string;
         }[];
       };
       my_permissions: { Args: { p_school?: string }; Returns: string[] };
@@ -4273,6 +4340,20 @@ export type Database = {
           title_enc: string;
           topics: string[];
           updated_at: string;
+        }[];
+      };
+      parent_materials: {
+        Args: { p_child: string; p_locale?: string };
+        Returns: {
+          content_id: string;
+          has_media: boolean;
+          kind: string;
+          module_is_placeholder: boolean;
+          module_position: number;
+          module_title: string;
+          program_id: string;
+          program_title: string;
+          title: string;
         }[];
       };
       partner_lead_candidates: {
@@ -4435,6 +4516,18 @@ export type Database = {
       revoke_parent_link: { Args: { p_link: string }; Returns: undefined };
       revoke_share: { Args: { p_share: string }; Returns: undefined };
       save_exercise_response: { Args: { p_answer: Json; p_exercise: string }; Returns: string };
+      save_family_impulse: {
+        Args: {
+          p_active_from?: string;
+          p_active_until?: string;
+          p_body: string;
+          p_id: string;
+          p_locale: string;
+          p_status: string;
+          p_title: string;
+        };
+        Returns: string;
+      };
       save_milestone: {
         Args: { p_due: string; p_milestone: string; p_project: string; p_title: string };
         Returns: string;

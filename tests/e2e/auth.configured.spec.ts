@@ -118,6 +118,11 @@ test("personal growth areas require a session", async ({ page }) => {
     "/de/projects/00000000-0000-4000-a000-000000000001",
     "/de/projects/results/00000000-0000-4000-a000-000000000001",
     "/de/admin/projects",
+    "/de/family",
+    "/de/family/progress?weeks=4",
+    "/de/family/programs",
+    "/de/family/children",
+    "/de/family/materials/00000000-0000-4000-a000-000000000001",
   ]) {
     await page.goto(path);
     await expect(page, path).toHaveURL(/\/de\/login/);

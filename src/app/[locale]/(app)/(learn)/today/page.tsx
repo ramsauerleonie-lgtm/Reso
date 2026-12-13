@@ -2,6 +2,7 @@ import {
   BookOpen,
   Clock,
   FolderKanban,
+  KeyRound,
   MessageCircle,
   MessagesSquare,
   Sparkles,
@@ -9,7 +10,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { connection } from "next/server";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { ProgressRing } from "@/components/ui/progress-ring";
@@ -20,6 +21,7 @@ import { IconTile } from "@/components/ui/icon-tile";
 import { PageHeader } from "@/features/app/components/page-header";
 import { getCheckins } from "@/features/growth/queries";
 import { addDays, berlinDate } from "@/features/growth/schemas";
+import { getMyLicenses } from "@/features/licenses/queries";
 import { appUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -36,11 +38,16 @@ export default async function TodayPage() {
   const locale = await getLocale();
   await connection();
   const today = berlinDate(new Date());
-  const [programs, stats, recent] = await Promise.all([
+  const isPrivate = user.roles.includes("private") && user.accountKind === "adult";
+  const [programs, stats, recent, licenses] = await Promise.all([
     getPrograms(locale),
     getLearningStats(),
     getCheckins(`${addDays(today, -1)}T00:00:00Z`),
+    isPrivate ? getMyLicenses(user.id) : Promise.resolve([]),
   ]);
+  const format = await getFormatter();
+  const activeLicenses = licenses.filter((l) => l.state === "active");
+  const nextEnd = activeLicenses.map((l) => l.endsAt).sort()[0];
   const todaysCheckin = recent.find((c) => berlinDate(new Date(c.createdAt)) === today);
   const mine = programs.filter((p) => p.mine);
   // Aktuelles Modul des ersten zugewiesenen Programms („Heute zugewiesen“, Tafel 03 #1).
@@ -75,6 +82,29 @@ export default async function TodayPage() {
             </Card>
           ),
         )}
+        {isPrivate ? (
+          <Card className="flex flex-col gap-3">
+            <div className="flex items-start gap-4">
+              <IconTile tone="gold">
+                <KeyRound />
+              </IconTile>
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <h2 className="text-base font-semibold text-foreground">{t("today.licensesTitle")}</h2>
+                <p className="text-small text-body">
+                  {activeLicenses.length
+                    ? t("today.licensesActive", {
+                        count: activeLicenses.length,
+                        date: format.dateTime(new Date(nextEnd!), { dateStyle: "medium" }),
+                      })
+                    : t("today.licensesNone")}
+                </p>
+              </div>
+            </div>
+            <Button variant={activeLicenses.length ? "secondary" : "primary"} asChild>
+              <Link href="/licenses">{t("today.licensesOpen")}</Link>
+            </Button>
+          </Card>
+        ) : null}
         {stats && mine.length > 0 ? (
           <Card className="flex flex-col items-center gap-2 text-center">
             <ProgressRing

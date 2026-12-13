@@ -6,12 +6,15 @@ import { Card } from "@/components/ui/card";
 import { LanguageSwitcher } from "@/components/public/language-switcher";
 import { PageHeader } from "@/features/app/components/page-header";
 import { ProfileSignOut } from "@/features/app/components/profile-sign-out";
+import { COMMUNITY_ROLES, PROJECT_ROLES } from "@/components/layout/nav-config";
 import { appUser } from "@/lib/auth/session";
 
 export default async function ProfilePage() {
   const t = await getTranslations("app.profile");
   const user = await appUser();
   const name = user.displayName ?? user.username ?? "";
+  const hasCommunity = user.roles.some((r) => (COMMUNITY_ROLES as readonly string[]).includes(r));
+  const hasProjects = user.roles.some((r) => (PROJECT_ROLES as readonly string[]).includes(r));
   return (
     <>
       <PageHeader title={t("title")} />
@@ -57,36 +60,42 @@ export default async function ProfilePage() {
             <ChevronRight aria-hidden className="size-5 text-foreground" />
           </Link>
         ) : null}
-        <Link
-          href="/community"
-          className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
-        >
-          <span className="flex items-center gap-3 font-medium text-foreground">
-            <UsersRound aria-hidden className="size-5" />
-            {t("community")}
-          </span>
-          <ChevronRight aria-hidden className="size-5 text-foreground" />
-        </Link>
-        <Link
-          href="/messages"
-          className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
-        >
-          <span className="flex items-center gap-3 font-medium text-foreground">
-            <MessagesSquare aria-hidden className="size-5" />
-            {t("messages")}
-          </span>
-          <ChevronRight aria-hidden className="size-5 text-foreground" />
-        </Link>
-        <Link
-          href="/projects"
-          className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
-        >
-          <span className="flex items-center gap-3 font-medium text-foreground">
-            <FolderKanban aria-hidden className="size-5" />
-            {t("projects")}
-          </span>
-          <ChevronRight aria-hidden className="size-5 text-foreground" />
-        </Link>
+        {hasCommunity ? (
+          <>
+            <Link
+              href="/community"
+              className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
+            >
+              <span className="flex items-center gap-3 font-medium text-foreground">
+                <UsersRound aria-hidden className="size-5" />
+                {t("community")}
+              </span>
+              <ChevronRight aria-hidden className="size-5 text-foreground" />
+            </Link>
+            <Link
+              href="/messages"
+              className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
+            >
+              <span className="flex items-center gap-3 font-medium text-foreground">
+                <MessagesSquare aria-hidden className="size-5" />
+                {t("messages")}
+              </span>
+              <ChevronRight aria-hidden className="size-5 text-foreground" />
+            </Link>
+          </>
+        ) : null}
+        {hasProjects ? (
+          <Link
+            href="/projects"
+            className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
+          >
+            <span className="flex items-center gap-3 font-medium text-foreground">
+              <FolderKanban aria-hidden className="size-5" />
+              {t("projects")}
+            </span>
+            <ChevronRight aria-hidden className="size-5 text-foreground" />
+          </Link>
+        ) : null}
         <Link
           href="/profile/privacy"
           className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"

@@ -101,6 +101,15 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 - Freigegebene Ergebnisse (`result_detail`, `shared_results`) enthalten keine Personennamen; Freigabe nur für fertige Ergebnisse durch Projektlehrkräfte (protokolliert).
 - Links nur `https://` (DB-Prüfung + Zod), Ausgabe mit `rel="noopener noreferrer nofollow"`; alle Texte ohne HTML-Interpretation.
 
+## Eltern und private Teilnehmer:innen (Phase 8)
+
+- Eltern lesen keine Lern-Rohdaten (`user_progress`, `learning_events`, `exercise_responses` bleiben Eigentümer-RLS). Sie erhalten nur aggregierte Werte über `my_children`/`child_progress` (Programme, abgeschlossene Module mit Datum, Anzahl erstmals abgeschlossener Lerneinheiten je Woche) – ohne Uhrzeiten, Antworten, Punkte, Check-ins, Reflexionen oder Nachrichten.
+- Jede Elternfunktion prüft `private.assert_parent_of`: aktive Verknüpfung + Rolle `parent` + beide Konten aktiv + gleicher Demo-Status (auch bei fehlerhaftem Altbestand).
+- Eltern-Materialien (`audience = 'parent'`) über `private.can_view_content` nur, wenn das Modul für ein verknüpftes Kind verfügbar ist (gleiche Lizenz-/Freischaltlogik); Medien weiterhin nur über `/api/media` mit kurz gültigen signierten URLs.
+- Transparenz: Kinder sehen über `my_parent_viewers`, welche Elternkonten verbunden sind und was diese sehen.
+- Impulse: nur veröffentlichte lesbar; Schreiben nur mit `content.manage` per RPC (Audit).
+- Private Teilnehmer:innen: Community, Nachrichten und Projekte serverseitig gesperrt (Bereichsschutz) und ausgeblendet; die Datenbank gibt ihnen ohnehin keine Gruppen oder Kontakte.
+
 ## Rollen und Rechte
 
 - Rollen stehen nur in `user_roles`. Angemeldete Konten haben keine Schreibrechte darauf.

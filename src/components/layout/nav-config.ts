@@ -27,7 +27,13 @@ export type NavItem = {
   icon: LucideIcon;
   /** Fill the icon when active (solid look from board tabs). Stroke-only icons stay outlined. */
   fillWhenActive?: boolean;
+  /** Only for these roles (default: all). */
+  roles?: readonly Role[];
 };
+
+/** Austausch nur für Schule und Familie – private Teilnehmer:innen vorerst ohne (freigegeben, Phase 8). */
+export const COMMUNITY_ROLES = ["student", "teacher", "parent", "admin"] as const satisfies readonly Role[];
+export const PROJECT_ROLES = ["student", "teacher", "admin"] as const satisfies readonly Role[];
 
 /**
  * Five role-dependent primary destinations, used by the mobile bottom tab bar and the
@@ -73,13 +79,18 @@ export const PRIMARY_NAV: Record<Role, NavItem[]> = {
 
 /** Extra desktop sidebar destinations (Master-Prompt §6 Desktop). */
 export const SECONDARY_NAV: NavItem[] = [
-  { key: "community", href: "/community", icon: UsersRound },
-  { key: "messages", href: "/messages", icon: MessagesSquare },
-  { key: "projects", href: "/projects", icon: FolderKanban },
+  { key: "community", href: "/community", icon: UsersRound, roles: COMMUNITY_ROLES },
+  { key: "messages", href: "/messages", icon: MessagesSquare, roles: COMMUNITY_ROLES },
+  { key: "projects", href: "/projects", icon: FolderKanban, roles: PROJECT_ROLES },
   { key: "notifications", href: "/notifications", icon: Bell },
   { key: "settings", href: "/settings", icon: Settings },
   { key: "help", href: "/help", icon: LifeBuoy },
 ];
+
+/** Secondary destinations for the active role. */
+export function secondaryNavFor(role: Role) {
+  return SECONDARY_NAV.filter((item) => !item.roles || item.roles.includes(role));
+}
 
 /** Root path of a role's area – the target of the logo link. */
 export function homeHref(role: Role) {
