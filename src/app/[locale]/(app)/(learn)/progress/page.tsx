@@ -1,13 +1,16 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { BookOpen, Check, ListChecks, Sparkles } from "lucide-react";
+import { Award, BarChart3, BookOpen, CalendarDays, Check, ListChecks, MessageCircle, Sparkles } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { IconTile } from "@/components/ui/icon-tile";
+import { ListGroup, ListRowContent } from "@/components/ui/list-row";
 import { Progress } from "@/components/ui/progress";
 import { ProgressRing } from "@/components/ui/progress-ring";
 import { SectionHeader } from "@/components/ui/section-header";
 import { PageHeader } from "@/features/app/components/page-header";
+import { PointsCard } from "@/features/growth/components/achievements";
+import { getAchievements, getPrivacyOverview } from "@/features/growth/queries";
 import { ActivityChart } from "@/features/programs/components/activity-chart";
 import { getLearningStats, getPrograms } from "@/features/programs/queries";
 import { appUser } from "@/lib/auth/session";
@@ -22,7 +25,12 @@ export default async function ProgressPage() {
   await appUser();
   const format = await getFormatter();
   const locale = await getLocale();
-  const [stats, programs] = await Promise.all([getLearningStats(), getPrograms(locale)]);
+  const [stats, programs, achievements, privacy] = await Promise.all([
+    getLearningStats(),
+    getPrograms(locale),
+    getAchievements(),
+    getPrivacyOverview(),
+  ]);
   const mine = programs.filter((p) => p.mine);
 
   if (!stats) {
@@ -49,6 +57,12 @@ export default async function ProgressPage() {
     { icon: <BookOpen />, value: stats.modulesCompleted, label: t("tileModules") },
     { icon: <ListChecks />, value: stats.exercisesCompleted, label: t("tileExercises") },
     { icon: <Check />, value: stats.contentsCompleted, label: t("tileUnits") },
+    { icon: <MessageCircle />, value: privacy?.checkins ?? 0, label: t("tileCheckins") },
+  ];
+  const links = [
+    { href: "/progress/calendar", icon: <CalendarDays />, title: t("linkCalendar"), sub: t("linkCalendarSub") },
+    { href: "/progress/checkins", icon: <BarChart3 />, title: t("linkCheckins"), sub: t("linkCheckinsSub") },
+    { href: "/growth/achievements", icon: <Award />, title: t("linkAchievements"), sub: t("linkAchievementsSub") },
   ];
 
   return (
@@ -81,7 +95,7 @@ export default async function ProgressPage() {
         </ol>
       </Card>
 
-      <ul className="grid grid-cols-3 gap-3">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {tiles.map((tile) => (
           <li key={tile.label}>
             <Card className="flex h-full flex-col items-start gap-2 p-3.5">
@@ -106,6 +120,18 @@ export default async function ProgressPage() {
         <h2 className="text-h3">{t("chartTitle")}</h2>
         <ActivityChart points={points} />
       </Card>
+
+      {achievements ? <PointsCard points={achievements.points} compact /> : null}
+
+      <ListGroup aria-label={t("linksLabel")}>
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href}>
+              <ListRowContent icon={l.icon} title={l.title} subtitle={l.sub} />
+            </Link>
+          </li>
+        ))}
+      </ListGroup>
 
       <section className="flex flex-col gap-3">
         <SectionHeader title={t("programsTitle")} />

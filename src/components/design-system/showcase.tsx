@@ -22,6 +22,9 @@ import {
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/logo";
+import { BadgeGrid, PointsCard } from "@/features/growth/components/achievements";
+import { CheckinWizard } from "@/features/growth/components/checkin-form";
+import { CheckinValues, TopicBadges } from "@/features/growth/components/entry-view";
 import { AudioPlayer } from "@/features/programs/components/audio-player";
 import { VideoPlayer } from "@/features/programs/components/video-player";
 import { Badge } from "@/components/ui/badge";
@@ -516,6 +519,33 @@ export function DesignSystemShowcase() {
               completed={false}
               track={false}
             />
+          </div>
+        </Section>
+
+        <Section id="ds-growth" title={t("designSystem.sections.growth")}>
+          <p className="mb-4 text-small text-body">{t("designSystem.growthNote")}</p>
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+            <CheckinWizard
+              shareOptions={[
+                {
+                  teacherId: "00000000-0000-4000-a000-0000000000d1",
+                  teacherName: t("designSystem.growthTeacher"),
+                  className: "[DEMO] 7b",
+                },
+              ]}
+              textEnabled
+            />
+            <div className="flex flex-col gap-4">
+              <CheckinValues values={{ energy: 4, calm: 3, connection: null, confidence: 5 }} />
+              <TopicBadges topics={["school", "friends"]} />
+              <PointsCard points={85} compact />
+              <BadgeGrid
+                badges={[
+                  { key: "first_step", threshold: 1, progress: 1, earnedAt: "2026-12-01T10:00:00Z" },
+                  { key: "ten_units", threshold: 10, progress: 6, earnedAt: null },
+                ]}
+              />
+            </div>
           </div>
         </Section>
 

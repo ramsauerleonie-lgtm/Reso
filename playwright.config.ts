@@ -15,6 +15,7 @@ const CONFIGURED_ENV = {
   SUPABASE_SERVICE_ROLE_KEY: "e2e-fake-service-key-not-a-secret",
   APP_SECRET: "e2e-only-app-secret-0123456789abcdef",
   STUDENT_PASSWORD_PEPPER: "e2e-only-pepper-0123456789abcdef0",
+  PRIVATE_CONTENT_KEYS: "e2e:ZTJlLW9ubHktcHJpdmF0ZS1jb250ZW50LWtleS0zMmI=",
 };
 
 export default defineConfig({

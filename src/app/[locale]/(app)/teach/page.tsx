@@ -1,4 +1,4 @@
-import { BookOpen, ClipboardList, GraduationCap, KeyRound, Package, School, Users } from "lucide-react";
+import { BookOpen, ClipboardList, GraduationCap, KeyRound, Package, School, Users, Inbox } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { io } from "next/cache";
 import { Link } from "@/i18n/navigation";
@@ -47,6 +47,7 @@ export default async function TeachOverviewPage() {
     { href: "/teach/classes", label: t("quick.classes"), icon: <Users aria-hidden /> },
     { href: "/teach/products", label: t("quick.products"), icon: <Package aria-hidden /> },
     { href: "/programs/discover", label: t("quick.programs"), icon: <BookOpen aria-hidden /> },
+    { href: "/teach/shared", label: t("quick.shared"), icon: <Inbox aria-hidden /> },
   ];
 
   return (
@@ -55,7 +56,7 @@ export default async function TeachOverviewPage() {
         title={name ? t("greeting", { name }) : t("overviewTitle")}
         description={`${format.dateTime(new Date(), { dateStyle: "full" })} · ${schools.map((s) => s.name).join(" · ")}`}
       />
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {stats.map((s) => (
           <Card key={s.label} className="flex items-center gap-4" active={s.highlight}>
             <IconTile tone={s.tone}>{s.icon}</IconTile>
@@ -71,7 +72,7 @@ export default async function TeachOverviewPage() {
         <h2 id="quick" className="mb-3 text-h3">
           {t("quickTitle")}
         </h2>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {quick.map((q) => (
             <Button key={q.href} asChild variant="secondary" size="lg">
               <Link href={q.href}>

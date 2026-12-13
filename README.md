@@ -13,6 +13,8 @@ cp .env.example .env.local   # Werte eintragen (ohne Supabase: Modus „nicht ve
 npm run dev                  # http://localhost:3000/de
 ```
 
+Für Check-ins und Reflexionsbuch wird `PRIVATE_CONTENT_KEYS` benötigt (siehe `.env.example`); ohne Wert sind die Textfelder deaktiviert.
+
 Ohne Supabase-Werte laufen alle öffentlichen Seiten; Anmeldung und App-Bereiche zeigen den Hinweis „Noch nicht verbunden“. Einrichtung eines Supabase-Projekts: Migrationen aus `supabase/migrations/` einspielen (`supabase db push` bzw. `supabase start` lokal mit Docker), Werte in `.env.local` eintragen. Den ersten Super-Admin vergibt man einmalig per SQL (siehe `DATABASE.md`).
 
 | Befehl | Zweck |

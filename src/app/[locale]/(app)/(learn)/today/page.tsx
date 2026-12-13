@@ -1,4 +1,5 @@
-import { BookOpen, Clock, Sparkles, Users } from "lucide-react";
+import { BookOpen, Clock, MessageCircle, Sparkles, Users } from "lucide-react";
+import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,8 @@ import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { IconTile } from "@/components/ui/icon-tile";
 import { PageHeader } from "@/features/app/components/page-header";
+import { getCheckins } from "@/features/growth/queries";
+import { addDays, berlinDate } from "@/features/growth/schemas";
 import { appUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -22,7 +25,14 @@ export default async function TodayPage() {
     .in("status", ["pending", "active"]);
 
   const locale = await getLocale();
-  const [programs, stats] = await Promise.all([getPrograms(locale), getLearningStats()]);
+  await connection();
+  const today = berlinDate(new Date());
+  const [programs, stats, recent] = await Promise.all([
+    getPrograms(locale),
+    getLearningStats(),
+    getCheckins(`${addDays(today, -1)}T00:00:00Z`),
+  ]);
+  const todaysCheckin = recent.find((c) => berlinDate(new Date(c.createdAt)) === today);
   const mine = programs.filter((p) => p.mine);
   // Aktuelles Modul des ersten zugewiesenen Programms („Heute zugewiesen“, Tafel 03 #1).
   const first = mine[0] ? await getProgram(mine[0].slug, locale) : null;
@@ -69,6 +79,31 @@ export default async function TodayPage() {
             </p>
           </Card>
         ) : null}
+        <Card className="flex flex-col gap-3">
+          <div className="flex items-start gap-4">
+            <IconTile tone="gold">
+              <MessageCircle />
+            </IconTile>
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <h2 className="text-base font-semibold text-foreground">{t("today.checkinTitle")}</h2>
+              <p className="text-small text-body">{todaysCheckin ? t("today.checkinDone") : t("today.checkinText")}</p>
+            </div>
+          </div>
+          {todaysCheckin ? (
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Button variant="secondary" asChild>
+                <Link href={`/progress/entries/${todaysCheckin.id}`}>{t("today.checkinView")}</Link>
+              </Button>
+              <Button variant="ghost" asChild>
+                <Link href="/checkin">{t("today.checkinAgain")}</Link>
+              </Button>
+            </div>
+          ) : (
+            <Button variant="primary" asChild>
+              <Link href="/checkin">{t("today.checkinStart")}</Link>
+            </Button>
+          )}
+        </Card>
         {first && current ? (
           <Card className="flex flex-col gap-3">
             <div className="flex items-start gap-4">

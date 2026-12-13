@@ -1,6 +1,6 @@
 # DATABASE – RESO | Resonanz Valley
 
-Stand: Phase 5 (2026-12-13). Quelle der Wahrheit sind die Migrationen in `supabase/migrations/`. TypeScript-Typen werden daraus erzeugt (`npm run db:types` → `src/lib/supabase/database.types.ts`).
+Stand: Phase 6 (2026-12-13). Quelle der Wahrheit sind die Migrationen in `supabase/migrations/`. TypeScript-Typen werden daraus erzeugt (`npm run db:types` → `src/lib/supabase/database.types.ts`).
 
 ## Grundsätze
 
@@ -20,6 +20,7 @@ Stand: Phase 5 (2026-12-13). Quelle der Wahrheit sind die Migrationen in `supaba
 | `20261213000300_access_codes.sql` | Gehashte Zugangscodes (Klassen-, Schüler-Einmal-, Eltern-, Einladungscodes) mit Einlöse-RPCs |
 | `20261213000400_school_management.sql` | Schul-Stammdaten, Klassenzeitraum/Archiv/Übertrag/Löschen, von Lehrkräften angelegte Schülerkonten, Zugangssperre, Importprotokoll, Produkte, Lizenzen, Klassenfreischaltungen, Aktivierungscodes, Ablauf-Erinnerungen |
 | `20261213000500_programs.sql` | Programme, Module, Inhalte, Medien (Bucket `program-media`), Übungen und Antworten, Fortschritt, Lernereignisse, Notizen, Merkliste, Freischaltungen, Lernstatistik |
+| `20261213000600_personal_growth.sql` | Check-ins, Reflexionsbuch, Ziele, Stärken/Interessen, Einzelfreigaben + Zugriffsprotokoll, Abzeichen, Resonanzpunkte |
 
 ## Tabellen
 
@@ -120,6 +121,30 @@ Freischaltung (`private.module_available_from`): frühestes Datum aus Regel (Sta
 | `my_learning_stats(p_tz)` | Woche, Vorwoche, Wochenziel, Tage in Resonanz, 7-Tage-Verlauf – nur aus `learning_events`/`user_progress` |
 | `class_learning_overview(p_class)` | je Schüler:in Anzahl Module gesamt/abgeschlossen und Datum der letzten Aktivität; nur `can_manage_class`; keine Antworten |
 | `admin_set_program_unlock_mode`, `admin_set_module_unlock` | `content.manage`, protokolliert |
+
+## Persönliche Entwicklung (Phase 6)
+
+| Tabelle | Zweck | Lesen | Schreiben |
+|---|---|---|---|
+| `checkins` | 4 Skalen 1–5 (alle optional), `note_enc`, `reflection_enc` (Chiffrat), Themen | nur Eigentümer:in | eigene; Eigentümer/Zeitpunkt nicht änderbar; max. 10/Tag (`RS429`) |
+| `journal_entries` | Reflexion/Erfolgsmoment/Veränderung, `title_enc`, `body_enc` | nur Eigentümer:in | eigene; max. 50/Tag |
+| `personal_goals`, `goal_steps` | Ziele (aktiv/pausiert/erreicht) mit Schritten | nur Eigentümer:in | eigene; max. 20 offene Ziele, 20 Schritte |
+| `goal_events` | „Ziel erreicht“, einmal je Ziel, bleibt beim Löschen erhalten | nur Eigentümer:in | nur Trigger |
+| `personal_traits` | Stärken/Interessen (freier Text) | nur Eigentümer:in | eigene; max. 30 je Art |
+| `entry_shares` | Freigabe eines Eintrags an eine Lehrkraft (Klasse, widerrufen am) | nur Eigentümer:in | `share_entry`, `revoke_share` |
+| `entry_access_log` | jeder Abruf durch die Lehrkraft | nur Eigentümer:in | nur `open_shared_entry` |
+| `badges` | Abzeichen-Definitionen (Kennzahl, Schwelle) | angemeldet | nur Migration |
+
+Chiffrat-Spalten akzeptieren nur `rv1.<key>.<iv>.<data>` (`private.is_ciphertext`); Klartext wird mit `23514` abgelehnt.
+
+| Funktion | Zweck / Prüfung |
+|---|---|
+| `my_share_targets()` | Lehrkräfte aktiver, nicht archivierter Klassen; nur Schülerkonten, nicht gesperrt, Teilen-Modus „Jedes Mal entscheiden“ |
+| `share_entry(type, entry, teacher)` | nur eigene Einträge, nur an `my_share_targets`; 30/h; Audit ohne Inhalt |
+| `revoke_share(share)` | nur Eigentümer:in |
+| `shared_with_me()` / `open_shared_entry(share)` | Lehrkraft; nur offene Freigaben (nicht widerrufen, Lehrkraft unterrichtet die Klasse noch, Mitgliedschaft aktiv); Öffnen protokolliert |
+| `my_privacy_overview()` | eigene Zählungen und Teilen-Modus |
+| `my_achievements()` | Punkte, Zähler, Abzeichen mit Erreicht-Datum – aus `learning_events` (erster Abschluss je Einheit) und `goal_events` |
 
 ## Wichtige Funktionen (RPC)
 

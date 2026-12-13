@@ -75,6 +75,14 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 - Antworten werden in der App mit Zod gegen die Übungsdefinition geprüft und in der Datenbank auf Typ und Größe begrenzt. Freitext wird nie als HTML gerendert.
 - Kein Offline-Cache für Medien, Antworten oder Notizen (PWA-Strategie folgt in Phase 12).
 
+## Persönliche Entwicklung (Phase 6)
+
+- Check-ins, Reflexionsbuch, Ziele, Stärken: RLS nur für die Eigentümer:in. Es gibt bewusst keine Policy für Lehrkräfte, Eltern, Support oder Administration (pgTAP-geprüft, auch für `super_admin`).
+- Freitexte werden im Next.js-Server mit AES-256-GCM verschlüsselt (`src/lib/crypto/private-content.ts`). Associated Data bindet jedes Chiffrat an Person und Feld; Manipulation wird erkannt. Schlüsselring `PRIVATE_CONTENT_KEYS` (erster verschlüsselt, alle entschlüsseln). Schutzziel: direkte Datenbankzugriffe, Exporte und Backups enthalten keine lesbaren Texte. Der Server selbst kann entschlüsseln – das ist kein Ende-zu-Ende-Schutz.
+- Ohne Schlüssel sind Textfelder deaktiviert; Klartext wird nie gespeichert (DB-Prüfung).
+- Teilen: nur einzelne Einträge, nur an eine Lehrkraft einer aktiven Klasse, nur bei „Jedes Mal entscheiden“; jederzeit widerrufbar. Lehrkräfte öffnen Inhalte nur per ausdrücklicher Aktion; jeder Abruf wird protokolliert und der Schüler:in angezeigt.
+- Keine automatische Auswertung von Texten, keine Diagnosen, keine Punkte für Check-ins/Reflexionen, keine Übermittlung an KI-Dienste.
+
 ## Rollen und Rechte
 
 - Rollen stehen nur in `user_roles`. Angemeldete Konten haben keine Schreibrechte darauf.
@@ -109,6 +117,7 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 - Die Sperre je Benutzername kann von Dritten ausgelöst werden (15 Minuten). Bewusster Kompromiss zugunsten des Schutzes vor PIN-Erraten.
 - Keine Content-Security-Policy mit Nonces bisher (geplant mit dem Produktions-Deployment).
 - Supabase-eigene Rate-Limits und SMTP müssen im Projekt konfiguriert werden (`supabase/config.jsonc` ist die lokale Vorlage).
+- `PRIVATE_CONTENT_KEYS` muss sicher gesichert werden; Verlust macht verschlüsselte Texte unlesbar. Rotation: neuen Schlüssel voranstellen, alten behalten (Neuverschlüsselung bestehender Texte noch nicht automatisiert).
 - Signierte Medien-URLs können innerhalb ihrer Gültigkeit weitergegeben werden; Wasserzeichen/DRM sind nicht umgesetzt.
 - Rotation von `STUDENT_PASSWORD_PEPPER` sperrt alle Schüler:innen aus (Wiederherstellung nur über Einmalcodes).
 

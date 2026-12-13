@@ -1,8 +1,8 @@
 # PROJECT_STATUS – RESO | Resonanz Valley
 
-**Aktuelle Phase:** 5 – Programme (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 6 – Persönliche Entwicklung · Stand 2026‑12‑13
+**Aktuelle Phase:** 6 – Persönliche Entwicklung (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 7 – Community · Stand 2026‑12‑13
 
-Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage · 4 Schulverwaltung · **5 Programme** · 6 Persönliche Entwicklung · 7 Community · 8 Eltern/Private · 9 Administration (CMS, Medien, Übungs-Builder) · 10 Integrationen (Ablefy, E-Mail, Benachrichtigungen, KI) · 11 QA · 12 Deployment-Vorbereitung. (In früheren Fassungen dieser Datei stand fälschlich „4 – Programme & Inhalte“.)
+Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage · 4 Schulverwaltung · 5 Programme · **6 Persönliche Entwicklung** · 7 Community · 8 Eltern/Private · 9 Administration (CMS, Medien, Übungs-Builder) · 10 Integrationen (Ablefy, E-Mail, Benachrichtigungen, KI) · 11 QA · 12 Deployment-Vorbereitung. (In früheren Fassungen dieser Datei stand fälschlich „4 – Programme & Inhalte“.)
 
 ## Abgeschlossen
 - Designvorlage analysiert: `03 – Design – Reso.docx` mit 11 Tafeln / 44 Screens, alle visuell geprüft, Farben per Pixelmessung verifiziert.
@@ -62,8 +62,21 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
 - **Demo-Inhalte:** Module 1–3 von „School of Joy – Deutsch“ im Seed mit `[DEMO]`-Einheiten; Demo-Video/-Audio technisch erzeugt (Sinuston, Farbfläche) unter `public/demo-media/` – nur für Designsystem-Seite und Tests, kein offizieller Inhalt.
 - **Tests:** 125 Unit-Tests (neu: Übungsdefinitionen/Antwortprüfung, Medien-Hilfen, Übungsfelder, Player), 238 pgTAP-Prüfungen (64 neu: Sichtbarkeit, Entwürfe, monatliche/manuelle Freischaltung, Lizenzstatus, gesperrte Konten, Lehrkraft-Vorschau, Fortschritt, Statistik, **Privatheit der Übungsantworten gegenüber Lehrkraft und Super-Admin**, Klassenübersicht, Notizen, Merkliste), 129 E2E-Tests (neu: Weiterleitung der Lernbereiche, Medien-Route ohne Sitzung 401/no-store, axe auf den Playern). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
 
-## Offen (Phasen 6–12)
-Check-ins und Reflexionen, Wissen, Community, Nachrichten, Eltern-/Privatbereich, CMS/Medien/Übungs-Builder, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung. Nächste Phase: 6 – Persönliche Entwicklung.
+### Phase 6 – Persönliche Entwicklung
+- **Datenbank** (Migration `20261213000600_personal_growth.sql`): Check-ins (4 freiwillige Skalen 1–5, Notiz, „Was hat dir gutgetan?“, Themen), Reflexionsbuch (Reflexion, Erfolgsmoment, Veränderung), persönliche Ziele mit Schritten, Stärken/Interessen, Einzelfreigaben mit Zugriffsprotokoll, Abzeichen-Definitionen, Ziel-Ereignisse. Alles nur für die Eigentümer:in lesbar (keine Policy für Lehrkräfte, Eltern, Support, Admins); Tagesgrenzen gegen Missbrauch.
+- **Verschlüsselung:** Freitexte von Check-ins und Reflexionsbuch werden im Server mit AES-256-GCM verschlüsselt (`PRIVATE_CONTENT_KEYS`, Schlüsselring mit Rotation, an Person und Feld gebunden). Die Datenbank lehnt Klartext in diesen Spalten ab.
+- **Oberfläche (Schüler:innen/Private):**
+  - `/checkin`: zweistufig wie Master-Prompt §19 plus Sichtbarkeitsschritt (Tafel 03), nur bei „Jedes Mal entscheiden“ und vorhandener Lehrkraft; Standard „Nur ich“.
+  - `/progress/entries/[id]` (Werte, Reflexion, Sichtbarkeit, Abrufe, Bearbeiten, Freigabe ändern/zurücknehmen, Löschen), `/progress/calendar` (Monatskalender Check-in/Übung/Lernen, Tagesliste), `/progress/checkins` (Woche/Monat, Diagramme je Dimension mit Tabellenansicht, Themen, eigene Reflexionen).
+  - `/growth` „Meine Entwicklung“: Stärken & Interessen, Ziele (Schritte, pausieren, erreicht), Reflexionsbuch mit Erfolgsmomenten/Veränderungen und Suche (nur im Browser), Abzeichen & Meilensteine, gespeicherte Inhalte.
+  - „Heute“: Check-in-Karte; „Fortschritt“: Kachel Check-ins, Resonanzpunkte, Links; Profil: „Meine Entwicklung“, „Datenschutz & Freigaben“ (Voreinstellung, Zählung, Freigaben, Zugriffsverlauf).
+- **Lehrkräfte:** `/teach/shared` „Mit mir geteilt“ – Inhalte erst nach Klick auf „Öffnen“ (kein Abruf durch Link-Vorabladen); jeder Abruf wird protokolliert und der Schüler:in angezeigt. Zugriff endet bei Widerruf, Klassenaustritt oder Archivierung.
+- **Resonanzpunkte/Abzeichen:** nur aus Lernaktivität und erreichten Zielen, berechnet aus unveränderlichen Ereignissen (keine Abzüge, auch nicht beim Löschen/Zurücksetzen); nie für Check-ins/Reflexionen; keine Ranglisten.
+- **Hilfe-Hinweis:** allgemein bei Check-in und Reflexionsbuch, Hilfsangebote als `[PLATZHALTER]`. Keine automatische Auswertung von Texten.
+- **Tests:** 141 Unit-Tests (neu: Verschlüsselung inkl. Manipulation/Rotation/Bindung, Validierung, Tagesmittel, Check-in-Ablauf mit Standard „Nur ich“), 295 pgTAP-Prüfungen (57 neu: Eigentümer-Sichtbarkeit gegenüber Mitschüler:in, Lehrkraft, Eltern, Support, Super-Admin, anon; Klartext-Sperre; Teilen nur mit eigener Klassenlehrkraft; Protokoll; Widerruf; Klassenaustritt; „Immer privat“; Grenzen; Punkte ohne Abzüge), 130 E2E-Tests (neu: Weiterleitung aller neuen Bereiche; axe auf Check-in/Werten/Abzeichen im Designsystem). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
+
+## Offen (Phasen 7–12)
+Wissen, Community, Nachrichten, Eltern-/Privatbereich, CMS/Medien/Übungs-Builder, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung. Nächste Phase: 7 – Community.
 
 ## Abweichungen zur Erwartung
 - Statt der 21-seitigen PDF wurde eine Word-Datei mit 11 Tafeln geliefert, die nur die Schüler:innen-Sicht zeigt. Für Lehrkräfte, Eltern, Admin, Community, Ablefy, Support, Abmelde-Dialog gibt es keine Vorlage.
@@ -106,12 +119,23 @@ Check-ins und Reflexionen, Wissen, Community, Nachrichten, Eltern-/Privatbereich
 8. **Eltern-Materialien** sind bis Phase 8 nur für die Inhaltsverwaltung sichtbar.
 9. **Demo-Medien** technisch erzeugt (Ton/Farbfläche), deutlich als `[DEMO]` markiert.
 
+## In Phase 6 getroffen
+Vorab freigegeben (2026-12-13): Freitexte zusätzlich verschlüsselt · Teilen mit einer ausgewählten Lehrkraft · allgemeiner Hilfe-Hinweis + Platzhalter · Punkte nur für Lernen und erreichte Ziele.
+Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
+1. Mehrere Check-ins pro Tag möglich (max. 10/Tag), jederzeit bearbeit- und löschbar; Löschen entfernt auch Freigaben und Protokoll.
+2. „Immer privat“ sperrt Teilen auch serverseitig; bestehende Freigaben bleiben bis zum Widerruf.
+3. Lehrkräfte sehen die aktuelle Fassung eines geteilten Eintrags (mit Hinweis „Geändert“).
+4. Stärken/Interessen sind freie Einträge (keine vorgegebenen Listen, um keine Inhalte zu erfinden).
+5. Abzeichen-Namen sind beschreibend („Erstes Modul“, „7 Lerntage“) und später im CMS änderbar; Punkte: Einheit 10, Modul 25, Ziel 20 (`app_settings`).
+6. Teilnahmezertifikate folgen mit dem CMS (Phase 9).
+
 ## Noch offen
 - Modulanzahl School of Joy: Vorlage zeigt 12, Prompt nennt 13. Umsetzung CMS-gesteuert; Seed mit 13 Platzhaltermodulen, bis bestätigt.
 
 ## Fehlende Materialien / Zugangsdaten
 - Originallogo (SVG) – Platzhalter in Verwendung.
 - Vollständige 21-seitige PDF bzw. Designs für Nicht-Schüler-Rollen (falls vorhanden).
+- Bestätigte Hilfsangebote (DE/AT/CH) für den Hilfe-Hinweis.
 - Offizielle Modultitel 5–13 und alle Lerninhalte, Medien, Workbooks.
 - Supabase-Projekt (URL, anon key, service role key) und SMTP-Versand für Bestätigungs-E-Mails. Ohne Projekt sind die Auth-Abläufe nur bis zur Netzwerkgrenze getestet.
 - Ablefy-Zugang + offizielle API-/Webhook-Dokumentation.
@@ -136,6 +160,7 @@ Check-ins und Reflexionen, Wissen, Community, Nachrichten, Eltern-/Privatbereich
 - Mockup-Darstellungen mit KI-Artefakten wurden nicht übernommen (z. B. Logo).
 
 ## Sicherheitsprüfungen
+- Phase 6: Eigentümer-RLS auf allen persönlichen Tabellen (inkl. Super-Admin/Support ausgeschlossen), Klartext-Sperre per CHECK, AES-GCM mit Bindung an Person/Feld, Teilen nur über geprüfte Funktion, Abrufprotokoll, Grenzen (pgTAP + Unit + E2E).
 - Phase 5: Inhalte nur mit Lizenz + Freischaltung, Entwürfe unsichtbar, Medienpfade nur serverseitig, signierte URLs kurz gültig, Übungsantworten/Notizen nur für die Eigentümer:in (auch nicht für Super-Admins), Lehrkraft-Übersicht nur aggregiert (pgTAP + E2E).
 - Phase 4: Mandantentrennung, Platzgrenzen, Lizenzstatus, Demo-Trennung für Lizenzen/Zuordnungen, gesperrte Konten, einmalige Codeanzeige, Rate-Limits beim Anlegen/Import/Einlösen (pgTAP + Unit).
 - Phase 3: automatisierte Prüfungen siehe `SECURITY.md` §Tests (RLS-Abdeckung, anon-Rechte, `search_path`, Rollen-Selbstvergabe, Mandanten- und Demo-Trennung, Code-Hashing/Ablauf/Rate-Limits, Token-Fälschung, Open Redirect). Kein externer Penetrationstest.
@@ -154,5 +179,6 @@ Check-ins und Reflexionen, Wissen, Community, Nachrichten, Eltern-/Privatbereich
 
 ## Nächste Schritte
 1. Supabase-Projekt anlegen (EU-Region), Migrationen einspielen, `.env.local` setzen, ersten Super-Admin vergeben, Abläufe einmal Ende-zu-Ende prüfen.
-2. Freigabe der Phase-5-Entscheidungen, offizielle Modultitel/Inhalte und Medien bereitstellen.
-3. Phase 6: Persönliche Entwicklung (Check-ins, Reflexionen, Tagebuch, Ziele) – streng privat, nur einzeln teilbar.
+2. Offizielle Modultitel/Inhalte und Medien bereitstellen.
+3. `PRIVATE_CONTENT_KEYS` erzeugen und sicher verwahren (Verlust = Verlust aller Texte).
+4. Phase 7: Community (Klassenräume, Beiträge, Moderation).

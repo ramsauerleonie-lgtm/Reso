@@ -95,6 +95,23 @@ test("programme and learning areas require a session", async ({ page }) => {
   }
 });
 
+test("personal growth areas require a session", async ({ page }) => {
+  for (const path of [
+    "/de/checkin",
+    "/de/growth",
+    "/de/growth/journal",
+    "/de/growth/goals",
+    "/de/progress/calendar",
+    "/de/progress/checkins",
+    "/de/progress/entries/00000000-0000-4000-a000-000000000001",
+    "/de/teach/shared",
+    "/de/profile/privacy",
+  ]) {
+    await page.goto(path);
+    await expect(page, path).toHaveURL(/\/de\/login/);
+  }
+});
+
 test("protected media is never served without a session", async ({ request }) => {
   const res = await request.get("/api/media/f0000000-0000-4000-a000-000000000101", { maxRedirects: 0 });
   expect(res.status()).toBe(401);

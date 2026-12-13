@@ -95,3 +95,11 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Seiten unter `(app)` rufen vor Datenabfragen `appUser()` auf (sonst bricht das Prerendering ohne Supabase).
 - Fehlende Modultitel/Inhalte als `[PLATZHALTER]`, Demo-Inhalte als `[DEMO]`.
 - Freigegeben (Phase 5): monatliche Freischaltung ab erster Klassenfreischaltung bzw. Lizenzbeginn · Lehrkraft-Vorschau aller Module · Wochenziel 5 · „Tage in Resonanz“ ohne Verlustmeldung · Module 5–13 Platzhalter/Entwurf · Zuordnen per Auswahlliste · Lehrkräfte nur Modulanzahl + letzte Aktivität · Eltern-Materialien bis Phase 8 nur für Inhaltsverwaltung · Demo-Medien erzeugt.
+
+## Persönliche Entwicklung (Phase 6)
+- Check-ins, Reflexionsbuch, Ziele, Stärken: nur Eigentümer:in (RLS). Nie Policies für Lehrkräfte/Eltern/Admins ergänzen; Lehrkräfte nur über `open_shared_entry` (protokolliert).
+- Freitexte immer über `encryptPrivate`/`decryptOptional` (`src/lib/crypto/private-content.ts`) mit passendem Feld; Spalten `*_enc` nehmen nur Chiffrat an.
+- Inhalte für Lehrkräfte nie beim Rendern laden, sondern per ausdrücklicher Aktion (Vorabladen würde Abrufe protokollieren).
+- Punkte/Abzeichen nur aus `learning_events` und `goal_events`; nie aus Check-ins, Reflexionen oder Stimmungswerten; nie Abzüge.
+- Check-in-Werte nie deuten, bewerten oder einfärben („gut/schlecht“); Hilfe-Hinweis allgemein, Hilfsnummern erst nach Bestätigung.
+- Freigegeben (Phase 6): Freitexte verschlüsselt · Teilen mit einer ausgewählten Lehrkraft · Hilfe-Hinweis allgemein + Platzhalter · Punkte nur für Lernen und erreichte Ziele.

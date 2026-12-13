@@ -157,3 +157,22 @@ src/
 - **Autosave:** Übungen 900 ms nach der letzten Eingabe und beim Verlassen; Notizen beim Verlassen des Feldes. Statusanzeige „Gespeichert“.
 - **Übungsdefinitionen** sind JSON je Sprache; ungültige Definitionen werden nicht angezeigt. Der Übungs-Builder (Phase 9) erzeugt dieselbe Struktur.
 - **Statistik** kommt aus einer Datenbankfunktion (Zeitzone Europe/Berlin), Diagramm mit Recharts und Tabellenansicht.
+
+## 13. Umgesetzt in Phase 6 – Persönliche Entwicklung
+
+```
+src/
+  lib/crypto/private-content.ts   AES-256-GCM, Schlüsselring, Bindung an Person/Feld (server-only)
+  features/growth/
+    schemas.ts                    Zod (Check-in, Reflexionsbuch, Ziele, Stärken), Datums-/Mittelwert-Hilfen
+    queries.ts                    server-only, RLS; entschlüsselt nur für die Eigentümer:in bzw. per Freigabe
+    actions.ts                    Speichern (verschlüsselt), Teilen/Widerruf, Ziele, Stärken, Öffnen für Lehrkräfte
+    components/                   Check-in-Assistent, Freigabe-Panel, Kalender-/Auswertungsbausteine, Ziele, Abzeichen
+  app/[locale]/(app)/
+    (learn)/checkin, (learn)/growth/*, (learn)/progress/{calendar,checkins,entries/[id]},
+    profile/privacy, teach/shared
+```
+
+- Suche im Reflexionsbuch läuft im Browser über die entschlüsselte eigene Liste (Datenbank kennt nur Chiffrat).
+- Lehrkraft-Abrufe sind Server Actions statt Seitenaufrufe, damit Link-Vorabladen keine Protokolleinträge erzeugt.
+- Punkte/Abzeichen werden bei jedem Aufruf aus Ereignissen berechnet (keine speicherbare, manipulierbare Punktzahl).

@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { ChevronRight, KeyRound } from "lucide-react";
+import { ChevronRight, KeyRound, ShieldCheck, Sprout } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Avatar } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
@@ -44,6 +44,30 @@ export default async function ProfilePage() {
           </dd>
         </div>
       </dl>
+      <nav aria-label={t("linksLabel")} className="mt-6 flex flex-col gap-3">
+        {user.roles.some((r) => r === "student" || r === "private") ? (
+          <Link
+            href="/growth"
+            className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
+          >
+            <span className="flex items-center gap-3 font-medium text-foreground">
+              <Sprout aria-hidden className="size-5" />
+              {t("growth")}
+            </span>
+            <ChevronRight aria-hidden className="size-5 text-foreground" />
+          </Link>
+        ) : null}
+        <Link
+          href="/profile/privacy"
+          className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
+        >
+          <span className="flex items-center gap-3 font-medium text-foreground">
+            <ShieldCheck aria-hidden className="size-5" />
+            {t("privacy")}
+          </span>
+          <ChevronRight aria-hidden className="size-5 text-foreground" />
+        </Link>
+      </nav>
       {user.accountKind === "adult" ? (
         <Link
           href="/licenses"
