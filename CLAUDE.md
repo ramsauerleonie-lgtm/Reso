@@ -94,3 +94,4 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Statistik/Ringe nur aus `learning_events`/`user_progress` (`my_learning_stats`). Keine Strafen, Verlustmeldungen oder Vergleiche.
 - Seiten unter `(app)` rufen vor Datenabfragen `appUser()` auf (sonst bricht das Prerendering ohne Supabase).
 - Fehlende Modultitel/Inhalte als `[PLATZHALTER]`, Demo-Inhalte als `[DEMO]`.
+- Freigegeben (Phase 5): monatliche Freischaltung ab erster Klassenfreischaltung bzw. Lizenzbeginn · Lehrkraft-Vorschau aller Module · Wochenziel 5 · „Tage in Resonanz“ ohne Verlustmeldung · Module 5–13 Platzhalter/Entwurf · Zuordnen per Auswahlliste · Lehrkräfte nur Modulanzahl + letzte Aktivität · Eltern-Materialien bis Phase 8 nur für Inhaltsverwaltung · Demo-Medien erzeugt.

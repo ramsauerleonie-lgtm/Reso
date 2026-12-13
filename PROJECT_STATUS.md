@@ -95,7 +95,7 @@ Check-ins und Reflexionen, Wissen, Community, Nachrichten, Eltern-/Privatbereich
 8. **Import:** höchstens 200 Zeilen je Import, CSV (Komma/Semikolon/Tab) und XLSX bis 2 MB; das Protokoll speichert nur Zeilennummern und Status, keine Namen.
 9. **Produkte:** Die vier Programme sind als Produkte angelegt; „Resonanz Basics“ nur als unveröffentlichter Entwurf. Englische Produkttitel sind noch die deutschen Namen, bis offizielle Titel vorliegen.
 
-## In Phase 5 getroffen – Freigabe ausstehend
+## In Phase 5 getroffen – freigegeben 2026-12-13
 1. **Basis der monatlichen Freischaltung:** erste Freischaltung des Programms für die Klasse (`first_enabled_at`, bleibt beim Aus-/Einschalten erhalten) bzw. Beginn der persönlichen Lizenz – das frühere Datum zählt. Beim Übertrag ins neue Schuljahr beginnt die neue Klasse neu; bereits begonnene Module bleiben verfügbar.
 2. **Lehrkraft-Vorschau:** Lehrkräfte mit nutzbarer Lizenz sehen alle Module (auch gesperrte) und die Lehrkraft-Materialien; ihre Vorschau zählt nicht als Lernfortschritt.
 3. **Wochenziel = 5** abgeschlossene Einheiten (zentral in `app_settings`, später im CMS änderbar). „Wochenbalance“ und Lernring = erledigt/Ziel, max. 100 %.
