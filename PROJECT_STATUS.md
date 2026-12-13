@@ -179,7 +179,7 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 
 ## In Phase 8 getroffen
 Vorab freigegeben (2026-12-13): Lernfortschritt + Transparenz für das Kind · Materialien nur aus Programmen des Kindes · Impuls als CMS-Feld mit Platzhalter · private Teilnehmer:innen vorerst ohne Community/Nachrichten.
-Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
+Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 1. Wochenwerte zählen jede Lerneinheit nur beim ersten Abschluss; Zeitraum höchstens 52 Wochen (Oberfläche 4/8/12/26), Wochen beginnen montags (Zeitzone Europe/Vienna).
 2. Abgeschlossene Module erscheinen mit Datum (ohne Uhrzeit); begonnene Module und einzelne Lerneinheiten werden nicht aufgelistet.
 3. Eltern sehen Klasse und Schule des Kindes, aber keine Lehrkräfte oder Mitschüler:innen.

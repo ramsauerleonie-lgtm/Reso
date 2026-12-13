@@ -130,4 +130,4 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Impulse nur aus `family_impulses`; ohne Inhalt Platzhalter, nie eigene Texte.
 - Private Teilnehmer:innen: keine Community/Nachrichten/Projekte (`COMMUNITY_ROLES`, `PROJECT_ROLES` in `nav-config.ts`).
 - Freigegeben (Phase 8): Lernfortschritt + Transparenz · Materialien nur aus Programmen des Kindes · Impuls als CMS-Feld + Platzhalter · Private vorerst ohne Community.
-
+- Freigegeben (Phase 8, nachträglich): Wochenwerte nur Erstabschluss, ≤ 52 Wochen · Module mit Datum ohne Uhrzeit · Eltern sehen Klasse/Schule, keine Personen · Kinder lösen Verbindung nicht selbst · Lehrkräfte ohne Eltern-Materialien · Impulse wöchentlich, Pflege per RPC bis CMS · keine Projekte für Eltern/Private.
