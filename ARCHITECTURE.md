@@ -1,6 +1,6 @@
 # ARCHITECTURE – RESO | Resonanz Valley
 
-> Phase 1: geplante Architektur. Wird in den Folgephasen fortgeschrieben.
+> Phase 1: geplante Architektur, fortgeschrieben in Phase 3 (umgesetzter Stand in §10). Wird in den Folgephasen weitergeführt.
 
 ## 1. Stack
 
@@ -55,7 +55,7 @@ supabase/
 
 Jede personenbezogene Zeile ist über `school_id` (direkt oder über `class_id`) einer Schule zugeordnet oder gehört einem privaten Konto. RLS-Policies erzwingen `same_school`. Demo-Daten liegen in einem eigenen Mandanten `is_demo = true`; Demo-Konten können nur Demo-Mandanten sehen (Policy-Bedingung), und Demo-Sitzungen sind schreibgeschützt bzw. werden periodisch zurückgesetzt.
 
-## 5. Schülerzugang (vorläufig, Entscheidung offen)
+## 5. Schülerzugang (Phase 1 – überholt, siehe §10 und `SECURITY.md`)
 
 1. Lehrkraft erstellt Klasse → Klassencode `XXX-XX-XXXX` (zufällig, Ablauf, Platzlimit, rate-limitiert).
 2. Variante A (Vorlage): Schüler:in gibt Klassencode ein, wählt Alias/Benutzername/PIN → Konto im Status `pending`, Lehrkraft bestätigt.
@@ -78,3 +78,37 @@ Nur dokumentierte Schnittstellen (Phase 10, nach Prüfung der offiziellen Doku).
 ## 9. Offline
 
 Service Worker cacht App-Shell, öffentliche Assets und ausdrücklich als `offline_allowed` markierte Medien. Keine Check-ins, Reflexionen, Nachrichten, Klassenlisten im Cache. Beim Abmelden werden Caches geleert.
+
+## 10. Umgesetzt in Phase 3
+
+```
+src/
+  proxy.ts                     Locale-Routing + Sitzungsauffrischung + optimistische Weiterleitung
+  lib/env.ts, env.server.ts    Konfiguration (Zod); Modus „nicht verbunden“ ohne Supabase-Werte
+  lib/supabase/                server.ts (RLS), admin.ts (Service-Rolle, server-only), client.ts, proxy.ts, database.types.ts
+  lib/auth/session.ts          Data Access Layer: getCurrentUser, requireUser, requireRole, appUser
+  lib/auth/student-credentials.ts  Schüler-E-Mail (.invalid) + Passwortableitung aus PIN
+  lib/security/                signierte Tokens, pseudonymer Client-Schlüssel
+  lib/validation/auth.ts       gemeinsame Zod-Schemas
+  features/auth/               Server Actions (Erwachsene, Schüler:innen), Formulare, Beitritts-Token
+  features/onboarding/         4 Schritte (Datenschutz, Teilen, Ziele, Bereit)
+  features/classes/            Klassen, Klassencode, Beitrittsanfragen, Einmal-/Eltern-Codes
+  features/family/             Kind per Eltern-Code verbinden
+  features/admin/              Schulen anlegen, Einladungen erstellen
+  features/app/                AuthedAppShell, RoleGate, Platzhalter
+  app/[locale]/
+    login, login/student, login/student/reset, register, register/check-email,
+    forgot-password, reset-password, activate, auth/callback (Route Handler), demo,
+    join, join/confirm, join/profile, onboarding/{privacy,sharing,goals,ready}
+    (app)/layout.tsx           Sitzung, Rolle, Onboarding erzwingen; AppShell
+    (app)/(learn)/…            today, programs, library, progress (student/private)
+    (app)/teach/…              teacher · (app)/family/… parent · (app)/admin/… admin
+    (app)/profile, notifications, settings, help   alle Rollen
+supabase/
+  config.jsonc, migrations/, seed.sql, tests/database/ (pgTAP)
+scripts/db/                    lokaler Datenbanktest ohne Docker
+```
+
+Abweichungen vom Plan in §2: keine Route-Gruppen `(public)`/`(onboarding)`/`(admin)` – öffentliche Seiten liegen direkt unter `[locale]`, der Admin-Bereich unter `(app)/admin`, damit alle angemeldeten Bereiche dieselbe Shell nutzen. RLS-Hilfsfunktionen liegen im Schema `private` (nicht `auth`, das von Supabase verwaltet wird).
+
+Mit `cacheComponents` werden Sitzung und Cookies nur innerhalb von `<Suspense>` gelesen; Zeitabfragen nach `await io()`. Ohne Supabase-Konfiguration entscheidet `getCurrentUser` erst zur Anfragezeit (`connection()`), damit keine statische Weiterleitung entsteht.

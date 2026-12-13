@@ -1,0 +1,94 @@
+# SECURITY – RESO | Resonanz Valley
+
+Stand: Phase 3 (2026-12-13). Dieses Dokument beschreibt die technischen Schutzmaßnahmen. Es ist **keine** rechtliche Bewertung. Technik allein macht die App nicht DSGVO-konform; organisatorische Maßnahmen, Rechtstexte, Auftragsverarbeitungsverträge und eine Datenschutz-Folgenabschätzung sind gesondert nötig (siehe `PRIVACY.md`, folgt).
+
+## Schichten
+
+1. **Proxy** (`src/proxy.ts`): Locale-Routing, Auffrischung der Supabase-Sitzung, optimistische Weiterleitung geschützter Bereiche ohne Sitzung. Keine Autorisierungsentscheidung.
+2. **Server (Data Access Layer)** (`src/lib/auth/session.ts`): `getCurrentUser()` prüft das JWT mit `getClaims()` und lädt Profil und Rollen unter RLS. Bereichsschutz mit `requireUser`/`requireRole` in Layouts und erneut in jeder Server Action.
+3. **Datenbank**: RLS auf jeder Tabelle, Spaltenrechte, geprüfte `SECURITY DEFINER`-Funktionen, Audit-Log (siehe `DATABASE.md`).
+
+Jede Mutation: Zod-Validierung (`src/lib/validation/`) → serverseitige Berechtigungsprüfung → RLS/RPC-Prüfung in der Datenbank.
+
+## Geheimnisse
+
+| Variable | Wo | Zweck |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser + Server | öffentlich; Schutz durch RLS |
+| `SUPABASE_SERVICE_ROLE_KEY` | nur Server (`src/lib/supabase/admin.ts`, `server-only`) | Schülerkonten anlegen, Codes prüfen, Rate-Limits |
+| `APP_SECRET` | nur Server | signiert Beitritts-Tokens, pseudonymisiert IP-Adressen |
+| `STUDENT_PASSWORD_PEPPER` | nur Server | Ableitung der Schüler-Passwörter; **nicht rotieren** |
+| Code-Pepper | nur Datenbank (`private.app_secrets`) | HMAC der Zugangscodes |
+
+Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öffentlichen. Keine Zugangsdaten im Repository; `.env.example` enthält nur leere Platzhalter.
+
+## Authentifizierung
+
+**Erwachsene** (Lehrkräfte, Eltern, Privatpersonen): E-Mail + Passwort über Supabase Auth.
+- Mindestens 10 Zeichen mit Buchstaben und Ziffern (Server und `supabase/config.jsonc`), E-Mail-Bestätigung Pflicht, sichere Passwortänderung.
+- Registrierung legt nur `parent` oder `private_participant` an. Die Lehrkraft-Rolle gibt es nur per Einladungscode (`/activate`).
+- Antworten verraten nicht, ob eine E-Mail-Adresse existiert (Registrierung, Passwort vergessen).
+- Rate-Limits: Anmeldung 30/15 min je Client und 10/15 min je E-Mail; Registrierung 5/h je Client; Passwort-Reset 10/h je Client und 3/h je E-Mail.
+- E-Mail-Links nur über `NEXT_PUBLIC_SITE_URL` (nie Host-Header); Weiterleitungsziele nur app-intern (`safeNextPath`).
+
+**Schüler:innen** (freigegebene Entscheidung): Klassencode → Bestätigung → Profil (Alias, Benutzername, 6-stellige PIN) → Beitritt bleibt `pending`, bis die Lehrkraft bestätigt.
+- Konto ohne echte E-Mail (`benutzername@students.reso.invalid`), angelegt serverseitig mit der Service-Rolle.
+- Das Supabase-Passwort ist `HMAC(STUDENT_PASSWORD_PEPPER, konto-id:pin)`. Die PIN kann deshalb nicht direkt gegen Supabase Auth durchprobiert werden; jeder Versuch läuft über unseren Server.
+- Sperre: 5 Versuche je Benutzername und 30 je Client in 15 Minuten. Triviale PINs (`123456`, `111111` …) werden abgelehnt.
+- PIN vergessen: Einmalcode der Lehrkraft (10 Zeichen, 72 h, einmalig) + neue PIN.
+- Abweichung von der Vorlage: Die Vorlage nennt „4–6 Ziffern“; umgesetzt sind genau 6 Ziffern (Sicherheit).
+
+## Zugangscodes
+
+| Code | Länge (Zeichen) | Gültigkeit | Nutzungen | Erstellt von |
+|---|---|---|---|---|
+| Klassencode | 8 (40 Bit) | 1–720 h, Standard 7 Tage | bis 100 (Standard 40) | Klassenlehrkraft; pro Klasse nur einer aktiv |
+| Schüler-Einmalcode | 10 (50 Bit) | bis 7 Tage | 1 | Lehrkraft einer aktiven Klasse |
+| Eltern-Code | 10 (50 Bit) | bis 30 Tage | 1 | Lehrkraft einer aktiven Klasse |
+| Einladung | 12 (60 Bit) | bis 30 Tage | 1 (Admin-Rollen) bzw. bis 50 | Schul-Admin (Lehrkräfte) / Super-Admin |
+
+- Erzeugt mit `gen_random_bytes` aus einem 32-Zeichen-Alphabet ohne verwechselbare Zeichen.
+- Gespeichert nur als HMAC-SHA-256 mit Pepper. Der Klartext wird einmal angezeigt und ist danach nicht mehr abrufbar.
+- Einlösen ist rate-limitiert; ungültige, abgelaufene, widerrufene und verbrauchte Codes erhalten dieselbe Antwort.
+- Ein Klassencode liefert nur Klassen- und Schulnamen und erlaubt nur eine Beitrittsanfrage. **Er gibt keinen Zugriff auf Daten von Schüler:innen.**
+- Der Beitritt läuft über ein signiertes, 30 Minuten gültiges, `httpOnly`-Cookie; gefälschte Cookies werden verworfen (E2E-Test).
+
+## Rollen und Rechte
+
+- Rollen stehen nur in `user_roles`. Angemeldete Konten haben keine Schreibrechte darauf.
+- Niemand kann die eigenen Rollen ändern, auch Admins nicht.
+- Support (`support`) sieht nur Stammdaten. Private Inhalte (ab Phase 5: Check-ins, Reflexionen, Tagebuch) werden in eigenen Tabellen ausschließlich für die Eigentümer:in freigegeben; Admin-Berechtigungen geben keinen Zugriff darauf.
+- Schulbezogene Admin-Rollen wirken nur für ihre Schule.
+
+## Demo-Trennung
+
+- Demo-Konten und Demo-Schulen sind per Trigger strikt getrennt (keine Mitgliedschaft, Eltern-Verknüpfung oder Einladung über die Grenze hinweg).
+- Demo-Konten erhalten keine Admin-Rollen.
+- Der Demo-Zugang selbst folgt später (`/demo` erklärt das).
+
+## Weitere Maßnahmen
+
+- Sicherheits-Header: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (Kamera nur eigene Herkunft, kein Mikrofon, keine Ortung), kein `X-Powered-By`.
+- Sitzungen in `httpOnly`-Cookies (`@supabase/ssr`), nicht im `localStorage`.
+- Abmelden navigiert hart, damit im Hintergrund gehaltene Seiten (`<Activity>`) mit persönlichen Daten verworfen werden.
+- IP-Adressen werden nicht gespeichert; Rate-Limits nutzen einen HMAC der Adresse.
+- Bei nicht erreichbarer Datenbank brechen Anmeldevorgänge ab (fail closed).
+
+## Tests
+
+- `supabase/tests/database/*.sql` (pgTAP, 93 Prüfungen): RLS auf allen Tabellen, keine anon-Rechte, fester `search_path`, keine Selbstvergabe von Rollen, Mandantentrennung, Demo-Isolation, Code-Hashing, Ablauf, Widerruf, Einmaligkeit, Rate-Limits, Einladungen.
+- Unit-Tests: signierte Tokens (Fälschung, Ablauf, Zweckbindung), Passwortableitung, Validierung (PIN, Codes, Weiterleitungsziele).
+- E2E: Weiterleitung geschützter Bereiche, serverseitige Validierung, sicheres Scheitern bei nicht erreichbarer Datenbank, gefälschtes Beitritts-Cookie.
+
+## Bekannte Grenzen / offene Punkte
+
+- **Nicht gegen ein echtes Supabase-Projekt getestet.** Die Datenbanklogik läuft gegen PostgreSQL 16 mit einer Supabase-Nachbildung; die Abläufe mit Supabase Auth (Registrierung, E-Mail-Bestätigung, Schüler-Anmeldung) sind nur bis zur Netzwerkgrenze getestet.
+- `x-forwarded-for` ist nur hinter einem vertrauenswürdigen Proxy (z. B. Vercel) verlässlich; beim Self-Hosting muss der Reverse Proxy den Header setzen und überschreiben.
+- Die Sperre je Benutzername kann von Dritten ausgelöst werden (15 Minuten). Bewusster Kompromiss zugunsten des Schutzes vor PIN-Erraten.
+- Keine Content-Security-Policy mit Nonces bisher (geplant mit dem Produktions-Deployment).
+- Supabase-eigene Rate-Limits und SMTP müssen im Projekt konfiguriert werden (`supabase/config.jsonc` ist die lokale Vorlage).
+- Rotation von `STUDENT_PASSWORD_PEPPER` sperrt alle Schüler:innen aus (Wiederherstellung nur über Einmalcodes).
+
+## Meldung von Sicherheitslücken
+
+[PLATZHALTER] Kontaktadresse für Sicherheitsmeldungen wird vom Betreiber festgelegt.

@@ -28,7 +28,7 @@ Keine Hex-Werte in Komponenten. Neue Farben immer zuerst als Token.
 | `--foreground-subtle` | #7D8AA0 | – | **nur dekorativ**, nie für Text (3,5:1) |
 | `--success` | #2C7344 | #6CC08A | Erfolgstext |
 | `--success-fill` | #368A53 (Markengrün) | #4FA86F | Flächen/Icons (Markengrün als Text nur 4,3:1) |
-| `--danger` | #C94C4C | #EF8A8A | Fehler, destruktive Aktionen |
+| `--danger` | #B83E3E (Phase 3: von #C94C4C abgedunkelt, damit Fehlertext auf `--danger-surface` ≥ 4,5:1 erreicht) | #EF8A8A | Fehler, destruktive Aktionen |
 | `--border` / `--border-strong` | #E2E8F0 / #C9D3E0 | – | Karten, Trenner (dekorativ) |
 | `--border-input` | #7D8BA2 | #5F7EA8 | Formularrahmen, Checkbox, Radio, Switch aus (≥ 3:1, WCAG 1.4.11) |
 | `--ring-track` / `--ring-progress` | Gold / Navy | #6B5317 / #DCEAF7 | Fortschrittsring |

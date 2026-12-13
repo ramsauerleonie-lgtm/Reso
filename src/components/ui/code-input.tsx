@@ -1,12 +1,15 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { Fragment, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /** Remove everything except A–Z/0–9, upper-case, and cut to the total length. */
 export function normalizeCode(raw: string, groups: number[]) {
   const total = groups.reduce((a, b) => a + b, 0);
-  return raw.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, total);
+  return raw
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "")
+    .slice(0, total);
 }
 
 /** "JOY7B2026" + [3,2,4] → "JOY-7B-2026" */
@@ -67,25 +70,27 @@ export function CodeInput({
       <div className="relative" onClick={() => ref.current?.focus()}>
         <div aria-hidden="true" className="flex w-full max-w-[26rem] items-center gap-1 sm:gap-1.5">
           {groups.map((g, gi) => (
-            <div key={gi} className="flex min-w-0 items-center gap-1 sm:gap-1.5" style={{ flexGrow: g, flexBasis: 0 }}>
-              {gi > 0 ? <span className="px-0.5 text-h2 text-foreground">–</span> : null}
-              {Array.from({ length: g }, () => {
-                const i = index++;
-                const isActive = focused && (i === Math.min(chars.length, total - 1));
-                return (
-                  <span
-                    key={i}
-                    className={cn(
-                      "grid h-13 min-w-0 flex-1 place-items-center rounded-sm border bg-surface text-h2 font-semibold text-foreground shadow-card",
-                      isActive ? "border-accent ring-3 ring-ring/20" : "border-border-input",
-                      error && "border-danger",
-                    )}
-                  >
-                    {chars[i] ?? ""}
-                  </span>
-                );
-              })}
-            </div>
+            <Fragment key={gi}>
+              {gi > 0 ? <span className="flex-none px-0.5 text-h2 text-foreground">–</span> : null}
+              <div className="flex min-w-0 items-center gap-1 sm:gap-1.5" style={{ flexGrow: g, flexBasis: 0 }}>
+                {Array.from({ length: g }, () => {
+                  const i = index++;
+                  const isActive = focused && i === Math.min(chars.length, total - 1);
+                  return (
+                    <span
+                      key={i}
+                      className={cn(
+                        "grid h-13 min-w-0 flex-1 place-items-center rounded-sm border bg-surface text-h2 font-semibold text-foreground shadow-card",
+                        isActive ? "border-accent ring-3 ring-ring/20" : "border-border-input",
+                        error && "border-danger",
+                      )}
+                    >
+                      {chars[i] ?? ""}
+                    </span>
+                  );
+                })}
+              </div>
+            </Fragment>
           ))}
         </div>
         <input

@@ -544,6 +544,7 @@ export type Database = {
           notifications_enabled: boolean;
           reduce_motion: boolean;
           sharing_explained_at: string | null;
+          sharing_mode: string;
           text_size: string;
           theme: string;
           updated_at: string;
@@ -555,6 +556,7 @@ export type Database = {
           notifications_enabled?: boolean;
           reduce_motion?: boolean;
           sharing_explained_at?: string | null;
+          sharing_mode?: string;
           text_size?: string;
           theme?: string;
           updated_at?: string;
@@ -565,6 +567,7 @@ export type Database = {
           notifications_enabled?: boolean;
           reduce_motion?: boolean;
           sharing_explained_at?: string | null;
+          sharing_mode?: string;
           text_size?: string;
           theme?: string;
           updated_at?: string;

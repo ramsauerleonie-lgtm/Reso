@@ -1,6 +1,6 @@
 -- Konten, Profile, Rollen: keine Selbstvergabe von Rollen.
 begin;
-select plan(22);
+select plan(25);
 
 select tests.create_user('eltern@example.test', 'parent');
 select tests.create_user('privat@example.test', 'private_participant');
@@ -44,6 +44,13 @@ select is((select count(*)::int from profiles), 1, 'Elternteil ohne Verknüpfung
 select is((select count(*)::int from user_roles), 1, 'Nur eigene Rollen sichtbar');
 select throws_ok($$ select admin_grant_role(auth.uid(), 'super_admin') $$,
   '42501', null, 'Ohne Berechtigung keine Rollenvergabe über RPC');
+
+select lives_ok($$ insert into user_goals (user_id, goal_key)
+  select auth.uid(), g from unnest(array['inner_calm', 'energy', 'connection', 'learning']) g $$, 'Bis zu 4 Ziele speicherbar');
+select throws_ok($$ insert into user_goals (user_id, goal_key) values (auth.uid(), 'confidence') $$,
+  '23514', 'at most 4 goals', 'Mehr als 4 Ziele werden abgelehnt');
+select throws_ok($$ update user_preferences set sharing_mode = 'share_with_teacher' where user_id = auth.uid() $$,
+  '23514', null, 'Automatisches Teilen mit Lehrkräften ist nicht möglich');
 
 -- Einstellungen fremder Konten sind unsichtbar
 select is((select count(*)::int from user_preferences), 1, 'Nur eigene Einstellungen sichtbar');

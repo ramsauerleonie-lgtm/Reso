@@ -303,5 +303,354 @@
     "newClass": "Create new class",
     "className": "Class {name}",
     "bookmark": "Save {title}"
+  },
+  "validation": {
+    "required": "Please fill this in.",
+    "tooLong": "This text is too long.",
+    "emailInvalid": "Please enter a valid email address.",
+    "passwordTooShort": "At least 10 characters.",
+    "passwordTooLong": "At most 128 characters.",
+    "passwordNeedsLetter": "At least one letter.",
+    "passwordNeedsDigit": "At least one digit.",
+    "passwordWeak": "This password is too weak. Please choose another one.",
+    "passwordMismatch": "The passwords do not match.",
+    "acceptRequired": "Please confirm to continue.",
+    "usernameInvalid": "3–24 characters: lowercase letters, digits, dot, hyphen or underscore.",
+    "usernameTaken": "This username is already taken.",
+    "pinFormat": "The PIN has exactly 6 digits.",
+    "pinTooSimple": "This PIN is too easy to guess (e.g. 123456 or 111111).",
+    "pinMismatch": "The PINs do not match.",
+    "codeLength": "The code does not have the right length.",
+    "codeCharacters": "The code contains invalid characters.",
+    "goalsMax": "You can choose at most 4 goals.",
+    "schoolYearFormat": "Format: 2026/27",
+    "countryFormat": "Two-letter country code, e.g. AT"
+  },
+  "authErrors": {
+    "notConfigured": "Sign-in is not set up yet (database not connected).",
+    "invalidCredentials": "Email or password is incorrect.",
+    "emailNotConfirmed": "Please confirm your email address first using the link in our message.",
+    "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+    "generic": "Something went wrong. Please try again.",
+    "sessionExpired": "Your session has expired. Please request a new link.",
+    "notAllowed": "You do not have permission to do this.",
+    "codeInvalid": "This code is invalid or has expired.",
+    "alreadyLinked": "This child is already connected to your account.",
+    "joinExpired": "Joining has expired. Please enter the class code again.",
+    "studentInvalid": "Username or PIN is incorrect.",
+    "studentLocked": "Too many attempts. For your security, sign-in is locked for 15 minutes.",
+    "linkInvalid": "The link is invalid or has expired. Please request a new one."
+  },
+  "notConfigured": {
+    "title": "Not connected yet",
+    "text": "This environment is not connected to a database yet, so sign-in and personal areas are not available."
+  },
+  "auth": {
+    "emailLabel": "Email address",
+    "passwordLabel": "Password",
+    "passwordConfirmLabel": "Repeat password",
+    "passwordHint": "At least 10 characters with letters and digits.",
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in with your email address.",
+      "subtitleAs": {
+        "teacher": "Sign-in for teachers and trainers.",
+        "parent": "Sign-in for parents and guardians.",
+        "private": "Sign-in for private participants."
+      },
+      "submit": "Sign in",
+      "forgot": "Forgot password?",
+      "noAccount": "No account yet?",
+      "register": "Create account",
+      "student": "I am a student",
+      "studentHint": "Students sign in with username and PIN."
+    },
+    "register": {
+      "title": "Create account",
+      "subtitle": "For teachers, parents and private participants.",
+      "nameLabel": "Name",
+      "namePlaceholder": "What should we call you?",
+      "roleLegend": "I am registering as",
+      "roles": {
+        "teacher": {
+          "title": "Teacher / trainer",
+          "description": "You unlock your role afterwards with an invitation code."
+        },
+        "parent": {
+          "title": "Parent",
+          "description": "Connect with your child later using a code."
+        },
+        "private_participant": {
+          "title": "Private participant",
+          "description": "For your personal development."
+        }
+      },
+      "terms": "I have read the terms of use and the privacy policy. [PLACEHOLDER – legal texts to follow]",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "toLogin": "Sign in"
+    },
+    "checkEmail": {
+      "title": "Please confirm your email",
+      "text": "We have sent you a message. Open the link in it to activate your account. If nothing arrives, please check your spam folder too.",
+      "back": "Back to sign-in"
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "subtitle": "We will send you a link to set a new password.",
+      "submit": "Request link",
+      "sent": "If an account with this address exists, an email is on its way.",
+      "studentHint": "Students: please ask your teacher for a one-time code."
+    },
+    "reset": {
+      "title": "Set a new password",
+      "submit": "Save password",
+      "noSession": "Please open the link from the email first."
+    },
+    "activate": {
+      "title": "Unlock your role",
+      "subtitle": "Enter the invitation code you received from your school or the administration.",
+      "codeLabel": "Invitation code",
+      "submit": "Unlock",
+      "noCode": "No code? Please contact your school management or support.",
+      "signedInAs": "Signed in as {name}"
+    }
+  },
+  "join": {
+    "steps": "Step {current} of {total}",
+    "code": {
+      "title": "Enter class code",
+      "subtitle": "You get the code from your school or your trainer.",
+      "label": "Class code",
+      "submit": "Check code",
+      "haveAccount": "I already have an account",
+      "private": "Use private access"
+    },
+    "confirm": {
+      "title": "This is your class",
+      "valid": "Valid access",
+      "demo": "Demo",
+      "approvalHint": "After joining, your teacher confirms your registration. You can already set up your profile in the meantime.",
+      "continue": "Join class",
+      "other": "Enter a different code"
+    },
+    "profile": {
+      "title": "Your personal profile",
+      "subtitle": "You do not need your real name. A first name or nickname is enough.",
+      "aliasLabel": "First name or alias",
+      "aliasPlaceholder": "e.g. Mia",
+      "usernameLabel": "Username",
+      "usernameHint": "You sign in with this. Lowercase letters, digits and . _ -",
+      "pinLabel": "Personal PIN",
+      "pinHint": "6 digits. The class code is the same for everyone – your PIN is yours alone.",
+      "pinConfirmLabel": "Repeat PIN",
+      "submit": "Create profile"
+    }
+  },
+  "studentLogin": {
+    "title": "Sign in",
+    "subtitle": "With your username and your PIN.",
+    "usernameLabel": "Username",
+    "pinLabel": "PIN",
+    "submit": "Sign in",
+    "forgot": "Forgot your PIN?",
+    "newHere": "New here?",
+    "join": "Start with class code",
+    "adult": "Sign-in for adults",
+    "reset": {
+      "title": "Set a new PIN",
+      "subtitle": "Your teacher gives you a one-time code. Use it to choose a new PIN.",
+      "codeLabel": "One-time code",
+      "submit": "Save PIN and sign in"
+    }
+  },
+  "onboarding": {
+    "progress": "Step {current} of {total}",
+    "privacy": {
+      "title": "Your data belongs to you",
+      "cards": {
+        "private": {
+          "title": "Check-ins stay private",
+          "text": "What you write about yourself is seen by no one but you."
+        },
+        "decide": {
+          "title": "You decide what you share",
+          "text": "You can deliberately share individual entries – every time anew."
+        },
+        "trainers": {
+          "title": "Trainers only see what you share",
+          "text": "Teachers and parents only see what you explicitly share."
+        }
+      },
+      "understood": "I have understood these notes.",
+      "legalNote": "[PLACEHOLDER] The full privacy policy will be legally reviewed before launch and linked here.",
+      "submit": "Continue"
+    },
+    "sharing": {
+      "title": "How would you like to share?",
+      "legend": "Sharing",
+      "ask_each_time": {
+        "title": "Decide each time",
+        "description": "You will be asked for every entry whether you want to share it."
+      },
+      "always_private": {
+        "title": "Always private",
+        "description": "The share option is hidden. Everything stays with you."
+      },
+      "noAutoShare": "There is deliberately no automatic sharing with teachers – you always share individually.",
+      "changeLater": "You can change this later in the settings.",
+      "submit": "Save choice"
+    },
+    "goals": {
+      "title": "What would you like to strengthen?",
+      "legend": "Goals",
+      "hint": "Choose up to 4 areas. You can change this later.",
+      "limit": "You have already chosen 4 goals.",
+      "items": {
+        "inner_calm": "Inner calm",
+        "energy": "Energy",
+        "connection": "Connection",
+        "confidence": "Optimism",
+        "self_trust": "Self-confidence",
+        "learning": "Learning"
+      },
+      "submit": "Continue"
+    },
+    "ready": {
+      "title": "Welcome to Resonance",
+      "subtitle": "Great to have you here.",
+      "checklist": "Done",
+      "access": "Access set up",
+      "privacy": "Privacy chosen",
+      "goals": "Goals saved",
+      "pending": "Your teacher will confirm that you joined {className}.",
+      "submit": "Explore the app"
+    }
+  },
+  "app": {
+    "greeting": "Hello {name}",
+    "greetingAnonymous": "Hello",
+    "demoBanner": "Demo account – all content is fictional.",
+    "comingSoonTitle": "This area is being built",
+    "comingSoonText": "Your content will appear here soon. There is nothing to do here yet.",
+    "today": {
+      "title": "Today",
+      "pendingTitle": "Waiting for confirmation",
+      "pendingText": "Your teacher still needs to confirm that you joined {className}.",
+      "classActive": "Your class: {className}",
+      "emptyTitle": "No exercises yet",
+      "emptyText": "As soon as programmes are unlocked for you, you will find today's exercise here."
+    },
+    "profile": {
+      "title": "Profile",
+      "username": "Username",
+      "email": "Email",
+      "roles": "Roles",
+      "language": "Language",
+      "account": "Account",
+      "roleNames": {
+        "student": "Student",
+        "teacher": "Teacher",
+        "parent": "Parent",
+        "private_participant": "Private participant",
+        "super_admin": "Super admin",
+        "content_manager": "Content management",
+        "support": "Support",
+        "moderator": "Moderation",
+        "school_admin": "School administration",
+        "license_manager": "License management"
+      }
+    }
+  },
+  "teach": {
+    "overviewTitle": "Overview",
+    "classesCount": "Classes",
+    "pendingCount": "Open join requests",
+    "toClasses": "Go to classes",
+    "noSchoolTitle": "Not assigned to a school yet",
+    "noSchoolText": "Your school unlocks you with an invitation code. After that you can create classes.",
+    "noSchoolAction": "Enter invitation code",
+    "classes": {
+      "title": "Classes",
+      "emptyTitle": "No classes yet",
+      "emptyText": "Create your first class and share the class code with your students.",
+      "create": "Create class",
+      "createTitle": "New class",
+      "schoolLabel": "School",
+      "nameLabel": "Class name",
+      "namePlaceholder": "e.g. 7b",
+      "gradeLabel": "Grade",
+      "yearLabel": "School year",
+      "yearPlaceholder": "2026/27",
+      "created": "Class created.",
+      "members": "{count, plural, =0 {No students} one {# student} other {# students}}",
+      "pending": "{count, plural, one {# request} other {# requests}}",
+      "open": "Open class"
+    },
+    "class": {
+      "codeTitle": "Class code",
+      "codeText": "Students join with this code. You confirm every join. The code is shown only once – you can create a new one at any time.",
+      "newCode": "Create new code",
+      "codeShownOnce": "Write down or share the code now. For security reasons it will not be shown again.",
+      "codeValidUntil": "Valid until {date}",
+      "activeCode": "Active code: valid until {date} · {used} of {max} joins",
+      "noActiveCode": "No active code.",
+      "revoke": "Deactivate code",
+      "validityLabel": "Validity",
+      "validity": {
+        "24": "1 day",
+        "168": "7 days",
+        "720": "30 days"
+      },
+      "requestsTitle": "Join requests",
+      "noRequests": "No open requests.",
+      "approve": "Confirm",
+      "reject": "Decline",
+      "rejectConfirmTitle": "Decline request?",
+      "rejectConfirmText": "{name} will then not be able to join the class.",
+      "studentsTitle": "Students",
+      "noStudents": "No confirmed students yet.",
+      "studentCode": "One-time code (forgot PIN)",
+      "parentCode": "Parent code",
+      "codeFor": "Code for {name}",
+      "studentCodeText": "With this one-time code {name} sets a new PIN. Valid until {date}.",
+      "parentCodeText": "With this code a parent connects to {name}. Parents do not see private entries. Valid until {date}."
+    }
+  },
+  "family": {
+    "title": "Family",
+    "childrenTitle": "My children",
+    "noChildrenTitle": "No child connected yet",
+    "noChildrenText": "Your child's teacher gives you a parent code. Use it to connect to your child's account.",
+    "linkTitle": "Connect child",
+    "codeLabel": "Parent code",
+    "submit": "Connect",
+    "linked": "Your child is now connected.",
+    "privacyNote": "Later you will see learning progress – no private check-ins or reflections."
+  },
+  "admin": {
+    "title": "Administration",
+    "schoolsTitle": "Schools",
+    "noSchools": "No schools created yet.",
+    "createSchool": "Create school",
+    "schoolNameLabel": "School name",
+    "countryLabel": "Country (ISO code, optional)",
+    "demoSchool": "Demo school (demo accounts only)",
+    "schoolCreated": "School created.",
+    "invitationTitle": "Create invitation",
+    "invitationText": "Invitation codes unlock roles. The code is shown only once.",
+    "roleLabel": "Role",
+    "schoolLabel": "School",
+    "noSchool": "No school",
+    "emailLabel": "Only for this email address (optional)",
+    "validDaysLabel": "Validity in days",
+    "createInvitation": "Create code",
+    "invitationCreated": "Invitation code",
+    "invitationValidUntil": "Valid until {date}. Write down or send the code now – it will not be shown again."
+  },
+  "demo": {
+    "title": "Demo access",
+    "text": "Demo access with fictional content will be unlocked in a later stage. Demo accounts are strictly separated from real data.",
+    "back": "Back to start"
   }
 }

@@ -221,9 +221,11 @@ create table public.user_preferences (
   hand_font boolean not null default true,
   reduce_motion boolean not null default false,
   notifications_enabled boolean not null default false,
-  -- Zeitpunkt, an dem die Teilen-Regeln im Onboarding erklärt wurden.
-  -- Es gibt bewusst KEINE Standard-Freigabe: Inhalte sind immer privat
-  -- und werden nur einzeln geteilt (freigegebene Entscheidung).
+  -- Teilen-Modus. Es gibt bewusst KEINE automatische Freigabe an Lehrkräfte
+  -- oder Eltern (freigegebene Entscheidung): Inhalte sind privat und werden
+  -- höchstens einzeln geteilt. 'ask_each_time' = bei jedem Eintrag fragen,
+  -- 'always_private' = Teilen-Option ausblenden.
+  sharing_mode text not null default 'ask_each_time' check (sharing_mode in ('ask_each_time', 'always_private')),
   sharing_explained_at timestamptz,
   updated_at timestamptz not null default now()
 );
@@ -237,6 +239,22 @@ create table public.user_goals (
   created_at timestamptz not null default now(),
   unique (user_id, goal_key)
 );
+
+-- Ziele aus der Onboarding-Vorlage (max. 4 von 6).
+create function private.check_goal_limit() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if new.goal_key not in ('inner_calm', 'energy', 'connection', 'confidence', 'self_trust', 'learning') then
+    raise exception 'unknown goal' using errcode = '23514';
+  end if;
+  if (select count(*) from public.user_goals g where g.user_id = new.user_id) >= 4 then
+    raise exception 'at most 4 goals' using errcode = '23514';
+  end if;
+  return new;
+end;
+$$;
+create trigger user_goals_limit before insert on public.user_goals
+  for each row execute function private.check_goal_limit();
 
 create table public.consents (
   id uuid primary key default gen_random_uuid(),

@@ -48,6 +48,9 @@ const TEXT_PAIRS: [string, string][] = [
   ["--danger", "--surface"],
   ["--success", "--surface"],
   ["--success", "--success-surface"],
+  ["--danger", "--danger-surface"],
+  ["--foreground-body", "--warning-surface"],
+  ["--foreground-body", "--surface-muted"],
   ["--foreground", "--surface-selected"],
   ["--foreground", "--warning-surface"],
 ];

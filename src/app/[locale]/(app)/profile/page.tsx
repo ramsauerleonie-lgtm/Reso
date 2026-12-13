@@ -1,0 +1,50 @@
+import { getTranslations } from "next-intl/server";
+import { Avatar } from "@/components/ui/avatar";
+import { Card } from "@/components/ui/card";
+import { LanguageSwitcher } from "@/components/public/language-switcher";
+import { PageHeader } from "@/features/app/components/page-header";
+import { ProfileSignOut } from "@/features/app/components/profile-sign-out";
+import { appUser } from "@/lib/auth/session";
+
+export default async function ProfilePage() {
+  const t = await getTranslations("app.profile");
+  const user = await appUser();
+  const name = user.displayName ?? user.username ?? "";
+  return (
+    <>
+      <PageHeader title={t("title")} />
+      <Card className="flex items-center gap-4">
+        <Avatar name={name} size="lg" />
+        <div className="min-w-0">
+          <p className="text-h3 text-foreground">{name}</p>
+          {user.username ? (
+            <p className="text-small text-body">
+              {t("username")}: {user.username}
+            </p>
+          ) : null}
+        </div>
+      </Card>
+      <dl className="mt-6 flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
+          <dt className="text-small font-medium text-muted">{t("roles")}</dt>
+          <dd className="flex flex-wrap gap-2">
+            {user.roleKeys.map((key) => (
+              <span key={key} className="rounded-full bg-surface-selected px-3 py-1 text-small text-foreground">
+                {t(`roleNames.${key}` as never)}
+              </span>
+            ))}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between gap-4">
+          <dt className="text-small font-medium text-muted">{t("language")}</dt>
+          <dd>
+            <LanguageSwitcher />
+          </dd>
+        </div>
+      </dl>
+      <div className="mt-10 lg:max-w-sm">
+        <ProfileSignOut />
+      </div>
+    </>
+  );
+}

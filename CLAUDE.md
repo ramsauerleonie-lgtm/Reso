@@ -62,5 +62,12 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Text auf Gold immer Navy. `--foreground-subtle` nie für Text. Formularrahmen mit `border-border-input` (≥ 3:1).
 - Neue Farbpaare in `tests/unit/contrast.test.ts` aufnehmen.
 
+## Daten & Auth (Phase 3)
+- Schema nur per Migration (`supabase/migrations/`), danach `npm run db:types`. Jede neue Tabelle: RLS + Policies + pgTAP-Test (Rollen/Mandant/Demo). `anon` erhält nie Tabellenrechte.
+- Interne Tabellen/Hilfsfunktionen ins Schema `private`; `SECURITY DEFINER` immer mit `set search_path = ''` und voll qualifizierten Namen.
+- Datenzugriff in Seiten/Actions nur über `src/lib/auth/session.ts` (`appUser`, `requireRole`) und `createSupabaseServerClient` (RLS). `createSupabaseAdminClient` (Service-Rolle) nur für eng begrenzte Server-Abläufe.
+- Server Actions: `locale` als Hidden-Feld, Zod-Schema aus `src/lib/validation`, Rückgabe `ActionState`, Fehlertexte als Schlüssel (`validation.*`, `authErrors.*`).
+- Codes nie im Klartext speichern oder erneut anzeigen; Einlöse-Funktionen geben `{ok:false, reason}` zurück statt zu werfen (sonst rollt das Rate-Limit zurück).
+
 ## Tests
-`npm run lint`, `npm run typecheck`, `npm test` (Vitest), `npm run test:e2e -- --trace off` (Playwright, Viewports iPhone 14 + Desktop), RLS-Tests in `supabase/tests`. Pflicht: Rollen-/Mandantentests für jede neue Tabelle mit personenbezogenen Daten.
+`npm run lint`, `npm run typecheck`, `npm test` (Vitest), `npm run test:e2e -- --trace off` (Playwright, Viewports iPhone 14 + Desktop), `npm run db:test` (pgTAP in `supabase/tests/database`). Pflicht: Rollen-/Mandantentests für jede neue Tabelle mit personenbezogenen Daten.

@@ -9,8 +9,11 @@ Bildungs-, Persönlichkeitsentwicklungs- und Community-Plattform (PWA).
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000/de
+cp .env.example .env.local   # Werte eintragen (ohne Supabase: Modus „nicht verbunden“)
+npm run dev                  # http://localhost:3000/de
 ```
+
+Ohne Supabase-Werte laufen alle öffentlichen Seiten; Anmeldung und App-Bereiche zeigen den Hinweis „Noch nicht verbunden“. Einrichtung eines Supabase-Projekts: Migrationen aus `supabase/migrations/` einspielen (`supabase db push` bzw. `supabase start` lokal mit Docker), Werte in `.env.local` eintragen. Den ersten Super-Admin vergibt man einmalig per SQL (siehe `DATABASE.md`).
 
 | Befehl | Zweck |
 |---|---|
@@ -19,7 +22,9 @@ npm run dev          # http://localhost:3000/de
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Routen-Typen erzeugen + TypeScript |
 | `npm test` | Unit-Tests (Vitest) |
-| `npm run test:e2e -- --trace off` | E2E- und Barrierefreiheitstests (Playwright, mobil + Desktop) |
+| `npm run test:e2e -- --trace off` | E2E- und Barrierefreiheitstests (Playwright: mobil, Desktop, Modus „verbunden“ mit Testkonfiguration) |
+| `npm run db:test` | Migrationen + pgTAP-Tests gegen temporäres PostgreSQL 16 (ohne Docker) |
+| `npm run db:types` | TypeScript-Typen aus dem Datenbankschema erzeugen |
 
 Interne Seiten in der Entwicklung:
 - `/de/design-system` – Designsystem mit allen Komponenten
@@ -27,5 +32,5 @@ Interne Seiten in der Entwicklung:
 
 ## Dokumentation
 
-`CLAUDE.md` (Projektregeln) · `PROJECT_STATUS.md` · `ARCHITECTURE.md` · `DESIGN_REFERENCE.md` · `DESIGN_SYSTEM.md`
-Weitere Dokumente (DATABASE, SECURITY, PRIVACY, ABLEFY_INTEGRATION, ADMIN_GUIDE, DEPLOYMENT, TESTING) entstehen in den jeweiligen Phasen.
+`CLAUDE.md` (Projektregeln) · `PROJECT_STATUS.md` · `ARCHITECTURE.md` · `DATABASE.md` · `SECURITY.md` · `DESIGN_REFERENCE.md` · `DESIGN_SYSTEM.md`
+Weitere Dokumente (PRIVACY, ABLEFY_INTEGRATION, ADMIN_GUIDE, DEPLOYMENT, TESTING) entstehen in den jeweiligen Phasen.

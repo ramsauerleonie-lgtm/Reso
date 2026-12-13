@@ -303,5 +303,354 @@
     "newClass": "Neue Klasse anlegen",
     "className": "Klasse {name}",
     "bookmark": "{title} merken"
+  },
+  "validation": {
+    "required": "Bitte ausfüllen.",
+    "tooLong": "Dieser Text ist zu lang.",
+    "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "passwordTooShort": "Mindestens 10 Zeichen.",
+    "passwordTooLong": "Höchstens 128 Zeichen.",
+    "passwordNeedsLetter": "Mindestens ein Buchstabe.",
+    "passwordNeedsDigit": "Mindestens eine Ziffer.",
+    "passwordWeak": "Dieses Passwort ist zu unsicher. Bitte wähle ein anderes.",
+    "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+    "acceptRequired": "Bitte bestätige, um fortzufahren.",
+    "usernameInvalid": "3–24 Zeichen: Kleinbuchstaben, Ziffern, Punkt, Binde- oder Unterstrich.",
+    "usernameTaken": "Dieser Benutzername ist schon vergeben.",
+    "pinFormat": "Die PIN besteht aus genau 6 Ziffern.",
+    "pinTooSimple": "Diese PIN ist zu leicht zu erraten (z. B. 123456 oder 111111).",
+    "pinMismatch": "Die PINs stimmen nicht überein.",
+    "codeLength": "Der Code hat nicht die richtige Länge.",
+    "codeCharacters": "Der Code enthält ungültige Zeichen.",
+    "goalsMax": "Du kannst höchstens 4 Ziele wählen.",
+    "schoolYearFormat": "Format: 2026/27",
+    "countryFormat": "Zweistelliger Ländercode, z. B. AT"
+  },
+  "authErrors": {
+    "notConfigured": "Die Anmeldung ist noch nicht eingerichtet (Datenbank nicht verbunden).",
+    "invalidCredentials": "E-Mail oder Passwort stimmen nicht.",
+    "emailNotConfirmed": "Bitte bestätige zuerst deine E-Mail-Adresse über den Link in unserer Nachricht.",
+    "rateLimited": "Zu viele Versuche. Bitte warte ein paar Minuten und versuche es dann erneut.",
+    "generic": "Das hat leider nicht geklappt. Bitte versuche es erneut.",
+    "sessionExpired": "Deine Sitzung ist abgelaufen. Bitte fordere einen neuen Link an.",
+    "notAllowed": "Dafür fehlt dir die Berechtigung.",
+    "codeInvalid": "Dieser Code ist ungültig oder abgelaufen.",
+    "alreadyLinked": "Dieses Kind ist bereits mit deinem Konto verbunden.",
+    "joinExpired": "Der Beitritt ist abgelaufen. Bitte gib den Klassencode erneut ein.",
+    "studentInvalid": "Benutzername oder PIN stimmen nicht.",
+    "studentLocked": "Zu viele Versuche. Aus Sicherheitsgründen ist die Anmeldung für 15 Minuten gesperrt.",
+    "linkInvalid": "Der Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an."
+  },
+  "notConfigured": {
+    "title": "Noch nicht verbunden",
+    "text": "Diese Umgebung ist noch nicht mit einer Datenbank verbunden. Anmeldung und persönliche Bereiche sind daher nicht verfügbar."
+  },
+  "auth": {
+    "emailLabel": "E-Mail-Adresse",
+    "passwordLabel": "Passwort",
+    "passwordConfirmLabel": "Passwort wiederholen",
+    "passwordHint": "Mindestens 10 Zeichen mit Buchstaben und Ziffern.",
+    "login": {
+      "title": "Willkommen zurück",
+      "subtitle": "Melde dich mit deiner E-Mail-Adresse an.",
+      "subtitleAs": {
+        "teacher": "Anmeldung für Lehrkräfte und Trainer:innen.",
+        "parent": "Anmeldung für Eltern und Erziehungsberechtigte.",
+        "private": "Anmeldung für private Teilnehmer:innen."
+      },
+      "submit": "Anmelden",
+      "forgot": "Passwort vergessen?",
+      "noAccount": "Noch kein Konto?",
+      "register": "Konto erstellen",
+      "student": "Ich bin Schüler:in",
+      "studentHint": "Schüler:innen melden sich mit Benutzername und PIN an."
+    },
+    "register": {
+      "title": "Konto erstellen",
+      "subtitle": "Für Lehrkräfte, Eltern und private Teilnehmer:innen.",
+      "nameLabel": "Name",
+      "namePlaceholder": "Wie dürfen wir dich nennen?",
+      "roleLegend": "Ich registriere mich als",
+      "roles": {
+        "teacher": {
+          "title": "Lehrkraft / Trainer:in",
+          "description": "Du schaltest deine Rolle danach mit einem Einladungscode frei."
+        },
+        "parent": {
+          "title": "Elternteil",
+          "description": "Verbinde dich später per Code mit deinem Kind."
+        },
+        "private_participant": {
+          "title": "Private:r Teilnehmer:in",
+          "description": "Für deine persönliche Entwicklung."
+        }
+      },
+      "terms": "Ich habe die Nutzungsbedingungen und die Datenschutzerklärung gelesen. [PLATZHALTER – Rechtstexte folgen]",
+      "submit": "Konto erstellen",
+      "haveAccount": "Du hast schon ein Konto?",
+      "toLogin": "Anmelden"
+    },
+    "checkEmail": {
+      "title": "Bitte bestätige deine E-Mail",
+      "text": "Wir haben dir eine Nachricht geschickt. Öffne den Link darin, um dein Konto zu aktivieren. Falls nichts ankommt, prüfe bitte auch den Spam-Ordner.",
+      "back": "Zur Anmeldung"
+    },
+    "forgot": {
+      "title": "Passwort vergessen",
+      "subtitle": "Wir schicken dir einen Link, mit dem du ein neues Passwort festlegen kannst.",
+      "submit": "Link anfordern",
+      "sent": "Falls ein Konto mit dieser Adresse besteht, ist eine E-Mail unterwegs.",
+      "studentHint": "Schüler:innen: Bitte deine Lehrkraft um einen Einmalcode."
+    },
+    "reset": {
+      "title": "Neues Passwort festlegen",
+      "submit": "Passwort speichern",
+      "noSession": "Bitte öffne zuerst den Link aus der E-Mail."
+    },
+    "activate": {
+      "title": "Rolle freischalten",
+      "subtitle": "Gib den Einladungscode ein, den du von deiner Schule oder der Administration erhalten hast.",
+      "codeLabel": "Einladungscode",
+      "submit": "Freischalten",
+      "noCode": "Du hast keinen Code? Wende dich an deine Schulleitung oder an den Support.",
+      "signedInAs": "Angemeldet als {name}"
+    }
+  },
+  "join": {
+    "steps": "Schritt {current} von {total}",
+    "code": {
+      "title": "Klassencode eingeben",
+      "subtitle": "Den Code erhältst du von deiner Schule oder deinem Trainer.",
+      "label": "Klassencode",
+      "submit": "Code prüfen",
+      "haveAccount": "Ich habe bereits ein Konto",
+      "private": "Privaten Zugang verwenden"
+    },
+    "confirm": {
+      "title": "Das ist deine Klasse",
+      "valid": "Gültiger Zugang",
+      "demo": "Demo",
+      "approvalHint": "Nach dem Beitritt bestätigt deine Lehrkraft deine Anmeldung. Bis dahin kannst du dein Profil schon einrichten.",
+      "continue": "Klasse beitreten",
+      "other": "Anderen Code eingeben"
+    },
+    "profile": {
+      "title": "Dein persönliches Profil",
+      "subtitle": "Du brauchst keinen echten Namen. Ein Vorname oder Spitzname reicht.",
+      "aliasLabel": "Vorname oder Alias",
+      "aliasPlaceholder": "z. B. Mia",
+      "usernameLabel": "Benutzername",
+      "usernameHint": "Damit meldest du dich an. Kleinbuchstaben, Ziffern und . _ -",
+      "pinLabel": "Persönliche PIN",
+      "pinHint": "6 Ziffern. Der Klassencode ist für alle gleich – deine PIN gehört nur dir.",
+      "pinConfirmLabel": "PIN wiederholen",
+      "submit": "Profil erstellen"
+    }
+  },
+  "studentLogin": {
+    "title": "Anmelden",
+    "subtitle": "Mit deinem Benutzernamen und deiner PIN.",
+    "usernameLabel": "Benutzername",
+    "pinLabel": "PIN",
+    "submit": "Anmelden",
+    "forgot": "PIN vergessen?",
+    "newHere": "Neu hier?",
+    "join": "Mit Klassencode starten",
+    "adult": "Anmeldung für Erwachsene",
+    "reset": {
+      "title": "Neue PIN festlegen",
+      "subtitle": "Deine Lehrkraft gibt dir einen Einmalcode. Damit kannst du eine neue PIN wählen.",
+      "codeLabel": "Einmalcode",
+      "submit": "PIN speichern und anmelden"
+    }
+  },
+  "onboarding": {
+    "progress": "Schritt {current} von {total}",
+    "privacy": {
+      "title": "Deine Daten gehören dir",
+      "cards": {
+        "private": {
+          "title": "Check-ins bleiben privat",
+          "text": "Was du über dich einträgst, sieht niemand außer dir."
+        },
+        "decide": {
+          "title": "Du entscheidest, was du teilst",
+          "text": "Du kannst einzelne Einträge bewusst freigeben – jedes Mal neu."
+        },
+        "trainers": {
+          "title": "Trainer sehen nur Freigegebenes",
+          "text": "Lehrkräfte und Eltern sehen nur, was du ausdrücklich teilst."
+        }
+      },
+      "understood": "Ich habe die Hinweise verstanden.",
+      "legalNote": "[PLATZHALTER] Die vollständige Datenschutzerklärung wird vor dem Start rechtlich geprüft und hier verlinkt.",
+      "submit": "Weiter"
+    },
+    "sharing": {
+      "title": "Wie möchtest du teilen?",
+      "legend": "Teilen",
+      "ask_each_time": {
+        "title": "Jedes Mal entscheiden",
+        "description": "Du wirst bei jedem Eintrag gefragt, ob du ihn teilen möchtest."
+      },
+      "always_private": {
+        "title": "Immer privat",
+        "description": "Die Teilen-Option wird ausgeblendet. Alles bleibt bei dir."
+      },
+      "noAutoShare": "Automatisches Teilen mit Lehrkräften gibt es bewusst nicht – du teilst immer nur einzeln.",
+      "changeLater": "Du kannst das später in den Einstellungen ändern.",
+      "submit": "Auswahl speichern"
+    },
+    "goals": {
+      "title": "Was möchtest du stärken?",
+      "legend": "Ziele",
+      "hint": "Wähle bis zu 4 Bereiche. Du kannst das später ändern.",
+      "limit": "Du hast bereits 4 Ziele gewählt.",
+      "items": {
+        "inner_calm": "Innere Ruhe",
+        "energy": "Energie",
+        "connection": "Verbundenheit",
+        "confidence": "Zuversicht",
+        "self_trust": "Selbstvertrauen",
+        "learning": "Lernen"
+      },
+      "submit": "Weiter"
+    },
+    "ready": {
+      "title": "Willkommen in Resonanz",
+      "subtitle": "Schön, dass du hier bist.",
+      "checklist": "Erledigt",
+      "access": "Zugang eingerichtet",
+      "privacy": "Datenschutz gewählt",
+      "goals": "Ziele gespeichert",
+      "pending": "Deine Lehrkraft bestätigt deinen Beitritt zu {className}.",
+      "submit": "App entdecken"
+    }
+  },
+  "app": {
+    "greeting": "Hallo {name}",
+    "greetingAnonymous": "Hallo",
+    "demoBanner": "Demo-Konto – alle Inhalte sind fiktiv.",
+    "comingSoonTitle": "Dieser Bereich wird gerade aufgebaut",
+    "comingSoonText": "Hier erscheinen bald deine Inhalte. Bis dahin gibt es hier noch nichts zu tun.",
+    "today": {
+      "title": "Heute",
+      "pendingTitle": "Warte auf Bestätigung",
+      "pendingText": "Deine Lehrkraft muss deinen Beitritt zu {className} noch bestätigen.",
+      "classActive": "Deine Klasse: {className}",
+      "emptyTitle": "Noch keine Übungen",
+      "emptyText": "Sobald Programme für dich freigeschaltet sind, findest du hier deine Übung für heute."
+    },
+    "profile": {
+      "title": "Profil",
+      "username": "Benutzername",
+      "email": "E-Mail",
+      "roles": "Rollen",
+      "language": "Sprache",
+      "account": "Konto",
+      "roleNames": {
+        "student": "Schüler:in",
+        "teacher": "Lehrkraft",
+        "parent": "Elternteil",
+        "private_participant": "Private:r Teilnehmer:in",
+        "super_admin": "Super-Admin",
+        "content_manager": "Inhaltsverwaltung",
+        "support": "Support",
+        "moderator": "Moderation",
+        "school_admin": "Schuladministration",
+        "license_manager": "Lizenzverwaltung"
+      }
+    }
+  },
+  "teach": {
+    "overviewTitle": "Übersicht",
+    "classesCount": "Klassen",
+    "pendingCount": "Offene Beitrittsanfragen",
+    "toClasses": "Zu den Klassen",
+    "noSchoolTitle": "Noch keiner Schule zugeordnet",
+    "noSchoolText": "Deine Schule schaltet dich mit einem Einladungscode frei. Danach kannst du Klassen anlegen.",
+    "noSchoolAction": "Einladungscode eingeben",
+    "classes": {
+      "title": "Klassen",
+      "emptyTitle": "Noch keine Klassen",
+      "emptyText": "Lege deine erste Klasse an und teile den Klassencode mit deinen Schüler:innen.",
+      "create": "Klasse anlegen",
+      "createTitle": "Neue Klasse",
+      "schoolLabel": "Schule",
+      "nameLabel": "Klassenname",
+      "namePlaceholder": "z. B. 7b",
+      "gradeLabel": "Schulstufe",
+      "yearLabel": "Schuljahr",
+      "yearPlaceholder": "2026/27",
+      "created": "Klasse angelegt.",
+      "members": "{count, plural, =0 {Keine Schüler:innen} one {# Schüler:in} other {# Schüler:innen}}",
+      "pending": "{count, plural, one {# Anfrage} other {# Anfragen}}",
+      "open": "Klasse öffnen"
+    },
+    "class": {
+      "codeTitle": "Klassencode",
+      "codeText": "Schüler:innen treten mit diesem Code bei. Du bestätigst jeden Beitritt. Der Code wird nur einmal angezeigt – du kannst jederzeit einen neuen erstellen.",
+      "newCode": "Neuen Code erstellen",
+      "codeShownOnce": "Notiere oder teile den Code jetzt. Er wird aus Sicherheitsgründen nicht erneut angezeigt.",
+      "codeValidUntil": "Gültig bis {date}",
+      "activeCode": "Aktiver Code: gültig bis {date} · {used} von {max} Beitritten",
+      "noActiveCode": "Kein aktiver Code.",
+      "revoke": "Code deaktivieren",
+      "validityLabel": "Gültigkeit",
+      "validity": {
+        "24": "1 Tag",
+        "168": "7 Tage",
+        "720": "30 Tage"
+      },
+      "requestsTitle": "Beitrittsanfragen",
+      "noRequests": "Keine offenen Anfragen.",
+      "approve": "Bestätigen",
+      "reject": "Ablehnen",
+      "rejectConfirmTitle": "Anfrage ablehnen?",
+      "rejectConfirmText": "{name} kann der Klasse dann nicht beitreten.",
+      "studentsTitle": "Schüler:innen",
+      "noStudents": "Noch keine bestätigten Schüler:innen.",
+      "studentCode": "Einmalcode (PIN vergessen)",
+      "parentCode": "Eltern-Code",
+      "codeFor": "Code für {name}",
+      "studentCodeText": "Mit diesem Einmalcode legt {name} eine neue PIN fest. Gültig bis {date}.",
+      "parentCodeText": "Mit diesem Code verbindet sich ein Elternteil mit {name}. Eltern sehen keine privaten Einträge. Gültig bis {date}."
+    }
+  },
+  "family": {
+    "title": "Familie",
+    "childrenTitle": "Meine Kinder",
+    "noChildrenTitle": "Noch kein Kind verbunden",
+    "noChildrenText": "Die Lehrkraft deines Kindes gibt dir einen Eltern-Code. Damit verbindest du dich mit dem Konto deines Kindes.",
+    "linkTitle": "Kind verbinden",
+    "codeLabel": "Eltern-Code",
+    "submit": "Verbinden",
+    "linked": "Dein Kind ist jetzt verbunden.",
+    "privacyNote": "Du siehst später Lernfortschritte – keine privaten Check-ins oder Reflexionen."
+  },
+  "admin": {
+    "title": "Administration",
+    "schoolsTitle": "Schulen",
+    "noSchools": "Noch keine Schulen angelegt.",
+    "createSchool": "Schule anlegen",
+    "schoolNameLabel": "Name der Schule",
+    "countryLabel": "Land (ISO-Code, optional)",
+    "demoSchool": "Demo-Schule (nur für Demo-Konten)",
+    "schoolCreated": "Schule angelegt.",
+    "invitationTitle": "Einladung erstellen",
+    "invitationText": "Einladungscodes schalten Rollen frei. Der Code wird nur einmal angezeigt.",
+    "roleLabel": "Rolle",
+    "schoolLabel": "Schule",
+    "noSchool": "Keine Schule",
+    "emailLabel": "Nur für diese E-Mail-Adresse (optional)",
+    "validDaysLabel": "Gültigkeit in Tagen",
+    "createInvitation": "Code erstellen",
+    "invitationCreated": "Einladungscode",
+    "invitationValidUntil": "Gültig bis {date}. Notiere oder sende den Code jetzt – er wird nicht erneut angezeigt."
+  },
+  "demo": {
+    "title": "Demo-Zugang",
+    "text": "Der Demo-Zugang mit fiktiven Inhalten wird in einer späteren Ausbaustufe freigeschaltet. Demo-Konten sind technisch strikt von echten Daten getrennt.",
+    "back": "Zurück zum Start"
   }
 }

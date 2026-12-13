@@ -14,6 +14,15 @@ const PAGES = [
   "/de/design-system/preview/teacher",
   "/de/design-system/preview/parent",
   "/de/design-system/preview/admin",
+  "/de/login",
+  "/en/login",
+  "/de/register",
+  "/de/forgot-password",
+  "/de/login/student",
+  "/de/login/student/reset",
+  "/de/join",
+  "/de/demo",
+  "/de/register/check-email",
 ];
 
 for (const scheme of ["light", "dark"] as const) {

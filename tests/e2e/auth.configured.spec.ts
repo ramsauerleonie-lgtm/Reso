@@ -1,0 +1,75 @@
+import { expect, test } from "@playwright/test";
+
+// Modus „verbunden“ mit absichtlich unerreichbarer Supabase-Adresse (siehe playwright.config.ts):
+// prüft Formularverdrahtung, serverseitige Validierung und Fehlerpfade ohne echte Datenbank.
+
+test("adult login validates on the server and fails safely when the database is unreachable", async ({ page }) => {
+  await page.goto("/de/login", { waitUntil: "networkidle" });
+  await expect(page.getByText("Noch nicht verbunden")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Anmelden" }).click();
+  await expect(page.getByText("Bitte gib eine gültige E-Mail-Adresse ein.")).toBeVisible();
+  await expect(page.getByLabel("E-Mail-Adresse")).toHaveAttribute("aria-invalid", "true");
+
+  await page.getByLabel("E-Mail-Adresse").fill("kim@example.test");
+  await page.getByLabel("Passwort", { exact: true }).fill("Bergblick2026");
+  await page.getByRole("button", { name: "Anmelden" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "Das hat leider nicht geklappt" })).toBeVisible();
+  // Eingaben bleiben erhalten, Passwörter nicht.
+  await expect(page.getByLabel("E-Mail-Adresse")).toHaveValue("kim@example.test");
+});
+
+test("registration reports mismatching passwords and missing consent", async ({ page }) => {
+  await page.goto("/de/register?as=private_participant", { waitUntil: "networkidle" });
+  await page.getByLabel("Name").fill("Kim");
+  await page.getByLabel("E-Mail-Adresse").fill("kim@example.test");
+  await page.getByLabel("Passwort", { exact: true }).fill("Bergblick2026");
+  await page.getByLabel("Passwort wiederholen").fill("Bergblick2027");
+  await page.getByRole("button", { name: "Konto erstellen" }).click();
+  await expect(page.getByText("Die Passwörter stimmen nicht überein.")).toBeVisible();
+  await expect(page.getByText("Bitte bestätige, um fortzufahren.")).toBeVisible();
+  await expect(page.getByRole("radio", { name: /Private:r Teilnehmer:in/ })).toBeChecked();
+});
+
+test("class code entry validates format before contacting the database", async ({ page }) => {
+  await page.goto("/de/join", { waitUntil: "networkidle" });
+  await page.getByLabel("Klassencode").fill("ABC");
+  await page.getByRole("button", { name: "Code prüfen" }).click();
+  await expect(page.getByText("Der Code hat nicht die richtige Länge.")).toBeVisible();
+
+  await page.getByLabel("Klassencode").fill("abcd-efgh");
+  await expect(page.getByLabel("Klassencode")).toHaveValue("ABCD-EFGH");
+  await page.getByRole("button", { name: "Code prüfen" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "Das hat leider nicht geklappt" })).toBeVisible();
+  await expect(page).toHaveURL(/\/de\/join$/);
+});
+
+test("student login rejects malformed PINs", async ({ page }) => {
+  await page.goto("/de/login/student", { waitUntil: "networkidle" });
+  await page.getByLabel("Benutzername").fill("mia.sonne");
+  await page.getByLabel("PIN", { exact: true }).fill("12");
+  await page.getByRole("button", { name: "Anmelden" }).click();
+  await expect(page.getByText("Die PIN besteht aus genau 6 Ziffern.")).toBeVisible();
+});
+
+test("PIN reset rejects trivial PINs", async ({ page }) => {
+  await page.goto("/de/login/student/reset", { waitUntil: "networkidle" });
+  await page.getByLabel("Einmalcode").fill("ABCDE-FGHJK");
+  await page.getByLabel("Persönliche PIN").fill("123456");
+  await page.getByLabel("PIN wiederholen").fill("123456");
+  await page.getByRole("button", { name: "PIN speichern und anmelden" }).click();
+  await expect(page.getByText(/zu leicht zu erraten/)).toBeVisible();
+});
+
+test("protected areas redirect to the login without a session", async ({ page }) => {
+  await page.goto("/de/teach/classes");
+  await expect(page).toHaveURL(/\/de\/login/);
+  await page.goto("/de/onboarding/goals");
+  await expect(page).toHaveURL(/\/de\/login\?next=%2Fonboarding%2Fgoals/);
+});
+
+test("a forged join cookie is ignored", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "reso_join", value: "eyJjb2RlSWQiOiJ4In0.forged", url: baseURL! }]);
+  await page.goto("/de/join/confirm");
+  await expect(page).toHaveURL(/\/de\/join$/);
+});
