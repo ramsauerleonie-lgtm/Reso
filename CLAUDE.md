@@ -1,0 +1,46 @@
+# CLAUDE.md – RESO | Resonanz Valley
+
+Dauerhafte Projektregeln für alle Claude-Code-Sitzungen. Vor jeder Arbeit lesen, ebenso `PROJECT_STATUS.md`.
+
+## Vision
+Geschützter digitaler Entwicklungsraum für Schüler:innen, Lehrkräfte, Eltern, Schulen und private Teilnehmer:innen; verbindet digitales Lernen mit der Resonanzmethode.
+Leitsatz: „Einzigartigkeit entdecken. Miteinander wachsen. Selbstständig denken.“ / „Discover your uniqueness. Grow together. Think independently.“
+Keine klassische Schulplattform, kein Leistungsdruck.
+
+## Architektur
+Next.js App Router + TypeScript strict, Tailwind + CSS-Tokens, shadcn/ui, Lucide, Supabase (Postgres, Auth, Storage, Realtime, RLS), next-intl (de Standard, en), Zod, Recharts, Vitest, Playwright, PWA. Details: `ARCHITECTURE.md`, `DATABASE.md`.
+
+## Designreferenz (verbindlich)
+- Quelle: `docs/design/03 - Design - Reso.docx`, Tafeln `docs/design/boards/board-01..11.png`. Analyse und Routenzuordnung: `DESIGN_REFERENCE.md`.
+- Die Vorlage enthält nur Schüler-Screens. Alle anderen Screens werden aus demselben Designsystem abgeleitet – keine alternative CI.
+- Nicht nachbauen: Smartphone-Rahmen, Statusleiste, Tafelüberschriften.
+- Farben nur über Tokens (`src/styles/tokens.css`). Gold #FCBC28 = Aktivierung/Anmeldung/Speichern von Verwaltung; Navy #003060 = Lernen starten, Check-in, Übungen, Posten; Sekundär = weiß + Navy-Rahmen; Destruktiv = weiß + roter Rahmen + Bestätigungsdialog.
+- Mobil: fixer Header + fixe Bottom-Tab-Bar mit 5 rollenabhängigen Tabs, Safe Areas, **kein Hamburger, keine Seitenleiste**. Desktop: permanente linke Sidebar.
+- Vermeiden: violette Verläufe, Neon, übertriebene Rundungen/Animationen, Ranglisten, generische SaaS-Optik.
+- Logo: Originaldatei fehlt → nur `public/brand/logo-placeholder.svg` (gekennzeichnet). Logo nie selbst „nachzeichnen“.
+
+## Rollen
+admin (Untergruppen: super_admin, content_manager, support, moderator, school_admin, license_manager) · teacher · student · parent · private_participant. Rollen nur in `user_roles`, nie vom Nutzer änderbar.
+
+## Sicherheit & Datenschutz (nicht verhandelbar)
+- Jede Mutation: Zod-Validierung + serverseitige Berechtigungsprüfung + RLS.
+- Check-ins, Reflexionen, Tagebuch, private Übungsantworten, private Nachrichten: nur Eigentümer:in. Lehrkräfte/Eltern/Admins nur über ausdrückliche, protokollierte Einzelfreigabe. Nie in Statistiken, nie an KI-Provider, nie im Offline-Cache.
+- Keine Diagnosen, keine Bewertung psychischer Gesundheit, keine Belohnung/Strafe für emotionale Zustände, keine öffentlichen Ranglisten, keine Punktabzüge, keine manipulativen Benachrichtigungen.
+- Codes (Klassen-, Schüler-, Eltern-, Aktivierungscodes) zufällig, gehasht gespeichert, ablaufend, rate-limitiert. Klassencode allein gibt keinen Zugriff auf personenbezogene Daten.
+- Secrets nur serverseitig (`SUPABASE_SERVICE_ROLE_KEY`, Ablefy, KI). Nie `NEXT_PUBLIC_`.
+- Nie behaupten, die App sei durch Technik allein DSGVO-konform.
+
+## Programme
+School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Mentale Fitness für Jugendliche (+ „Resonanz Basics“ nur als unveröffentlichter Entwurf). School of Joy: 13 Module (Vorlage zeigt 12 – offen), alle Inhalte über CMS. Bekannte vorläufige Modultitel: 1 Ankommen, 2 Meine Stärken, 3 Gefühle verstehen, 4 Miteinander wachsen. Fehlende Titel/Inhalte **nicht erfinden** → Platzhalter „[Inhalt folgt]“.
+
+## Entwicklungsregeln
+- Keine erfundenen Inhalte, Ablefy-Endpunkte, Zugangsdaten, Logos oder Rechtstexte. Platzhalter kennzeichnen (`[PLATZHALTER]`) und in `PROJECT_STATUS.md` listen.
+- Testdaten nur fiktiv und als Demo markiert.
+- Jeder Button hat eine echte Funktion. Lade-, Leer-, Fehler- und Erfolgszustände für jede Datenansicht.
+- Alle UI-Texte über next-intl (`messages/de.json`, `messages/en.json`), keine hartcodierten Strings.
+- WCAG 2.2 AA: Kontraste, Fokus sichtbar, Touch-Ziele ≥ 44 px, Tastaturbedienung, Labels.
+- Nach jeder Phase: Tests ausführen, `PROJECT_STATUS.md` aktualisieren, committen.
+- Kein produktives Deployment ohne ausdrückliche Freigabe.
+
+## Tests
+`npm run lint`, `npm run typecheck`, `npm test` (Vitest), `npm run test:e2e -- --trace off` (Playwright, Viewports iPhone 14 + Desktop), RLS-Tests in `supabase/tests`. Pflicht: Rollen-/Mandantentests für jede neue Tabelle mit personenbezogenen Daten.

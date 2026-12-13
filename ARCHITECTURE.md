@@ -1,0 +1,80 @@
+# ARCHITECTURE – RESO | Resonanz Valley
+
+> Phase 1: geplante Architektur. Wird in den Folgephasen fortgeschrieben.
+
+## 1. Stack
+
+| Bereich | Wahl | Begründung |
+|---|---|---|
+| Framework | Next.js (App Router), React, TypeScript strict | Server Components für datenschutzsensible Abfragen, Server Actions für Mutationen |
+| Styling | Tailwind CSS + CSS Design Tokens (`src/styles/tokens.css`) | Tokens sind Single Source of Truth, Tailwind referenziert nur Variablen |
+| Komponenten | shadcn/ui (Radix) als technische Basis, vollständig auf RESO-Tokens umgestylt | Barrierefreie Primitives (Dialog, Switch, RadioGroup, Tabs) |
+| Icons | lucide-react, Strichstärke 1.75 | entspricht den feinen Linien-Icons der Vorlage |
+| Backend | Supabase: Postgres, Auth, Storage (private Buckets), Realtime | RLS als zweite Verteidigungslinie neben serverseitigen Prüfungen |
+| Validierung | Zod an jeder Systemgrenze (Server Actions, Route Handler, Webhooks, Importe) | |
+| i18n | next-intl, Routen `/{locale}/…`, `de` Standard, `en` | App-Sprache ≠ Programmsprache (getrennte Felder) |
+| Charts | Recharts | Fortschritt, Kalender-Trends, Auswertungen |
+| Tests | Vitest (Unit/Integration), Playwright (E2E, Mobile-Viewports), pgTAP/SQL-Tests für RLS | |
+| PWA | Web App Manifest + Service Worker (Serwist) | Offline nur für freigegebene, unkritische Inhalte |
+
+## 2. Verzeichnisstruktur (geplant)
+
+```
+src/
+  app/[locale]/
+    (public)/            Start, Rollenauswahl, Demo, Login, Registrierung, Codes, Rechtliches
+    (onboarding)/        Schüler-Onboarding (4 Schritte), Lehrkraft-/Eltern-Onboarding
+    (app)/               authentifizierte App, rollenabhängige Shell (Bottom-Tabs / Sidebar)
+      today/ checkin/ programs/ library/ exercises/ progress/ notifications/ tasks/
+      saved/ downloads/ profile/ settings/ community/ messages/ projects/ assistant/ events/ help/
+      teach/             Lehrkräfte: dashboard, classes, students, access, products, materials, analytics
+      family/            Eltern: home, progress, programs, children
+    (admin)/admin/       Admin & CMS
+  app/api/               Route Handler: webhooks/ablefy, media/signed-url, export, cron
+  components/ui/         Designsystem
+  components/<feature>/  Feature-Komponenten
+  features/<feature>/    Server Actions, Queries, Zod-Schemas, Domain-Logik
+  lib/supabase/          Server-/Browser-Clients, generierte Typen
+  lib/auth/              Session, Rollen- und Berechtigungsprüfung (`requirePermission`)
+  lib/ai/                austauschbare Provider-Schnittstelle (no-op Standard)
+  i18n/ messages/de.json messages/en.json
+supabase/
+  migrations/            SQL-Migrationen inkl. RLS
+  seed/                  ausschließlich fiktive, als DEMO gekennzeichnete Daten
+  tests/                 RLS-/Mandantentests
+```
+
+## 3. Rollen & Berechtigungen
+
+- Rollen: `admin` (mit Untergruppen super_admin, content_manager, support, moderator, school_admin, license_manager), `teacher`, `student`, `parent`, `private_participant`.
+- Rollen liegen in `user_roles` (scoped: global / school), nie in `profiles` und nie im client-beschreibbaren `user_metadata`.
+- Berechtigungen als `permissions`-Tabelle (`licenses.manage`, `content.publish`, …), geprüft serverseitig via `requirePermission()` **und** per RLS-Hilfsfunktionen (`auth.has_permission(text)`, `auth.is_teacher_of_class(uuid)`, `auth.same_school(uuid)`), alle `security definer` mit festem `search_path`.
+- Admins erhalten **keinen** generellen Lesezugriff auf `reflections`, `emotional_checkins`, `development_entries`, private `exercise_responses`, private Nachrichten. Diese Tabellen haben ausschließlich Owner-Policies plus explizite, einzeln protokollierte Freigaben (`content_shares`).
+
+## 4. Mandantentrennung
+
+Jede personenbezogene Zeile ist über `school_id` (direkt oder über `class_id`) einer Schule zugeordnet oder gehört einem privaten Konto. RLS-Policies erzwingen `same_school`. Demo-Daten liegen in einem eigenen Mandanten `is_demo = true`; Demo-Konten können nur Demo-Mandanten sehen (Policy-Bedingung), und Demo-Sitzungen sind schreibgeschützt bzw. werden periodisch zurückgesetzt.
+
+## 5. Schülerzugang (vorläufig, Entscheidung offen)
+
+1. Lehrkraft erstellt Klasse → Klassencode `XXX-XX-XXXX` (zufällig, Ablauf, Platzlimit, rate-limitiert).
+2. Variante A (Vorlage): Schüler:in gibt Klassencode ein, wählt Alias/Benutzername/PIN → Konto im Status `pending`, Lehrkraft bestätigt.
+   Variante B (Prompt): Lehrkraft erzeugt persönliche Einmalcodes; Klassencode nur als Wegweiser.
+3. Supabase Auth ohne E-Mail: synthetische, nicht zustellbare Login-Kennung `{username}@students.invalid` + Passwort/PIN (Argon2/bcrypt durch Supabase). PIN mindestens 6 Ziffern empfohlen + Lockout.
+4. Einmalcodes werden nur gehasht gespeichert (SHA-256 + Pepper), Klartext genau einmal angezeigt.
+
+## 6. Datenmodell
+
+Vollständiges Schema in `DATABASE.md` (Phase 3). Zusätzlich zur Liste im Master-Prompt aus der Vorlage abgeleitet: `articles`, `article_translations`, `topics`, `article_topics`, `assignments`, `assignment_progress`, `user_goals`, `sharing_preferences`, `content_shares`, `share_access_log` (Zugriffsverlauf), `offline_downloads` (nur Metadaten), `media_progress`.
+
+## 7. Ablefy
+
+Nur dokumentierte Schnittstellen (Phase 10, nach Prüfung der offiziellen Doku). Bis dahin: Adapter-Interface `LicenseProvider` mit Implementierung `ManualActivationCodeProvider`; Webhook-Endpunkt mit Signaturprüfung, Idempotenz über `webhook_events.external_id` (unique).
+
+## 8. KI
+
+`AIProvider`-Interface (chat, moderate). Standard: `NoopProvider` → App voll funktionsfähig ohne KI. Private Reflexionen und Check-ins werden nie an Provider übergeben.
+
+## 9. Offline
+
+Service Worker cacht App-Shell, öffentliche Assets und ausdrücklich als `offline_allowed` markierte Medien. Keine Check-ins, Reflexionen, Nachrichten, Klassenlisten im Cache. Beim Abmelden werden Caches geleert.
