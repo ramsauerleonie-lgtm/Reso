@@ -121,3 +121,4 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Punkte nur aus `project_events` (Aufgabe 10, Projektabschluss 20), nie Abzüge; keine Noten/Ranglisten in Projekten.
 - Material nur Text/https-Links bis zur Medienprüfung (Phase 9).
 - Freigegeben (Phase 7a): Lehrkräfte legen an + Ideen von Schüler:innen · schulübergreifend mit Zustimmung beider Schulen · Ergebnisse stufenweise mit Freigabe · Punkte nur für erledigte Aufgaben.
+- Freigegeben (Phase 7a, nachträglich): Material nur Text/Links · freigegebene Ergebnisse ohne Namen · Bearbeitung nimmt Freigabe zurück · Aufgabenpunkte an Zuständige · Rechteverteilung Lernende/Lehrkräfte/Trägerschule · Zugriff endet mit Schulwechsel/Partnerende · Einschränkung gilt auch in Projekten · Ideen mit Anzeigename · Demo nur mit Demo · Grenzen laut PROJECT_STATUS.

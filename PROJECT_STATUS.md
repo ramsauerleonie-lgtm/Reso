@@ -158,7 +158,7 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 
 ## In Phase 7a getroffen
 Vorab freigegeben (2026-12-13): Lehrkräfte legen an + Ideen von Schüler:innen · schulübergreifend nur mit Zustimmung beider Schulen · Ergebnisse stufenweise mit Freigabe · Punkte nur für erledigte Aufgaben (+ einmalig Projektabschluss).
-Ohne gesonderte Rückfrage umgesetzt (Freigabe ausstehend):
+Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 1. Material nur als Text und https-Links; Dateien/Bilder erst mit Medienprüfung (Phase 9).
 2. Für Klasse/Schule freigegebene Ergebnisse zeigen Projekt- und Gruppennamen, aber keine Personennamen. „Schule“ umfasst bei schulübergreifenden Projekten alle beteiligten Schulen.
 3. Ändert eine Schüler:in ein freigegebenes Ergebnis, ist es wieder nur für Mitglieder sichtbar, bis die Lehrkraft erneut freigibt.
