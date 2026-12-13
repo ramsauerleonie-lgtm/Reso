@@ -331,6 +331,629 @@ export type Database = {
           },
         ];
       };
+      community_categories: {
+        Row: {
+          active: boolean;
+          created_at: string;
+          key: string;
+          label_de: string;
+          label_en: string;
+          sort_order: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          created_at?: string;
+          key: string;
+          label_de: string;
+          label_en: string;
+          sort_order?: number;
+        };
+        Update: {
+          active?: boolean;
+          created_at?: string;
+          key?: string;
+          label_de?: string;
+          label_en?: string;
+          sort_order?: number;
+        };
+        Relationships: [];
+      };
+      community_comments: {
+        Row: {
+          author_id: string;
+          body: string;
+          created_at: string;
+          edited_at: string | null;
+          id: string;
+          is_anonymous: boolean;
+          moderated_at: string | null;
+          moderated_by: string | null;
+          post_id: string;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id: string;
+          body: string;
+          created_at?: string;
+          edited_at?: string | null;
+          id?: string;
+          is_anonymous?: boolean;
+          moderated_at?: string | null;
+          moderated_by?: string | null;
+          post_id: string;
+          status?: string;
+        };
+        Update: {
+          author_id?: string;
+          body?: string;
+          created_at?: string;
+          edited_at?: string | null;
+          id?: string;
+          is_anonymous?: boolean;
+          moderated_at?: string | null;
+          moderated_by?: string | null;
+          post_id?: string;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_comments_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_comments_moderated_by_fkey";
+            columns: ["moderated_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_comments_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "community_posts";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      community_consents: {
+        Row: {
+          accepted_at: string;
+          rules_version: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted_at?: string;
+          rules_version: string;
+          user_id: string;
+        };
+        Update: {
+          accepted_at?: string;
+          rules_version?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_consents_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: true;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      community_group_members: {
+        Row: {
+          added_by: string | null;
+          created_at: string;
+          group_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          added_by?: string | null;
+          created_at?: string;
+          group_id: string;
+          user_id: string;
+        };
+        Update: {
+          added_by?: string | null;
+          created_at?: string;
+          group_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_group_members_added_by_fkey";
+            columns: ["added_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_group_members_group_id_fkey";
+            columns: ["group_id"];
+            isOneToOne: false;
+            referencedRelation: "community_groups";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_group_members_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      community_groups: {
+        Row: {
+          allow_anonymous: boolean;
+          archived_at: string | null;
+          class_id: string | null;
+          created_at: string;
+          created_by: string | null;
+          description: string | null;
+          id: string;
+          is_demo: boolean;
+          kind: string;
+          moderation_mode: string;
+          posting_enabled: boolean;
+          program_id: string | null;
+          school_id: string | null;
+          title: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          allow_anonymous?: boolean;
+          archived_at?: string | null;
+          class_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          id?: string;
+          is_demo?: boolean;
+          kind: string;
+          moderation_mode?: string;
+          posting_enabled?: boolean;
+          program_id?: string | null;
+          school_id?: string | null;
+          title?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          allow_anonymous?: boolean;
+          archived_at?: string | null;
+          class_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          id?: string;
+          is_demo?: boolean;
+          kind?: string;
+          moderation_mode?: string;
+          posting_enabled?: boolean;
+          program_id?: string | null;
+          school_id?: string | null;
+          title?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_groups_class_id_fkey";
+            columns: ["class_id"];
+            isOneToOne: true;
+            referencedRelation: "classes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_groups_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_groups_program_id_fkey";
+            columns: ["program_id"];
+            isOneToOne: false;
+            referencedRelation: "programs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_groups_school_id_fkey";
+            columns: ["school_id"];
+            isOneToOne: false;
+            referencedRelation: "schools";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      community_notices: {
+        Row: {
+          created_at: string;
+          group_id: string | null;
+          id: string;
+          kind: string;
+          post_id: string | null;
+          read_at: string | null;
+          target_type: string | null;
+          until: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          group_id?: string | null;
+          id?: string;
+          kind: string;
+          post_id?: string | null;
+          read_at?: string | null;
+          target_type?: string | null;
+          until?: string | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          group_id?: string | null;
+          id?: string;
+          kind?: string;
+          post_id?: string | null;
+          read_at?: string | null;
+          target_type?: string | null;
+          until?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_notices_group_id_fkey";
+            columns: ["group_id"];
+            isOneToOne: false;
+            referencedRelation: "community_groups";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_notices_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "community_posts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_notices_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      community_poll_votes: {
+        Row: {
+          created_at: string;
+          option_index: number;
+          post_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          option_index: number;
+          post_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          option_index?: number;
+          post_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_poll_votes_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "community_polls";
+            referencedColumns: ["post_id"];
+          },
+          {
+            foreignKeyName: "community_poll_votes_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      community_polls: {
+        Row: {
+          closes_at: string | null;
+          created_at: string;
+          options: string[];
+          post_id: string;
+          question: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          closes_at?: string | null;
+          created_at?: string;
+          options: string[];
+          post_id: string;
+          question: string;
+        };
+        Update: {
+          closes_at?: string | null;
+          created_at?: string;
+          options?: string[];
+          post_id?: string;
+          question?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_polls_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: true;
+            referencedRelation: "community_posts";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      community_post_hides: {
+        Row: {
+          created_at: string;
+          post_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          post_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          post_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_post_hides_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "community_posts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_post_hides_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      community_posts: {
+        Row: {
+          author_id: string;
+          body: string;
+          category_key: string;
+          created_at: string;
+          edited_at: string | null;
+          group_id: string;
+          id: string;
+          is_anonymous: boolean;
+          moderated_at: string | null;
+          moderated_by: string | null;
+          pinned_at: string | null;
+          pinned_by: string | null;
+          published_at: string | null;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id: string;
+          body: string;
+          category_key: string;
+          created_at?: string;
+          edited_at?: string | null;
+          group_id: string;
+          id?: string;
+          is_anonymous?: boolean;
+          moderated_at?: string | null;
+          moderated_by?: string | null;
+          pinned_at?: string | null;
+          pinned_by?: string | null;
+          published_at?: string | null;
+          status?: string;
+        };
+        Update: {
+          author_id?: string;
+          body?: string;
+          category_key?: string;
+          created_at?: string;
+          edited_at?: string | null;
+          group_id?: string;
+          id?: string;
+          is_anonymous?: boolean;
+          moderated_at?: string | null;
+          moderated_by?: string | null;
+          pinned_at?: string | null;
+          pinned_by?: string | null;
+          published_at?: string | null;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_posts_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_posts_category_key_fkey";
+            columns: ["category_key"];
+            isOneToOne: false;
+            referencedRelation: "community_categories";
+            referencedColumns: ["key"];
+          },
+          {
+            foreignKeyName: "community_posts_group_id_fkey";
+            columns: ["group_id"];
+            isOneToOne: false;
+            referencedRelation: "community_groups";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_posts_moderated_by_fkey";
+            columns: ["moderated_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_posts_pinned_by_fkey";
+            columns: ["pinned_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      community_reactions: {
+        Row: {
+          created_at: string;
+          kind: string;
+          post_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          kind: string;
+          post_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          kind?: string;
+          post_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_reactions_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "community_posts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_reactions_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      community_restrictions: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          lifted_at: string | null;
+          lifted_by: string | null;
+          reason: string;
+          until: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          lifted_at?: string | null;
+          lifted_by?: string | null;
+          reason: string;
+          until: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          lifted_at?: string | null;
+          lifted_by?: string | null;
+          reason?: string;
+          until?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_restrictions_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_restrictions_lifted_by_fkey";
+            columns: ["lifted_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_restrictions_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      community_saves: {
+        Row: {
+          created_at: string;
+          post_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          post_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          post_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "community_saves_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "community_posts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "community_saves_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       consents: {
         Row: {
           consent_key: string;
@@ -367,6 +990,111 @@ export type Database = {
           },
         ];
       };
+      content_reports: {
+        Row: {
+          comment_id: string | null;
+          conversation_id: string | null;
+          created_at: string;
+          group_id: string | null;
+          handled_at: string | null;
+          handled_by: string | null;
+          id: string;
+          message_id: string | null;
+          note: string | null;
+          post_id: string | null;
+          reason: string;
+          reporter_id: string;
+          resolution_note: string | null;
+          status: string;
+          target_type: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          comment_id?: string | null;
+          conversation_id?: string | null;
+          created_at?: string;
+          group_id?: string | null;
+          handled_at?: string | null;
+          handled_by?: string | null;
+          id?: string;
+          message_id?: string | null;
+          note?: string | null;
+          post_id?: string | null;
+          reason: string;
+          reporter_id: string;
+          resolution_note?: string | null;
+          status?: string;
+          target_type: string;
+        };
+        Update: {
+          comment_id?: string | null;
+          conversation_id?: string | null;
+          created_at?: string;
+          group_id?: string | null;
+          handled_at?: string | null;
+          handled_by?: string | null;
+          id?: string;
+          message_id?: string | null;
+          note?: string | null;
+          post_id?: string | null;
+          reason?: string;
+          reporter_id?: string;
+          resolution_note?: string | null;
+          status?: string;
+          target_type?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "content_reports_comment_id_fkey";
+            columns: ["comment_id"];
+            isOneToOne: false;
+            referencedRelation: "community_comments";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "content_reports_conversation_id_fkey";
+            columns: ["conversation_id"];
+            isOneToOne: false;
+            referencedRelation: "conversations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "content_reports_group_id_fkey";
+            columns: ["group_id"];
+            isOneToOne: false;
+            referencedRelation: "community_groups";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "content_reports_handled_by_fkey";
+            columns: ["handled_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "content_reports_message_id_fkey";
+            columns: ["message_id"];
+            isOneToOne: false;
+            referencedRelation: "messages";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "content_reports_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "community_posts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "content_reports_reporter_id_fkey";
+            columns: ["reporter_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       content_translations: {
         Row: {
           body: string | null;
@@ -396,6 +1124,139 @@ export type Database = {
             columns: ["content_id"];
             isOneToOne: false;
             referencedRelation: "module_contents";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      conversation_members: {
+        Row: {
+          conversation_id: string;
+          created_at: string;
+          left_at: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          conversation_id: string;
+          created_at?: string;
+          left_at?: string | null;
+          user_id: string;
+        };
+        Update: {
+          conversation_id?: string;
+          created_at?: string;
+          left_at?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "conversation_members_conversation_id_fkey";
+            columns: ["conversation_id"];
+            isOneToOne: false;
+            referencedRelation: "conversations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "conversation_members_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      conversation_reads: {
+        Row: {
+          conversation_id: string;
+          last_read_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          conversation_id: string;
+          last_read_at?: string;
+          user_id: string;
+        };
+        Update: {
+          conversation_id?: string;
+          last_read_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "conversation_reads_conversation_id_fkey";
+            columns: ["conversation_id"];
+            isOneToOne: false;
+            referencedRelation: "conversations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "conversation_reads_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      conversations: {
+        Row: {
+          class_id: string | null;
+          created_at: string;
+          created_by: string | null;
+          direct_key: string | null;
+          id: string;
+          is_demo: boolean;
+          kind: string;
+          last_message_at: string | null;
+          school_id: string | null;
+          title: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          class_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          direct_key?: string | null;
+          id?: string;
+          is_demo?: boolean;
+          kind: string;
+          last_message_at?: string | null;
+          school_id?: string | null;
+          title?: string | null;
+        };
+        Update: {
+          class_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          direct_key?: string | null;
+          id?: string;
+          is_demo?: boolean;
+          kind?: string;
+          last_message_at?: string | null;
+          school_id?: string | null;
+          title?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "conversations_class_id_fkey";
+            columns: ["class_id"];
+            isOneToOne: true;
+            referencedRelation: "classes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "conversations_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "conversations_school_id_fkey";
+            columns: ["school_id"];
+            isOneToOne: false;
+            referencedRelation: "schools";
             referencedColumns: ["id"];
           },
         ];
@@ -987,6 +1848,121 @@ export type Database = {
           {
             foreignKeyName: "media_assets_created_by_fkey";
             columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      messages: {
+        Row: {
+          body: string;
+          conversation_id: string;
+          created_at: string;
+          hidden_at: string | null;
+          hidden_by: string | null;
+          id: string;
+          sender_id: string;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          conversation_id: string;
+          created_at?: string;
+          hidden_at?: string | null;
+          hidden_by?: string | null;
+          id?: string;
+          sender_id: string;
+          status?: string;
+        };
+        Update: {
+          body?: string;
+          conversation_id?: string;
+          created_at?: string;
+          hidden_at?: string | null;
+          hidden_by?: string | null;
+          id?: string;
+          sender_id?: string;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "messages_conversation_id_fkey";
+            columns: ["conversation_id"];
+            isOneToOne: false;
+            referencedRelation: "conversations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "messages_hidden_by_fkey";
+            columns: ["hidden_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "messages_sender_id_fkey";
+            columns: ["sender_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      moderation_actions: {
+        Row: {
+          action: string;
+          actor_id: string | null;
+          created_at: string;
+          id: string;
+          reason: string | null;
+          report_id: string | null;
+          target_id: string | null;
+          target_type: string | null;
+          target_user_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          actor_id?: string | null;
+          created_at?: string;
+          id?: string;
+          reason?: string | null;
+          report_id?: string | null;
+          target_id?: string | null;
+          target_type?: string | null;
+          target_user_id?: string | null;
+        };
+        Update: {
+          action?: string;
+          actor_id?: string | null;
+          created_at?: string;
+          id?: string;
+          reason?: string | null;
+          report_id?: string | null;
+          target_id?: string | null;
+          target_type?: string | null;
+          target_user_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "moderation_actions_actor_id_fkey";
+            columns: ["actor_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "moderation_actions_report_id_fkey";
+            columns: ["report_id"];
+            isOneToOne: false;
+            referencedRelation: "content_reports";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "moderation_actions_target_user_id_fkey";
+            columns: ["target_user_id"];
             isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
@@ -1667,6 +2643,7 @@ export type Database = {
         Row: {
           archived_at: string | null;
           city: string | null;
+          community_enabled: boolean;
           contact_email: string | null;
           contact_name: string | null;
           country: string | null;
@@ -1674,14 +2651,17 @@ export type Database = {
           created_by: string | null;
           id: string;
           is_demo: boolean;
+          messaging_enabled: boolean;
           name: string;
           school_type: string | null;
+          student_direct_messages_enabled: boolean;
           updated_at: string;
         };
         ComputedFields: never;
         Insert: {
           archived_at?: string | null;
           city?: string | null;
+          community_enabled?: boolean;
           contact_email?: string | null;
           contact_name?: string | null;
           country?: string | null;
@@ -1689,13 +2669,16 @@ export type Database = {
           created_by?: string | null;
           id?: string;
           is_demo?: boolean;
+          messaging_enabled?: boolean;
           name: string;
           school_type?: string | null;
+          student_direct_messages_enabled?: boolean;
           updated_at?: string;
         };
         Update: {
           archived_at?: string | null;
           city?: string | null;
+          community_enabled?: boolean;
           contact_email?: string | null;
           contact_name?: string | null;
           country?: string | null;
@@ -1703,8 +2686,10 @@ export type Database = {
           created_by?: string | null;
           id?: string;
           is_demo?: boolean;
+          messaging_enabled?: boolean;
           name?: string;
           school_type?: string | null;
+          student_direct_messages_enabled?: boolean;
           updated_at?: string;
         };
         Relationships: [
@@ -1766,6 +2751,40 @@ export type Database = {
           {
             foreignKeyName: "student_imports_created_by_fkey";
             columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      user_blocks: {
+        Row: {
+          blocked_id: string;
+          blocker_id: string;
+          created_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          blocked_id: string;
+          blocker_id: string;
+          created_at?: string;
+        };
+        Update: {
+          blocked_id?: string;
+          blocker_id?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "user_blocks_blocked_id_fkey";
+            columns: ["blocked_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "user_blocks_blocker_id_fkey";
+            columns: ["blocker_id"];
             isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
@@ -2009,6 +3028,7 @@ export type Database = {
       };
     };
     Functions: {
+      accept_community_rules: { Args: Record<PropertyKey, never>; Returns: undefined };
       add_class_teacher: { Args: { p_class: string; p_teacher: string }; Returns: undefined };
       admin_create_license: {
         Args: {
@@ -2072,6 +3092,7 @@ export type Database = {
         Args: { p_ends_at: string; p_license: string; p_max_seats: number; p_notes: string; p_status: string };
         Returns: undefined;
       };
+      block_user: { Args: { p_user: string }; Returns: undefined };
       can_add_students: { Args: { p_class: string }; Returns: Json };
       check_class_code: { Args: { p_client_key: string; p_code: string }; Returns: Json };
       class_learning_overview: {
@@ -2095,12 +3116,34 @@ export type Database = {
           user_id: string;
         }[];
       };
+      community_member_candidates: {
+        Args: { p_school: string };
+        Returns: {
+          account_kind: string;
+          context: string;
+          display_name: string;
+          user_id: string;
+        }[];
+      };
       consume_student_access_code: { Args: { p_client_key: string; p_code: string }; Returns: Json };
       content_media: {
         Args: { p_content: string; p_variant?: string };
         Returns: {
           mime_type: string;
           storage_path: string;
+        }[];
+      };
+      conversation_messages: {
+        Args: { p_before?: string; p_conversation: string; p_limit?: number };
+        Returns: {
+          body: string;
+          created_at: string;
+          hidden: boolean;
+          id: string;
+          is_mine: boolean;
+          sender_id: string;
+          sender_kind: string;
+          sender_name: string;
         }[];
       };
       create_class: {
@@ -2122,6 +3165,20 @@ export type Database = {
           expires_at: string;
         }[];
       };
+      create_comment: { Args: { p_anonymous?: boolean; p_body: string; p_post: string }; Returns: Json };
+      create_group: {
+        Args: {
+          p_allow_anonymous?: boolean;
+          p_description?: string;
+          p_kind: string;
+          p_members?: string[];
+          p_program?: string;
+          p_school: string;
+          p_title: string;
+        };
+        Returns: string;
+      };
+      create_group_conversation: { Args: { p_members: string[]; p_school: string; p_title: string }; Returns: string };
       create_invitation: {
         Args: { p_email?: string; p_max_uses?: number; p_role: string; p_school?: string; p_valid_days?: number };
         Returns: {
@@ -2137,6 +3194,18 @@ export type Database = {
           code_id: string;
           expires_at: string;
         }[];
+      };
+      create_post: {
+        Args: {
+          p_anonymous?: boolean;
+          p_body: string;
+          p_category: string;
+          p_group: string;
+          p_poll_days?: number;
+          p_poll_options?: string[];
+          p_poll_question?: string;
+        };
+        Returns: Json;
       };
       create_student_access_code: {
         Args: { p_student: string; p_valid_hours?: number };
@@ -2156,7 +3225,43 @@ export type Database = {
       };
       decide_join_request: { Args: { p_approve: boolean; p_membership: string }; Returns: string };
       delete_class: { Args: { p_class: string; p_confirm_name: string }; Returns: undefined };
+      delete_comment: { Args: { p_comment: string }; Returns: undefined };
+      delete_post: { Args: { p_post: string }; Returns: undefined };
       enroll_created_student: { Args: { p_class: string; p_student: string }; Returns: string };
+      group_feed: {
+        Args: { p_before?: string; p_category?: string; p_group: string; p_limit?: number };
+        Returns: {
+          author_id: string;
+          author_kind: string;
+          author_name: string;
+          body: string;
+          category_key: string;
+          comment_count: number;
+          created_at: string;
+          edited_at: string;
+          group_id: string;
+          id: string;
+          is_anonymous: boolean;
+          is_mine: boolean;
+          my_reaction: string;
+          pinned_at: string;
+          poll: Json;
+          reactions: Json;
+          saved: boolean;
+          status: string;
+        }[];
+      };
+      group_members: {
+        Args: { p_group: string };
+        Returns: {
+          account_kind: string;
+          display_name: string;
+          user_id: string;
+        }[];
+      };
+      hide_post: { Args: { p_post: string }; Returns: undefined };
+      leave_conversation: { Args: { p_conversation: string }; Returns: undefined };
+      lift_restriction: { Args: { p_restriction: string }; Returns: undefined };
       list_class_join_codes: {
         Args: { p_class: string };
         Returns: {
@@ -2211,9 +3316,127 @@ export type Database = {
         };
         Returns: string;
       };
+      mark_conversation_read: { Args: { p_conversation: string }; Returns: undefined };
+      mark_notices_read: { Args: Record<PropertyKey, never>; Returns: undefined };
+      message_contacts: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          context: string;
+          display_name: string;
+          relation: string;
+          user_id: string;
+        }[];
+      };
+      moderate_content: {
+        Args: { p_action: string; p_id: string; p_reason?: string; p_type: string };
+        Returns: undefined;
+      };
+      moderate_message: { Args: { p_action: string; p_message: string; p_reason?: string }; Returns: undefined };
+      moderation_queue: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          author_name: string;
+          body: string;
+          created_at: string;
+          group_id: string;
+          group_kind: string;
+          group_title: string;
+          id: string;
+          is_anonymous: boolean;
+          post_id: string;
+          target_type: string;
+        }[];
+      };
+      moderation_reports: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          author_name: string;
+          body: string;
+          can_reveal: boolean;
+          context_title: string;
+          conversation_kind: string;
+          created_at: string;
+          group_id: string;
+          group_kind: string;
+          is_anonymous: boolean;
+          note: string;
+          post_id: string;
+          reason: string;
+          report_id: string;
+          same_target_reports: number;
+          target_id: string;
+          target_status: string;
+          target_type: string;
+        }[];
+      };
+      moderation_restrictions: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          can_lift: boolean;
+          created_at: string;
+          display_name: string;
+          id: string;
+          reason: string;
+          until: string;
+          user_id: string;
+        }[];
+      };
       move_student: { Args: { p_membership: string; p_target_class: string }; Returns: string };
       my_achievements: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_blocks: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          created_at: string;
+          display_name: string;
+          user_id: string;
+        }[];
+      };
+      my_community_status: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_conversations: {
+        Args: { p_conversation?: string };
+        Returns: {
+          can_send: boolean;
+          id: string;
+          kind: string;
+          last_message_at: string;
+          last_message_preview: string;
+          other_user_id: string;
+          school_name: string;
+          title: string;
+          unread: number;
+        }[];
+      };
+      my_groups: {
+        Args: { p_group?: string };
+        Returns: {
+          allow_anonymous: boolean;
+          can_moderate: boolean;
+          description: string;
+          id: string;
+          kind: string;
+          last_activity_at: string;
+          moderation_mode: string;
+          post_count: number;
+          posting_enabled: boolean;
+          school_name: string;
+          title: string;
+        }[];
+      };
       my_learning_stats: { Args: { p_tz?: string }; Returns: Json };
+      my_notices: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          created_at: string;
+          group_id: string;
+          group_title: string;
+          id: string;
+          kind: string;
+          post_id: string;
+          read_at: string;
+          target_type: string;
+          until: string;
+        }[];
+      };
       my_permissions: { Args: { p_school?: string }; Returns: string[] };
       my_privacy_overview: { Args: Record<PropertyKey, never>; Returns: Json };
       my_programs: {
@@ -2265,6 +3488,44 @@ export type Database = {
           updated_at: string;
         }[];
       };
+      post_comments: {
+        Args: { p_post: string };
+        Returns: {
+          author_id: string;
+          author_kind: string;
+          author_name: string;
+          body: string;
+          created_at: string;
+          edited_at: string;
+          id: string;
+          is_anonymous: boolean;
+          is_mine: boolean;
+          status: string;
+        }[];
+      };
+      post_detail: {
+        Args: { p_post: string };
+        Returns: {
+          author_id: string;
+          author_kind: string;
+          author_name: string;
+          body: string;
+          category_key: string;
+          comment_count: number;
+          created_at: string;
+          edited_at: string;
+          group_id: string;
+          id: string;
+          is_anonymous: boolean;
+          is_mine: boolean;
+          my_reaction: string;
+          pinned_at: string;
+          poll: Json;
+          reactions: Json;
+          saved: boolean;
+          status: string;
+        }[];
+      };
       program_modules: {
         Args: { p_program: string };
         Returns: {
@@ -2293,13 +3554,58 @@ export type Database = {
       redeem_parent_link_code: { Args: { p_code: string }; Returns: Json };
       register_student_join: { Args: { p_code_id: string; p_student: string }; Returns: Json };
       remove_student_from_class: { Args: { p_membership: string }; Returns: undefined };
+      report_content: { Args: { p_id: string; p_note?: string; p_reason: string; p_type: string }; Returns: string };
       reset_progress: { Args: { p_content: string }; Returns: undefined };
+      resolve_report: {
+        Args: { p_action?: string; p_note?: string; p_report: string; p_status: string };
+        Returns: undefined;
+      };
+      restrict_user: { Args: { p_days: number; p_reason: string; p_user: string }; Returns: string };
+      reveal_author: {
+        Args: { p_reason: string; p_report: string };
+        Returns: {
+          account_kind: string;
+          display_name: string;
+          schools: string[];
+          user_id: string;
+        }[];
+      };
       revoke_access_code: { Args: { p_code_id: string }; Returns: undefined };
       revoke_parent_link: { Args: { p_link: string }; Returns: undefined };
       revoke_share: { Args: { p_share: string }; Returns: undefined };
       save_exercise_response: { Args: { p_answer: Json; p_exercise: string }; Returns: string };
+      saved_posts: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          author_id: string;
+          author_kind: string;
+          author_name: string;
+          body: string;
+          category_key: string;
+          comment_count: number;
+          created_at: string;
+          edited_at: string;
+          group_id: string;
+          id: string;
+          is_anonymous: boolean;
+          is_mine: boolean;
+          my_reaction: string;
+          pinned_at: string;
+          poll: Json;
+          reactions: Json;
+          saved: boolean;
+          status: string;
+        }[];
+      };
+      send_message: { Args: { p_body: string; p_conversation: string }; Returns: string };
       set_class_archived: { Args: { p_archived: boolean; p_class: string }; Returns: undefined };
       set_class_product: { Args: { p_class: string; p_enabled: boolean; p_license: string }; Returns: undefined };
+      set_group_members: { Args: { p_group: string; p_members: string[] }; Returns: undefined };
+      set_reaction: { Args: { p_kind: string; p_post: string }; Returns: undefined };
+      set_school_communication: {
+        Args: { p_community: boolean; p_messaging: boolean; p_school: string; p_student_direct: boolean };
+        Returns: undefined;
+      };
       set_student_access: { Args: { p_enabled: boolean; p_student: string }; Returns: undefined };
       share_entry: { Args: { p_entry: string; p_teacher: string; p_type: string }; Returns: string };
       shared_with_me: {
@@ -2314,7 +3620,10 @@ export type Database = {
           shared_at: string;
         }[];
       };
+      start_direct_conversation: { Args: { p_user: string }; Returns: string };
+      toggle_save: { Args: { p_post: string }; Returns: boolean };
       transfer_class: { Args: { p_class: string; p_name: string; p_school_year: string }; Returns: string };
+      unblock_user: { Args: { p_user: string }; Returns: undefined };
       update_class: {
         Args: {
           p_class: string;
@@ -2326,6 +3635,19 @@ export type Database = {
         };
         Returns: undefined;
       };
+      update_group: {
+        Args: {
+          p_allow_anonymous: boolean;
+          p_archived?: boolean;
+          p_description: string;
+          p_group: string;
+          p_moderation_mode: string;
+          p_posting_enabled: boolean;
+          p_title: string;
+        };
+        Returns: undefined;
+      };
+      update_post: { Args: { p_body: string; p_category: string; p_post: string }; Returns: Json };
       update_school: {
         Args: {
           p_archived: boolean;
@@ -2339,6 +3661,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      vote_poll: { Args: { p_option: number; p_post: string }; Returns: undefined };
     };
     Enums: {
       [_ in never]: never;
