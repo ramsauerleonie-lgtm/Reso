@@ -80,6 +80,28 @@ export type Database = {
           },
         ];
       };
+      badges: {
+        Row: {
+          key: string;
+          metric: string;
+          sort_order: number;
+          threshold: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          key: string;
+          metric: string;
+          sort_order?: number;
+          threshold: number;
+        };
+        Update: {
+          key?: string;
+          metric?: string;
+          sort_order?: number;
+          threshold?: number;
+        };
+        Relationships: [];
+      };
       bookmarks: {
         Row: {
           created_at: string;
@@ -103,6 +125,57 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "bookmarks_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      checkins: {
+        Row: {
+          calm: number | null;
+          confidence: number | null;
+          connection: number | null;
+          created_at: string;
+          energy: number | null;
+          id: string;
+          note_enc: string | null;
+          reflection_enc: string | null;
+          topics: string[];
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          calm?: number | null;
+          confidence?: number | null;
+          connection?: number | null;
+          created_at?: string;
+          energy?: number | null;
+          id?: string;
+          note_enc?: string | null;
+          reflection_enc?: string | null;
+          topics?: string[];
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          calm?: number | null;
+          confidence?: number | null;
+          connection?: number | null;
+          created_at?: string;
+          energy?: number | null;
+          id?: string;
+          note_enc?: string | null;
+          reflection_enc?: string | null;
+          topics?: string[];
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "checkins_user_id_fkey";
             columns: ["user_id"];
             isOneToOne: false;
             referencedRelation: "profiles";
@@ -327,6 +400,113 @@ export type Database = {
           },
         ];
       };
+      entry_access_log: {
+        Row: {
+          id: number;
+          share_id: string;
+          viewed_at: string;
+          viewer_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: never;
+          share_id: string;
+          viewed_at?: string;
+          viewer_id?: string | null;
+        };
+        Update: {
+          id?: never;
+          share_id?: string;
+          viewed_at?: string;
+          viewer_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "entry_access_log_share_id_fkey";
+            columns: ["share_id"];
+            isOneToOne: false;
+            referencedRelation: "entry_shares";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "entry_access_log_viewer_id_fkey";
+            columns: ["viewer_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      entry_shares: {
+        Row: {
+          checkin_id: string | null;
+          class_id: string;
+          created_at: string;
+          id: string;
+          journal_id: string | null;
+          owner_id: string;
+          revoked_at: string | null;
+          teacher_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          checkin_id?: string | null;
+          class_id: string;
+          created_at?: string;
+          id?: string;
+          journal_id?: string | null;
+          owner_id: string;
+          revoked_at?: string | null;
+          teacher_id: string;
+        };
+        Update: {
+          checkin_id?: string | null;
+          class_id?: string;
+          created_at?: string;
+          id?: string;
+          journal_id?: string | null;
+          owner_id?: string;
+          revoked_at?: string | null;
+          teacher_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "entry_shares_checkin_id_fkey";
+            columns: ["checkin_id"];
+            isOneToOne: false;
+            referencedRelation: "checkins";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "entry_shares_class_id_fkey";
+            columns: ["class_id"];
+            isOneToOne: false;
+            referencedRelation: "classes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "entry_shares_journal_id_fkey";
+            columns: ["journal_id"];
+            isOneToOne: false;
+            referencedRelation: "journal_entries";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "entry_shares_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "entry_shares_teacher_id_fkey";
+            columns: ["teacher_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       exercise_responses: {
         Row: {
           answer: NonNullable<Json>;
@@ -426,6 +606,128 @@ export type Database = {
             columns: ["content_id"];
             isOneToOne: false;
             referencedRelation: "module_contents";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      goal_events: {
+        Row: {
+          goal_id: string | null;
+          id: number;
+          occurred_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          goal_id?: string | null;
+          id?: never;
+          occurred_at?: string;
+          user_id: string;
+        };
+        Update: {
+          goal_id?: string | null;
+          id?: never;
+          occurred_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "goal_events_goal_id_fkey";
+            columns: ["goal_id"];
+            isOneToOne: false;
+            referencedRelation: "personal_goals";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "goal_events_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      goal_steps: {
+        Row: {
+          created_at: string;
+          done_at: string | null;
+          goal_id: string;
+          id: string;
+          label: string;
+          position: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          done_at?: string | null;
+          goal_id: string;
+          id?: string;
+          label: string;
+          position?: number;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          done_at?: string | null;
+          goal_id?: string;
+          id?: string;
+          label?: string;
+          position?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "goal_steps_goal_id_fkey";
+            columns: ["goal_id"];
+            isOneToOne: false;
+            referencedRelation: "personal_goals";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "goal_steps_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      journal_entries: {
+        Row: {
+          body_enc: string;
+          created_at: string;
+          id: string;
+          kind: string;
+          title_enc: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body_enc: string;
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          title_enc?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          body_enc?: string;
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          title_enc?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "journal_entries_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
         ];
@@ -1005,6 +1307,84 @@ export type Database = {
           key?: string;
         };
         Relationships: [];
+      };
+      personal_goals: {
+        Row: {
+          achieved_at: string | null;
+          created_at: string;
+          id: string;
+          note: string | null;
+          status: string;
+          target_date: string | null;
+          title: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          achieved_at?: string | null;
+          created_at?: string;
+          id?: string;
+          note?: string | null;
+          status?: string;
+          target_date?: string | null;
+          title: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          achieved_at?: string | null;
+          created_at?: string;
+          id?: string;
+          note?: string | null;
+          status?: string;
+          target_date?: string | null;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "personal_goals_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      personal_traits: {
+        Row: {
+          created_at: string;
+          id: string;
+          kind: string;
+          label: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          kind: string;
+          label: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          label?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "personal_traits_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       products: {
         Row: {
@@ -1832,8 +2212,10 @@ export type Database = {
         Returns: string;
       };
       move_student: { Args: { p_membership: string; p_target_class: string }; Returns: string };
+      my_achievements: { Args: Record<PropertyKey, never>; Returns: Json };
       my_learning_stats: { Args: { p_tz?: string }; Returns: Json };
       my_permissions: { Args: { p_school?: string }; Returns: string[] };
+      my_privacy_overview: { Args: Record<PropertyKey, never>; Returns: Json };
       my_programs: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -1849,6 +2231,38 @@ export type Database = {
         Returns: {
           role_key: string;
           school_id: string;
+        }[];
+      };
+      my_share_targets: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          class_id: string;
+          class_name: string;
+          teacher_id: string;
+          teacher_name: string;
+        }[];
+      };
+      open_shared_entry: {
+        Args: { p_share: string };
+        Returns: {
+          body_enc: string;
+          calm: number;
+          class_name: string;
+          confidence: number;
+          connection: number;
+          created_at: string;
+          energy: number;
+          entry_type: string;
+          kind: string;
+          note_enc: string;
+          owner_id: string;
+          owner_name: string;
+          reflection_enc: string;
+          share_id: string;
+          shared_at: string;
+          title_enc: string;
+          topics: string[];
+          updated_at: string;
         }[];
       };
       program_modules: {
@@ -1882,10 +2296,24 @@ export type Database = {
       reset_progress: { Args: { p_content: string }; Returns: undefined };
       revoke_access_code: { Args: { p_code_id: string }; Returns: undefined };
       revoke_parent_link: { Args: { p_link: string }; Returns: undefined };
+      revoke_share: { Args: { p_share: string }; Returns: undefined };
       save_exercise_response: { Args: { p_answer: Json; p_exercise: string }; Returns: string };
       set_class_archived: { Args: { p_archived: boolean; p_class: string }; Returns: undefined };
       set_class_product: { Args: { p_class: string; p_enabled: boolean; p_license: string }; Returns: undefined };
       set_student_access: { Args: { p_enabled: boolean; p_student: string }; Returns: undefined };
+      share_entry: { Args: { p_entry: string; p_teacher: string; p_type: string }; Returns: string };
+      shared_with_me: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          class_name: string;
+          entry_type: string;
+          entry_updated_at: string;
+          last_viewed_at: string;
+          owner_name: string;
+          share_id: string;
+          shared_at: string;
+        }[];
+      };
       transfer_class: { Args: { p_class: string; p_name: string; p_school_year: string }; Returns: string };
       update_class: {
         Args: {
