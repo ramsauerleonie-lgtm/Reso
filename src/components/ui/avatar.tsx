@@ -1,0 +1,36 @@
+import { cn } from "@/lib/utils";
+
+/** Initials avatar in gold (board 10 #1). No photo uploads for minors by default. */
+export function Avatar({
+  name,
+  size = "md",
+  className,
+}: {
+  name: string;
+  size?: "sm" | "md" | "lg";
+  className?: string;
+}) {
+  const initials =
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((p) => p[0]!.toUpperCase())
+      .join("") || "?";
+  const display = initials.length === 1 ? name.slice(0, 2).toUpperCase() : initials;
+  return (
+    <span
+      aria-hidden="true"
+      data-initials={display}
+      className={cn(
+        // Initials are drawn via CSS so they never leak into a parent link's accessible name.
+        "before:content-[attr(data-initials)]",
+        "inline-grid shrink-0 place-items-center rounded-full bg-primary font-semibold text-primary-foreground",
+        size === "sm" && "size-9 text-small",
+        size === "md" && "size-11 text-base",
+        size === "lg" && "size-18 text-h1",
+        className,
+      )}
+    />
+  );
+}

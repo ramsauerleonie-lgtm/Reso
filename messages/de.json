@@ -1,0 +1,307 @@
+{
+  "meta": {
+    "title": "RESO – Resonanz Valley",
+    "description": "Einzigartigkeit entdecken. Miteinander wachsen. Selbstständig denken.",
+    "tagline": "Einzigartigkeit entdecken. Miteinander wachsen. Selbstständig denken."
+  },
+  "common": {
+    "back": "Zurück",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "continue": "Weiter",
+    "skip": "Überspringen",
+    "save": "Speichern",
+    "loading": "Wird geladen …",
+    "showMore": "Mehr anzeigen",
+    "optional": "optional",
+    "showSecret": "Eingabe anzeigen",
+    "hideSecret": "Eingabe verbergen",
+    "logoLabel": "Resonanz Valley",
+    "logoHome": "Resonanz Valley – zur Startseite",
+    "skipToContent": "Zum Inhalt springen",
+    "demoLabel": "Demo – fiktive Daten",
+    "language": "Sprache",
+    "languages": {
+      "de": "Deutsch",
+      "en": "English"
+    }
+  },
+  "nav": {
+    "mainLabel": "Hauptnavigation",
+    "secondaryLabel": "Weitere Bereiche",
+    "today": "Heute",
+    "programs": "Programme",
+    "library": "Wissen",
+    "progress": "Fortschritt",
+    "profile": "Profil",
+    "overview": "Übersicht",
+    "classes": "Klassen",
+    "students": "Schüler",
+    "products": "Produkte",
+    "home": "Home",
+    "children": "Kinder",
+    "content": "Inhalte",
+    "users": "Benutzer",
+    "licenses": "Lizenzen",
+    "notifications": "Benachrichtigungen",
+    "notificationsUnread": "Benachrichtigungen, {count} ungelesen",
+    "settings": "Einstellungen",
+    "help": "Hilfe & Support",
+    "signOut": "Abmelden",
+    "openProfile": "Profil öffnen",
+    "unread": "ungelesen"
+  },
+  "signOut": {
+    "title": "Möchtest du dich abmelden?",
+    "description": "Deine Einträge bleiben sicher gespeichert. Du kannst dich jederzeit wieder anmelden.",
+    "confirm": "Abmelden",
+    "cancel": "Angemeldet bleiben"
+  },
+  "start": {
+    "title": "Resonanz beginnt bei dir.",
+    "subtitle": "Lerne, übe und wachse in deinem Tempo.",
+    "signIn": "Anmelden",
+    "demo": "Demo-Konto testen",
+    "haveClassCode": "Ich habe einen Klassencode"
+  },
+  "roleSelect": {
+    "title": "Wie möchtest du starten?",
+    "subtitle": "Wähle aus, wie du Resonanz Valley nutzen möchtest.",
+    "listLabel": "Zugangsarten",
+    "student": {
+      "title": "Als Schüler:in",
+      "description": "Mit dem Code deiner Schule oder deines Trainers."
+    },
+    "teacher": {
+      "title": "Als Lehrkraft",
+      "description": "Klassen anlegen, Zugänge verwalten, Programme freischalten."
+    },
+    "parent": {
+      "title": "Für Eltern",
+      "description": "Freigegebene Fortschritte deines Kindes und Elternmaterialien."
+    },
+    "private": {
+      "title": "Privat teilnehmen",
+      "description": "Erworbene Programme unabhängig von einer Schule nutzen."
+    }
+  },
+  "errors": {
+    "notFoundTitle": "Diese Seite gibt es nicht",
+    "notFoundText": "Vielleicht hat sich die Adresse geändert. Über die Startseite findest du wieder zurück.",
+    "genericTitle": "Etwas ist schiefgelaufen",
+    "genericText": "Bitte versuche es noch einmal. Wenn der Fehler bleibt, melde dich beim Support.",
+    "retry": "Erneut versuchen",
+    "toStart": "Zur Startseite"
+  },
+  "designSystem": {
+    "title": "Designsystem",
+    "intro": "Interne Übersicht aller Komponenten. Inhalte sind fiktive Beispieldaten.",
+    "theme": "Darstellung",
+    "themes": {
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "System"
+    },
+    "sections": {
+      "colors": "Farben",
+      "typography": "Typografie",
+      "buttons": "Buttons",
+      "forms": "Formulare",
+      "selection": "Auswahl",
+      "progress": "Fortschritt & Status",
+      "cards": "Karten & Listen",
+      "illustrations": "Illustrationen",
+      "feedback": "Dialoge & Rückmeldungen",
+      "loading": "Laden & Leere Zustände",
+      "navigation": "Navigation je Rolle"
+    },
+    "buttonLabels": {
+      "primary": "Code prüfen",
+      "accent": "Weiterlernen",
+      "secondary": "Module ansehen",
+      "destructive": "Klasse verlassen",
+      "ghost": "Ghost",
+      "link": "Anderen Code eingeben",
+      "loading": "Wird gespeichert"
+    },
+    "previewRole": "Vorschau öffnen: {role}",
+    "roles": {
+      "student": "Schüler:in",
+      "teacher": "Lehrkraft",
+      "parent": "Eltern",
+      "private": "Privat",
+      "admin": "Admin"
+    },
+    "toastSuccess": "Gespeichert",
+    "toastSuccessText": "Deine Auswahl wurde gespeichert.",
+    "showToast": "Erfolgsmeldung zeigen",
+    "openDialog": "Dialog öffnen",
+    "dialogTitle": "Beispieldialog",
+    "dialogText": "Dialoge sind auf dem Smartphone Bottom-Sheets und auf dem Desktop zentriert.",
+    "emptyTitle": "Noch keine gespeicherten Inhalte",
+    "emptyText": "Tippe auf das Lesezeichen bei einem Theorietext oder einer Übung, um ihn hier zu sammeln.",
+    "emptyAction": "Wissen entdecken",
+    "placeholderLogo": "Logo-Platzhalter: Die Originaldatei fehlt noch."
+  },
+  "samples": {
+    "classCodeLabel": "Klassencode",
+    "classCodeHint": "Den Code erhältst du von deiner Schule oder deinem Trainer.",
+    "aliasLabel": "Vorname oder Alias",
+    "aliasPlaceholder": "z. B. Anna oder Sonnenschein",
+    "pinLabel": "Persönliche PIN",
+    "pinPlaceholder": "6 Ziffern wählen",
+    "pinHint": "Der Klassencode ist für alle gleich. Deine PIN gehört nur dir.",
+    "pinError": "Bitte genau 6 Ziffern eingeben.",
+    "stayLoggedIn": "Auf diesem Gerät angemeldet bleiben",
+    "momentLabel": "Was beschäftigt dich heute?",
+    "momentPlaceholder": "Schreibe ein paar Worte …",
+    "workbookQuestion": "Woran erkennst du ein Gefühl?",
+    "sharingLabel": "Wie möchtest du teilen?",
+    "sharingAsk": {
+      "title": "Jedes Mal entscheiden",
+      "description": "Vor dem Teilen fragen wir dich."
+    },
+    "sharingPrivate": {
+      "title": "Immer privat",
+      "description": "Nichts wird geteilt, außer du änderst das."
+    },
+    "goalsLegend": "Was möchtest du stärken?",
+    "goalsHint": "Wähle bis zu 4 Ziele, die dir wichtig sind.",
+    "goalsLimit": "Du hast 4 Ziele gewählt. Entferne eines, um ein anderes zu wählen.",
+    "goals": {
+      "calm": "Innere Ruhe",
+      "energy": "Energie",
+      "connection": "Verbundenheit",
+      "confidence": "Zuversicht",
+      "selfTrust": "Selbstvertrauen",
+      "learning": "Lernen"
+    },
+    "scaleLow": "sehr wenig",
+    "scaleHigh": "sehr viel",
+    "segmentLabel": "Programme anzeigen",
+    "segmentMine": "Meine",
+    "segmentDiscover": "Entdecken",
+    "chipsLabel": "Zielgruppe filtern",
+    "chips": {
+      "all": "Alle",
+      "school": "Schule",
+      "youth": "Jugendliche",
+      "adults": "Erwachsene"
+    },
+    "notifyNew": "Neue Module",
+    "notifyNewText": "Wenn ein neues Modul freigeschaltet wird.",
+    "dimScreen": "Bildschirm beim Hören dimmen",
+    "programProgress": "Programmfortschritt",
+    "programProgressValue": "42 % abgeschlossen · 5 von 12 Modulen",
+    "activityRing": "Lernaktivität diese Woche",
+    "activityRingCaption": "Wochenziel",
+    "stepLabel": "Schritt {current} von {total}",
+    "badgeValid": "Gültiger Zugang",
+    "badgeNext": "Als Nächstes",
+    "badgeNotStarted": "Noch nicht gestartet",
+    "badgeDone": "Abgeschlossen",
+    "badgeLocked": "Gesperrt",
+    "classRow": "Klasse 7B",
+    "classRowSub": "Mittelschule Sonnenweg (fiktiv)",
+    "programRow": "School of Joy – Deutsch",
+    "languageRow": "Sprache",
+    "module": "Modul {n}",
+    "moduleTitles": {
+      "1": "Ankommen",
+      "2": "Meine Stärken",
+      "3": "Gefühle verstehen",
+      "4": "Miteinander wachsen"
+    },
+    "media": {
+      "video": "Video",
+      "audio": "Audio",
+      "workbook": "Workbook"
+    },
+    "greeting": "Guten Morgen, Mia",
+    "greetingSub": "Wie bist du heute in Resonanz?",
+    "startCheckin": "Check-in starten",
+    "assignedToday": "Heute zugewiesen",
+    "dailyExercise": "Tagesübung",
+    "exerciseTitle": "3 Minuten Ruhe",
+    "teacherGreeting": "Guten Morgen, Frau Berger",
+    "teacherStats": {
+      "students": "Schüler:innen",
+      "active": "Aktive Zugänge",
+      "classes": "Klassen"
+    },
+    "parentGreeting": "Hallo, Familie Huber",
+    "adminGreeting": "Administration"
+  },
+  "preview": {
+    "banner": "Designvorschau mit fiktiven Daten – keine echten Konten",
+    "upcoming": "Diese Ansicht entsteht in einer späteren Phase.",
+    "upcomingTitle": "{title} – in Arbeit",
+    "weekSeries": "Deine Wochenserie",
+    "weekdays": [
+      "Mo",
+      "Di",
+      "Mi",
+      "Do",
+      "Fr",
+      "Sa",
+      "So"
+    ],
+    "daysInResonance": "5 Tage in Resonanz",
+    "statsModules": "Module abgeschlossen",
+    "statsExercises": "Übungen",
+    "statsCheckins": "Check-ins",
+    "historyTitle": "Dein Verlauf – letzte 7 Tage",
+    "historyNote": "Aktivität pro Tag (Lernen & Üben), keine Stimmungswerte.",
+    "progressTitle": "Dein Fortschritt",
+    "programsTitle": "Programme",
+    "assigned": "Zugewiesen",
+    "freelyAvailable": "Frei verfügbar",
+    "modulesOf": "5 von 12 Modulen",
+    "libraryTitle": "Wissensbibliothek",
+    "librarySearch": "Thema suchen",
+    "libraryHero": "Gefühle verstehen",
+    "libraryHeroTag": "Passend zu Modul 3",
+    "readingTime": "{min} Min. Lesezeit",
+    "recommended": "Für dich empfohlen",
+    "topics": [
+      "Emotionen",
+      "Beziehungen",
+      "Mentale Fitness",
+      "Lernen"
+    ],
+    "articles": [
+      "Dankbarkeit im Alltag",
+      "Selbstmitgefühl stärken"
+    ],
+    "profileTitle": "Mein Profil",
+    "myGoals": "Meine Ziele",
+    "goalsSelected": "4 ausgewählt",
+    "saved": "Gespeichert",
+    "downloads": "Downloads",
+    "teacherDate": "Montag, 14. Dezember",
+    "quickActions": "Schnellzugriffe",
+    "qa": [
+      "Schüler verwalten",
+      "Klassen",
+      "Produkte",
+      "Auswertungen",
+      "Zugänge generieren",
+      "Unterrichtsmaterialien"
+    ],
+    "myClasses": "Meine Klassen",
+    "classStudents": "{count} Schüler:innen",
+    "parentChild": "Kind auswählen",
+    "familyImpulse": "Impuls für den Familienalltag",
+    "familyImpulseText": "Fragt euch heute beim Abendessen gegenseitig: Was hat dir heute gutgetan?",
+    "sharedProgress": "Freigegebener Lernfortschritt",
+    "adminTiles": [
+      "Aktive Lizenzen",
+      "Offene Tickets",
+      "Meldungen",
+      "Programme"
+    ],
+    "newClass": "Neue Klasse anlegen",
+    "className": "Klasse {name}",
+    "bookmark": "{title} merken"
+  }
+}

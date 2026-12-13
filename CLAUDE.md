@@ -48,5 +48,19 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Nach jeder Phase: Tests ausführen, `PROJECT_STATUS.md` aktualisieren, committen.
 - Kein produktives Deployment ohne ausdrückliche Freigabe.
 
+## Next.js 16 – Besonderheiten (siehe auch @AGENTS.md)
+- Doku zur installierten Version liegt in `node_modules/next/dist/docs/` – vor neuen APIs dort nachlesen.
+- Middleware heißt jetzt `src/proxy.ts` (next-intl Locale-Routing).
+- `cacheComponents` ist aktiv: `params`, `searchParams`, `cookies()` nur innerhalb von `<Suspense>` lesen (Muster: Seite rendert `<Suspense fallback={<PageSkeleton/>}>` um eine async Inhaltskomponente).
+- Locale serverseitig über `next/root-params` (`src/i18n/request.ts`), Root-Layout unter `app/[locale]`.
+- Navigationen behalten bis zu 3 Seiten versteckt im DOM (`<Activity>`): beim Abmelden hart navigieren; E2E-Locators mit `.filter({ visible: true })`.
+- Theme: eigener `ThemeProvider` + Head-Skript (`theme-script.ts`), kein next-themes (React-19-Skriptwarnung).
+
+## Designsystem-Regeln (Phase 2)
+- Details in `DESIGN_SYSTEM.md`. Schrift: Roboto Variable (+ Caveat nur für Workbook-Antworten), lokal gebündelt.
+- `text-body` = Farbe, `text-base` = Fließtextgröße. Keine Token-Namen, die zugleich Farbe und Größe sind (Test vorhanden).
+- Text auf Gold immer Navy. `--foreground-subtle` nie für Text. Formularrahmen mit `border-border-input` (≥ 3:1).
+- Neue Farbpaare in `tests/unit/contrast.test.ts` aufnehmen.
+
 ## Tests
 `npm run lint`, `npm run typecheck`, `npm test` (Vitest), `npm run test:e2e -- --trace off` (Playwright, Viewports iPhone 14 + Desktop), RLS-Tests in `supabase/tests`. Pflicht: Rollen-/Mandantentests für jede neue Tabelle mit personenbezogenen Daten.

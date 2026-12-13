@@ -1,0 +1,307 @@
+{
+  "meta": {
+    "title": "RESO – Resonanz Valley",
+    "description": "Discover your uniqueness. Grow together. Think independently.",
+    "tagline": "Discover your uniqueness. Grow together. Think independently."
+  },
+  "common": {
+    "back": "Back",
+    "close": "Close",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "skip": "Skip",
+    "save": "Save",
+    "loading": "Loading …",
+    "showMore": "Show more",
+    "optional": "optional",
+    "showSecret": "Show input",
+    "hideSecret": "Hide input",
+    "logoLabel": "Resonanz Valley",
+    "logoHome": "Resonanz Valley – go to start",
+    "skipToContent": "Skip to content",
+    "demoLabel": "Demo – fictional data",
+    "language": "Language",
+    "languages": {
+      "de": "Deutsch",
+      "en": "English"
+    }
+  },
+  "nav": {
+    "mainLabel": "Main navigation",
+    "secondaryLabel": "More",
+    "today": "Today",
+    "programs": "Programmes",
+    "library": "Knowledge",
+    "progress": "Progress",
+    "profile": "Profile",
+    "overview": "Overview",
+    "classes": "Classes",
+    "students": "Students",
+    "products": "Products",
+    "home": "Home",
+    "children": "Children",
+    "content": "Content",
+    "users": "Users",
+    "licenses": "Licences",
+    "notifications": "Notifications",
+    "notificationsUnread": "Notifications, {count} unread",
+    "settings": "Settings",
+    "help": "Help & support",
+    "signOut": "Sign out",
+    "openProfile": "Open profile",
+    "unread": "unread"
+  },
+  "signOut": {
+    "title": "Do you want to sign out?",
+    "description": "Your entries stay safely stored. You can sign in again at any time.",
+    "confirm": "Sign out",
+    "cancel": "Stay signed in"
+  },
+  "start": {
+    "title": "Resonance starts with you.",
+    "subtitle": "Learn, practise and grow at your own pace.",
+    "signIn": "Sign in",
+    "demo": "Try the demo",
+    "haveClassCode": "I have a class code"
+  },
+  "roleSelect": {
+    "title": "How would you like to start?",
+    "subtitle": "Choose how you want to use Resonanz Valley.",
+    "listLabel": "Ways to sign in",
+    "student": {
+      "title": "As a student",
+      "description": "With the code from your school or trainer."
+    },
+    "teacher": {
+      "title": "As a teacher",
+      "description": "Create classes, manage access, unlock programmes."
+    },
+    "parent": {
+      "title": "For parents",
+      "description": "Your child's shared progress and materials for parents."
+    },
+    "private": {
+      "title": "Join privately",
+      "description": "Use purchased programmes independently of a school."
+    }
+  },
+  "errors": {
+    "notFoundTitle": "This page doesn't exist",
+    "notFoundText": "The address may have changed. The start page will lead you back.",
+    "genericTitle": "Something went wrong",
+    "genericText": "Please try again. If the problem persists, contact support.",
+    "retry": "Try again",
+    "toStart": "Go to start"
+  },
+  "designSystem": {
+    "title": "Design system",
+    "intro": "Internal overview of all components. Content is fictional sample data.",
+    "theme": "Appearance",
+    "themes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "sections": {
+      "colors": "Colours",
+      "typography": "Typography",
+      "buttons": "Buttons",
+      "forms": "Forms",
+      "selection": "Selection",
+      "progress": "Progress & status",
+      "cards": "Cards & lists",
+      "illustrations": "Illustrations",
+      "feedback": "Dialogs & feedback",
+      "loading": "Loading & empty states",
+      "navigation": "Navigation per role"
+    },
+    "buttonLabels": {
+      "primary": "Check code",
+      "accent": "Continue learning",
+      "secondary": "View modules",
+      "destructive": "Leave class",
+      "ghost": "Ghost",
+      "link": "Enter another code",
+      "loading": "Saving"
+    },
+    "previewRole": "Open preview: {role}",
+    "roles": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "parent": "Parent",
+      "private": "Private",
+      "admin": "Admin"
+    },
+    "toastSuccess": "Saved",
+    "toastSuccessText": "Your choice has been saved.",
+    "showToast": "Show success message",
+    "openDialog": "Open dialog",
+    "dialogTitle": "Sample dialog",
+    "dialogText": "Dialogs are bottom sheets on phones and centred on desktop.",
+    "emptyTitle": "No saved content yet",
+    "emptyText": "Tap the bookmark on an article or exercise to collect it here.",
+    "emptyAction": "Explore knowledge",
+    "placeholderLogo": "Logo placeholder: the original file is still missing."
+  },
+  "samples": {
+    "classCodeLabel": "Class code",
+    "classCodeHint": "You get the code from your school or your trainer.",
+    "aliasLabel": "First name or alias",
+    "aliasPlaceholder": "e.g. Anna or Sunshine",
+    "pinLabel": "Personal PIN",
+    "pinPlaceholder": "Choose 6 digits",
+    "pinHint": "The class code is the same for everyone. Your PIN belongs only to you.",
+    "pinError": "Please enter exactly 6 digits.",
+    "stayLoggedIn": "Stay signed in on this device",
+    "momentLabel": "What's on your mind today?",
+    "momentPlaceholder": "Write a few words …",
+    "workbookQuestion": "How do you recognise a feeling?",
+    "sharingLabel": "How would you like to share?",
+    "sharingAsk": {
+      "title": "Decide every time",
+      "description": "We ask you before anything is shared."
+    },
+    "sharingPrivate": {
+      "title": "Always private",
+      "description": "Nothing is shared unless you change this."
+    },
+    "goalsLegend": "What would you like to strengthen?",
+    "goalsHint": "Choose up to 4 goals that matter to you.",
+    "goalsLimit": "You have chosen 4 goals. Remove one to choose another.",
+    "goals": {
+      "calm": "Inner calm",
+      "energy": "Energy",
+      "connection": "Connection",
+      "confidence": "Optimism",
+      "selfTrust": "Self-confidence",
+      "learning": "Learning"
+    },
+    "scaleLow": "very little",
+    "scaleHigh": "very much",
+    "segmentLabel": "Show programmes",
+    "segmentMine": "Mine",
+    "segmentDiscover": "Discover",
+    "chipsLabel": "Filter by audience",
+    "chips": {
+      "all": "All",
+      "school": "School",
+      "youth": "Young people",
+      "adults": "Adults"
+    },
+    "notifyNew": "New modules",
+    "notifyNewText": "When a new module is unlocked.",
+    "dimScreen": "Dim screen while listening",
+    "programProgress": "Programme progress",
+    "programProgressValue": "42 % completed · 5 of 12 modules",
+    "activityRing": "Learning activity this week",
+    "activityRingCaption": "Weekly goal",
+    "stepLabel": "Step {current} of {total}",
+    "badgeValid": "Valid access",
+    "badgeNext": "Up next",
+    "badgeNotStarted": "Not started yet",
+    "badgeDone": "Completed",
+    "badgeLocked": "Locked",
+    "classRow": "Class 7B",
+    "classRowSub": "Sonnenweg Secondary (fictional)",
+    "programRow": "School of Joy – English",
+    "languageRow": "Language",
+    "module": "Module {n}",
+    "moduleTitles": {
+      "1": "Arriving",
+      "2": "My strengths",
+      "3": "Understanding feelings",
+      "4": "Growing together"
+    },
+    "media": {
+      "video": "Video",
+      "audio": "Audio",
+      "workbook": "Workbook"
+    },
+    "greeting": "Good morning, Mia",
+    "greetingSub": "How are you resonating today?",
+    "startCheckin": "Start check-in",
+    "assignedToday": "Assigned today",
+    "dailyExercise": "Daily exercise",
+    "exerciseTitle": "3 minutes of calm",
+    "teacherGreeting": "Good morning, Ms Berger",
+    "teacherStats": {
+      "students": "Students",
+      "active": "Active accesses",
+      "classes": "Classes"
+    },
+    "parentGreeting": "Hello, Huber family",
+    "adminGreeting": "Administration"
+  },
+  "preview": {
+    "banner": "Design preview with fictional data – no real accounts",
+    "upcoming": "This view will be built in a later phase.",
+    "upcomingTitle": "{title} – in progress",
+    "weekSeries": "Your week",
+    "weekdays": [
+      "Mo",
+      "Tu",
+      "We",
+      "Th",
+      "Fr",
+      "Sa",
+      "Su"
+    ],
+    "daysInResonance": "5 days in resonance",
+    "statsModules": "Modules completed",
+    "statsExercises": "Exercises",
+    "statsCheckins": "Check-ins",
+    "historyTitle": "Your history – last 7 days",
+    "historyNote": "Activity per day (learning & practice), no mood values.",
+    "progressTitle": "Your progress",
+    "programsTitle": "Programmes",
+    "assigned": "Assigned",
+    "freelyAvailable": "Freely available",
+    "modulesOf": "5 of 12 modules",
+    "libraryTitle": "Knowledge library",
+    "librarySearch": "Search topics",
+    "libraryHero": "Understanding feelings",
+    "libraryHeroTag": "Matches module 3",
+    "readingTime": "{min} min read",
+    "recommended": "Recommended for you",
+    "topics": [
+      "Emotions",
+      "Relationships",
+      "Mental fitness",
+      "Learning"
+    ],
+    "articles": [
+      "Gratitude in everyday life",
+      "Building self-compassion"
+    ],
+    "profileTitle": "My profile",
+    "myGoals": "My goals",
+    "goalsSelected": "4 selected",
+    "saved": "Saved",
+    "downloads": "Downloads",
+    "teacherDate": "Monday, 14 December",
+    "quickActions": "Quick actions",
+    "qa": [
+      "Manage students",
+      "Classes",
+      "Products",
+      "Analytics",
+      "Generate access",
+      "Teaching materials"
+    ],
+    "myClasses": "My classes",
+    "classStudents": "{count} students",
+    "parentChild": "Choose child",
+    "familyImpulse": "A prompt for family life",
+    "familyImpulseText": "At dinner today, ask each other: what did you enjoy today?",
+    "sharedProgress": "Shared learning progress",
+    "adminTiles": [
+      "Active licences",
+      "Open tickets",
+      "Reports",
+      "Programmes"
+    ],
+    "newClass": "Create new class",
+    "className": "Class {name}",
+    "bookmark": "Save {title}"
+  }
+}

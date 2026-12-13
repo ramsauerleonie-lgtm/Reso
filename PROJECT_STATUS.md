@@ -1,6 +1,6 @@
 # PROJECT_STATUS – RESO | Resonanz Valley
 
-**Aktuelle Phase:** 1 – Analyse (abgeschlossen, wartet auf Entscheidungen) · Stand 2026‑12‑13
+**Aktuelle Phase:** 2 – Designsystem (abgeschlossen) · nächste: 3 – Technische Grundlage · Stand 2026‑12‑13
 
 ## Abgeschlossen
 - Designvorlage analysiert: `03 – Design – Reso.docx` mit 11 Tafeln / 44 Screens, alle visuell geprüft, Farben per Pixelmessung verifiziert.
@@ -8,8 +8,19 @@
 - Architekturplan: `ARCHITECTURE.md`. Projektregeln: `CLAUDE.md`.
 - Lokales Git-Repository angelegt (`main`), noch ohne Remote.
 
-## Offen (Phasen 2–12)
-Alle Funktionen des Master-Prompts. Nächste Phase: 2 – Designsystem.
+### Phase 2 – Designsystem
+- Next.js 16.5 (App Router, Cache Components, Turbopack), TypeScript strict, Tailwind 4, Radix (shadcn-Muster), Lucide.
+- Design-Tokens light/dark (`src/styles/tokens.css`), Roboto lokal gebündelt (Schriftwahl per Rendervergleich belegt).
+- 25 UI-Komponenten, Modul- und Programmkarte, 4 SVG-Programmszenen, Logo-Platzhalter. Details: `DESIGN_SYSTEM.md`.
+- Responsive App-Shell: mobil Header + Bottom-Tab-Bar (5 Tabs je Rolle, Safe Areas, kein Hamburger), Desktop-Sidebar; Abmelde-Dialog.
+- next-intl de/en mit `/{locale}`-Routing (`src/proxy.ts`), Sprachumschalter, lokalisierte 404- und Fehlerseite.
+- Seiten: Startseite (`/`), Rollenauswahl (`/start`), interne Designsystem-Seite und Rollen-Vorschauen mit fiktiven Daten.
+- Sicherheits-Header (nosniff, frame DENY, Referrer-Policy, Permissions-Policy), kein `X-Powered-By`.
+- Tests: 63 Unit-Tests (Kontraste WCAG light/dark, Übersetzungsvollständigkeit, Navigation, Komponenten) und 68 E2E-Tests (Navigation, Sprache, 404, axe WCAG 2.2 AA auf 12 Seiten × light/dark × mobil/Desktop). Alle grün; Lint, Typecheck und Produktions-Build fehlerfrei.
+- Screenshot-Vergleich mit den Tafeln 01, 03, 04, 10: Schrift, Farben, Abstände, Karten, Ring und Tab-Bar stimmen überein.
+
+## Offen (Phasen 3–12)
+Alle fachlichen Funktionen. Nächste Phase: 3 – Supabase, Migrationen, Authentifizierung, Rollen, RLS.
 
 ## Abweichungen zur Erwartung
 - Statt der 21-seitigen PDF wurde eine Word-Datei mit 11 Tafeln geliefert, die nur die Schüler:innen-Sicht zeigt. Für Lehrkräfte, Eltern, Admin, Community, Ablefy, Support, Abmelde-Dialog gibt es keine Vorlage.
@@ -33,11 +44,21 @@ Alle Funktionen des Master-Prompts. Nächste Phase: 2 – Designsystem.
 - Rechtstexte: Impressum, Datenschutzerklärung, AV-Verträge.
 - GitHub-Repository als dauerhafter Speicherort (Container ist vergänglich).
 
-## Bekannte Fehler
-– (noch kein Code)
+## Bekannte Einschränkungen
+- Links auf der Startseite und Rollenauswahl (`/join`, `/login`, `/demo`) führen bis Phase 3 auf die 404-Seite.
+- Bewusste Abweichungen von der Vorlage aus Barrierefreiheitsgründen (Navy statt Weiß auf Gold, dunklere Formularrahmen): siehe `DESIGN_SYSTEM.md` §2.
+- Sprachumschalter reagiert erst nach dem Laden des JavaScripts (Hydration).
+- Mockup-Darstellungen mit KI-Artefakten wurden nicht übernommen (z. B. Logo).
 
 ## Sicherheitsprüfungen
 – (ab Phase 3)
 
+## Technische Entscheidungen
+- Roboto statt Roboto Condensed/Inter (Messvergleich `docs/design/font-comparison-roboto.png`).
+- Schriften lokal (fontsource), keine Google-Fonts-Anfragen.
+- Eigener Theme-Provider statt next-themes (React-19-Skriptwarnung).
+- `text-body` = Farbe, `text-base` = Größe (Namenskonflikt behoben und per Test abgesichert).
+- Markengrün #368A53 nur für Flächen; Text in #2C7344 (AA).
+
 ## Nächste Schritte
-Nach Klärung der Entscheidungen: Phase 2 – Next.js-Grundgerüst, Tokens, Komponenten, Navigation; Screenshot-Vergleich mit Tafeln 01–03.
+Phase 3: Supabase-Projekt oder lokale Entwicklung klären, Datenbankmigrationen mit RLS, Auth (E-Mail, Schüler-Klassencode + PIN mit Lehrkraft-Bestätigung), Rollen/Berechtigungen, Demo-Mandant.

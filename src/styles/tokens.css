@@ -1,0 +1,177 @@
+/*
+ * RESO Design Tokens – single source of truth.
+ * Reference: docs/design/boards (measured colours, see DESIGN_REFERENCE.md §3).
+ * Never use raw hex values in components; use these variables or their Tailwind aliases.
+ */
+
+:root {
+  /* ---- Brand palette (Master-Prompt §5, verified against design boards) ---- */
+  --rv-gold: #fcbc28;
+  --rv-gold-strong: #f2ad0d;
+  --rv-gold-tint: #fdf6e3;
+  --rv-sun: #ffcc00;
+  --rv-navy: #003060;
+  --rv-navy-strong: #002347;
+  --rv-navy-700: #102f68;
+  --rv-navy-500: #3c5f8f;
+  --rv-sky: #dceaf7;
+  --rv-ice: #edf4fa;
+  --rv-offwhite: #f8f9fa;
+  --rv-white: #ffffff;
+  --rv-green: #368a53; /* brand green: fills & icons only (4.3:1 on white) */
+  --rv-green-text: #2c7344; /* AA-compliant text tone of the same hue */
+  --rv-green-tint: #e3f2df;
+  --rv-red: #c94c4c;
+  --rv-red-tint: #fbeceb;
+  --rv-orange: #d9692f;
+  --rv-orange-tint: #fdeee5;
+  --rv-teal: #2f8f8a;
+
+  /* ---- Semantic colours (light) ---- */
+  --background: #f5f8fb;
+  --surface: var(--rv-white);
+  --surface-muted: #eef2f6;
+  --surface-selected: #e6eef8;
+  --surface-sunken: var(--rv-ice);
+  --foreground: var(--rv-navy);
+  --foreground-body: #23406a;
+  --foreground-muted: #5a6b84;
+  --foreground-subtle: #7d8aa0;
+  --border: #e2e8f0;
+  --border-strong: #c9d3e0;
+  --track: #e1e6ee;
+  /* Boundaries of form controls must reach 3:1 (WCAG 1.4.11) */
+  --border-input: #7d8ba2;
+  --ring-track: var(--rv-gold);
+  --ring-progress: var(--rv-navy);
+
+  --primary: var(--rv-gold);
+  --primary-hover: var(--rv-gold-strong);
+  --primary-foreground: var(--rv-navy);
+  --accent: var(--rv-navy);
+  --accent-hover: var(--rv-navy-strong);
+  --accent-foreground: var(--rv-white);
+  --success: var(--rv-green-text);
+  --success-fill: var(--rv-green);
+  --success-surface: var(--rv-green-tint);
+  --danger: var(--rv-red);
+  --danger-surface: var(--rv-red-tint);
+  --warning-surface: var(--rv-gold-tint);
+  --trend-down: var(--rv-orange);
+  --trend-down-surface: var(--rv-orange-tint);
+  --ring: #2a6fd6;
+
+  /* Illustration hues (mountains/waves) */
+  --scene-sky: #eaf2fa;
+  --scene-1: #c9dcef;
+  --scene-2: #9dbde0;
+  --scene-3: #6c98c9;
+  --scene-4: #3f6ea6;
+  --scene-5: #1f4b80;
+
+  /* ---- Typography ---- */
+  --font-sans: "Roboto Variable", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Caveat Variable", "Caveat", "Comic Sans MS", cursive;
+  --text-caption: 0.75rem; /* 12 */
+  --text-small: 0.875rem; /* 14 */
+  /* body size = Tailwind `text-base` (1rem); `text-body` is the body *colour* */
+  --text-lead: 1.125rem; /* 18 */
+  --text-h3: 1.0625rem; /* 17 */
+  --text-h2: 1.25rem; /* 20 */
+  --text-h1: 1.875rem; /* 30 */
+  --text-display: 2.125rem; /* 34 */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --tracking-tight: -0.015em;
+
+  /* ---- Spacing / layout ---- */
+  --space-page-x: 1.25rem;
+  --space-section: 1.75rem;
+  --header-height: 3.75rem;
+  --tabbar-height: 4.25rem;
+  --sidebar-width: 16.5rem;
+  --content-max: 46rem;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* ---- Shape ---- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+
+  /* ---- Elevation ---- */
+  --shadow-card: 0 1px 2px rgb(16 47 104 / 0.04), 0 4px 14px rgb(16 47 104 / 0.05);
+  --shadow-raised: 0 2px 4px rgb(16 47 104 / 0.06), 0 10px 28px rgb(16 47 104 / 0.09);
+  --shadow-bar: 0 -1px 0 rgb(16 47 104 / 0.06), 0 -6px 18px rgb(16 47 104 / 0.04);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+}
+
+/* ---- Dark mode ---- */
+.dark {
+  --background: #0a1524;
+  --surface: #112138;
+  --surface-muted: #172b46;
+  --surface-selected: #1b3657;
+  --surface-sunken: #0d1a2d;
+  --foreground: #f1f5fa;
+  --foreground-body: #d5dfeb;
+  --foreground-muted: #a2b2c7;
+  --foreground-subtle: #8496ae;
+  --border: #22395a;
+  --border-strong: #31507a;
+  --track: #24405f;
+  --border-input: #5f7ea8;
+  --ring-track: #6b5317;
+  --ring-progress: #dceaf7;
+
+  --primary: var(--rv-gold);
+  --primary-hover: #ffcb4f;
+  --primary-foreground: #0a1a33;
+  --accent: #dceaf7;
+  --accent-hover: #ffffff;
+  --accent-foreground: #0a1a33;
+  --success: #6cc08a;
+  --success-fill: #4fa86f;
+  --success-surface: #173a28;
+  --danger: #ef8a8a;
+  --danger-surface: #3a1b1f;
+  --warning-surface: #3a3018;
+  --trend-down: #f29a6b;
+  --trend-down-surface: #3d2619;
+  --ring: #8ab8ff;
+
+  --scene-sky: #10223a;
+  --scene-1: #1b3a5e;
+  --scene-2: #24507f;
+  --scene-3: #2f659c;
+  --scene-4: #3e7bb8;
+  --scene-5: #5b95cf;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-raised: 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow-bar: 0 -1px 0 rgb(255 255 255 / 0.06);
+  color-scheme: dark;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --text-h1: 2.125rem;
+    --space-page-x: 2rem;
+  }
+}
+
+/* Accessibility preferences (set on <html> from user settings) */
+[data-text-size="large"] {
+  font-size: 112.5%;
+}
+[data-hand-font="off"] {
+  --font-hand: var(--font-sans);
+}
