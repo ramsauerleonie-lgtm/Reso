@@ -71,7 +71,7 @@ Programme und Module, Check-ins und Reflexionen, Wissen, Fortschritt, Community,
 7. **Klassencode-Bestätigung** zeigt Schule und Klasse (keine Platz- oder Programmangaben, keine Personendaten).
 8. **Fehlerfarbe** von #C94C4C auf #B83E3E abgedunkelt (Kontrast auf hellrotem Hintergrund 4,8:1).
 
-## In Phase 4 getroffen – Freigabe erbeten
+## In Phase 4 getroffen – 1, 2, 4, 6, 7 freigegeben 2026-12-13 (3, 5, 8, 9 ohne gesonderte Rückfrage umgesetzt, Einwände jederzeit möglich)
 1. **Von Lehrkräften angelegte Schülerkonten** sind sofort aktive Mitglieder der Klasse (keine zusätzliche Beitrittsbestätigung). Die Lehrkraft gibt einen Anzeigenamen ein; die Oberfläche empfiehlt Vorname oder Alias statt vollständiger Namen (Datensparsamkeit). Die Schüler:in legt die PIN beim ersten Zugang mit dem Einmalcode selbst fest.
 2. **Platzzählung:** Ein Platz = eine aktive Schüler:in in einer nicht archivierten Klasse, für die die Lizenz freigeschaltet ist (jede Person zählt je Lizenz einmal). Ist die Grenze erreicht, werden Beitritte, Anlegen, Import und Klassenwechsel abgelehnt.
 3. **Ablauf:** Abgelaufene, pausierte oder widerrufene Lizenzen sperren die Inhalte; Konten, Klassen und Zuordnungen bleiben bestehen. Erinnerungen 30 und 7 Tage vor Ablauf werden erfasst; der Versand folgt mit Phase 10 (E-Mail).
@@ -124,6 +124,5 @@ Programme und Module, Check-ins und Reflexionen, Wissen, Fortschritt, Community,
 - Optimistische Weiterleitung geschützter Bereiche im Proxy (verbindliche Prüfung im Server + RLS).
 
 ## Nächste Schritte
-1. Freigaben zu „In Phase 4 getroffen“ (v. a. 1, 4 und 6).
-2. Supabase-Projekt anlegen (EU-Region), Migrationen einspielen, `.env.local` setzen, ersten Super-Admin vergeben, Abläufe einmal Ende-zu-Ende prüfen.
-3. Phase 5: Programme, Module, Lerneinheiten mit Lizenzprüfung, Fortschritt aus Lernaktivität; Inhalte als gekennzeichnete Platzhalter, bis offizielle Inhalte vorliegen.
+1. Supabase-Projekt anlegen (EU-Region), Migrationen einspielen, `.env.local` setzen, ersten Super-Admin vergeben, Abläufe einmal Ende-zu-Ende prüfen.
+2. Phase 5: Programme, Module, Lerneinheiten mit Lizenzprüfung, Fortschritt aus Lernaktivität; Inhalte als gekennzeichnete Platzhalter, bis offizielle Inhalte vorliegen.

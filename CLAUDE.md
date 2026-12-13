@@ -84,3 +84,4 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Platzgrenze `RS409`, doppelte Freischaltung `RS410` → `authErrors.seatsExhausted` / `productAlreadyEnabled`.
 - Code-Exporte nur im Browser erzeugen (`toCsv` schützt vor Formel-Injektion); Codes nie serverseitig zwischenspeichern.
 - Prettier ist Projektstandard: vor dem Commit `npx prettier --check src tests messages`.
+- Freigegeben (Phase 4): Lehrkraft-angelegte Schülerkonten sofort aktiv (Vorname/Kürzel empfohlen, PIN setzt das Kind selbst) · Platz = aktive Schüler:in in freigeschalteter, nicht archivierter Klasse · Klasse löschen nur archiviert + Namensbestätigung, Schülerkonten bleiben · Code-CSV nur im Browser, kein Passwortarchiv · Lizenz-Aktivierungscodes nur für Erwachsene, Schullizenzen direkt durch Admin.
