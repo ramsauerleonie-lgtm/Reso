@@ -2,9 +2,11 @@
 
 import { useActionState, useState } from "react";
 import { useLocale } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { CodeInput } from "@/components/ui/code-input";
 import { SecretField, TextField } from "@/components/ui/field";
+import { normalizeCode } from "@/lib/validation/auth";
 import { initialActionState } from "../action-state";
 import {
   checkClassCodeAction,
@@ -42,10 +44,17 @@ function PinField(props: {
   );
 }
 
-export function ClassCodeForm({ disabled }: { disabled?: boolean }) {
+/** Klassencode aus dem QR-Link (?code=…) übernehmen – nur zur Vorbefüllung. */
+export function ClassCodeFormFromUrl({ disabled }: { disabled?: boolean }) {
+  const raw = useSearchParams().get("code") ?? "";
+  const initialCode = normalizeCode(raw).slice(0, 8);
+  return <ClassCodeForm disabled={disabled} initialCode={initialCode} />;
+}
+
+export function ClassCodeForm({ disabled, initialCode = "" }: { disabled?: boolean; initialCode?: string }) {
   const [state, action, pending] = useActionState(checkClassCodeAction, initialActionState);
   const { t, fieldError, formError } = useFormMessages(state);
-  const [code, setCode] = useState(state.values?.code ?? "");
+  const [code, setCode] = useState(state.values?.code ?? initialCode);
   return (
     <form action={action} noValidate className="flex flex-col gap-6">
       <LocaleField />

@@ -21,7 +21,14 @@ export function LinkChildForm() {
         <input type="hidden" name="locale" value={useLocale()} />
         {formError ? <FormAlert>{formError}</FormAlert> : null}
         {state.status === "success" ? <FormAlert tone="success">{t("family.linked")}</FormAlert> : null}
-        <CodeInput name="code" label={t("family.codeLabel")} groups={[5, 5]} value={code} onChange={setCode} error={fieldError("code")} />
+        <CodeInput
+          name="code"
+          label={t("family.codeLabel")}
+          groups={[5, 5]}
+          value={code}
+          onChange={setCode}
+          error={fieldError("code")}
+        />
         <p className="text-small text-muted">{t("family.privacyNote")}</p>
         <Button type="submit" variant="accent" size="lg" block loading={pending}>
           {t("family.submit")}

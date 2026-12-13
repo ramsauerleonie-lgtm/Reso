@@ -39,7 +39,9 @@ export default async function TodayPage() {
               <IconTile tone="sky">
                 <Users />
               </IconTile>
-              <p className="text-base text-foreground">{t("today.classActive", { className: m.classes?.name ?? "" })}</p>
+              <p className="text-base text-foreground">
+                {t("today.classActive", { className: m.classes?.name ?? "" })}
+              </p>
             </Card>
           ),
         )}

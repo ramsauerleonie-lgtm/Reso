@@ -38,7 +38,9 @@ export function ModuleCard({ number, title, status, media, labels, current, clas
         >
           {number}
         </span>
-        <span className={cn("min-w-0 flex-1 truncate text-base font-medium", locked ? "text-muted" : "text-foreground")}>
+        <span
+          className={cn("min-w-0 flex-1 truncate text-base font-medium", locked ? "text-muted" : "text-foreground")}
+        >
           {number} · {title}
         </span>
         <span className="sr-only">{labels.status}</span>

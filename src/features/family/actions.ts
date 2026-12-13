@@ -20,7 +20,11 @@ export async function redeemParentCodeAction(_prev: ActionState, formData: FormD
   const result = data as { ok: boolean; reason?: string };
   if (!result.ok) {
     const reason =
-      result.reason === "rate_limited" ? "rateLimited" : result.reason === "already_linked" ? "alreadyLinked" : "codeInvalid";
+      result.reason === "rate_limited"
+        ? "rateLimited"
+        : result.reason === "already_linked"
+          ? "alreadyLinked"
+          : "codeInvalid";
     return fail(reason, values);
   }
   refresh();

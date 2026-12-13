@@ -62,7 +62,13 @@ export function ChipGroup(props: ChipGroupProps) {
   const rootClass = cn("-mx-1 flex gap-2 overflow-x-auto px-1 py-1 [scrollbar-width:none]", className);
   if (props.multiple) {
     return (
-      <ToggleGroup.Root type="multiple" aria-label={label} value={props.value} onValueChange={props.onChange} className={rootClass}>
+      <ToggleGroup.Root
+        type="multiple"
+        aria-label={label}
+        value={props.value}
+        onValueChange={props.onChange}
+        className={rootClass}
+      >
         {options.map((o) => (
           <ToggleGroup.Item key={o.value} value={o.value} className={itemClass}>
             {o.icon}

@@ -5,9 +5,7 @@ import { routing } from "./routing";
 
 export default getRequestConfig(async ({ locale: explicit }) => {
   const candidate = explicit ?? (await rootLocale());
-  const locale = hasLocale(routing.locales, candidate)
-    ? candidate
-    : routing.defaultLocale;
+  const locale = hasLocale(routing.locales, candidate) ? candidate : routing.defaultLocale;
 
   return {
     locale,

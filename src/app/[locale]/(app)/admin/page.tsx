@@ -1,46 +1,76 @@
-import { School } from "lucide-react";
+import { KeyRound, School, TriangleAlert, Users } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { Badge } from "@/components/ui/badge";
+import { Link } from "@/i18n/navigation";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/empty-state";
+import { IconTile } from "@/components/ui/icon-tile";
 import { PageHeader } from "@/features/app/components/page-header";
-import { CreateSchoolForm } from "@/features/admin/components/admin-forms";
+import { getLicenses, licenseStats } from "@/features/licenses/queries";
 import { appUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
+/** Admin-Übersicht: nur Kennzahlen aus Verwaltungsdaten (keine privaten Inhalte). */
 export default async function AdminOverviewPage() {
   const t = await getTranslations("admin");
   await appUser();
   const supabase = await createSupabaseServerClient();
-  const { data: schools } = await supabase.from("schools").select("id, name, country, is_demo").order("name").limit(200);
+  const [{ count: schoolCount }, licenses] = await Promise.all([
+    supabase.from("schools").select("id", { count: "exact", head: true }).is("archived_at", null),
+    getLicenses(),
+  ]);
+  const stats = await licenseStats(licenses);
+  const tiles = [
+    {
+      icon: <School />,
+      value: schoolCount ?? 0,
+      label: t("statSchools"),
+      href: "/admin/schools",
+      tone: "sky" as const,
+    },
+    {
+      icon: <KeyRound />,
+      value: stats.active,
+      label: t("statActiveLicenses"),
+      href: "/admin/licenses",
+      tone: "green" as const,
+    },
+    {
+      icon: <TriangleAlert />,
+      value: stats.expiringSoon,
+      label: t("statExpiring"),
+      href: "/admin/licenses?state=expiring",
+      tone: "orange" as const,
+    },
+    { icon: <Users />, value: stats.seatsUsed, label: t("statSeats"), href: "/admin/licenses", tone: "sky" as const },
+  ];
   return (
     <>
       <PageHeader title={t("title")} />
-      <div className="grid gap-6 lg:grid-cols-[1fr_22rem] lg:items-start">
-        <section aria-labelledby="schools">
-          <h2 id="schools" className="mb-3 text-h3">
-            {t("schoolsTitle")}
-          </h2>
-          {(schools ?? []).length === 0 ? (
-            <EmptyState icon={<School />} title={t("noSchools")} />
-          ) : (
-            <ul className="flex flex-col gap-3">
-              {schools!.map((s) => (
-                <li key={s.id}>
-                  <Card className="flex items-center justify-between gap-4">
-                    <span className="font-semibold text-foreground">{s.name}</span>
-                    <span className="flex items-center gap-2 text-small text-body">
-                      {s.country}
-                      {s.is_demo ? <Badge>DEMO</Badge> : null}
-                    </span>
-                  </Card>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-        <CreateSchoolForm />
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {tiles.map((s) => (
+          <Link key={s.label} href={s.href} className="rounded-lg focus-visible:outline-2 focus-visible:outline-ring">
+            <Card className="flex h-full items-center gap-4 hover:border-accent">
+              <IconTile tone={s.tone}>{s.icon}</IconTile>
+              <div>
+                <p className="tabular text-h2 text-foreground">{s.value}</p>
+                <p className="text-small text-body">{s.label}</p>
+              </div>
+            </Card>
+          </Link>
+        ))}
       </div>
+      <div className="mt-8 grid gap-3 sm:grid-cols-3">
+        <Button asChild variant="secondary" size="lg">
+          <Link href="/admin/schools">{t("toSchools")}</Link>
+        </Button>
+        <Button asChild variant="secondary" size="lg">
+          <Link href="/admin/licenses">{t("toLicenses")}</Link>
+        </Button>
+        <Button asChild variant="secondary" size="lg">
+          <Link href="/admin/users">{t("toUsers")}</Link>
+        </Button>
+      </div>
+      <p className="mt-8 max-w-2xl text-small text-muted">{t("privacyNote")}</p>
     </>
   );
 }

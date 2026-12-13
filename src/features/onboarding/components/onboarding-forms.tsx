@@ -91,7 +91,11 @@ export function GoalsForm({ initial }: { initial: GoalKey[] }) {
       <SelectTiles
         legend={t("onboarding.goals.legend")}
         description={t("onboarding.goals.hint")}
-        options={GOAL_KEYS.map((key) => ({ value: key, label: t(`onboarding.goals.items.${key}`), icon: GOAL_ICONS[key] }))}
+        options={GOAL_KEYS.map((key) => ({
+          value: key,
+          label: t(`onboarding.goals.items.${key}`),
+          icon: GOAL_ICONS[key],
+        }))}
         value={goals}
         onChange={setGoals}
         max={MAX_GOALS}

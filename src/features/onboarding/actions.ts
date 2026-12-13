@@ -59,7 +59,9 @@ export async function saveGoalsAction(_prev: ActionState, formData: FormData): P
   const del = await supabase.from("user_goals").delete().eq("user_id", user.id);
   if (del.error) return fail("generic");
   if (parsed.data.length > 0) {
-    const ins = await supabase.from("user_goals").insert(parsed.data.map((goal_key) => ({ user_id: user.id, goal_key })));
+    const ins = await supabase
+      .from("user_goals")
+      .insert(parsed.data.map((goal_key) => ({ user_id: user.id, goal_key })));
     if (ins.error) return fail("generic");
   }
   redirect(`/${locale}/onboarding/ready`);

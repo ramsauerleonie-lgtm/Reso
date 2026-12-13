@@ -48,7 +48,10 @@ export default function RoleSelectPage() {
                 <span className="text-base font-semibold text-foreground">{t(`roleSelect.${key}.title`)}</span>
                 <span className="text-small text-body">{t(`roleSelect.${key}.description`)}</span>
               </span>
-              <ChevronRight aria-hidden className="size-5 shrink-0 text-foreground transition-transform group-hover:translate-x-0.5" />
+              <ChevronRight
+                aria-hidden
+                className="size-5 shrink-0 text-foreground transition-transform group-hover:translate-x-0.5"
+              />
             </Link>
           </li>
         ))}

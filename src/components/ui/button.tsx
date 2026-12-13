@@ -23,10 +23,8 @@ export const buttonVariants = cva(
       variant: {
         primary: "bg-primary text-primary-foreground hover:bg-primary-hover shadow-[0_1px_0_rgb(0_0_0/0.04)]",
         accent: "bg-accent text-accent-foreground hover:bg-accent-hover",
-        secondary:
-          "border border-accent bg-surface text-foreground hover:bg-surface-selected",
-        destructive:
-          "border border-danger bg-surface text-danger hover:bg-danger-surface",
+        secondary: "border border-accent bg-surface text-foreground hover:bg-surface-selected",
+        destructive: "border border-danger bg-surface text-danger hover:bg-danger-surface",
         ghost: "text-foreground hover:bg-surface-muted",
         link: "text-foreground underline-offset-4 hover:underline",
       },

@@ -12,7 +12,7 @@ export function normalizeCode(value: string): string {
   return value.toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
 
-const codeSchema = (length: number) =>
+export const codeSchemaOfLength = (length: number) =>
   z
     .string()
     .transform(normalizeCode)
@@ -23,10 +23,10 @@ const codeSchema = (length: number) =>
         .regex(new RegExp(`^[${CODE_ALPHABET}]+$`), "codeCharacters"),
     );
 
-export const classCodeSchema = codeSchema(8);
-export const studentCodeSchema = codeSchema(10);
-export const parentCodeSchema = codeSchema(10);
-export const invitationCodeSchema = codeSchema(12);
+export const classCodeSchema = codeSchemaOfLength(8);
+export const studentCodeSchema = codeSchemaOfLength(10);
+export const parentCodeSchema = codeSchemaOfLength(10);
+export const invitationCodeSchema = codeSchemaOfLength(12);
 
 export const emailSchema = z.string().trim().toLowerCase().pipe(z.email("emailInvalid").max(254, "emailInvalid"));
 

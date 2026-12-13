@@ -76,3 +76,11 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 
 ## Tests
 `npm run lint`, `npm run typecheck`, `npm test` (Vitest), `npm run test:e2e -- --trace off` (Playwright, Viewports iPhone 14 + Desktop), `npm run db:test` (pgTAP in `supabase/tests/database`). Pflicht: Rollen-/Mandantentests für jede neue Tabelle mit personenbezogenen Daten.
+
+## Schulverwaltung & Lizenzen (Phase 4)
+- Schulen, Klassen, Lizenzen, Freischaltungen nie direkt per `update`/`insert` ändern – nur über die RPCs (siehe `DATABASE.md`). Neue Schreibwege ebenso als geprüfte Funktion mit Audit.
+- Inhaltszugriff ab Phase 5 immer über `private.has_product_access` in den Policies (Lizenzstatus, Klassenfreischaltung und gesperrte Konten sind dort berücksichtigt; Plätze werden beim Hinzufügen erzwungen).
+- Schülerlisten für Lehrkräfte zeigen nur Stammdaten, Zugangsstatus und (ab Phase 5) Lernaktivität – nie Check-ins, Reflexionen oder Stimmungen.
+- Platzgrenze `RS409`, doppelte Freischaltung `RS410` → `authErrors.seatsExhausted` / `productAlreadyEnabled`.
+- Code-Exporte nur im Browser erzeugen (`toCsv` schützt vor Formel-Injektion); Codes nie serverseitig zwischenspeichern.
+- Prettier ist Projektstandard: vor dem Commit `npx prettier --check src tests messages`.

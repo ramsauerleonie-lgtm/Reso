@@ -112,3 +112,26 @@ scripts/db/                    lokaler Datenbanktest ohne Docker
 Abweichungen vom Plan in §2: keine Route-Gruppen `(public)`/`(onboarding)`/`(admin)` – öffentliche Seiten liegen direkt unter `[locale]`, der Admin-Bereich unter `(app)/admin`, damit alle angemeldeten Bereiche dieselbe Shell nutzen. RLS-Hilfsfunktionen liegen im Schema `private` (nicht `auth`, das von Supabase verwaltet wird).
 
 Mit `cacheComponents` werden Sitzung und Cookies nur innerhalb von `<Suspense>` gelesen; Zeitabfragen nach `await io()`. Ohne Supabase-Konfiguration entscheidet `getCurrentUser` erst zur Anfragezeit (`connection()`), damit keine statische Weiterleitung entsteht.
+
+## 11. Umgesetzt in Phase 4 – Schulverwaltung
+
+```
+src/
+  lib/validation/school.ts         Zod-Schemas (Klassen, Schulen, Schüler:innen, Import, Lizenzen)
+  lib/qr/qr.ts                     QR-Code als SVG-Data-URL (serverseitig, Paket qrcode)
+  lib/browser/download.ts          Datei-Download im Browser (CSV)
+  components/ui/copy-button.tsx
+  features/classes/                Klassen anlegen/bearbeiten/archivieren/übertragen/löschen, Tabs, Abfragen
+  features/students/               Anlegen (Service-Rolle, server-only), Import-Parser, Codes, Verwaltung
+  features/licenses/               Lizenzen (Admin), Einlösen, Produktfreischaltung je Klasse
+  features/admin/                  Schulen (Stammdaten), Einladungen
+  app/[locale]/(app)/
+    teach, teach/classes, teach/classes/[classId] (?tab=overview|students|access|products|settings),
+    teach/classes/[classId]/import, teach/students, teach/products,
+    licenses, admin/licenses, admin/licenses/[licenseId], admin/schools, admin/schools/[schoolId]
+```
+
+- **Schülerkonten anlegen:** `createStudents` (server-only) legt Auth-Konten mit der Service-Rolle an (parallel 4), schreibt sie über `enroll_created_student` mit den Rechten der Lehrkraft ein (RLS) und erzeugt Einmalcodes. Scheitert die Einschreibung, wird das Konto sofort wieder gelöscht.
+- **Import:** CSV wird selbst geparst (Trennzeichen-Erkennung, BOM, Anführungszeichen); XLSX über `read-excel-file` (dynamisch geladen, nur im Browser). Kein XLSX-Export (das geprüfte Paket hatte eine bekannte Schwachstelle in einer Abhängigkeit).
+- **Klassen-Tabs** sind Links (`?tab=`), damit jede Ansicht serverseitig mit RLS gerendert wird.
+- **Lizenzlogik** liegt vollständig in der Datenbank (Status, Plätze, Zugriff); die Oberfläche zeigt nur an.

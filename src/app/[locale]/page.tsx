@@ -11,7 +11,15 @@ import { PublicLayout } from "@/components/public/public-layout";
 export default function StartPage() {
   const t = useTranslations();
   return (
-    <PublicLayout top={<><span /><LanguageSwitcher /></>} className="relative">
+    <PublicLayout
+      top={
+        <>
+          <span />
+          <LanguageSwitcher />
+        </>
+      }
+      className="relative"
+    >
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] lg:hidden" aria-hidden>
         <WavesBackground />
       </div>

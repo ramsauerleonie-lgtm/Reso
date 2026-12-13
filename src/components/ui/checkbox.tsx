@@ -8,10 +8,12 @@ import { cn } from "@/lib/utils";
 type CheckboxProps = React.ComponentProps<typeof RCheckbox.Root> & {
   label: React.ReactNode;
   description?: string;
+  /** Label nur für Screenreader (z. B. Auswahl in Listen); Trefferfläche bleibt ≥ 44 px. */
+  hideLabel?: boolean;
 };
 
 /** Checkbox with label (board 01 #4 „Auf diesem Gerät angemeldet bleiben“, board 02 #1). */
-export function Checkbox({ label, description, className, id, ...props }: CheckboxProps) {
+export function Checkbox({ label, description, hideLabel, className, id, ...props }: CheckboxProps) {
   const auto = useId();
   const cid = id ?? auto;
   return (
@@ -24,6 +26,7 @@ export function Checkbox({ label, description, className, id, ...props }: Checkb
           "data-[state=checked]:border-accent data-[state=checked]:bg-accent data-[state=checked]:text-accent-foreground",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           "disabled:opacity-50",
+          hideLabel && "relative before:absolute before:-inset-2.5 before:content-['']",
         )}
         {...props}
       >
@@ -31,7 +34,7 @@ export function Checkbox({ label, description, className, id, ...props }: Checkb
           <Check className="size-4 stroke-3" aria-hidden />
         </RCheckbox.Indicator>
       </RCheckbox.Root>
-      <div className="flex flex-col gap-0.5">
+      <div className={cn("flex flex-col gap-0.5", hideLabel && "sr-only")}>
         <label htmlFor={cid} className="cursor-pointer text-small text-foreground">
           {label}
         </label>

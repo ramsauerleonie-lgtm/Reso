@@ -6,7 +6,8 @@ import { refreshSupabaseSession } from "./lib/supabase/proxy";
 const handleI18nRouting = createMiddleware(routing);
 
 /** Bereiche, die eine Anmeldung voraussetzen (Pfad ohne Locale). */
-const PROTECTED = /^\/(today|programs|library|progress|profile|notifications|settings|help|teach|family|admin)(\/|$)/;
+const PROTECTED =
+  /^\/(today|programs|library|progress|profile|notifications|settings|help|teach|family|admin|licenses)(\/|$)/;
 
 /**
  * 1. Locale-Routing (next-intl)

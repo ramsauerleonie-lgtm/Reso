@@ -23,7 +23,11 @@ export function ScaleRating({ label, icon, value, onChange, min = 1, max = 5, lo
   const steps = Array.from({ length: max - min + 1 }, (_, i) => min + i);
   return (
     <div className="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2.5 shadow-card">
-      {icon ? <span aria-hidden className="text-foreground [&_svg]:size-6 [&_svg]:stroke-[1.5]">{icon}</span> : null}
+      {icon ? (
+        <span aria-hidden className="text-foreground [&_svg]:size-6 [&_svg]:stroke-[1.5]">
+          {icon}
+        </span>
+      ) : null}
       <span className="min-w-0 flex-1 text-small font-medium text-foreground">{label}</span>
       <RadioGroup.Root
         aria-label={label}

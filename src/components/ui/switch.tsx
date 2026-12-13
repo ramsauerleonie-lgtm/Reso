@@ -17,7 +17,11 @@ export function Switch({ label, description, icon, tone = "navy", className, id,
   const sid = id ?? auto;
   return (
     <div className={cn("flex min-h-11 items-center gap-3", className)}>
-      {icon ? <span className="text-foreground [&_svg]:size-5" aria-hidden>{icon}</span> : null}
+      {icon ? (
+        <span className="text-foreground [&_svg]:size-5" aria-hidden>
+          {icon}
+        </span>
+      ) : null}
       <div className="flex min-w-0 flex-1 flex-col">
         <label htmlFor={sid} className="cursor-pointer text-small font-medium text-foreground">
           {label}

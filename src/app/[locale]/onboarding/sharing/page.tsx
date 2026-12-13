@@ -10,7 +10,11 @@ export default async function OnboardingSharingPage() {
     <OnboardingFrame step="sharing" title={t("title")}>
       {async (user) => {
         const supabase = await createSupabaseServerClient();
-        const { data } = await supabase.from("user_preferences").select("sharing_mode").eq("user_id", user.id).maybeSingle();
+        const { data } = await supabase
+          .from("user_preferences")
+          .select("sharing_mode")
+          .eq("user_id", user.id)
+          .maybeSingle();
         const mode = SHARING_MODES.includes(data?.sharing_mode as SharingMode)
           ? (data!.sharing_mode as SharingMode)
           : "ask_each_time";

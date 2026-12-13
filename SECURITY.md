@@ -36,6 +36,8 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 - Das Supabase-Passwort ist `HMAC(STUDENT_PASSWORD_PEPPER, konto-id:pin)`. Die PIN kann deshalb nicht direkt gegen Supabase Auth durchprobiert werden; jeder Versuch läuft über unseren Server.
 - Sperre: 5 Versuche je Benutzername und 30 je Client in 15 Minuten. Triviale PINs (`123456`, `111111` …) werden abgelehnt.
 - PIN vergessen: Einmalcode der Lehrkraft (10 Zeichen, 72 h, einmalig) + neue PIN.
+- **Von Lehrkräften angelegte Konten (Phase 4):** Der Server legt das Konto mit zufälligem Passwort an (`app_metadata.created_by`), die Lehrkraft schreibt es innerhalb einer Stunde in ihre Klasse ein, danach wird ein Einmalcode ausgegeben. Die PIN legt nur die Schüler:in selbst fest. Die Lehrkraft kennt die PIN nie.
+- **Zugang sperren:** `set_student_access` setzt `access_disabled_at`, widerruft offene Codes und sperrt das Auth-Konto (Ban). Gesperrte Konten können sich nicht anmelden, keinen Code einlösen und haben keinen Inhaltszugriff.
 - Abweichung von der Vorlage: Die Vorlage nennt „4–6 Ziffern“; umgesetzt sind genau 6 Ziffern (Sicherheit).
 
 ## Zugangscodes
@@ -46,12 +48,24 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 | Schüler-Einmalcode | 10 (50 Bit) | bis 7 Tage | 1 | Lehrkraft einer aktiven Klasse |
 | Eltern-Code | 10 (50 Bit) | bis 30 Tage | 1 | Lehrkraft einer aktiven Klasse |
 | Einladung | 12 (60 Bit) | bis 30 Tage | 1 (Admin-Rollen) bzw. bis 50 | Schul-Admin (Lehrkräfte) / Super-Admin |
+| Lizenz-Aktivierung | 16 (80 Bit) | bis 365 Tage | 1 | `licenses.manage` |
 
 - Erzeugt mit `gen_random_bytes` aus einem 32-Zeichen-Alphabet ohne verwechselbare Zeichen.
 - Gespeichert nur als HMAC-SHA-256 mit Pepper. Der Klartext wird einmal angezeigt und ist danach nicht mehr abrufbar.
 - Einlösen ist rate-limitiert; ungültige, abgelaufene, widerrufene und verbrauchte Codes erhalten dieselbe Antwort.
 - Ein Klassencode liefert nur Klassen- und Schulnamen und erlaubt nur eine Beitrittsanfrage. **Er gibt keinen Zugriff auf Daten von Schüler:innen.**
 - Der Beitritt läuft über ein signiertes, 30 Minuten gültiges, `httpOnly`-Cookie; gefälschte Cookies werden verworfen (E2E-Test).
+
+## Schulverwaltung und Lizenzen (Phase 4)
+
+- Schulen, Klassen, Lizenzen und Freischaltungen sind nicht direkt beschreibbar; jede Änderung läuft über eine Funktion mit Rechteprüfung und Audit-Eintrag.
+- Lehrkräfte sehen in Listen nur Stammdaten und Zugangsstatus ihrer Klassen – keine Check-ins, Reflexionen, Stimmungen oder Inhalte.
+- Platzgrenzen werden in der Datenbank erzwungen (`RS409`), nicht nur in der Oberfläche.
+- Abgelaufene Lizenzen sperren Inhalte, löschen aber keine Konten.
+- Import: Die Datei wird nur im Browser gelesen; an den Server gehen nur bestätigte Zeilen (max. 200). Das Importprotokoll enthält keine Namen.
+- CSV-Exporte von Codes entstehen nur im Browser; Zellen, die mit `= + - @` beginnen, werden entschärft (Formel-Injektion).
+- Rate-Limits: Anlegen 600 Konten/h, Importe 20/h je Lehrkraft, Lizenzcodes einlösen 5/h je Konto.
+- Klassen löschen nur nach Archivierung und Eingabe des Klassennamens (zusätzlicher Bestätigungsdialog).
 
 ## Rollen und Rechte
 
@@ -76,7 +90,7 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 
 ## Tests
 
-- `supabase/tests/database/*.sql` (pgTAP, 93 Prüfungen): RLS auf allen Tabellen, keine anon-Rechte, fester `search_path`, keine Selbstvergabe von Rollen, Mandantentrennung, Demo-Isolation, Code-Hashing, Ablauf, Widerruf, Einmaligkeit, Rate-Limits, Einladungen.
+- `supabase/tests/database/*.sql` (pgTAP, 174 Prüfungen): RLS auf allen Tabellen, keine anon-Rechte, fester `search_path`, keine Selbstvergabe von Rollen, Mandantentrennung, Demo-Isolation, Code-Hashing, Ablauf, Widerruf, Einmaligkeit, Rate-Limits, Einladungen; Phase 4: Mandantentrennung der Schulverwaltung, Platzgrenzen, Lizenzstatus, gesperrte Konten, Demo-Trennung bei Lizenzen.
 - Unit-Tests: signierte Tokens (Fälschung, Ablauf, Zweckbindung), Passwortableitung, Validierung (PIN, Codes, Weiterleitungsziele).
 - E2E: Weiterleitung geschützter Bereiche, serverseitige Validierung, sicheres Scheitern bei nicht erreichbarer Datenbank, gefälschtes Beitritts-Cookie.
 

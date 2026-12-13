@@ -56,7 +56,12 @@ describe("usernames and passwords", () => {
 
 describe("form schemas", () => {
   it("reports mismatching confirmations on the confirmation field", () => {
-    const result = studentProfileSchema.safeParse({ alias: "Mia", username: "mia.s", pin: "482915", pinConfirm: "482916" });
+    const result = studentProfileSchema.safeParse({
+      alias: "Mia",
+      username: "mia.s",
+      pin: "482915",
+      pinConfirm: "482916",
+    });
     expect(result.success).toBe(false);
     if (!result.success) expect(toFieldErrors(result.error)).toEqual({ pinConfirm: "pinMismatch" });
   });

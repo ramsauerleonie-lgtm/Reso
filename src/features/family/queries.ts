@@ -9,6 +9,8 @@ export async function getMyChildren(userId: string) {
     .eq("parent_id", userId)
     .eq("status", "active");
   return (data ?? []).flatMap((row) =>
-    row.student ? [{ linkId: row.id, id: row.student.id, name: row.student.display_name ?? row.student.username ?? "" }] : [],
+    row.student
+      ? [{ linkId: row.id, id: row.student.id, name: row.student.display_name ?? row.student.username ?? "" }]
+      : [],
   );
 }

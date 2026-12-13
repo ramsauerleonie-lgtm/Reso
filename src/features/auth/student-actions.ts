@@ -144,11 +144,12 @@ export async function studentSignInAction(_prev: ActionState, formData: FormData
   const admin = createSupabaseAdminClient();
   const { data: profile } = await admin
     .from("profiles")
-    .select("id")
+    .select("id, access_disabled_at")
     .eq("username", parsed.data.username)
     .eq("account_kind", "student")
     .maybeSingle();
-  if (!profile) return fail("studentInvalid", values);
+  // Gesperrte Zugänge: gleiche Meldung wie bei falscher PIN (keine Kontoauskunft).
+  if (!profile || profile.access_disabled_at) return fail("studentInvalid", values);
 
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signInWithPassword({

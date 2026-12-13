@@ -1,6 +1,8 @@
 # PROJECT_STATUS – RESO | Resonanz Valley
 
-**Aktuelle Phase:** 3 – Technische Grundlage (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 4 – Programme & Inhalte (CMS) · Stand 2026‑12‑13
+**Aktuelle Phase:** 4 – Schulverwaltung (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 5 – Programme · Stand 2026‑12‑13
+
+Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage · **4 Schulverwaltung** · 5 Programme · 6 Persönliche Entwicklung · 7 Community · 8 Eltern/Private · 9 Administration (CMS, Medien, Übungs-Builder) · 10 Integrationen (Ablefy, E-Mail, Benachrichtigungen, KI) · 11 QA · 12 Deployment-Vorbereitung. (In früheren Fassungen dieser Datei stand fälschlich „4 – Programme & Inhalte“.)
 
 ## Abgeschlossen
 - Designvorlage analysiert: `03 – Design – Reso.docx` mit 11 Tafeln / 44 Screens, alle visuell geprüft, Farben per Pixelmessung verifiziert.
@@ -33,8 +35,22 @@
 - **Sicherheit** (`SECURITY.md`): Zod + Serverprüfung + RLS bei jeder Mutation, Rate-Limits, Codes nur als HMAC, Schüler-Passwort aus PIN + Pepper abgeleitet, Demo-Trennung per Trigger, keine Selbstvergabe von Rollen.
 - **Tests:** 101 Unit-Tests, 93 pgTAP-Prüfungen, 125 E2E-Tests (inkl. axe auf 21 Seiten × hell/dunkel × mobil/Desktop und einem zweiten Server im Modus „verbunden“ mit Testkonfiguration). Lint, Typecheck, Produktions-Build (mit und ohne Supabase-Konfiguration) fehlerfrei.
 
-## Offen (Phasen 4–12)
-Programme/CMS, Check-ins und Reflexionen, Wissen, Fortschritt, Community, Nachrichten, Lizenzen/Ablefy, Demo-Zugang, PWA/Offline, Benachrichtigungen, Datenexport/Löschung. Nächste Phase: 4 – Programme, Module, Inhalte (CMS).
+### Phase 4 – Schulverwaltung
+- **Datenbank** (Migration `20261213000400_school_management.sql`, `DATABASE.md`): Schul-Stammdaten (Ort, Schulart, Kontakt), Klassen mit Start-/Enddatum, Archivieren/Wiederherstellen, Übertrag ins neue Schuljahr, Löschen mit Namensbestätigung; von Lehrkräften angelegte Schülerkonten, Zugang sperren/entsperren, Klassenwechsel, Sammel-Einmalcodes, Importprotokoll; Produkte, Lizenzen (Person oder Schule), Freischaltung je Klasse, Platzgrenzen, Laufzeit/Verlängerung, Aktivierungscodes, Ablauf-Erinnerungen (Erfassung). Alle Schreibwege über geprüfte Funktionen, alle Tabellen mit RLS.
+- **Lehrkräfte:**
+  - Dashboard (`/teach`): Begrüßung, Datum, Kennzahlen, Schnellzugriffe, Klassenliste.
+  - Klassen (`/teach/classes`): Suche, aktiv/archiviert, Anzahl Schüler:innen und Programme; Anlegen (Name, Schule, Schuljahr, Start, optional Ende) mit Bestätigung: Klassencode, QR-Code (`/join?code=…`), Kopieren, „Schüler:innen hinzufügen“, „Zur Klasse“.
+  - Klassendetail mit Tabs Übersicht · Schüler:innen · Zugänge · Programme · Einstellungen (Stammdaten, Archivieren, Übertragen, Löschen).
+  - Schüler:innen (`/teach/students`): einzeln anlegen, Liste mit Suche/Filter (Name, Klasse, Zugangsstatus), Mehrfachauswahl → Einmalcodes, Verwalten (Code neu ausstellen, sperren, verschieben, entfernen). **Keine** Check-ins, Reflexionen oder Stimmungen.
+  - Import (`/teach/classes/[id]/import`): CSV/XLSX, Vorlage, Spaltenzuordnung, Vorschau mit Prüfung und Dubletten (Datei und Klasse), Bestätigung, Ergebnis mit Codes, Protokoll (ohne Namen).
+  - Codes: Liste mit Kopieren und CSV-Export (nur im Browser erzeugt, Schutz gegen Formel-Injektion, Hinweis zur sicheren Aufbewahrung).
+  - Programme (`/teach/products`): Produkte je Klasse ein-/ausschalten – nur mit gültiger Lizenz und freien Plätzen.
+- **Lizenzen:** `/licenses` (eigene Lizenzen, Aktivierungscode einlösen); `/admin/licenses` (Kennzahlen, Filter, anlegen, Aktivierungscodes erzeugen) und `/admin/licenses/[id]` (Status, Enddatum, Plätze, Notiz, Verlängern, zugeordnete Klassen). Abgelaufene Lizenzen sperren nur Inhalte, Konten bleiben bestehen.
+- **Admin-Schulen:** `/admin/schools` und `/admin/schools/[id]` (Stammdaten, Status, Klassen, Lizenzen).
+- **Tests:** 114 Unit-Tests (u. a. Import-Parser, Dubletten, CSV-Escaping), 174 pgTAP-Prüfungen (79 neu: Mandanten, Rechte, Platzgrenzen, Ablauf, Verlängerung, Codes, Erinnerungen, Demo-Trennung), 127 E2E-Tests (neu: Weiterleitung der neuen Bereiche, QR-Code-Vorbelegung). Lint, Typecheck, Prettier und Produktions-Build fehlerfrei.
+
+## Offen (Phasen 5–12)
+Programme und Module, Check-ins und Reflexionen, Wissen, Fortschritt, Community, Nachrichten, Eltern-/Privatbereich, CMS/Medien/Übungs-Builder, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung. Nächste Phase: 5 – Programme.
 
 ## Abweichungen zur Erwartung
 - Statt der 21-seitigen PDF wurde eine Word-Datei mit 11 Tafeln geliefert, die nur die Schüler:innen-Sicht zeigt. Für Lehrkräfte, Eltern, Admin, Community, Ablefy, Support, Abmelde-Dialog gibt es keine Vorlage.
@@ -55,6 +71,17 @@ Programme/CMS, Check-ins und Reflexionen, Wissen, Fortschritt, Community, Nachri
 7. **Klassencode-Bestätigung** zeigt Schule und Klasse (keine Platz- oder Programmangaben, keine Personendaten).
 8. **Fehlerfarbe** von #C94C4C auf #B83E3E abgedunkelt (Kontrast auf hellrotem Hintergrund 4,8:1).
 
+## In Phase 4 getroffen – Freigabe erbeten
+1. **Von Lehrkräften angelegte Schülerkonten** sind sofort aktive Mitglieder der Klasse (keine zusätzliche Beitrittsbestätigung). Die Lehrkraft gibt einen Anzeigenamen ein; die Oberfläche empfiehlt Vorname oder Alias statt vollständiger Namen (Datensparsamkeit). Die Schüler:in legt die PIN beim ersten Zugang mit dem Einmalcode selbst fest.
+2. **Platzzählung:** Ein Platz = eine aktive Schüler:in in einer nicht archivierten Klasse, für die die Lizenz freigeschaltet ist (jede Person zählt je Lizenz einmal). Ist die Grenze erreicht, werden Beitritte, Anlegen, Import und Klassenwechsel abgelehnt.
+3. **Ablauf:** Abgelaufene, pausierte oder widerrufene Lizenzen sperren die Inhalte; Konten, Klassen und Zuordnungen bleiben bestehen. Erinnerungen 30 und 7 Tage vor Ablauf werden erfasst; der Versand folgt mit Phase 10 (E-Mail).
+4. **Klasse löschen** nur archiviert, nur durch die Eigentümer:in (oder `classes.manage_all`), mit Eingabe des Klassennamens. Gelöscht werden Klasse, Mitgliedschaften, Codes und Zuordnungen; Schülerkonten bleiben bestehen (Kontolöschung kommt mit Datenexport/Löschung). **Aufbewahrungsfristen müssen mit der Schule / dem Datenschutzbeauftragten festgelegt werden.**
+5. **Übertrag ins neue Schuljahr:** neue Klasse mit Lehrkräften, aktiven Schüler:innen und Programmfreischaltungen; alte Klasse wird archiviert, Klassencodes werden nicht übernommen.
+6. **„Geschützter CSV-Export“** der Zugangscodes: Die Datei entsteht nur im Browser (keine Kopie auf dem Server), Zellen sind gegen Formel-Injektion geschützt, ein Hinweis fordert sichere Aufbewahrung und Löschung. Kein passwortgeschütztes Archiv (würde ein zusätzliches Paket bzw. Passwortverteilung erfordern). Codes sind nach dem Schließen nicht erneut abrufbar – nur neu ausstellbar.
+7. **Lizenz-Aktivierungscodes:** 16 Zeichen, Gültigkeit bis 365 Tage, einlösbar nur von Erwachsenen-Konten (Lehrkraft, Eltern, Privat) als persönliche Lizenz; Schullizenzen vergibt die Administration direkt. Verknüpfung mit Ablefy-Käufen folgt in Phase 10.
+8. **Import:** höchstens 200 Zeilen je Import, CSV (Komma/Semikolon/Tab) und XLSX bis 2 MB; das Protokoll speichert nur Zeilennummern und Status, keine Namen.
+9. **Produkte:** Die vier Programme sind als Produkte angelegt; „Resonanz Basics“ nur als unveröffentlichter Entwurf. Englische Produkttitel sind noch die deutschen Namen, bis offizielle Titel vorliegen.
+
 ## Noch offen
 - Modulanzahl School of Joy: Vorlage zeigt 12, Prompt nennt 13. Umsetzung CMS-gesteuert; Seed mit 13 Platzhaltermodulen, bis bestätigt.
 
@@ -71,13 +98,17 @@ Programme/CMS, Check-ins und Reflexionen, Wissen, Fortschritt, Community, Nachri
 ## Bekannte Einschränkungen
 - **Nicht gegen ein echtes Supabase-Projekt getestet:** Datenbanklogik gegen PostgreSQL 16 + Nachbildung; Supabase Auth (Registrierung, E-Mail-Links, Schüler-Anmeldung) nicht Ende-zu-Ende (kein Docker, GitHub-Releases in dieser Umgebung gesperrt).
 - Demo-Zugang (`/demo`) noch nicht freigeschaltet; die Seite erklärt das.
-- Programme, Wissen, Fortschritt, Benachrichtigungen, Einstellungen, Hilfe, Schüler-/Produktübersicht für Lehrkräfte, Eltern-Fortschritt, Admin-Inhalte/Lizenzen: Platzhalter („Dieser Bereich wird gerade aufgebaut“).
+- Programme, Wissen, Fortschritt, Benachrichtigungen, Einstellungen, Hilfe, Eltern-Fortschritt, Admin-Inhalte: Platzhalter („Dieser Bereich wird gerade aufgebaut“).
+- Schülerliste: Spalten „Lernfortschritt“ und „letzte Lernaktivität“ sowie Klassen-Tabs „Aktivitäten“/„Projekte“ folgen mit Phase 5 (es gibt noch keine Lerndaten).
+- Ablauf-Erinnerungen werden erfasst (`collect_license_reminders`), aber noch nicht versendet (Phase 10, geplanter Aufruf per Cron mit Service-Rolle).
+- Lizenzverwaltung über Ablefy (automatische Anlage beim Kauf) folgt in Phase 10.
 - Rechtstexte (Nutzungsbedingungen, Datenschutzerklärung) sind als [PLATZHALTER] gekennzeichnet; die Einwilligung speichert Version `entwurf-1`.
 - Bewusste Abweichungen von der Vorlage aus Barrierefreiheitsgründen (Navy statt Weiß auf Gold, dunklere Formularrahmen): siehe `DESIGN_SYSTEM.md` §2.
 - Sprachumschalter reagiert erst nach dem Laden des JavaScripts (Hydration).
 - Mockup-Darstellungen mit KI-Artefakten wurden nicht übernommen (z. B. Logo).
 
 ## Sicherheitsprüfungen
+- Phase 4: Mandantentrennung, Platzgrenzen, Lizenzstatus, Demo-Trennung für Lizenzen/Zuordnungen, gesperrte Konten, einmalige Codeanzeige, Rate-Limits beim Anlegen/Import/Einlösen (pgTAP + Unit).
 - Phase 3: automatisierte Prüfungen siehe `SECURITY.md` §Tests (RLS-Abdeckung, anon-Rechte, `search_path`, Rollen-Selbstvergabe, Mandanten- und Demo-Trennung, Code-Hashing/Ablauf/Rate-Limits, Token-Fälschung, Open Redirect). Kein externer Penetrationstest.
 
 ## Technische Entscheidungen
@@ -93,6 +124,6 @@ Programme/CMS, Check-ins und Reflexionen, Wissen, Fortschritt, Community, Nachri
 - Optimistische Weiterleitung geschützter Bereiche im Proxy (verbindliche Prüfung im Server + RLS).
 
 ## Nächste Schritte
-1. Freigaben zu „In Phase 3 getroffen“ (v. a. Eltern-Verknüpfung).
+1. Freigaben zu „In Phase 4 getroffen“ (v. a. 1, 4 und 6).
 2. Supabase-Projekt anlegen (EU-Region), Migrationen einspielen, `.env.local` setzen, ersten Super-Admin vergeben, Abläufe einmal Ende-zu-Ende prüfen.
-3. Phase 4: Programme, Module, Lerneinheiten, Medien (private Buckets), CMS für Admins, Zuweisung an Klassen.
+3. Phase 5: Programme, Module, Lerneinheiten mit Lizenzprüfung, Fortschritt aus Lernaktivität; Inhalte als gekennzeichnete Platzhalter, bis offizielle Inhalte vorliegen.

@@ -17,7 +17,10 @@ test("role selection leads students to the class code entry", async ({ page }) =
   await expect(page).toHaveURL(/\/de\/join$/);
   await expect(page.getByRole("heading", { name: "Klassencode eingeben" })).toBeVisible();
   await expect(page.getByRole("progressbar", { name: "Schritt 1 von 3" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Ich habe bereits ein Konto" })).toHaveAttribute("href", "/de/login/student");
+  await expect(page.getByRole("link", { name: "Ich habe bereits ein Konto" })).toHaveAttribute(
+    "href",
+    "/de/login/student",
+  );
 });
 
 test("app areas require sign-in", async ({ page }) => {

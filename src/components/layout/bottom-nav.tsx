@@ -49,7 +49,11 @@ export function BottomNav({ role, hrefPrefix = "" }: { role: Role; hrefPrefix?: 
                   fillOpacity={active && item.fillWhenActive ? 1 : 0}
                 />
                 <span>{t(item.key)}</span>
-                {active ? <span aria-hidden className="size-1 rounded-full bg-primary" /> : <span aria-hidden className="size-1" />}
+                {active ? (
+                  <span aria-hidden className="size-1 rounded-full bg-primary" />
+                ) : (
+                  <span aria-hidden className="size-1" />
+                )}
               </Link>
             </li>
           );

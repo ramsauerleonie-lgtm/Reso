@@ -9,13 +9,7 @@ import { SecretField, TextField } from "@/components/ui/field";
 import { RadioCardGroup } from "@/components/ui/radio-card";
 import { SIGNUP_ROLES, type SignupRole } from "@/lib/validation/auth";
 import { initialActionState } from "../action-state";
-import {
-  activateRoleAction,
-  forgotPasswordAction,
-  resetPasswordAction,
-  signInAction,
-  signUpAction,
-} from "../actions";
+import { activateRoleAction, forgotPasswordAction, resetPasswordAction, signInAction, signUpAction } from "../actions";
 import { FormAlert } from "./form-alert";
 import { useFormMessages } from "./use-form-messages";
 

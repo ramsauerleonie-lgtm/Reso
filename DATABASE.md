@@ -1,6 +1,6 @@
 # DATABASE – RESO | Resonanz Valley
 
-Stand: Phase 3 (2026-12-13). Quelle der Wahrheit sind die Migrationen in `supabase/migrations/`. TypeScript-Typen werden daraus erzeugt (`npm run db:types` → `src/lib/supabase/database.types.ts`).
+Stand: Phase 4 (2026-12-13). Quelle der Wahrheit sind die Migrationen in `supabase/migrations/`. TypeScript-Typen werden daraus erzeugt (`npm run db:types` → `src/lib/supabase/database.types.ts`).
 
 ## Grundsätze
 
@@ -18,6 +18,7 @@ Stand: Phase 3 (2026-12-13). Quelle der Wahrheit sind die Migrationen in `supaba
 | `20261213000100_foundation.sql` | Rollen, Berechtigungen, Profile, Rollenzuweisungen, Einstellungen, Ziele, Einwilligungen, App-Einstellungen, Audit-Log, Rate-Limits, Konto-Trigger, Admin-RPCs |
 | `20261213000200_tenancy.sql` | Schulen, Schul- und Klassenmitgliedschaften, Klassenlehrkräfte, Eltern-Kind-Verknüpfungen, Profil-Sichtbarkeit, Klassen-RPCs |
 | `20261213000300_access_codes.sql` | Gehashte Zugangscodes (Klassen-, Schüler-Einmal-, Eltern-, Einladungscodes) mit Einlöse-RPCs |
+| `20261213000400_school_management.sql` | Schul-Stammdaten, Klassenzeitraum/Archiv/Übertrag/Löschen, von Lehrkräften angelegte Schülerkonten, Zugangssperre, Importprotokoll, Produkte, Lizenzen, Klassenfreischaltungen, Aktivierungscodes, Ablauf-Erinnerungen |
 
 ## Tabellen
 
@@ -40,12 +41,27 @@ Stand: Phase 3 (2026-12-13). Quelle der Wahrheit sind die Migrationen in `supaba
 ### Mandanten
 | Tabelle | Lesen | Schreiben |
 |---|---|---|
-| `schools` | Mitglieder, Schul-Admins, Admins mit `schools.manage`/`users.read` | `admin_create_school`; Stammdaten mit `schools.manage` |
+| `schools` | Mitglieder, Schul-Admins, Admins mit `schools.manage`/`users.read` | nur `admin_create_school`, `update_school` (`schools.manage`; Schul-Admins für ihre Schule) |
 | `school_memberships` | eigene; Schul-Admins; Lehrkräfte sehen Lehrkräfte der Schule und ihre eigenen Schüler:innen | nur über RPCs/Einladungen |
-| `classes` | Klassenlehrkräfte, Schul-Admins, eigene Klasse (Schüler:in, auch angefragt) | `create_class`; Name/Stufe/Schuljahr/Archivierung durch Klassenlehrkräfte |
+| `classes` | Klassenlehrkräfte, Schul-Admins, eigene Klasse (Schüler:in, auch angefragt) | nur `create_class`, `update_class`, `set_class_archived`, `transfer_class`, `delete_class` |
 | `class_teachers` | Lehrkräfte der Klasse, aktive Schüler:innen der Klasse | `create_class`, `add_class_teacher` |
-| `class_memberships` | eigene; Klassenlehrkräfte; Schul-Admins | `register_student_join` (Server), `decide_join_request`, `remove_student_from_class` |
+| `class_memberships` | eigene; Klassenlehrkräfte; Schul-Admins | `register_student_join` (Server), `enroll_created_student`, `decide_join_request`, `move_student`, `remove_student_from_class` |
 | `parent_student_links` | Elternteil, Kind, Admins mit `users.read` | `redeem_parent_link_code`, `revoke_parent_link` |
+
+### Produkte und Lizenzen (Phase 4)
+| Tabelle | Lesen | Schreiben |
+|---|---|---|
+| `products` | veröffentlichte für alle Angemeldeten; Entwürfe nur mit `content.manage`/`licenses.manage` | nur per Migration (CMS folgt in Phase 9) |
+| `licenses` | Inhaber:in (Person), Lehrkräfte/Schul-Admins der Inhaberschule, `licenses.manage` | `admin_create_license`, `admin_create_license_codes`, `admin_update_license`, `admin_renew_license`, `redeem_license_code` |
+| `license_class_assignments` | Lehrkräfte der Klasse, Lizenzinhaber:in, `licenses.manage` | nur `set_class_product`, `transfer_class` |
+| `student_imports` | Lehrkräfte der Klasse, Schul-Admins | nur `log_student_import`; Details enthalten nur Zeilennummern, Status und Fehlerschlüssel – keine Namen |
+| View `license_overview` | wie `licenses` (`security_invoker`) | – |
+
+**Lizenzstatus** (`private.license_state`): `pending` (Aktivierungscode noch nicht eingelöst) · `scheduled` (Start in der Zukunft) · `active` · `expired` (Ende überschritten) · `suspended` · `revoked`. Gespeichert wird nur `status` (pending/active/suspended/revoked) und der Zeitraum; „abgelaufen“ ergibt sich aus `ends_at`.
+
+**Zugriff auf Inhalte** (`private.has_product_access`, ab Phase 5 in Inhalts-Policies): eigene aktive Lizenz oder aktive Mitgliedschaft in einer nicht archivierten Klasse mit aktiver, freigeschalteter Lizenz; gesperrte Konten (`profiles.access_disabled_at`) nie.
+
+**Plätze** (`private.license_seats_used`): verschiedene aktive Schüler:innen in nicht archivierten Klassen, für die die Lizenz freigeschaltet ist. `private.assert_class_seats` wirft `RS409`, bevor eine weitere Person die Grenze überschreiten würde (Bestätigen, Anlegen, Verschieben, Freischalten, Übertragen). `RS410` = Produkt in der Klasse schon über eine andere Lizenz freigeschaltet.
 
 ### Protokoll
 | Tabelle | Lesen | Schreiben |
@@ -60,6 +76,7 @@ Stand: Phase 3 (2026-12-13). Quelle der Wahrheit sind die Migrationen in `supaba
 | `code_redemptions` | wer welchen Code wann eingelöst hat |
 | `rate_limits` | Zähler je Bucket/Subjekt/Zeitfenster |
 | `app_secrets` | Pepper für Code-Hashes (bei der Migration zufällig erzeugt) |
+| `license_reminders` | bereits erfasste Ablauf-Erinnerungen (30/7 Tage) zur Vermeidung von Doppelversand |
 
 ## Profil-Sichtbarkeit (`private.can_see_profile`)
 
@@ -88,10 +105,21 @@ Ein Profil (nur Stammdaten, keine Inhalte) ist sichtbar für
 | `create_invitation` | authenticated | Lehrkraft-Einladung: `users.invite` für die Schule; andere Rollen: `users.manage_roles` |
 | `redeem_invitation`, `redeem_parent_link_code` | authenticated | Rate-Limit je Konto; Schülerkonten ausgeschlossen; E-Mail-Bindung; Demo-Trennung |
 | `check_class_code`, `register_student_join`, `consume_student_access_code`, `rate_limit_hit` | **nur service_role** (Next.js-Server) | Rate-Limit je pseudonymisierter Client-Adresse |
+| `update_school` | authenticated | `schools.manage` (global) bzw. Schul-Admin der Schule |
+| `update_class`, `set_class_archived`, `transfer_class` | authenticated | `private.can_manage_class` (Klassenlehrkraft, Schul-Admin, `classes.manage_all`); Archivieren widerruft Klassencodes |
+| `delete_class(p_class, p_confirm_name)` | authenticated | Eigentümer:in oder `classes.manage_all`; nur archivierte Klassen (`55000`), exakter Name (`22023`) |
+| `can_add_students`, `enroll_created_student` | authenticated | Klassenlehrkraft; Einschreibung nur für selbst angelegte, < 1 h alte Konten ohne Mitgliedschaft; Platzprüfung |
+| `list_students(p_class)` | authenticated | nur Klassen, die die Person verwalten darf; liefert Stammdaten + Zugangsstatus (`disabled`/`code_open`/`no_access`/`active`), nie Inhalte |
+| `create_student_access_codes`, `set_student_access`, `move_student`, `log_student_import` | authenticated | `private.can_manage_student` bzw. beide Klassen verwaltbar (gleiche Schule) |
+| `admin_create_license`, `admin_create_license_codes`, `admin_update_license`, `admin_renew_license`, `admin_find_user` | authenticated | `licenses.manage` (global); `admin_find_user` nur Erwachsenen-Konten |
+| `redeem_license_code` | authenticated | 5 Versuche/h je Konto; nicht für Schülerkonten; Demo-Trennung |
+| `set_class_product`, `list_class_products` | authenticated | Klassenlehrkraft; nur mit nutzbarer Lizenz (eigene oder der Schule) |
+| `collect_license_reminders` | **nur service_role** | für den späteren Versand (Phase 10) |
 
 ## Konten anlegen
 
 `private.handle_new_user` (Trigger auf `auth.users`):
+- übernimmt bei Schülerkonten, die eine Lehrkraft anlegt, `created_by` aus `raw_app_meta_data` (nur serverseitig setzbar); `pin_set_at` bleibt leer, bis die Schüler:in die PIN mit dem Einmalcode festlegt,
 - legt `profiles` und `user_preferences` an,
 - übernimmt `account_kind = 'student'`, `username`, `is_demo` **nur aus `raw_app_meta_data`** (nur serverseitig setzbar),
 - übernimmt aus den selbst gewählten `raw_user_meta_data` ausschließlich die Rollen `parent` oder `private_participant`. Lehrkraft- und Admin-Rollen gibt es nur per Einladungscode bzw. Administration.
@@ -112,7 +140,7 @@ Voraussetzungen ohne Docker: PostgreSQL 16 mit `pgcrypto`, `citext` und `pgtap` 
 
 ## Seed
 
-`supabase/seed.sql` enthält ausschließlich fiktive, als `[DEMO]` gekennzeichnete Daten: eine Demo-Schule, eine Lehrkraft, zwei Schüler:innen (eine bestätigt, eine angefragt) und ein Elternkonto. Die Konten haben kein Passwort. Niemals in Produktion einspielen.
+`supabase/seed.sql` enthält ausschließlich fiktive, als `[DEMO]` gekennzeichnete Daten: eine Demo-Schule, eine Lehrkraft, zwei Schüler:innen (eine bestätigt, eine angefragt), ein Elternkonto und eine Demo-Lizenz (School of Joy – Deutsch, 30 Plätze) für die Klasse Demo 7b. Die Konten haben kein Passwort. Niemals in Produktion einspielen.
 
 ## Ersten Super-Admin einrichten
 

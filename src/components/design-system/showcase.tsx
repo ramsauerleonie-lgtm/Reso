@@ -118,7 +118,11 @@ export function DesignSystemShowcase() {
           options={[
             { value: "light", label: t("designSystem.themes.light"), icon: <Sun aria-hidden className="size-4" /> },
             { value: "dark", label: t("designSystem.themes.dark"), icon: <Moon aria-hidden className="size-4" /> },
-            { value: "system", label: t("designSystem.themes.system"), icon: <Monitor aria-hidden className="size-4" /> },
+            {
+              value: "system",
+              label: t("designSystem.themes.system"),
+              icon: <Monitor aria-hidden className="size-4" />,
+            },
           ]}
           className="w-full sm:w-auto"
         />
@@ -226,8 +230,20 @@ export function DesignSystemShowcase() {
               <Checkbox label={ts("stayLoggedIn")} />
             </div>
             <div className="flex flex-col gap-5">
-              <TextAreaField label={ts("momentLabel")} placeholder={ts("momentPlaceholder")} maxLength={200} counter optionalLabel={t("common.optional")} />
-              <TextAreaField label={ts("workbookQuestion")} handwriting maxLength={500} counter defaultValue="Ich erkenne ein Gefühl oft an meinem Körper." />
+              <TextAreaField
+                label={ts("momentLabel")}
+                placeholder={ts("momentPlaceholder")}
+                maxLength={200}
+                counter
+                optionalLabel={t("common.optional")}
+              />
+              <TextAreaField
+                label={ts("workbookQuestion")}
+                handwriting
+                maxLength={500}
+                counter
+                defaultValue="Ich erkenne ein Gefühl oft an meinem Körper."
+              />
               <Card padded={false} className="px-4">
                 <Switch label={ts("notifyNew")} description={ts("notifyNewText")} defaultChecked />
                 <Switch label={ts("dimScreen")} icon={<Moon />} tone="green" className="border-t border-border" />
@@ -244,8 +260,18 @@ export function DesignSystemShowcase() {
                 value={sharing}
                 onValueChange={setSharing}
                 options={[
-                  { value: "ask", title: ts("sharingAsk.title"), description: ts("sharingAsk.description"), icon: <Hand /> },
-                  { value: "private", title: ts("sharingPrivate.title"), description: ts("sharingPrivate.description"), icon: <Lock /> },
+                  {
+                    value: "ask",
+                    title: ts("sharingAsk.title"),
+                    description: ts("sharingAsk.description"),
+                    icon: <Hand />,
+                  },
+                  {
+                    value: "private",
+                    title: ts("sharingPrivate.title"),
+                    description: ts("sharingPrivate.description"),
+                    icon: <Lock />,
+                  },
                 ]}
               />
               <div className="flex flex-col gap-2.5">
@@ -292,7 +318,10 @@ export function DesignSystemShowcase() {
                 label={ts("chipsLabel")}
                 value={chip}
                 onChange={setChip}
-                options={(["all", "school", "youth", "adults"] as const).map((k) => ({ value: k, label: ts(`chips.${k}`) }))}
+                options={(["all", "school", "youth", "adults"] as const).map((k) => ({
+                  value: k,
+                  label: ts(`chips.${k}`),
+                }))}
               />
             </div>
           </div>
@@ -327,12 +356,36 @@ export function DesignSystemShowcase() {
         <Section id="ds-cards" title={t("designSystem.sections.cards")}>
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="flex flex-col gap-3">
-              <ModuleCard number={1} title={ts("moduleTitles.1")} status="completed" media={{ video: true, audio: true, workbook: true }} labels={{ ...mediaLabels, status: ts("badgeDone") }} />
-              <ModuleCard number={3} title={ts("moduleTitles.3")} status="started" current media={{ video: true, audio: true, workbook: true }} labels={{ ...mediaLabels, status: ts("badgeNext") }} />
-              <ModuleCard number={4} title={ts("moduleTitles.4")} status="locked" media={{ video: true, audio: true, workbook: true }} labels={{ ...mediaLabels, status: ts("badgeLocked") }} />
+              <ModuleCard
+                number={1}
+                title={ts("moduleTitles.1")}
+                status="completed"
+                media={{ video: true, audio: true, workbook: true }}
+                labels={{ ...mediaLabels, status: ts("badgeDone") }}
+              />
+              <ModuleCard
+                number={3}
+                title={ts("moduleTitles.3")}
+                status="started"
+                current
+                media={{ video: true, audio: true, workbook: true }}
+                labels={{ ...mediaLabels, status: ts("badgeNext") }}
+              />
+              <ModuleCard
+                number={4}
+                title={ts("moduleTitles.4")}
+                status="locked"
+                media={{ video: true, audio: true, workbook: true }}
+                labels={{ ...mediaLabels, status: ts("badgeLocked") }}
+              />
             </div>
             <div className="flex flex-col gap-3">
-              <ProgramCard title="School of Joy – Deutsch" scene="mountains" audience={ts("classRow")} progress={{ value: 42, label: ts("programProgress") }} />
+              <ProgramCard
+                title="School of Joy – Deutsch"
+                scene="mountains"
+                audience={ts("classRow")}
+                progress={{ value: 42, label: ts("programProgress") }}
+              />
               <ProgramCard title="Mentaler Urlaub" scene="beach" audience={ts("chips.adults")} layout="banner" />
               <ListGroup>
                 <li>
@@ -342,7 +395,11 @@ export function DesignSystemShowcase() {
                 </li>
                 <li>
                   <Link href="/design-system#ds-cards">
-                    <ListRowContent icon={<BookOpen />} title={ts("programRow")} trailing={<span className="font-medium text-success">42 %</span>} />
+                    <ListRowContent
+                      icon={<BookOpen />}
+                      title={ts("programRow")}
+                      trailing={<span className="font-medium text-success">42 %</span>}
+                    />
                   </Link>
                 </li>
                 <li>
@@ -384,7 +441,11 @@ export function DesignSystemShowcase() {
               <DialogTrigger asChild>
                 <Button variant="secondary">{t("designSystem.openDialog")}</Button>
               </DialogTrigger>
-              <DialogContent title={t("designSystem.dialogTitle")} description={t("designSystem.dialogText")} closeLabel={t("common.close")}>
+              <DialogContent
+                title={t("designSystem.dialogTitle")}
+                description={t("designSystem.dialogText")}
+                closeLabel={t("common.close")}
+              >
                 <Button variant="accent" size="lg" block>
                   {t("common.continue")}
                 </Button>
@@ -392,7 +453,13 @@ export function DesignSystemShowcase() {
             </Dialog>
             <Button
               variant="secondary"
-              onClick={() => toast({ tone: "success", title: t("designSystem.toastSuccess"), description: t("designSystem.toastSuccessText") })}
+              onClick={() =>
+                toast({
+                  tone: "success",
+                  title: t("designSystem.toastSuccess"),
+                  description: t("designSystem.toastSuccessText"),
+                })
+              }
             >
               {t("designSystem.showToast")}
             </Button>

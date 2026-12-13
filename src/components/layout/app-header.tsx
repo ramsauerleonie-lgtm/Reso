@@ -36,7 +36,10 @@ export function AppHeader({
           >
             <Bell aria-hidden className="size-6" strokeWidth={1.6} />
             {unreadCount ? (
-              <span aria-hidden className="absolute top-2.5 right-2.5 size-2.5 rounded-full border-2 border-background bg-primary" />
+              <span
+                aria-hidden
+                className="absolute top-2.5 right-2.5 size-2.5 rounded-full border-2 border-background bg-primary"
+              />
             ) : null}
           </Link>
           <Link

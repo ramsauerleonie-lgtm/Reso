@@ -19,15 +19,7 @@ export function LogoMark({ className, title }: { className?: string; title?: str
     >
       {title ? <title>{title}</title> : null}
       <circle cx="32" cy="32" r="32" fill="var(--rv-gold)" />
-      <text
-        x="32"
-        y="44"
-        textAnchor="middle"
-        fontFamily="var(--font-sans)"
-        fontWeight="800"
-        fontSize="36"
-        fill="#fff"
-      >
+      <text x="32" y="44" textAnchor="middle" fontFamily="var(--font-sans)" fontWeight="800" fontSize="36" fill="#fff">
         R
       </text>
     </svg>
@@ -60,7 +52,9 @@ export function Logo({ layout = "inline", className, label }: LogoProps) {
         <span className={cn("font-bold tracking-tight lowercase", stacked ? "text-[2.1rem]" : "text-[1.02rem]")}>
           valley
         </span>
-        <span className={cn("mt-1 font-medium tracking-[0.2em] uppercase", stacked ? "text-[0.62rem]" : "text-[0.34rem]")}>
+        <span
+          className={cn("mt-1 font-medium tracking-[0.2em] uppercase", stacked ? "text-[0.62rem]" : "text-[0.34rem]")}
+        >
           Gundl Kutschera
         </span>
       </span>

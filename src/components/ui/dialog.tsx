@@ -5,8 +5,7 @@ import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 
-const overlay =
-  "fixed inset-0 z-50 bg-[rgb(0_24_51/0.45)] backdrop-blur-[2px]";
+const overlay = "fixed inset-0 z-50 bg-[rgb(0_24_51/0.45)] backdrop-blur-[2px]";
 const panel = cn(
   "fixed z-50 flex w-full flex-col gap-4 bg-surface p-6 shadow-raised outline-none",
   "inset-x-0 bottom-0 rounded-t-xl pb-[calc(1.5rem+var(--safe-bottom))]",
@@ -101,7 +100,12 @@ export function ConfirmDialog({
           <AlertDialog.Description className="text-small text-body">{description}</AlertDialog.Description>
           <div className="mt-2 flex w-full flex-col gap-2.5">
             <AlertDialog.Action asChild>
-              <Button variant={tone === "destructive" ? "destructive" : "accent"} size="lg" block onClick={() => void onConfirm()}>
+              <Button
+                variant={tone === "destructive" ? "destructive" : "accent"}
+                size="lg"
+                block
+                onClick={() => void onConfirm()}
+              >
                 {confirmLabel}
               </Button>
             </AlertDialog.Action>

@@ -18,8 +18,18 @@ export function PublicLayout({
   return (
     <div className="flex min-h-dvh bg-surface">
       <div className="flex min-h-dvh w-full flex-col lg:w-[min(36rem,50%)]">
-        {top ? <div className="page-x flex min-h-14 items-center justify-between pt-[max(var(--safe-top),0.75rem)]">{top}</div> : null}
-        <main id="main" className={cn("page-x mx-auto flex w-full max-w-md flex-1 flex-col pb-[max(var(--safe-bottom),1.5rem)]", className)}>
+        {top ? (
+          <div className="page-x flex min-h-14 items-center justify-between pt-[max(var(--safe-top),0.75rem)]">
+            {top}
+          </div>
+        ) : null}
+        <main
+          id="main"
+          className={cn(
+            "page-x mx-auto flex w-full max-w-md flex-1 flex-col pb-[max(var(--safe-bottom),1.5rem)]",
+            className,
+          )}
+        >
           {children}
         </main>
       </div>

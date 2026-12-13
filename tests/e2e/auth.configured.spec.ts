@@ -68,6 +68,25 @@ test("protected areas redirect to the login without a session", async ({ page })
   await expect(page).toHaveURL(/\/de\/login\?next=%2Fonboarding%2Fgoals/);
 });
 
+test("school management and licence areas require a session", async ({ page }) => {
+  for (const path of [
+    "/de/licenses",
+    "/de/teach/students",
+    "/de/teach/products",
+    "/de/teach/classes/00000000-0000-4000-a000-000000000001/import",
+    "/de/admin/licenses",
+    "/de/admin/schools",
+  ]) {
+    await page.goto(path);
+    await expect(page, path).toHaveURL(/\/de\/login/);
+  }
+});
+
+test("a class code from a QR link is prefilled", async ({ page }) => {
+  await page.goto("/de/join?code=abcd-efgh", { waitUntil: "networkidle" });
+  await expect(page.getByLabel("Klassencode")).toHaveValue("ABCD-EFGH");
+});
+
 test("a forged join cookie is ignored", async ({ page, context, baseURL }) => {
   await context.addCookies([{ name: "reso_join", value: "eyJjb2RlSWQiOiJ4In0.forged", url: baseURL! }]);
   await page.goto("/de/join/confirm");

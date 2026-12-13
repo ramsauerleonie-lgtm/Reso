@@ -75,7 +75,17 @@ export function TextField({ label, hint, error, optionalLabel, id, className, ..
 type SecretFieldProps = TextFieldProps & { showLabel: string; hideLabel: string };
 
 /** Password / PIN field with visibility toggle (board 01 #4). */
-export function SecretField({ label, hint, error, optionalLabel, id, className, showLabel, hideLabel, ...props }: SecretFieldProps) {
+export function SecretField({
+  label,
+  hint,
+  error,
+  optionalLabel,
+  id,
+  className,
+  showLabel,
+  hideLabel,
+  ...props
+}: SecretFieldProps) {
   const auto = useId();
   const fid = id ?? auto;
   const [visible, setVisible] = useState(false);
@@ -166,7 +176,10 @@ export function TextAreaField({
           {...props}
         />
         {counter && maxLength ? (
-          <span aria-hidden="true" className="tabular pointer-events-none absolute right-3 bottom-2 text-caption text-muted">
+          <span
+            aria-hidden="true"
+            className="tabular pointer-events-none absolute right-3 bottom-2 text-caption text-muted"
+          >
             {current}/{maxLength}
           </span>
         ) : null}

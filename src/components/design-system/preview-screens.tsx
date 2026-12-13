@@ -48,7 +48,10 @@ function RowLink({ href, children, className }: { href: string; children: React.
   return (
     <Link
       href={href}
-      className={cn("flex items-center gap-3 rounded-lg border border-border bg-surface p-3 shadow-card hover:border-border-strong", className)}
+      className={cn(
+        "flex items-center gap-3 rounded-lg border border-border bg-surface p-3 shadow-card hover:border-border-strong",
+        className,
+      )}
     >
       {children}
       <ChevronRight aria-hidden className="ml-auto size-5 shrink-0 text-foreground" />
@@ -109,7 +112,12 @@ function StudentPrograms() {
       {view === "mine" ? (
         <>
           <SectionHeader title={t("assigned")} className="mt-6" />
-          <ProgramCard title="School of Joy – Deutsch" scene="mountains" audience={ts("classRow")} progress={{ value: 42, label: ts("programProgress") }} />
+          <ProgramCard
+            title="School of Joy – Deutsch"
+            scene="mountains"
+            audience={ts("classRow")}
+            progress={{ value: 42, label: ts("programProgress") }}
+          />
           <SectionHeader title={t("freelyAvailable")} className="mt-6" />
           <div className="flex flex-col gap-3">
             <ProgramCard title="Mentaler Urlaub" scene="beach" audience={ts("chips.adults")} />
@@ -119,10 +127,35 @@ function StudentPrograms() {
           <SectionHeader title="School of Joy" className="mt-8" action={t("modulesOf")} />
           <Progress value={42} label={ts("programProgress")} className="mb-4" />
           <div className="flex flex-col gap-3">
-            <ModuleCard number={1} title={ts("moduleTitles.1")} status="completed" media={{ video: true, audio: true, workbook: true }} labels={{ ...labels, status: ts("badgeDone") }} />
-            <ModuleCard number={2} title={ts("moduleTitles.2")} status="completed" media={{ video: true, audio: true, workbook: true }} labels={{ ...labels, status: ts("badgeDone") }} />
-            <ModuleCard number={3} title={ts("moduleTitles.3")} status="started" current media={{ video: true, audio: true, workbook: true }} labels={{ ...labels, status: ts("badgeNext") }} />
-            <ModuleCard number={4} title={ts("moduleTitles.4")} status="locked" media={{ video: true, audio: true, workbook: true }} labels={{ ...labels, status: ts("badgeLocked") }} />
+            <ModuleCard
+              number={1}
+              title={ts("moduleTitles.1")}
+              status="completed"
+              media={{ video: true, audio: true, workbook: true }}
+              labels={{ ...labels, status: ts("badgeDone") }}
+            />
+            <ModuleCard
+              number={2}
+              title={ts("moduleTitles.2")}
+              status="completed"
+              media={{ video: true, audio: true, workbook: true }}
+              labels={{ ...labels, status: ts("badgeDone") }}
+            />
+            <ModuleCard
+              number={3}
+              title={ts("moduleTitles.3")}
+              status="started"
+              current
+              media={{ video: true, audio: true, workbook: true }}
+              labels={{ ...labels, status: ts("badgeNext") }}
+            />
+            <ModuleCard
+              number={4}
+              title={ts("moduleTitles.4")}
+              status="locked"
+              media={{ video: true, audio: true, workbook: true }}
+              labels={{ ...labels, status: ts("badgeLocked") }}
+            />
           </div>
         </>
       ) : (
@@ -130,7 +163,12 @@ function StudentPrograms() {
           <ProgramCard layout="banner" title="School of Joy – Deutsch" scene="mountains" audience="Klasse 7–10" />
           <ProgramCard layout="banner" title="School of Joy – English" scene="london" audience="Klasse 7–10" />
           <ProgramCard layout="banner" title="Mentaler Urlaub" scene="beach" audience={ts("chips.adults")} />
-          <ProgramCard layout="banner" title="Mentale Fitness für Jugendliche" scene="teal" audience={ts("chips.youth")} />
+          <ProgramCard
+            layout="banner"
+            title="Mentale Fitness für Jugendliche"
+            scene="teal"
+            audience={ts("chips.youth")}
+          />
         </div>
       )}
     </div>
@@ -147,14 +185,20 @@ function StudentLibrary({ base }: { base: string }) {
       <h1 className="text-h1">{t("libraryTitle")}</h1>
       <label className="relative mt-4 block">
         <span className="sr-only">{t("librarySearch")}</span>
-        <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-muted" />
+        <Search
+          aria-hidden
+          className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-muted"
+        />
         <input
           type="search"
           placeholder={t("librarySearch")}
           className="h-12 w-full rounded-md border border-border bg-surface-muted pr-4 pl-11 text-base text-foreground placeholder:text-muted focus-visible:outline-2 focus-visible:outline-ring"
         />
       </label>
-      <Link href={`${base}/library`} className="relative mt-4 block h-40 overflow-hidden rounded-lg border border-border shadow-card">
+      <Link
+        href={`${base}/library`}
+        className="relative mt-4 block h-40 overflow-hidden rounded-lg border border-border shadow-card"
+      >
         <MountainScene withSun sunPosition="right" className="absolute inset-0" />
         <div className="relative flex h-full flex-col items-start gap-2 p-4">
           <span className="text-h2 font-semibold text-foreground">{t("libraryHero")}</span>
@@ -243,9 +287,27 @@ function StudentProgress() {
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data} margin={{ top: 6, right: 8, bottom: 0, left: -24 }}>
               <CartesianGrid vertical={false} stroke="var(--border)" />
-              <XAxis dataKey="d" tickLine={false} axisLine={false} tick={{ fill: "var(--foreground-muted)", fontSize: 12 }} />
-              <YAxis domain={[0, 100]} ticks={[0, 50, 100]} tickLine={false} axisLine={false} tick={{ fill: "var(--foreground-muted)", fontSize: 12 }} />
-              <Line type="monotone" dataKey="v" stroke="var(--accent)" strokeWidth={2.5} dot={{ r: 3, fill: "var(--accent)" }} isAnimationActive={false} />
+              <XAxis
+                dataKey="d"
+                tickLine={false}
+                axisLine={false}
+                tick={{ fill: "var(--foreground-muted)", fontSize: 12 }}
+              />
+              <YAxis
+                domain={[0, 100]}
+                ticks={[0, 50, 100]}
+                tickLine={false}
+                axisLine={false}
+                tick={{ fill: "var(--foreground-muted)", fontSize: 12 }}
+              />
+              <Line
+                type="monotone"
+                dataKey="v"
+                stroke="var(--accent)"
+                strokeWidth={2.5}
+                dot={{ r: 3, fill: "var(--accent)" }}
+                isAnimationActive={false}
+              />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -278,7 +340,11 @@ function StudentProfile({ base }: { base: string }) {
           </li>
           <li>
             <Link href={`${base}/programs`}>
-              <ListRowContent icon={<BookOpen />} title="School of Joy – Deutsch" trailing={<span className="font-medium text-success">42 %</span>} />
+              <ListRowContent
+                icon={<BookOpen />}
+                title="School of Joy – Deutsch"
+                trailing={<span className="font-medium text-success">42 %</span>}
+              />
             </Link>
           </li>
           <li>
@@ -348,7 +414,8 @@ function TeacherOverview({ base }: { base: string }) {
             </IconTile>
             <span className="flex flex-1 flex-col gap-1.5">
               <span className="text-base font-medium text-foreground">
-                {t("className", { name: c as string })} · <span className="font-normal text-body">{t("classStudents", { count: n as number })}</span>
+                {t("className", { name: c as string })} ·{" "}
+                <span className="font-normal text-body">{t("classStudents", { count: n as number })}</span>
               </span>
               <Progress value={p as number} label={t("className", { name: c as string })} />
             </span>
@@ -361,7 +428,10 @@ function TeacherOverview({ base }: { base: string }) {
           const Icon = icons[i]!;
           return (
             <li key={label}>
-              <Link href={base + hrefs[i]} className="flex h-full flex-col gap-3 rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent">
+              <Link
+                href={base + hrefs[i]}
+                className="flex h-full flex-col gap-3 rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
+              >
                 <IconTile tone={i === 4 ? "gold" : "sky"}>
                   <Icon />
                 </IconTile>
@@ -400,7 +470,13 @@ function ParentHome() {
       />
       <Card className="mt-4">
         <p className="text-small font-semibold text-foreground">{t("sharedProgress")}</p>
-        <Progress className="mt-3" value={child === "lena" ? 42 : 15} label={ts("programProgress")} showLabel valueText={`${child === "lena" ? 42 : 15} %`} />
+        <Progress
+          className="mt-3"
+          value={child === "lena" ? 42 : 15}
+          label={ts("programProgress")}
+          showLabel
+          valueText={`${child === "lena" ? 42 : 15} %`}
+        />
       </Card>
       <Card className="mt-3 flex gap-3 bg-warning-surface">
         <IconTile tone="gold">
@@ -450,7 +526,12 @@ function Upcoming({ title }: { title: string }) {
   return (
     <div>
       <h1 className="text-h1">{title}</h1>
-      <EmptyState className="mt-6" icon={<CalendarDays />} title={t("upcomingTitle", { title })} description={t("upcoming")} />
+      <EmptyState
+        className="mt-6"
+        icon={<CalendarDays />}
+        title={t("upcomingTitle", { title })}
+        description={t("upcoming")}
+      />
     </div>
   );
 }

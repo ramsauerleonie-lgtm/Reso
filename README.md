@@ -32,5 +32,5 @@ Interne Seiten in der Entwicklung:
 
 ## Dokumentation
 
-`CLAUDE.md` (Projektregeln) · `PROJECT_STATUS.md` · `ARCHITECTURE.md` · `DATABASE.md` · `SECURITY.md` · `DESIGN_REFERENCE.md` · `DESIGN_SYSTEM.md`
-Weitere Dokumente (PRIVACY, ABLEFY_INTEGRATION, ADMIN_GUIDE, DEPLOYMENT, TESTING) entstehen in den jeweiligen Phasen.
+`CLAUDE.md` (Projektregeln) · `PROJECT_STATUS.md` · `ARCHITECTURE.md` · `DATABASE.md` · `SECURITY.md` · `ADMIN_GUIDE.md` · `DESIGN_REFERENCE.md` · `DESIGN_SYSTEM.md`
+Weitere Dokumente (PRIVACY, ABLEFY_INTEGRATION, DEPLOYMENT, TESTING) entstehen in den jeweiligen Phasen.

@@ -41,7 +41,10 @@ export function RadioCardGroup({ label, options, indicator = "dot", className, .
             </span>
           ) : null}
           {o.icon ? (
-            <span className="grid size-12 shrink-0 place-items-center rounded-md bg-surface text-foreground [&_svg]:size-7 [&_svg]:stroke-[1.5]" aria-hidden>
+            <span
+              className="grid size-12 shrink-0 place-items-center rounded-md bg-surface text-foreground [&_svg]:size-7 [&_svg]:stroke-[1.5]"
+              aria-hidden
+            >
               {o.icon}
             </span>
           ) : null}
