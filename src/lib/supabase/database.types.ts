@@ -1,12 +1,6 @@
 // Automatisch erzeugt mit `npm run db:types` – nicht von Hand bearbeiten.
 
-export type Json =
-  | string
-  | number
-  | boolean
-  | null
-  | { [key: string]: Json | undefined }
-  | Json[];
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
   public: {
@@ -181,11 +175,13 @@ export type Database = {
           archived_at: string | null;
           created_at: string;
           created_by: string | null;
+          ends_on: string | null;
           grade_label: string | null;
           id: string;
           name: string;
           school_id: string;
           school_year: string | null;
+          starts_on: string | null;
           updated_at: string;
         };
         ComputedFields: never;
@@ -193,22 +189,26 @@ export type Database = {
           archived_at?: string | null;
           created_at?: string;
           created_by?: string | null;
+          ends_on?: string | null;
           grade_label?: string | null;
           id?: string;
           name: string;
           school_id: string;
           school_year?: string | null;
+          starts_on?: string | null;
           updated_at?: string;
         };
         Update: {
           archived_at?: string | null;
           created_at?: string;
           created_by?: string | null;
+          ends_on?: string | null;
           grade_label?: string | null;
           id?: string;
           name?: string;
           school_id?: string;
           school_year?: string | null;
+          starts_on?: string | null;
           updated_at?: string;
         };
         Relationships: [
@@ -257,6 +257,179 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "consents_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      license_class_assignments: {
+        Row: {
+          class_id: string;
+          disabled_at: string | null;
+          disabled_by: string | null;
+          enabled_at: string;
+          enabled_by: string | null;
+          id: string;
+          license_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          class_id: string;
+          disabled_at?: string | null;
+          disabled_by?: string | null;
+          enabled_at?: string;
+          enabled_by?: string | null;
+          id?: string;
+          license_id: string;
+        };
+        Update: {
+          class_id?: string;
+          disabled_at?: string | null;
+          disabled_by?: string | null;
+          enabled_at?: string;
+          enabled_by?: string | null;
+          id?: string;
+          license_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "license_class_assignments_class_id_fkey";
+            columns: ["class_id"];
+            isOneToOne: false;
+            referencedRelation: "classes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "license_class_assignments_disabled_by_fkey";
+            columns: ["disabled_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "license_class_assignments_enabled_by_fkey";
+            columns: ["enabled_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "license_class_assignments_license_id_fkey";
+            columns: ["license_id"];
+            isOneToOne: false;
+            referencedRelation: "license_overview";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "license_class_assignments_license_id_fkey";
+            columns: ["license_id"];
+            isOneToOne: false;
+            referencedRelation: "licenses";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      licenses: {
+        Row: {
+          activated_at: string | null;
+          activated_by: string | null;
+          created_at: string;
+          created_by: string | null;
+          duration_months: number;
+          ends_at: string;
+          id: string;
+          is_demo: boolean;
+          last_renewed_at: string | null;
+          max_seats: number | null;
+          notes: string | null;
+          product_id: string;
+          purchase_reference: string | null;
+          renewal_count: number;
+          school_id: string | null;
+          source: string;
+          starts_at: string;
+          status: string;
+          updated_at: string;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          activated_at?: string | null;
+          activated_by?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          duration_months?: number;
+          ends_at: string;
+          id?: string;
+          is_demo?: boolean;
+          last_renewed_at?: string | null;
+          max_seats?: number | null;
+          notes?: string | null;
+          product_id: string;
+          purchase_reference?: string | null;
+          renewal_count?: number;
+          school_id?: string | null;
+          source?: string;
+          starts_at?: string;
+          status?: string;
+          updated_at?: string;
+          user_id?: string | null;
+        };
+        Update: {
+          activated_at?: string | null;
+          activated_by?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          duration_months?: number;
+          ends_at?: string;
+          id?: string;
+          is_demo?: boolean;
+          last_renewed_at?: string | null;
+          max_seats?: number | null;
+          notes?: string | null;
+          product_id?: string;
+          purchase_reference?: string | null;
+          renewal_count?: number;
+          school_id?: string | null;
+          source?: string;
+          starts_at?: string;
+          status?: string;
+          updated_at?: string;
+          user_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "licenses_activated_by_fkey";
+            columns: ["activated_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "licenses_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "licenses_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "licenses_school_id_fkey";
+            columns: ["school_id"];
+            isOneToOne: false;
+            referencedRelation: "schools";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "licenses_user_id_fkey";
             columns: ["user_id"];
             isOneToOne: false;
             referencedRelation: "profiles";
@@ -333,42 +506,102 @@ export type Database = {
         };
         Relationships: [];
       };
+      products: {
+        Row: {
+          ablefy_product_ref: string | null;
+          audience: string;
+          created_at: string;
+          default_duration_months: number;
+          description: NonNullable<Json>;
+          id: string;
+          is_published: boolean;
+          key: string;
+          sort_order: number;
+          title: NonNullable<Json>;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          ablefy_product_ref?: string | null;
+          audience?: string;
+          created_at?: string;
+          default_duration_months?: number;
+          description?: NonNullable<Json>;
+          id?: string;
+          is_published?: boolean;
+          key: string;
+          sort_order?: number;
+          title: NonNullable<Json>;
+          updated_at?: string;
+        };
+        Update: {
+          ablefy_product_ref?: string | null;
+          audience?: string;
+          created_at?: string;
+          default_duration_months?: number;
+          description?: NonNullable<Json>;
+          id?: string;
+          is_published?: boolean;
+          key?: string;
+          sort_order?: number;
+          title?: NonNullable<Json>;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
+          access_disabled_at: string | null;
           account_kind: string;
           created_at: string;
+          created_by: string | null;
           display_name: string | null;
           id: string;
           is_demo: boolean;
           locale: string;
           onboarding_completed_at: string | null;
+          pin_set_at: string | null;
           updated_at: string;
           username: string | null;
         };
         ComputedFields: never;
         Insert: {
+          access_disabled_at?: string | null;
           account_kind?: string;
           created_at?: string;
+          created_by?: string | null;
           display_name?: string | null;
           id: string;
           is_demo?: boolean;
           locale?: string;
           onboarding_completed_at?: string | null;
+          pin_set_at?: string | null;
           updated_at?: string;
           username?: string | null;
         };
         Update: {
+          access_disabled_at?: string | null;
           account_kind?: string;
           created_at?: string;
+          created_by?: string | null;
           display_name?: string | null;
           id?: string;
           is_demo?: boolean;
           locale?: string;
           onboarding_completed_at?: string | null;
+          pin_set_at?: string | null;
           updated_at?: string;
           username?: string | null;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "profiles_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       role_permissions: {
         Row: {
@@ -469,38 +702,105 @@ export type Database = {
       schools: {
         Row: {
           archived_at: string | null;
+          city: string | null;
+          contact_email: string | null;
+          contact_name: string | null;
           country: string | null;
           created_at: string;
           created_by: string | null;
           id: string;
           is_demo: boolean;
           name: string;
+          school_type: string | null;
           updated_at: string;
         };
         ComputedFields: never;
         Insert: {
           archived_at?: string | null;
+          city?: string | null;
+          contact_email?: string | null;
+          contact_name?: string | null;
           country?: string | null;
           created_at?: string;
           created_by?: string | null;
           id?: string;
           is_demo?: boolean;
           name: string;
+          school_type?: string | null;
           updated_at?: string;
         };
         Update: {
           archived_at?: string | null;
+          city?: string | null;
+          contact_email?: string | null;
+          contact_name?: string | null;
           country?: string | null;
           created_at?: string;
           created_by?: string | null;
           id?: string;
           is_demo?: boolean;
           name?: string;
+          school_type?: string | null;
           updated_at?: string;
         };
         Relationships: [
           {
             foreignKeyName: "schools_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      student_imports: {
+        Row: {
+          class_id: string;
+          created_at: string;
+          created_by: string | null;
+          created_count: number;
+          details: NonNullable<Json>;
+          error_count: number;
+          id: string;
+          skipped_count: number;
+          source: string;
+          total_rows: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          class_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          created_count: number;
+          details?: NonNullable<Json>;
+          error_count: number;
+          id?: string;
+          skipped_count: number;
+          source: string;
+          total_rows: number;
+        };
+        Update: {
+          class_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          created_count?: number;
+          details?: NonNullable<Json>;
+          error_count?: number;
+          id?: string;
+          skipped_count?: number;
+          source?: string;
+          total_rows?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "student_imports_class_id_fkey";
+            columns: ["class_id"];
+            isOneToOne: false;
+            referencedRelation: "classes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "student_imports_created_by_fkey";
             columns: ["created_by"];
             isOneToOne: false;
             referencedRelation: "profiles";
@@ -648,39 +948,137 @@ export type Database = {
       };
     };
     Views: {
-      [_ in never]: never;
+      license_overview: {
+        Row: {
+          activated_at: string | null;
+          created_at: string;
+          duration_months: number;
+          ends_at: string;
+          id: string;
+          is_demo: boolean;
+          last_renewed_at: string | null;
+          max_seats: number | null;
+          notes: string | null;
+          product_id: string;
+          product_key: string;
+          product_title: NonNullable<Json>;
+          purchase_reference: string | null;
+          renewal_count: number;
+          school_id: string | null;
+          seats_used: number | null;
+          source: string;
+          starts_at: string;
+          state: string | null;
+          status: string;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "licenses_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "licenses_school_id_fkey";
+            columns: ["school_id"];
+            isOneToOne: false;
+            referencedRelation: "schools";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "licenses_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Functions: {
-      add_class_teacher: {
-        Args: { p_class: string; p_teacher: string };
-        Returns: undefined;
+      add_class_teacher: { Args: { p_class: string; p_teacher: string }; Returns: undefined };
+      admin_create_license: {
+        Args: {
+          p_duration_months?: number;
+          p_max_seats?: number;
+          p_notes?: string;
+          p_product: string;
+          p_purchase_reference?: string;
+          p_school?: string;
+          p_starts_at?: string;
+          p_user?: string;
+        };
+        Returns: string;
+      };
+      admin_create_license_codes: {
+        Args: {
+          p_count?: number;
+          p_duration_months?: number;
+          p_is_demo?: boolean;
+          p_max_seats?: number;
+          p_product: string;
+          p_purchase_reference?: string;
+          p_valid_days?: number;
+        };
+        Returns: {
+          code: string;
+          expires_at: string;
+          license_id: string;
+        }[];
       };
       admin_create_school: {
-        Args: { p_country?: string; p_is_demo?: boolean; p_name: string };
+        Args: {
+          p_city?: string;
+          p_contact_email?: string;
+          p_contact_name?: string;
+          p_country?: string;
+          p_is_demo?: boolean;
+          p_name: string;
+          p_school_type?: string;
+        };
         Returns: string;
       };
-      admin_grant_role: {
-        Args: { p_role: string; p_school?: string; p_user: string };
-        Returns: string;
+      admin_find_user: {
+        Args: { p_email: string };
+        Returns: {
+          account_kind: string;
+          display_name: string;
+          id: string;
+          is_demo: boolean;
+        }[];
       };
-      admin_revoke_role: {
-        Args: { p_user_role_id: string };
+      admin_grant_role: { Args: { p_role: string; p_school?: string; p_user: string }; Returns: string };
+      admin_renew_license: { Args: { p_license: string; p_months?: number }; Returns: string };
+      admin_revoke_role: { Args: { p_user_role_id: string }; Returns: undefined };
+      admin_update_license: {
+        Args: { p_ends_at: string; p_license: string; p_max_seats: number; p_notes: string; p_status: string };
         Returns: undefined;
       };
-      check_class_code: {
-        Args: { p_client_key: string; p_code: string };
-        Returns: Json;
+      can_add_students: { Args: { p_class: string }; Returns: Json };
+      check_class_code: { Args: { p_client_key: string; p_code: string }; Returns: Json };
+      collect_license_reminders: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          ends_at: string;
+          license_id: string;
+          product_key: string;
+          school_id: string;
+          threshold_days: number;
+          user_id: string;
+        }[];
       };
-      consume_student_access_code: {
-        Args: { p_client_key: string; p_code: string };
-        Returns: Json;
-      };
+      consume_student_access_code: { Args: { p_client_key: string; p_code: string }; Returns: Json };
       create_class: {
         Args: {
+          p_ends_on?: string;
           p_grade_label?: string;
           p_name: string;
           p_school: string;
           p_school_year?: string;
+          p_starts_on?: string;
         };
         Returns: string;
       };
@@ -693,13 +1091,7 @@ export type Database = {
         }[];
       };
       create_invitation: {
-        Args: {
-          p_email?: string;
-          p_max_uses?: number;
-          p_role: string;
-          p_school?: string;
-          p_valid_days?: number;
-        };
+        Args: { p_email?: string; p_max_uses?: number; p_role: string; p_school?: string; p_valid_days?: number };
         Returns: {
           code: string;
           code_id: string;
@@ -722,10 +1114,17 @@ export type Database = {
           expires_at: string;
         }[];
       };
-      decide_join_request: {
-        Args: { p_approve: boolean; p_membership: string };
-        Returns: string;
+      create_student_access_codes: {
+        Args: { p_class: string; p_students: string[]; p_valid_hours?: number };
+        Returns: {
+          code: string;
+          expires_at: string;
+          student_id: string;
+        }[];
       };
+      decide_join_request: { Args: { p_approve: boolean; p_membership: string }; Returns: string };
+      delete_class: { Args: { p_class: string; p_confirm_name: string }; Returns: undefined };
+      enroll_created_student: { Args: { p_class: string; p_student: string }; Returns: string };
       list_class_join_codes: {
         Args: { p_class: string };
         Returns: {
@@ -737,6 +1136,50 @@ export type Database = {
           use_count: number;
         }[];
       };
+      list_class_products: {
+        Args: { p_class: string };
+        Returns: {
+          enabled: boolean;
+          enabled_at: string;
+          ends_at: string;
+          holder: string;
+          license_id: string;
+          max_seats: number;
+          product_id: string;
+          product_key: string;
+          product_title: Json;
+          seats_used: number;
+          starts_at: string;
+          state: string;
+        }[];
+      };
+      list_students: {
+        Args: { p_class?: string };
+        Returns: {
+          access_state: string;
+          class_id: string;
+          class_name: string;
+          code_expires_at: string;
+          display_name: string;
+          joined_at: string;
+          membership_id: string;
+          student_id: string;
+          username: string;
+        }[];
+      };
+      log_student_import: {
+        Args: {
+          p_class: string;
+          p_created: number;
+          p_details?: Json;
+          p_errors: number;
+          p_skipped: number;
+          p_source: string;
+          p_total: number;
+        };
+        Returns: string;
+      };
+      move_student: { Args: { p_membership: string; p_target_class: string }; Returns: string };
       my_permissions: { Args: { p_school?: string }; Returns: string[] };
       my_roles: {
         Args: Record<PropertyKey, never>;
@@ -746,26 +1189,44 @@ export type Database = {
         }[];
       };
       rate_limit_hit: {
-        Args: {
-          p_bucket: string;
-          p_max: number;
-          p_subject: string;
-          p_window_seconds: number;
-        };
+        Args: { p_bucket: string; p_max: number; p_subject: string; p_window_seconds: number };
         Returns: boolean;
       };
       redeem_invitation: { Args: { p_code: string }; Returns: Json };
+      redeem_license_code: { Args: { p_code: string }; Returns: Json };
       redeem_parent_link_code: { Args: { p_code: string }; Returns: Json };
-      register_student_join: {
-        Args: { p_code_id: string; p_student: string };
-        Returns: Json;
-      };
-      remove_student_from_class: {
-        Args: { p_membership: string };
-        Returns: undefined;
-      };
+      register_student_join: { Args: { p_code_id: string; p_student: string }; Returns: Json };
+      remove_student_from_class: { Args: { p_membership: string }; Returns: undefined };
       revoke_access_code: { Args: { p_code_id: string }; Returns: undefined };
       revoke_parent_link: { Args: { p_link: string }; Returns: undefined };
+      set_class_archived: { Args: { p_archived: boolean; p_class: string }; Returns: undefined };
+      set_class_product: { Args: { p_class: string; p_enabled: boolean; p_license: string }; Returns: undefined };
+      set_student_access: { Args: { p_enabled: boolean; p_student: string }; Returns: undefined };
+      transfer_class: { Args: { p_class: string; p_name: string; p_school_year: string }; Returns: string };
+      update_class: {
+        Args: {
+          p_class: string;
+          p_ends_on: string;
+          p_grade_label: string;
+          p_name: string;
+          p_school_year: string;
+          p_starts_on: string;
+        };
+        Returns: undefined;
+      };
+      update_school: {
+        Args: {
+          p_archived: boolean;
+          p_city: string;
+          p_contact_email: string;
+          p_contact_name: string;
+          p_country: string;
+          p_name: string;
+          p_school: string;
+          p_school_type: string;
+        };
+        Returns: undefined;
+      };
     };
     Enums: {
       [_ in never]: never;
@@ -778,34 +1239,26 @@ export type Database = {
 
 type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<
-  keyof Database,
-  "public"
->];
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
-    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
-    | { schema: keyof DatabaseWithoutInternals },
+    keyof (DefaultSchema["Tables"] & DefaultSchema["Views"]) | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals;
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R;
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])
-    ? (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
         Row: infer R;
       }
       ? R
@@ -813,16 +1266,13 @@ export type Tables<
     : never;
 
 export type TablesInsert<
-  DefaultSchemaTableNameOrOptions extends
-    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+  DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I;
     }
@@ -837,16 +1287,13 @@ export type TablesInsert<
     : never;
 
 export type TablesUpdate<
-  DefaultSchemaTableNameOrOptions extends
-    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+  DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U;
     }
@@ -861,16 +1308,13 @@ export type TablesUpdate<
     : never;
 
 export type Enums<
-  DefaultSchemaEnumNameOrOptions extends
-    keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
+  DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
   EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
     : never) = never,
-> = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
@@ -878,16 +1322,13 @@ export type Enums<
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    | keyof DefaultSchema["CompositeTypes"]
-    | { schema: keyof DatabaseWithoutInternals },
+    keyof DefaultSchema["CompositeTypes"] | { schema: keyof DatabaseWithoutInternals },
   CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
     : never) = never,
-> = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]

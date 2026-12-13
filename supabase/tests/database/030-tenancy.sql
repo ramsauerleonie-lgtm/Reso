@@ -1,6 +1,6 @@
 -- Mandantentrennung: Schulen, Klassen, Mitgliedschaften, Eltern, Demo-Isolation.
 begin;
-select plan(25);
+select plan(27);
 
 -- Aufbau: zwei echte Schulen, eine Demo-Schule (alle Namen fiktiv) ------------
 select tests.create_user('admin@example.test');
@@ -73,8 +73,12 @@ select ok(not exists (select 1 from profiles where id = tests.user_id('lehrer-b@
   'Lehrkräfte anderer Schulen sind unsichtbar');
 select is((select count(*)::int from parent_student_links), 0, 'Lehrkraft sieht keine Eltern-Verknüpfungen');
 
-update classes set name = 'gehackt' where id = (select id from cls_b);
-select lives_ok($$ update classes set name = '7c' where id = (select id from cls_a) $$, 'Lehrkraft benennt eigene Klasse um');
+select throws_ok($$ update classes set name = 'direkt' where id = (select id from cls_a) $$,
+  '42501', null, 'Klassen sind nicht direkt änderbar (nur per RPC mit Audit)');
+select throws_ok($$ select update_class((select id from cls_b), 'gehackt', null, null, null, null) $$,
+  '42501', null, 'Fremde Klasse kann nicht umbenannt werden');
+select lives_ok($$ select update_class((select id from cls_a), '7c', '7', '2026/27', null, null) $$,
+  'Lehrkraft benennt eigene Klasse um');
 select throws_ok($$ update classes set school_id = (select school_b from ids) where id = (select id from cls_a) $$,
   '42501', null, 'Schulzuordnung einer Klasse ist nicht änderbar');
 select throws_ok($$ insert into class_memberships (class_id, student_id, status)
