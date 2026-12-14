@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "db:test": "bash scripts/db/test.sh",
+    "db:test:remote": "bash scripts/db/remote-test.sh",
     "db:types": "bash scripts/db/test.sh types",
     "test:stack": "playwright test -c playwright.stack.config.ts",
     "stack": "bash scripts/local-stack/start.sh",

@@ -9,6 +9,7 @@
 | Statisch | `npm run lint`, `npm run typecheck`, `npx prettier --check src tests messages` | ESLint, TypeScript strict inkl. Routen-Typen, Formatierung |
 | Unit (Vitest) | `npm test` | Kontraste (WCAG light/dark), Übersetzungen vollständig, Navigation je Rolle, Validierung (Zod), Verschlüsselung, Rich-Text/XSS, CSV-Schutz, Benachrichtigungstexte, KI-Sicherheitsregeln u. a. |
 | Datenbank (pgTAP) | `npm run db:test` | RLS jeder Tabelle, Rollen, Mandanten- und Demo-Trennung, Codes (Hash/Ablauf/Rate-Limit), alle RPCs; temporäres PostgreSQL 16 mit Supabase-Nachbildung, ohne Docker |
+| Datenbank gegen echtes Supabase | `npm run db:test:remote` (`SUPABASE_PROJECT_REF`, `SUPABASE_ACCESS_TOKEN`) | Dieselben pgTAP-Tests im Supabase-Testprojekt über die Management-API; jede Datei wird zurückgerollt, nichts bleibt zurück. Nur Test-/Staging-Projekte |
 | E2E ohne Datenbank | `npm run test:e2e -- --trace off` | Öffentliche Seiten, Navigation, Sprache, 404, Formularverdrahtung, geschützte Bereiche/Routen ohne Sitzung, axe WCAG 2.2 AA; iPhone 14 + Desktop |
 | PWA (Phase 12) | `npm run test:pwa -- --trace off` | Produktions-Build: Service Worker speichert nur Programmdateien/Icons/Offline-Seite, Offline-Seite ohne Netz, Manifest, Apple-Icon, `noindex` |
 | Konfiguration | `npm run check:env -- <datei>` | Produktionswerte vor dem Deployment (ohne Werte auszugeben) |

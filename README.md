@@ -28,6 +28,7 @@ Ohne Supabase-Werte laufen alle öffentlichen Seiten; Anmeldung und App-Bereiche
 | `npm test` | Unit-Tests (Vitest) |
 | `npm run test:e2e -- --trace off` | E2E- und Barrierefreiheitstests (Playwright: mobil, Desktop, Modus „verbunden“ mit Testkonfiguration) |
 | `npm run db:test` | Migrationen + pgTAP-Tests gegen temporäres PostgreSQL 16 (ohne Docker) |
+| `npm run db:test:remote` | pgTAP-Tests gegen ein Supabase-Testprojekt (rollt alles zurück, siehe `DATABASE.md`) |
 | `npm run test:stack -- --trace off` | QA-Durchgang aller Rollen gegen lokale Datenbank + Supabase-Nachbildung (siehe `TESTING.md`) |
 | `npm run test:pwa -- --trace off` | PWA-Prüfung im Produktions-Build (Zwischenspeicher, Offline-Seite, Manifest) |
 | `npm run check:env -- <datei>` | Produktionskonfiguration prüfen (zeigt nur Namen, nie Werte) |

@@ -615,8 +615,8 @@ async function handleAuth(req, res, path, url, body) {
         return send(res, 200, { ...userJson(exists), identities: [] });
       }
       const r = await c.query(
-        `insert into auth.users (email, encrypted_password, raw_user_meta_data)
-         values ($1, extensions.crypt($2, extensions.gen_salt('bf')), $3) returning id`,
+        `insert into auth.users (id, email, encrypted_password, raw_user_meta_data)
+         values (gen_random_uuid(), $1, extensions.crypt($2, extensions.gen_salt('bf')), $3) returning id`,
         [body.email, body.password, JSON.stringify(body.data ?? {})],
       );
       const id = r.rows[0].id;
@@ -671,8 +671,8 @@ async function handleAuth(req, res, path, url, body) {
     return db(async (c) => {
       if (req.method === "POST") {
         const r = await c.query(
-          `insert into auth.users (email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data)
-           values ($1, extensions.crypt($2, extensions.gen_salt('bf')), case when $3 then now() end, $4, $5) returning id`,
+          `insert into auth.users (id, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data)
+           values (gen_random_uuid(), $1, extensions.crypt($2, extensions.gen_salt('bf')), case when $3 then now() end, $4, $5) returning id`,
           [
             body.email,
             body.password ?? randomBytes(16).toString("hex"),

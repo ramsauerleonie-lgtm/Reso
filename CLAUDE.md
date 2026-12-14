@@ -69,6 +69,7 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 
 ## Daten & Auth (Phase 3)
 - Schema nur per Migration (`supabase/migrations/`), danach `npm run db:types`. Jede neue Tabelle: RLS + Policies + pgTAP-Test (Rollen/Mandant/Demo). `anon` erhält nie Tabellenrechte.
+- Rechte **immer ausdrücklich** in der Migration (`grant … to authenticated/service_role`): Supabase vergibt für Migrations-Objekte keine automatischen Rechte mehr (die lokale Nachbildung auch nicht). `authenticated` nie `truncate`/`trigger`/`references`/`maintain`. `auth.users.id` hat keinen Standardwert – IDs selbst setzen.
 - Interne Tabellen/Hilfsfunktionen ins Schema `private`; `SECURITY DEFINER` immer mit `set search_path = ''` und voll qualifizierten Namen.
 - Datenzugriff in Seiten/Actions nur über `src/lib/auth/session.ts` (`appUser`, `requireRole`) und `createSupabaseServerClient` (RLS). `createSupabaseAdminClient` (Service-Rolle) nur für eng begrenzte Server-Abläufe.
 - Server Actions: `locale` als Hidden-Feld, Zod-Schema aus `src/lib/validation`, Rückgabe `ActionState`, Fehlertexte als Schlüssel (`validation.*`, `authErrors.*`).

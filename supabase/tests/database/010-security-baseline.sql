@@ -1,6 +1,6 @@
 -- Strukturelle Sicherheitsprüfungen über das gesamte Schema.
 begin;
-select plan(7);
+select plan(9);
 
 select is(
   (select array_agg(c.relname order by c.relname)
@@ -59,6 +59,28 @@ select ok(
   and not has_table_privilege('authenticated', 'public.user_roles', 'update')
   and not has_table_privilege('authenticated', 'public.user_roles', 'delete'),
   'user_roles ist für angemeldete Konten nicht beschreibbar'
+);
+
+select is(
+  (select array_agg(c.relname order by c.relname)
+     from pg_class c join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relkind in ('r', 'p')
+      and (has_table_privilege('authenticated', c.oid, 'truncate')
+           or has_table_privilege('authenticated', c.oid, 'trigger')
+           or has_table_privilege('authenticated', c.oid, 'references')
+           or (current_setting('server_version_num')::int >= 170000
+               and has_table_privilege('authenticated', c.oid, 'maintain')))),
+  null,
+  'authenticated hat kein TRUNCATE/TRIGGER/REFERENCES/MAINTAIN (TRUNCATE umginge RLS)'
+);
+
+select is(
+  (select array_agg(c.relname order by c.relname)
+     from pg_class c join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relkind = 'S'
+      and (has_sequence_privilege('anon', c.oid, 'usage') or has_sequence_privilege('anon', c.oid, 'update'))),
+  null,
+  'anon hat keine Sequenzrechte in public'
 );
 
 select * from finish();

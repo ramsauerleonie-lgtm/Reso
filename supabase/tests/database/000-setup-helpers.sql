@@ -12,8 +12,10 @@ create or replace function tests.create_user(
 ) returns uuid language plpgsql security definer set search_path = '' as $$
 declare v_id uuid;
 begin
-  insert into auth.users (email, raw_app_meta_data, raw_user_meta_data)
+  -- id explizit: echtes Supabase hat für auth.users.id keinen Standardwert.
+  insert into auth.users (id, email, raw_app_meta_data, raw_user_meta_data)
   values (
+    gen_random_uuid(),
     p_email,
     jsonb_strip_nulls(jsonb_build_object(
       'account_kind', case when p_student_username is not null then 'student' end,

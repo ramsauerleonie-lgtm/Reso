@@ -93,10 +93,10 @@ select ok(exists (select 1 from audit_logs where action = 'classes.delete' and t
   'Löschung ist protokolliert');
 
 -- Von der Lehrkraft angelegte Schülerkonten ------------------------------------------
-insert into auth.users (email, raw_app_meta_data, raw_user_meta_data) values
-  ('neu1@students.invalid', jsonb_build_object('account_kind', 'student', 'username', 'neu.eins',
+insert into auth.users (id, email, raw_app_meta_data, raw_user_meta_data) values
+  (gen_random_uuid(), 'neu1@students.invalid', jsonb_build_object('account_kind', 'student', 'username', 'neu.eins',
      'created_by', tests.user_id('lehrer-a@example.test')), '{"display_name": "Neu Eins"}'),
-  ('neu2@students.invalid', jsonb_build_object('account_kind', 'student', 'username', 'neu.zwei',
+  (gen_random_uuid(), 'neu2@students.invalid', jsonb_build_object('account_kind', 'student', 'username', 'neu.zwei',
      'created_by', tests.user_id('lehrer-a2@example.test')), '{"display_name": "Neu Zwei"}');
 select is((select pin_set_at from profiles where username = 'neu.eins'), null, 'Angelegtes Konto hat noch keine PIN');
 select isnt((select pin_set_at from profiles where username = 'schueler.eins'), null,

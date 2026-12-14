@@ -145,6 +145,20 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
 - **Dokumentation:** `DEPLOYMENT.md` (Installation Supabase + Vercel oder Container, Zeitpläne, erster Super-Admin, Abnahme-Checkliste, Updates/Rückfall, Backup-Strategie, Wiederherstellung und -probe, Betrieb, „nie in Produktion“), `PRIVACY.md` (Datenkategorien, Empfänger, Gerät/Offline, umgesetzte Löschfristen, offene Punkte, Betroffenenrechte – ausdrücklich keine Rechtsberatung), `ABLEFY_INTEGRATION.md` (Stand, Schnittstelle, benötigte Unterlagen), `ADMIN_GUIDE.md` (App auf Geräten, Betrieb), README (Dokumentübersicht, Befehle), `ARCHITECTURE.md` §20–21, `SECURITY.md`, `TESTING.md`, `CLAUDE.md`.
 - **Tests:** Lint, Typecheck, Prettier sauber · 245 Unit-Tests (neu: `check-env`) · 796 pgTAP · 140 E2E (118 Desktop/Mobil + 22 konfiguriert; neu: Service-Worker-, Manifest-/Header-, `/home`-Tests) · 2 PWA-Tests im Produktions-Build (`test:pwa`: Cache enthält nur statische Dateien, Offline-Seite, Rückkehr online, Manifest/Icons) · Rollen-Durchgänge auf dem QA-Stack erneut für student-demo, private (mobil + Desktop, je 70 Seiten inkl. `/settings` mit Installationskarte) und parent-qa – 0 axe-/Fehlerbefunde · Produktions-Build sauber (512 Seiten) · Standalone-Server lokal geprüft. Gefunden und behoben: der erste Service-Worker-Start löste ein ungewolltes Neuladen der Seite aus; der QA-Stack hinterließ nach Playwright-Läufen eine laufende Datenbank (jetzt `gracefulShutdown`).
 
+## Supabase-Testumgebung (nach Phase 12, freigegeben 2026-12-14)
+
+- **Projekt:** Supabase „Reso“, Region EU (`eu-west-1`, Irland), PostgreSQL 17, kostenloser Tarif. Nur fiktive `[DEMO]`-Daten, **kein Produktivbetrieb**, keine App-Bereitstellung.
+- **Eingespielt:** alle 13 Migrationen (protokolliert in `supabase_migrations.schema_migrations`, kompatibel mit `supabase db push`) + Demo-Seed. 93 Tabellen in `public`, alle mit RLS.
+- **Sicherheitstests direkt im Projekt:** `npm run db:test:remote` – 797/797 pgTAP-Tests bestanden (jede Datei zurückgerollt, keine Testreste).
+- **Auth:** E-Mail-Bestätigung an, Passwort ≥ 10, keine anonymen Anmeldungen, Weiterleitungen nur `http://localhost:3000/{de,en}/auth/callback` (Domain folgt mit dem Deployment). Kein eigener SMTP (eingebauter Versand nur für Tests).
+- **Gefunden und behoben** (lokale Nachbildung war großzügiger als echtes Supabase):
+  1. `citext` ist in neuen Projekten nicht aktiv → Migration 1 aktiviert es selbst.
+  2. **Keine automatischen Tabellenrechte** mehr für Objekte der Migrationen → ohne Korrektur hätte die App in echtem Supabase nicht funktioniert („permission denied“). Neue Migration `20261214000300_explicit_grants.sql` setzt die bisher geprüften Rechte ausdrücklich – strenger als vorher (kein `truncate`/`trigger`/`references`/`maintain` für `authenticated`, nichts für `anon`; 2 neue Tests).
+  3. `auth.users.id` ohne Standardwert, Token-Spalten dürfen nicht NULL sein → Test-Hilfen und Seed angepasst.
+  Die Nachbildung (`scripts/db/supabase-shim.sql`) verhält sich jetzt in allen drei Punkten wie echtes Supabase.
+- **GitHub:** privates Repository `ramsauerleonie-lgtm/reso` verbunden; Hochladen wartet auf die Installation der Claude GitHub App.
+- **Zugangstoken:** Das Supabase-Zugangstoken stand einmal im Chatverlauf → nach der Einrichtung in Supabase löschen und bei Bedarf neu erzeugen (nur im Umgebungs-Formular hinterlegen).
+
 ## Offen (nach Phase 12)
 Teilnahmezertifikate (aus Phase 9 verschoben, Vorlage/Text fehlt), Bilder/Anhänge in Community und Projekten (braucht Prüf- und Löschkonzept für Bilder von Kindern), Wissen, Demo-Zugang, Offline-Lerninhalte (Entscheidung offen), Datenexport/Kontolöschung als Selbstbedienung, direkte Ablefy-Anbindung (wartet auf Dokumentation/Zugang). Nächster Schritt: Inbetriebnahme nach Freigabe.
 

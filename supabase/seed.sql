@@ -1,5 +1,5 @@
 -- =============================================================================
--- RESO – Seed für die LOKALE Entwicklung. Ausschließlich fiktive Demo-Daten.
+-- RESO – Seed für lokale Entwicklung und die Supabase-TESTumgebung. Ausschließlich fiktive Demo-Daten.
 -- Alle Konten und die Schule sind als Demo gekennzeichnet (is_demo = true) und
 -- dadurch technisch von echten Daten getrennt. Die Konten haben kein Passwort
 -- (keine Anmeldung möglich); der Demo-Zugang folgt in einer späteren Phase.
@@ -124,3 +124,23 @@ insert into public.exercise_translations (exercise_id, locale, definition) value
   ('00000000-0000-4000-f100-000000000013', 'de', '{"prompt": "[DEMO] Skala", "min": 1, "max": 5, "minLabel": "wenig", "maxLabel": "viel"}'),
   ('00000000-0000-4000-f100-000000000014', 'de', '{"prompt": "[DEMO] Checkliste", "items": [{"id": "a", "label": "Punkt 1"}, {"id": "b", "label": "Punkt 2"}]}'),
   ('00000000-0000-4000-f100-000000000015', 'de', '{"prompt": "[DEMO] Zuordnung", "pairs": [{"id": "a", "left": "Begriff A", "right": "Erklärung A"}, {"id": "b", "left": "Begriff B", "right": "Erklärung B"}]}');
+
+-- Echtes Supabase-Auth (GoTrue) erwartet leere Zeichenketten statt NULL in den
+-- Token-Spalten (sonst bricht u. a. die Benutzerliste im Dashboard). Die lokale
+-- Nachbildung hat diese Spalten nicht – daher nur, wenn vorhanden.
+do $$
+begin
+  if exists (select 1 from information_schema.columns
+              where table_schema = 'auth' and table_name = 'users' and column_name = 'confirmation_token') then
+    update auth.users set
+      instance_id = coalesce(instance_id, '00000000-0000-0000-0000-000000000000'),
+      aud = coalesce(aud, 'authenticated'), role = coalesce(role, 'authenticated'),
+      confirmation_token = coalesce(confirmation_token, ''), recovery_token = coalesce(recovery_token, ''),
+      email_change_token_new = coalesce(email_change_token_new, ''), email_change = coalesce(email_change, ''),
+      email_change_token_current = coalesce(email_change_token_current, ''),
+      phone_change = coalesce(phone_change, ''), phone_change_token = coalesce(phone_change_token, ''),
+      reauthentication_token = coalesce(reauthentication_token, ''),
+      created_at = coalesce(created_at, now()), updated_at = coalesce(updated_at, now())
+    where id::text like '00000000-0000-4000-a000-%';
+  end if;
+end $$;

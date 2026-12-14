@@ -5,6 +5,7 @@ Stand: Phase 6 (2026-12-13). Quelle der Wahrheit sind die Migrationen in `supaba
 ## Grundsätze
 
 - **RLS überall:** Jede Tabelle in `public` hat Row Level Security. Ein Test (`010-security-baseline.sql`) schlägt fehl, sobald eine Tabelle ohne RLS hinzukommt.
+- **Rechte immer ausdrücklich.** Neue Supabase-Projekte vergeben auf Objekte, die `postgres` (die Migrationen) anlegt, keine automatischen Rechte an `anon`/`authenticated`/`service_role`. Jede neue Tabelle, Sicht, Sequenz und Funktion bekommt ihre `grant`s in derselben Migration (Bestand: `20261214000300_explicit_grants.sql`). `authenticated` nie `truncate`/`trigger`/`references`/`maintain` (Test vorhanden).
 - **anon hat keine Tabellenrechte.** Nicht angemeldete Zugriffe laufen nur über den Next.js-Server, der dafür eng begrenzte Funktionen nutzt.
 - **Schreiben über geprüfte Funktionen:** Rollen, Mitgliedschaften und Codes werden nie direkt beschrieben, sondern über `SECURITY DEFINER`-Funktionen mit Berechtigungsprüfung, festem `search_path = ''` und Audit-Eintrag.
 - **Schema `private`:** Interne Tabellen (Codes, Secrets, Rate-Limits) und Hilfsfunktionen für Policies. Wird von der Data-API (PostgREST) nicht ausgeliefert; `anon`/`authenticated` haben keine Tabellenrechte darauf.
@@ -22,6 +23,7 @@ Stand: Phase 6 (2026-12-13). Quelle der Wahrheit sind die Migrationen in `supaba
 | `20261213000500_programs.sql` | Programme, Module, Inhalte, Medien (Bucket `program-media`), Übungen und Antworten, Fortschritt, Lernereignisse, Notizen, Merkliste, Freischaltungen, Lernstatistik |
 | `20261213000600_personal_growth.sql` | Check-ins, Reflexionsbuch, Ziele, Stärken/Interessen, Einzelfreigaben + Zugriffsprotokoll, Abzeichen, Resonanzpunkte |
 | `20261213000900_family.sql` | Impulse für den Familienalltag, Eltern-RPCs (Kinder, Lernfortschritt, Eltern-Materialien), Transparenz für Kinder, Eltern-Zugriff in `can_view_content` |
+| `20261214000300_explicit_grants.sql` | Ausdrückliche Rechte für `authenticated`/`service_role` (vorher implizit durch Supabase-Standardrechte), Entzug von `truncate`/`trigger`/`references`/`maintain` für `authenticated` und aller Rechte für `anon` |
 
 ## Tabellen
 
@@ -262,7 +264,15 @@ npm run db:types   # TypeScript-Typen aus dem Schema erzeugen
 KEEP_DB=1 npm run db:test   # Cluster nach dem Lauf weiterlaufen lassen (Verbindungsbefehl wird ausgegeben)
 ```
 
-`scripts/db/supabase-shim.sql` bildet nur nach, was Migrationen und Policies brauchen (Rollen `anon`/`authenticated`/`service_role`, `auth.users`, `auth.uid()`/`auth.jwt()`, `extensions`-Schema, Supabase-Standardrechte). Die Grants sind bewusst so großzügig wie bei Supabase, damit die Tests den ungünstigsten Fall prüfen. Die Nachbildung ersetzt **keinen** Test gegen ein echtes Supabase-Projekt (siehe `PROJECT_STATUS.md`).
+`scripts/db/supabase-shim.sql` bildet nur nach, was Migrationen und Policies brauchen (Rollen `anon`/`authenticated`/`service_role`, `auth.users`, `auth.uid()`/`auth.jwt()`, `extensions`-Schema mit `pgcrypto`). Wie in neuen Supabase-Projekten gibt es **keine** automatischen Rechte für Objekte der Migrationen und keinen Standardwert für `auth.users.id`; `citext` aktiviert die erste Migration selbst.
+
+### Gegen ein echtes Supabase-Projekt testen
+
+```bash
+SUPABASE_PROJECT_REF=<ref> SUPABASE_ACCESS_TOKEN=<sbp_…> npm run db:test:remote
+```
+
+Führt dieselben pgTAP-Tests über die Supabase-Management-API aus. Jede Datei läuft in einer Transaktion, die am Ende absichtlich abgebrochen wird – im Projekt bleibt nichts zurück (auch nicht pgTAP). Nur gegen Test-/Staging-Projekte mit fiktiven Daten. Stand 2026-12-14: Testprojekt (EU, `eu-west-1`, PostgreSQL 17) – 797/797 bestanden.
 
 Mit Supabase CLI und Docker laufen dieselben Tests mit `supabase start` und `supabase test db`.
 
@@ -270,7 +280,7 @@ Voraussetzungen ohne Docker: PostgreSQL 16 mit `pgcrypto`, `citext` und `pgtap` 
 
 ## Seed
 
-`supabase/seed.sql` enthält ausschließlich fiktive, als `[DEMO]` gekennzeichnete Daten: eine Demo-Schule, eine Lehrkraft, zwei Schüler:innen (eine bestätigt, eine angefragt), ein Elternkonto und eine Demo-Lizenz (School of Joy – Deutsch, 30 Plätze) für die Klasse Demo 7b (seit 65 Tagen freigeschaltet → Module 1–3 verfügbar). Module 1–3 enthalten `[DEMO]`-Einheiten (Video, Audio, Workbook, Übungen, Gruppenaufgabe, Lehrkraft-PDF); die Medienpfade `demo/...` müssen im Bucket nicht existieren. Die Konten haben kein Passwort. Niemals in Produktion einspielen.
+`supabase/seed.sql` enthält ausschließlich fiktive, als `[DEMO]` gekennzeichnete Daten: eine Demo-Schule, eine Lehrkraft, zwei Schüler:innen (eine bestätigt, eine angefragt), ein Elternkonto und eine Demo-Lizenz (School of Joy – Deutsch, 30 Plätze) für die Klasse Demo 7b (seit 65 Tagen freigeschaltet → Module 1–3 verfügbar). Module 1–3 enthalten `[DEMO]`-Einheiten (Video, Audio, Workbook, Übungen, Gruppenaufgabe, Lehrkraft-PDF); die Medienpfade `demo/...` müssen im Bucket nicht existieren. Die Konten haben kein Passwort. Für echtes Supabase füllt der Seed am Ende die Token-Spalten von `auth.users` (GoTrue erwartet leere Zeichenketten statt NULL). Nur lokal und im Testprojekt – niemals in Produktion einspielen.
 
 ## Umfragen, Feedback, Kalender (Phase 9a)
 

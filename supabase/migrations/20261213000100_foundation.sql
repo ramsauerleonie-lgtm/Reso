@@ -12,6 +12,11 @@
 --   der Data-API (PostgREST) nicht ausgeliefert wird.
 -- =============================================================================
 
+-- Erweiterungen, die ein neues Supabase-Projekt nicht von selbst aktiviert
+-- (pgcrypto ist dort standardmäßig im Schema "extensions" vorhanden).
+create extension if not exists pgcrypto with schema extensions;
+create extension if not exists citext with schema extensions;
+
 create schema if not exists private;
 revoke all on schema private from public, anon;
 grant usage on schema private to authenticated, service_role;

@@ -17,7 +17,7 @@ create role supabase_admin nologin;
 
 create schema if not exists extensions;
 create extension if not exists pgcrypto with schema extensions;
-create extension if not exists citext with schema extensions;
+-- citext NICHT hier: die Migrationen müssen es selbst aktivieren (wie in echtem Supabase).
 create extension if not exists pgtap with schema extensions;
 grant usage on schema extensions to anon, authenticated, service_role;
 
@@ -26,7 +26,7 @@ grant usage on schema auth to anon, authenticated, service_role;
 
 create table auth.users (
   instance_id uuid,
-  id uuid primary key default gen_random_uuid(),
+  id uuid primary key, -- wie in Supabase: ohne Standardwert (GoTrue vergibt die ID)
   aud varchar(255) default 'authenticated',
   role varchar(255) default 'authenticated',
   email varchar(255) unique,
@@ -66,9 +66,9 @@ grant execute on function auth.uid(), auth.role(), auth.jwt() to anon, authentic
 
 -- Standard-Grants wie bei Supabase
 grant usage on schema public to anon, authenticated, service_role;
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+-- Wie in neuen Supabase-Projekten: KEINE automatischen Rechte für Objekte, die
+-- "postgres" (also die Migrationen) anlegt. Rechte stehen ausdrücklich in den
+-- Migrationen (siehe 20261214000300_explicit_grants.sql).
 
 -- Suchpfad wie bei Supabase (extensions enthält u. a. pgTAP-Funktionen)
 alter database postgres set search_path = "$user", public, extensions;

@@ -35,6 +35,8 @@ Zusätzlich zu prüfen: AV-Verträge mit allen Anbietern, Speicherorte (EU), Tar
    npx supabase login
    npx supabase link --project-ref <projekt-ref>
    npx supabase db push          # spielt supabase/migrations/* ein, keine Seeds
+   # vorher im TESTprojekt: Sicherheitstests direkt in Supabase (rollt alles zurück, nicht gegen Produktion mit echten Daten):
+   SUPABASE_PROJECT_REF=<ref> SUPABASE_ACCESS_TOKEN=<sbp_…> npm run db:test:remote
    ```
    Programme, Produkte, Rollen und Rechte legen die Migrationen selbst an.
 3. **Auth** (Dashboard → Authentication):
