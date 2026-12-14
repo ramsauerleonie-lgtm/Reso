@@ -1407,6 +1407,138 @@ export type Database = {
           },
         ];
       };
+      event_registrations: {
+        Row: {
+          created_at: string;
+          event_id: string;
+          remind_minutes: number | null;
+          status: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          event_id: string;
+          remind_minutes?: number | null;
+          status?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          event_id?: string;
+          remind_minutes?: number | null;
+          status?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "event_registrations_event_id_fkey";
+            columns: ["event_id"];
+            isOneToOne: false;
+            referencedRelation: "events";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "event_registrations_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      events: {
+        Row: {
+          audience: string[];
+          capacity: number | null;
+          category: string;
+          class_id: string | null;
+          created_at: string;
+          created_by: string | null;
+          description: string | null;
+          ends_at: string;
+          id: string;
+          is_demo: boolean;
+          location: string | null;
+          meeting_url: string | null;
+          registration: string;
+          registration_closes_at: string | null;
+          school_id: string | null;
+          scope: string;
+          starts_at: string;
+          status: string;
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          audience: string[];
+          capacity?: number | null;
+          category: string;
+          class_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          ends_at: string;
+          id?: string;
+          is_demo?: boolean;
+          location?: string | null;
+          meeting_url?: string | null;
+          registration?: string;
+          registration_closes_at?: string | null;
+          school_id?: string | null;
+          scope: string;
+          starts_at: string;
+          status?: string;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          audience?: string[];
+          capacity?: number | null;
+          category?: string;
+          class_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          ends_at?: string;
+          id?: string;
+          is_demo?: boolean;
+          location?: string | null;
+          meeting_url?: string | null;
+          registration?: string;
+          registration_closes_at?: string | null;
+          school_id?: string | null;
+          scope?: string;
+          starts_at?: string;
+          status?: string;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "events_class_id_fkey";
+            columns: ["class_id"];
+            isOneToOne: false;
+            referencedRelation: "classes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "events_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "events_school_id_fkey";
+            columns: ["school_id"];
+            isOneToOne: false;
+            referencedRelation: "schools";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       exercise_responses: {
         Row: {
           answer: NonNullable<Json>;
@@ -1557,6 +1689,46 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      feedback: {
+        Row: {
+          author_role: string;
+          body: string | null;
+          created_on: string;
+          id: string;
+          is_demo: boolean;
+          kind: string;
+          rating: number | null;
+          status: string;
+          target_id: string | null;
+          target_type: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_role: string;
+          body?: string | null;
+          created_on?: string;
+          id?: string;
+          is_demo?: boolean;
+          kind?: string;
+          rating?: number | null;
+          status?: string;
+          target_id?: string | null;
+          target_type: string;
+        };
+        Update: {
+          author_role?: string;
+          body?: string | null;
+          created_on?: string;
+          id?: string;
+          is_demo?: boolean;
+          kind?: string;
+          rating?: number | null;
+          status?: string;
+          target_id?: string | null;
+          target_type?: string;
+        };
+        Relationships: [];
       };
       goal_events: {
         Row: {
@@ -3727,6 +3899,251 @@ export type Database = {
           },
         ];
       };
+      survey_answers: {
+        Row: {
+          choice_ids: string[] | null;
+          question_id: string;
+          response_id: string;
+          scale_value: number | null;
+          text_value: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          choice_ids?: string[] | null;
+          question_id: string;
+          response_id: string;
+          scale_value?: number | null;
+          text_value?: string | null;
+        };
+        Update: {
+          choice_ids?: string[] | null;
+          question_id?: string;
+          response_id?: string;
+          scale_value?: number | null;
+          text_value?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "survey_answers_question_id_fkey";
+            columns: ["question_id"];
+            isOneToOne: false;
+            referencedRelation: "survey_questions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "survey_answers_response_id_fkey";
+            columns: ["response_id"];
+            isOneToOne: false;
+            referencedRelation: "survey_responses";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      survey_participations: {
+        Row: {
+          round_start: string;
+          survey_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          round_start: string;
+          survey_id: string;
+          user_id: string;
+        };
+        Update: {
+          round_start?: string;
+          survey_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "survey_participations_survey_id_fkey";
+            columns: ["survey_id"];
+            isOneToOne: false;
+            referencedRelation: "surveys";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "survey_participations_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      survey_questions: {
+        Row: {
+          id: string;
+          kind: string;
+          max_label: string | null;
+          min_label: string | null;
+          options: NonNullable<Json>;
+          position: number;
+          prompt: string;
+          required: boolean;
+          scale_max: number | null;
+          scale_min: number | null;
+          survey_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: string;
+          kind: string;
+          max_label?: string | null;
+          min_label?: string | null;
+          options?: NonNullable<Json>;
+          position: number;
+          prompt: string;
+          required?: boolean;
+          scale_max?: number | null;
+          scale_min?: number | null;
+          survey_id: string;
+        };
+        Update: {
+          id?: string;
+          kind?: string;
+          max_label?: string | null;
+          min_label?: string | null;
+          options?: NonNullable<Json>;
+          position?: number;
+          prompt?: string;
+          required?: boolean;
+          scale_max?: number | null;
+          scale_min?: number | null;
+          survey_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "survey_questions_survey_id_fkey";
+            columns: ["survey_id"];
+            isOneToOne: false;
+            referencedRelation: "surveys";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      survey_responses: {
+        Row: {
+          id: string;
+          respondent_id: string | null;
+          round_start: string;
+          submitted_on: string | null;
+          survey_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: string;
+          respondent_id?: string | null;
+          round_start: string;
+          submitted_on?: string | null;
+          survey_id: string;
+        };
+        Update: {
+          id?: string;
+          respondent_id?: string | null;
+          round_start?: string;
+          submitted_on?: string | null;
+          survey_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "survey_responses_respondent_id_fkey";
+            columns: ["respondent_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "survey_responses_survey_id_fkey";
+            columns: ["survey_id"];
+            isOneToOne: false;
+            referencedRelation: "surveys";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      surveys: {
+        Row: {
+          audience: string[];
+          class_id: string | null;
+          closes_at: string | null;
+          created_at: string;
+          created_by: string | null;
+          description: string | null;
+          id: string;
+          is_anonymous: boolean;
+          is_demo: boolean;
+          opens_at: string | null;
+          recurrence: string;
+          school_id: string | null;
+          scope: string;
+          status: string;
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          audience: string[];
+          class_id?: string | null;
+          closes_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          id?: string;
+          is_anonymous?: boolean;
+          is_demo?: boolean;
+          opens_at?: string | null;
+          recurrence?: string;
+          school_id?: string | null;
+          scope: string;
+          status?: string;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          audience?: string[];
+          class_id?: string | null;
+          closes_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          id?: string;
+          is_anonymous?: boolean;
+          is_demo?: boolean;
+          opens_at?: string | null;
+          recurrence?: string;
+          school_id?: string | null;
+          scope?: string;
+          status?: string;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "surveys_class_id_fkey";
+            columns: ["class_id"];
+            isOneToOne: false;
+            referencedRelation: "classes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "surveys_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "surveys_school_id_fkey";
+            columns: ["school_id"];
+            isOneToOne: false;
+            referencedRelation: "schools";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       user_blocks: {
         Row: {
           blocked_id: string;
@@ -4096,6 +4513,7 @@ export type Database = {
       admin_user_detail: { Args: { p_user: string }; Returns: Json };
       block_user: { Args: { p_user: string }; Returns: undefined };
       can_add_students: { Args: { p_class: string }; Returns: Json };
+      cancel_event_registration: { Args: { p_id: string }; Returns: undefined };
       check_class_code: { Args: { p_client_key: string; p_code: string }; Returns: Json };
       child_progress: { Args: { p_child: string; p_from?: string; p_locale?: string; p_to?: string }; Returns: Json };
       class_learning_overview: {
@@ -4345,6 +4763,7 @@ export type Database = {
       };
       delete_class: { Args: { p_class: string; p_confirm_name: string }; Returns: undefined };
       delete_comment: { Args: { p_comment: string }; Returns: undefined };
+      delete_event: { Args: { p_id: string }; Returns: undefined };
       delete_family_impulse: { Args: { p_id: string }; Returns: undefined };
       delete_milestone: { Args: { p_milestone: string }; Returns: undefined };
       delete_post: { Args: { p_post: string }; Returns: undefined };
@@ -4354,8 +4773,56 @@ export type Database = {
       delete_project_result: { Args: { p_result: string }; Returns: undefined };
       delete_project_task: { Args: { p_task: string }; Returns: undefined };
       delete_project_team: { Args: { p_team: string }; Returns: undefined };
+      delete_survey: { Args: { p_id: string }; Returns: undefined };
       end_project_partnership: { Args: { p_partnership: string }; Returns: undefined };
       enroll_created_student: { Args: { p_class: string; p_student: string }; Returns: string };
+      event_calendar: {
+        Args: { p_from: string; p_to: string };
+        Returns: {
+          can_manage: boolean;
+          capacity: number;
+          category: string;
+          class_name: string;
+          ends_at: string;
+          id: string;
+          is_registered: boolean;
+          location: string;
+          meeting_url: string;
+          registered_count: number;
+          registration: string;
+          school_name: string;
+          scope: string;
+          starts_at: string;
+          status: string;
+          title: string;
+        }[];
+      };
+      event_detail: { Args: { p_id: string }; Returns: Json };
+      event_participants: {
+        Args: { p_id: string };
+        Returns: {
+          name: string;
+          registered_at: string;
+          role: string;
+        }[];
+      };
+      feedback_inbox: {
+        Args: { p_locale?: string; p_status?: string; p_target_type?: string };
+        Returns: {
+          author_role: string;
+          body: string;
+          created_on: string;
+          id: string;
+          is_demo: boolean;
+          kind: string;
+          program_title: string;
+          rating: number;
+          status: string;
+          target_id: string;
+          target_title: string;
+          target_type: string;
+        }[];
+      };
       group_feed: {
         Args: { p_before?: string; p_category?: string; p_group: string; p_limit?: number };
         Returns: {
@@ -4444,6 +4911,26 @@ export type Database = {
           p_total: number;
         };
         Returns: string;
+      };
+      managed_surveys: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          audience: string[];
+          class_name: string;
+          closes_at: string;
+          created_at: string;
+          id: string;
+          is_anonymous: boolean;
+          is_mine: boolean;
+          opens_at: string;
+          recurrence: string;
+          responses_current: number;
+          responses_total: number;
+          school_name: string;
+          scope: string;
+          status: string;
+          title: string;
+        }[];
       };
       mark_conversation_read: { Args: { p_conversation: string }; Returns: undefined };
       mark_notices_read: { Args: Record<PropertyKey, never>; Returns: undefined };
@@ -4537,6 +5024,15 @@ export type Database = {
           unread: number;
         }[];
       };
+      my_event_reminders: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          starts_at: string;
+          status: string;
+          title: string;
+        }[];
+      };
       my_groups: {
         Args: { p_group?: string };
         Returns: {
@@ -4568,6 +5064,7 @@ export type Database = {
           until: string;
         }[];
       };
+      my_organizer_scopes: { Args: { p_kind: string }; Returns: Json };
       my_parent_viewers: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -4621,6 +5118,20 @@ export type Database = {
           updated_at: string;
         }[];
       };
+      my_registered_events: {
+        Args: { p_from?: string };
+        Returns: {
+          description: string;
+          ends_at: string;
+          id: string;
+          location: string;
+          meeting_url: string;
+          starts_at: string;
+          status: string;
+          title: string;
+          updated_at: string;
+        }[];
+      };
       my_roles: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -4647,6 +5158,19 @@ export type Database = {
           status: string;
           subject: string;
           topic: string;
+        }[];
+      };
+      my_surveys: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          answered: boolean;
+          closes_at: string;
+          description: string;
+          id: string;
+          is_anonymous: boolean;
+          question_count: number;
+          recurrence: string;
+          title: string;
         }[];
       };
       open_shared_entry: {
@@ -4829,6 +5353,7 @@ export type Database = {
       redeem_invitation: { Args: { p_code: string }; Returns: Json };
       redeem_license_code: { Args: { p_code: string }; Returns: Json };
       redeem_parent_link_code: { Args: { p_code: string }; Returns: Json };
+      register_event: { Args: { p_id: string; p_remind?: number }; Returns: undefined };
       register_student_join: { Args: { p_code_id: string; p_student: string }; Returns: Json };
       remove_project_member: { Args: { p_project: string; p_user: string }; Returns: undefined };
       remove_student_from_class: { Args: { p_membership: string }; Returns: undefined };
@@ -4852,6 +5377,26 @@ export type Database = {
       revoke_access_code: { Args: { p_code_id: string }; Returns: undefined };
       revoke_parent_link: { Args: { p_link: string }; Returns: undefined };
       revoke_share: { Args: { p_share: string }; Returns: undefined };
+      save_event: {
+        Args: {
+          p_audience: string[];
+          p_capacity: number;
+          p_category: string;
+          p_class: string;
+          p_description: string;
+          p_ends: string;
+          p_id: string;
+          p_location: string;
+          p_meeting_url: string;
+          p_registration: string;
+          p_registration_closes: string;
+          p_school: string;
+          p_scope: string;
+          p_starts: string;
+          p_title: string;
+        };
+        Returns: string;
+      };
       save_exercise_response: { Args: { p_answer: Json; p_exercise: string }; Returns: string };
       save_family_impulse: {
         Args: {
@@ -4899,6 +5444,23 @@ export type Database = {
         Returns: string;
       };
       save_project_team: { Args: { p_name: string; p_project: string; p_team: string }; Returns: string };
+      save_survey: {
+        Args: {
+          p_anonymous: boolean;
+          p_audience: string[];
+          p_class: string;
+          p_closes: string;
+          p_description: string;
+          p_id: string;
+          p_opens: string;
+          p_questions: Json;
+          p_recurrence: string;
+          p_school: string;
+          p_scope: string;
+          p_title: string;
+        };
+        Returns: string;
+      };
       saved_posts: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -4925,6 +5487,9 @@ export type Database = {
       send_message: { Args: { p_body: string; p_conversation: string }; Returns: string };
       set_class_archived: { Args: { p_archived: boolean; p_class: string }; Returns: undefined };
       set_class_product: { Args: { p_class: string; p_enabled: boolean; p_license: string }; Returns: undefined };
+      set_event_reminder: { Args: { p_id: string; p_remind: number }; Returns: undefined };
+      set_event_status: { Args: { p_id: string; p_status: string }; Returns: undefined };
+      set_feedback_status: { Args: { p_id: string; p_status: string }; Returns: undefined };
       set_group_members: { Args: { p_group: string; p_members: string[] }; Returns: undefined };
       set_member_team: { Args: { p_project: string; p_team: string; p_user: string }; Returns: undefined };
       set_milestone_done: { Args: { p_done: boolean; p_milestone: string }; Returns: undefined };
@@ -4936,6 +5501,7 @@ export type Database = {
         Returns: undefined;
       };
       set_student_access: { Args: { p_enabled: boolean; p_student: string }; Returns: undefined };
+      set_survey_status: { Args: { p_id: string; p_status: string }; Returns: undefined };
       set_task_status: { Args: { p_status: string; p_task: string }; Returns: undefined };
       share_entry: { Args: { p_entry: string; p_teacher: string; p_type: string }; Returns: string };
       share_project_result: { Args: { p_result: string; p_visibility: string }; Returns: undefined };
@@ -4966,7 +5532,12 @@ export type Database = {
         }[];
       };
       start_direct_conversation: { Args: { p_user: string }; Returns: string };
+      submit_feedback: {
+        Args: { p_body: string; p_kind: string; p_rating: number; p_target_id: string; p_target_type: string };
+        Returns: undefined;
+      };
       submit_project_idea: { Args: { p_class: string; p_description: string; p_title: string }; Returns: string };
+      submit_survey: { Args: { p_answers: Json; p_id: string }; Returns: undefined };
       support_attachment_path: {
         Args: { p_id: string };
         Returns: {
@@ -5001,6 +5572,18 @@ export type Database = {
         }[];
       };
       support_ticket_detail: { Args: { p_ticket: string }; Returns: Json };
+      survey_export: {
+        Args: { p_id: string; p_round: string };
+        Returns: {
+          answer: string;
+          question: string;
+          question_position: number;
+          respondent: string;
+          submitted_on: string;
+        }[];
+      };
+      survey_form: { Args: { p_id: string }; Returns: Json };
+      survey_results: { Args: { p_id: string; p_round?: string }; Returns: Json };
       toggle_save: { Args: { p_post: string }; Returns: boolean };
       transfer_class: { Args: { p_class: string; p_name: string; p_school_year: string }; Returns: string };
       unblock_user: { Args: { p_user: string }; Returns: undefined };
