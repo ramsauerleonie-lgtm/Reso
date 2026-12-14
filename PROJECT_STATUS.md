@@ -199,7 +199,7 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 
 ## In Phase 9 getroffen
 Vorab freigegeben (2026-12-13): Medien in Supabase Storage (privat, EU, keine Umwandlung, Video bis 2 GB) · einfache Formatierung ohne HTML · Support minimal ohne Übernahme (Stammdaten/Rollen/Lizenzen/Anfragen, nie private Inhalte; Anhänge nur Erwachsene, Bild/PDF bis 5 MB) · Umfragen/Kalender als Phase 9a.
-Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
+Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-14:
 1. Fassungen sichern den Stand **vor** jeder Änderung (höchstens 50 je Element); Wiederherstellen sichert vorher den aktuellen Stand.
 2. Neue Programme starten als Entwurf und legen ein unveröffentlichtes Produkt (Schlüssel aus der Kurzadresse) für Lizenzen an; das Produkt wird nur mitgelöscht, solange es keine Lizenzen hat.
 3. Löschen nur für Entwürfe ohne Lernspuren; alles andere wird archiviert (für Lernende unsichtbar, Fortschritt bleibt).
