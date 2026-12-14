@@ -2237,6 +2237,31 @@ export type Database = {
           },
         ];
       };
+      moderation_ai_flags: {
+        Row: {
+          categories: string[];
+          created_at: string;
+          id: string;
+          target_id: string;
+          target_type: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          categories: string[];
+          created_at?: string;
+          id?: string;
+          target_id: string;
+          target_type: string;
+        };
+        Update: {
+          categories?: string[];
+          created_at?: string;
+          id?: string;
+          target_id?: string;
+          target_type?: string;
+        };
+        Relationships: [];
+      };
       module_contents: {
         Row: {
           audience: string;
@@ -2479,6 +2504,84 @@ export type Database = {
             columns: ["program_id"];
             isOneToOne: false;
             referencedRelation: "programs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      notification_preferences: {
+        Row: {
+          category: string;
+          email: boolean;
+          in_app: boolean;
+          push: boolean;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category: string;
+          email?: boolean;
+          in_app?: boolean;
+          push?: boolean;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          category?: string;
+          email?: boolean;
+          in_app?: boolean;
+          push?: boolean;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "notification_preferences_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      notifications: {
+        Row: {
+          created_at: string;
+          dedupe_key: string | null;
+          id: string;
+          kind: string;
+          link: string | null;
+          params: NonNullable<Json>;
+          read_at: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          dedupe_key?: string | null;
+          id?: string;
+          kind: string;
+          link?: string | null;
+          params?: NonNullable<Json>;
+          read_at?: string | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          dedupe_key?: string | null;
+          id?: string;
+          kind?: string;
+          link?: string | null;
+          params?: NonNullable<Json>;
+          read_at?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "notifications_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
         ];
@@ -3526,6 +3629,125 @@ export type Database = {
           },
         ];
       };
+      purchase_events: {
+        Row: {
+          attempts: number;
+          buyer_email: string | null;
+          error: string | null;
+          event_type: string;
+          external_id: string;
+          id: string;
+          license_id: string | null;
+          months: number | null;
+          occurred_at: string | null;
+          processed_at: string | null;
+          product_ref: string;
+          provider: string;
+          purchase_ref: string;
+          received_at: string;
+          status: string;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempts?: number;
+          buyer_email?: string | null;
+          error?: string | null;
+          event_type: string;
+          external_id: string;
+          id?: string;
+          license_id?: string | null;
+          months?: number | null;
+          occurred_at?: string | null;
+          processed_at?: string | null;
+          product_ref: string;
+          provider: string;
+          purchase_ref: string;
+          received_at?: string;
+          status?: string;
+          user_id?: string | null;
+        };
+        Update: {
+          attempts?: number;
+          buyer_email?: string | null;
+          error?: string | null;
+          event_type?: string;
+          external_id?: string;
+          id?: string;
+          license_id?: string | null;
+          months?: number | null;
+          occurred_at?: string | null;
+          processed_at?: string | null;
+          product_ref?: string;
+          provider?: string;
+          purchase_ref?: string;
+          received_at?: string;
+          status?: string;
+          user_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "purchase_events_license_id_fkey";
+            columns: ["license_id"];
+            isOneToOne: false;
+            referencedRelation: "license_overview";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "purchase_events_license_id_fkey";
+            columns: ["license_id"];
+            isOneToOne: false;
+            referencedRelation: "licenses";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "purchase_events_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      push_subscriptions: {
+        Row: {
+          auth: string;
+          created_at: string;
+          endpoint: string;
+          id: string;
+          last_used_at: string | null;
+          p256dh: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          auth: string;
+          created_at?: string;
+          endpoint: string;
+          id?: string;
+          last_used_at?: string | null;
+          p256dh: string;
+          user_id: string;
+        };
+        Update: {
+          auth?: string;
+          created_at?: string;
+          endpoint?: string;
+          id?: string;
+          last_used_at?: string | null;
+          p256dh?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "push_subscriptions_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       role_permissions: {
         Row: {
           permission_key: string;
@@ -4511,11 +4733,41 @@ export type Database = {
         Returns: undefined;
       };
       admin_user_detail: { Args: { p_user: string }; Returns: Json };
+      ai_chat_begin: { Args: Record<PropertyKey, never>; Returns: undefined };
+      ai_chat_status: { Args: Record<PropertyKey, never>; Returns: boolean };
+      ai_flags_for: {
+        Args: { p_ids: string[] };
+        Returns: {
+          categories: string[];
+          target_id: string;
+          target_type: string;
+        }[];
+      };
+      ai_moderation_enabled: { Args: Record<PropertyKey, never>; Returns: boolean };
+      ai_moderation_target: {
+        Args: { p_id: string; p_type: string };
+        Returns: {
+          body: string;
+        }[];
+      };
       block_user: { Args: { p_user: string }; Returns: undefined };
       can_add_students: { Args: { p_class: string }; Returns: Json };
       cancel_event_registration: { Args: { p_id: string }; Returns: undefined };
       check_class_code: { Args: { p_client_key: string; p_code: string }; Returns: Json };
       child_progress: { Args: { p_child: string; p_from?: string; p_locale?: string; p_to?: string }; Returns: Json };
+      claim_deliveries: {
+        Args: { p_channel: string; p_limit?: number };
+        Returns: {
+          email: string;
+          id: string;
+          kind: string;
+          link: string;
+          locale: string;
+          params: Json;
+          user_id: string;
+        }[];
+      };
+      claim_my_purchases: { Args: Record<PropertyKey, never>; Returns: number };
       class_learning_overview: {
         Args: { p_class: string };
         Returns: {
@@ -4541,6 +4793,7 @@ export type Database = {
           title: string;
         }[];
       };
+      cleanup_notifications: { Args: Record<PropertyKey, never>; Returns: Json };
       close_my_support_ticket: { Args: { p_ticket: string }; Returns: undefined };
       cms_create_media: {
         Args: { p_kind: string; p_locale?: string; p_mime: string; p_name: string; p_size: number; p_title?: string };
@@ -4603,6 +4856,12 @@ export type Database = {
       };
       cms_set_status: { Args: { p_entity: string; p_id: string; p_status: string }; Returns: undefined };
       cms_update_media: { Args: { p_id: string; p_locale: string; p_title: string }; Returns: undefined };
+      collect_expired_support_files: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          storage_path: string;
+        }[];
+      };
       collect_license_reminders: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -4773,6 +5032,7 @@ export type Database = {
       delete_project_result: { Args: { p_result: string }; Returns: undefined };
       delete_project_task: { Args: { p_task: string }; Returns: undefined };
       delete_project_team: { Args: { p_team: string }; Returns: undefined };
+      delete_push_subscription: { Args: { p_endpoint?: string }; Returns: undefined };
       delete_survey: { Args: { p_id: string }; Returns: undefined };
       end_project_partnership: { Args: { p_partnership: string }; Returns: undefined };
       enroll_created_student: { Args: { p_class: string; p_student: string }; Returns: string };
@@ -4823,6 +5083,7 @@ export type Database = {
           target_type: string;
         }[];
       };
+      finish_delivery: { Args: { p_error?: string; p_id: string; p_ok: boolean }; Returns: undefined };
       group_feed: {
         Args: { p_before?: string; p_category?: string; p_group: string; p_limit?: number };
         Returns: {
@@ -4855,6 +5116,30 @@ export type Database = {
         }[];
       };
       hide_post: { Args: { p_post: string }; Returns: undefined };
+      ignore_purchase_event: { Args: { p_id: string }; Returns: undefined };
+      ingest_purchase_event: {
+        Args: {
+          p_email: string;
+          p_event_type: string;
+          p_external_id: string;
+          p_months?: number;
+          p_occurred_at?: string;
+          p_product_ref: string;
+          p_provider: string;
+          p_purchase_ref: string;
+        };
+        Returns: Json;
+      };
+      integration_products: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          is_published: boolean;
+          key: string;
+          product_ref: string;
+          title: Json;
+        }[];
+      };
       invite_partner_school: { Args: { p_project: string; p_school: string }; Returns: string };
       leave_conversation: { Args: { p_conversation: string }; Returns: undefined };
       lift_restriction: { Args: { p_restriction: string }; Returns: undefined };
@@ -4934,6 +5219,7 @@ export type Database = {
       };
       mark_conversation_read: { Args: { p_conversation: string }; Returns: undefined };
       mark_notices_read: { Args: Record<PropertyKey, never>; Returns: undefined };
+      mark_notifications_read: { Args: { p_ids?: string[] }; Returns: number };
       message_contacts: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -5064,6 +5350,18 @@ export type Database = {
           until: string;
         }[];
       };
+      my_notification_settings: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_notifications: {
+        Args: { p_before?: string; p_limit?: number };
+        Returns: {
+          created_at: string;
+          id: string;
+          kind: string;
+          link: string;
+          params: Json;
+          read_at: string;
+        }[];
+      };
       my_organizer_scopes: { Args: { p_kind: string }; Returns: Json };
       my_parent_viewers: {
         Args: Record<PropertyKey, never>;
@@ -5173,6 +5471,7 @@ export type Database = {
           title: string;
         }[];
       };
+      notification_unread_count: { Args: Record<PropertyKey, never>; Returns: number };
       open_shared_entry: {
         Args: { p_share: string };
         Returns: {
@@ -5342,10 +5641,38 @@ export type Database = {
           visibility: string;
         }[];
       };
+      purchase_event_log: {
+        Args: { p_status?: string };
+        Returns: {
+          attempts: number;
+          buyer: string;
+          error: string;
+          event_type: string;
+          external_id: string;
+          id: string;
+          license_id: string;
+          processed_at: string;
+          product_key: string;
+          product_ref: string;
+          provider: string;
+          purchase_ref: string;
+          received_at: string;
+          status: string;
+        }[];
+      };
+      push_targets: {
+        Args: { p_user: string };
+        Returns: {
+          auth: string;
+          endpoint: string;
+          p256dh: string;
+        }[];
+      };
       rate_limit_hit: {
         Args: { p_bucket: string; p_max: number; p_subject: string; p_window_seconds: number };
         Returns: boolean;
       };
+      record_ai_flags: { Args: { p_categories: string[]; p_id: string; p_type: string }; Returns: undefined };
       record_progress: {
         Args: { p_completed?: boolean; p_content: string; p_position_seconds?: number };
         Returns: Json;
@@ -5356,6 +5683,7 @@ export type Database = {
       register_event: { Args: { p_id: string; p_remind?: number }; Returns: undefined };
       register_student_join: { Args: { p_code_id: string; p_student: string }; Returns: Json };
       remove_project_member: { Args: { p_project: string; p_user: string }; Returns: undefined };
+      remove_push_endpoint: { Args: { p_endpoint: string }; Returns: undefined };
       remove_student_from_class: { Args: { p_membership: string }; Returns: undefined };
       report_content: { Args: { p_id: string; p_note?: string; p_reason: string; p_type: string }; Returns: string };
       reset_progress: { Args: { p_content: string }; Returns: undefined };
@@ -5365,6 +5693,7 @@ export type Database = {
       };
       restrict_user: { Args: { p_days: number; p_reason: string; p_user: string }; Returns: string };
       result_detail: { Args: { p_result: string }; Returns: Json };
+      retry_purchase_event: { Args: { p_id: string }; Returns: string };
       reveal_author: {
         Args: { p_reason: string; p_report: string };
         Returns: {
@@ -5377,6 +5706,7 @@ export type Database = {
       revoke_access_code: { Args: { p_code_id: string }; Returns: undefined };
       revoke_parent_link: { Args: { p_link: string }; Returns: undefined };
       revoke_share: { Args: { p_share: string }; Returns: undefined };
+      run_scheduled_jobs: { Args: Record<PropertyKey, never>; Returns: Json };
       save_event: {
         Args: {
           p_audience: string[];
@@ -5444,6 +5774,7 @@ export type Database = {
         Returns: string;
       };
       save_project_team: { Args: { p_name: string; p_project: string; p_team: string }; Returns: string };
+      save_push_subscription: { Args: { p_auth: string; p_endpoint: string; p_p256dh: string }; Returns: undefined };
       save_survey: {
         Args: {
           p_anonymous: boolean;
@@ -5484,6 +5815,10 @@ export type Database = {
           status: string;
         }[];
       };
+      send_admin_notice: {
+        Args: { p_body: string; p_roles: string[]; p_school: string; p_title: string };
+        Returns: number;
+      };
       send_message: { Args: { p_body: string; p_conversation: string }; Returns: string };
       set_class_archived: { Args: { p_archived: boolean; p_class: string }; Returns: undefined };
       set_class_product: { Args: { p_class: string; p_enabled: boolean; p_license: string }; Returns: undefined };
@@ -5493,6 +5828,11 @@ export type Database = {
       set_group_members: { Args: { p_group: string; p_members: string[] }; Returns: undefined };
       set_member_team: { Args: { p_project: string; p_team: string; p_user: string }; Returns: undefined };
       set_milestone_done: { Args: { p_done: boolean; p_milestone: string }; Returns: undefined };
+      set_notification_setting: {
+        Args: { p_category: string; p_email: boolean; p_in_app: boolean; p_push: boolean };
+        Returns: undefined;
+      };
+      set_product_ref: { Args: { p_product: string; p_ref: string }; Returns: undefined };
       set_project_status: { Args: { p_project: string; p_status: string }; Returns: undefined };
       set_reaction: { Args: { p_kind: string; p_post: string }; Returns: undefined };
       set_result_status: { Args: { p_result: string; p_status: string }; Returns: undefined };
