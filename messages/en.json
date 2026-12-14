@@ -585,7 +585,8 @@
       "privacy": "Privacy & sharing",
       "community": "Community",
       "messages": "Messages",
-      "projects": "Projects"
+      "projects": "Projects",
+      "help": "Help & support"
     }
   },
   "teach": {
@@ -1022,7 +1023,24 @@
     "toModeration": "Moderation",
     "communicationTitle": "Community & messages",
     "communicationText": "Controls whether this school uses the community and messages. Changes are logged.",
-    "toProjects": "Cross-school projects"
+    "toProjects": "Cross-school projects",
+    "noPermissionTitle": "No permission",
+    "noPermissionText": "Your administrative role doesn't include this area.",
+    "statUsers": "Accounts",
+    "statStudents": "Students",
+    "statTeachers": "Teachers",
+    "statAdults": "Parents & private",
+    "statClasses": "Classes",
+    "statActive7d": "Active learners (7 days)",
+    "statPrograms": "Published programmes",
+    "statDrafts": "Content in draft",
+    "statTickets": "Open support requests",
+    "statReports": "Open reports",
+    "noStats": "No figures available.",
+    "areasLabel": "Administration areas",
+    "toContent": "Content",
+    "toSupport": "Support",
+    "toSettings": "Settings"
   },
   "demo": {
     "title": "Demo access",
@@ -2554,5 +2572,648 @@
       "declineText": "The partnership will not go ahead.",
       "declined": "Declined"
     }
+  },
+  "cms": {
+    "title": "Content",
+    "intro": "Manage programmes, modules, learning content, exercises and media.",
+    "newProgram": "New programme",
+    "newProgramText": "New programmes start as drafts with an unpublished product for licences.",
+    "toMedia": "Media library",
+    "toImpulses": "Family prompts",
+    "programsTitle": "Programmes",
+    "contentNote": "Content is created as a draft and only becomes visible to learners once published. Every change creates a version that can be restored.",
+    "noAccessTitle": "No permission for content",
+    "noAccessText": "Content management requires the content manager or super admin role.",
+    "backToPrograms": "Back to content overview",
+    "preview": "Preview",
+    "modulesTitle": "Modules ({count})",
+    "newModule": "New module",
+    "newModuleText": "The module is created as a draft at the end of the programme.",
+    "modulePrefix": "Module {n}:",
+    "contentsTitle": "Content ({count})",
+    "newContent": "New content",
+    "newContentText": "The content is created as a draft at the end of the module.",
+    "untitled": "Untitled",
+    "errors": {
+      "notAllowed": "You don't have permission to do this.",
+      "invalidInput": "Please check your input.",
+      "inUse": "This is still in use and can't be changed or deleted.",
+      "slugTaken": "This short address is already taken.",
+      "limitReached": "Too many actions in a short time. Please try again later.",
+      "notFound": "Not found – please reload the page.",
+      "generic": "That didn't work. Please try again."
+    },
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived",
+      "publish": "Publish",
+      "publishedDone": "Published",
+      "unpublish": "Back to draft",
+      "draftDone": "Saved as draft again",
+      "restore": "Restore from archive",
+      "archive": "Archive",
+      "archiveTitle": "Archive?",
+      "archiveText": "Archived content is no longer visible to learners. Progress is kept and you can restore it at any time.",
+      "archivedDone": "Archived",
+      "delete": "Delete",
+      "deleteTitle": "Delete permanently?",
+      "deleteText": "Only drafts without learning activity can be deleted. This can't be undone.",
+      "deleted": "Deleted",
+      "noPublish": "Only people with publishing rights can publish."
+    },
+    "locale": {
+      "label": "Content language",
+      "de": "German",
+      "en": "English",
+      "filled": "filled in",
+      "empty": "empty"
+    },
+    "sort": {
+      "moved": "{item} is now at position {position}.",
+      "up": "Move {item} up",
+      "down": "Move {item} down"
+    },
+    "form": {
+      "save": "Save",
+      "saved": "Saved",
+      "titleRequired": "Please enter a title in at least one language.",
+      "texts": "Texts",
+      "settings": "Settings",
+      "title": "Title",
+      "description": "Description",
+      "optional": "optional",
+      "onePerLine": "One entry per line.",
+      "locales": {
+        "de": "German",
+        "en": "English"
+      }
+    },
+    "program": {
+      "slug": "Short address",
+      "slugHint": "Lowercase letters, digits and hyphens; used in the programme's address.",
+      "slugInvalid": "The short address may only contain lowercase letters, digits and single hyphens.",
+      "slugTaken": "This short address is already taken.",
+      "audienceLabel": "Audience (display text)",
+      "audienceLabelHint": "For example the age range on the programme card.",
+      "contentLocale": "Programme language",
+      "audience": "Audience",
+      "unlockMode": "Module unlocking",
+      "unlockModes": {
+        "monthly": "Monthly",
+        "all": "All at once",
+        "manual": "Manual only"
+      },
+      "unlockHints": {
+        "monthly": "One module per month from licence start or first class activation (adjustable per module).",
+        "all": "All published modules are available immediately.",
+        "manual": "Teachers unlock modules individually."
+      },
+      "scene": "Cover motif",
+      "scenes": {
+        "mountains": "Mountains",
+        "london": "City",
+        "beach": "Beach",
+        "teal": "Teal (neutral)"
+      },
+      "cover": "Custom cover image",
+      "coverHint": "Optional. Without a custom image the motif is shown."
+    },
+    "module": {
+      "titleHint": "Don't invent unknown titles – use the placeholder “[Content to follow]”.",
+      "intro": "Introduction",
+      "goals": "Learning goals",
+      "questions": "Reflection questions",
+      "unlockAfter": "Unlock after days",
+      "unlockAfterHint": "Monthly unlocking only: days from start. Empty = default (one month per module).",
+      "daysInvalid": "Please enter a whole number between 0 and 3650.",
+      "placeholder": "Placeholder module",
+      "placeholderHint": "Marks modules whose content is still to follow.",
+      "duplicate": "Duplicate",
+      "duplicated": "Copy created as draft"
+    },
+    "content": {
+      "kind": "Content type",
+      "kindLocked": "The type can't be changed while it contains exercises.",
+      "kindInUse": "The type can't be changed because exercises or answers already exist.",
+      "audience": "For whom",
+      "audiences": {
+        "learner": "Learners",
+        "teacher": "Teachers",
+        "parent": "Parents"
+      },
+      "audienceHints": {
+        "learner": "Shown in the module for learners.",
+        "teacher": "Only visible to teachers (facilitation notes).",
+        "parent": "Shown as parent material when the module is available to a linked child."
+      },
+      "duration": "Duration in minutes",
+      "durationAuto": "Detected automatically on upload if empty.",
+      "durationInvalid": "Please enter a duration between 0 and 1440 minutes.",
+      "required": "Required content",
+      "requiredHint": "Counts towards module completion.",
+      "media": {
+        "video": "Video file",
+        "audio": "Audio file",
+        "pdf": "PDF file"
+      },
+      "captions": "Captions (WebVTT)",
+      "captionsHint": "Recommended for accessibility.",
+      "body": "Text",
+      "goals": "Learning goals"
+    },
+    "media": {
+      "title": "Media library",
+      "intro": "Files are kept in private storage and only delivered to authorised people through short-lived links.",
+      "listTitle": "Media",
+      "search": "Search",
+      "filter": "Type",
+      "allKinds": "All types",
+      "kinds": {
+        "video": "Video",
+        "audio": "Audio",
+        "pdf": "PDF",
+        "image": "Image",
+        "captions": "Captions"
+      },
+      "empty": "No media uploaded yet.",
+      "noMatch": "No media for this selection.",
+      "emptyKind": "No matching media yet – upload a file below.",
+      "uploadTitle": "Upload file",
+      "uploadText": "Allowed: MP4/WebM, MP3/M4A/AAC/OGG, PDF, JPEG/PNG/WebP and WebVTT. Files are not converted.",
+      "titleLabel": "Title",
+      "optional": "optional",
+      "choose": "Choose file",
+      "limit": "{kind} up to {max} MB",
+      "progress": "Uploading: {percent} %",
+      "tooLarge": "The file is too large (maximum {max} MB).",
+      "wrongType": "This file type isn't allowed here.",
+      "uploadFailed": "The upload failed. Please check your connection and try again.",
+      "uploaded": "Uploaded",
+      "unknownAsset": "Selected file",
+      "none": "No file selected",
+      "select": "Select",
+      "change": "Change",
+      "remove": "Remove",
+      "pending": "Incomplete",
+      "open": "Open",
+      "locale": "Language",
+      "anyLocale": "All languages",
+      "editItem": "Edit {item}",
+      "deleteItem": "Delete {item}",
+      "delete": "Delete",
+      "deleteTitle": "Delete file?",
+      "deleteText": "Only unused files can be deleted. The file is permanently removed from storage.",
+      "deleted": "Deleted"
+    },
+    "editor": {
+      "mode": "View",
+      "write": "Edit",
+      "preview": "Preview",
+      "toolbar": "Formatting",
+      "tools": {
+        "h2": "Heading",
+        "h3": "Subheading",
+        "bold": "Bold",
+        "italic": "Italic",
+        "list": "Bulleted list",
+        "numbered": "Numbered list",
+        "link": "Insert link",
+        "image": "Insert image"
+      },
+      "sample": "text",
+      "hint": "Simple formatting: ## heading, - list, **bold**, *italic*, [link](https://…). No HTML.",
+      "emptyPreview": "No text yet.",
+      "linkTitle": "Insert link",
+      "linkText2": "Only secure addresses (https) are allowed.",
+      "linkUrl": "Address",
+      "linkInvalid": "Please enter a complete https address.",
+      "linkInsert": "Insert",
+      "linkText": "link text",
+      "imageTitle": "Insert image",
+      "imageText": "Images are only visible to people allowed to see this content. The image title is used as alternative text."
+    },
+    "exercise": {
+      "title": "Exercises ({count})",
+      "listLabel": "Exercises",
+      "add": "Add exercise",
+      "empty": "No exercises yet.",
+      "untitled": "No prompt",
+      "new": "New exercise",
+      "edit": "Edit exercise",
+      "cancel": "Cancel",
+      "type": "Exercise type",
+      "types": {
+        "single_choice": "Single choice",
+        "multiple_choice": "Multiple choice",
+        "free_text": "Free text",
+        "scale": "Scale",
+        "checklist": "Checklist",
+        "matching": "Matching",
+        "reflection": "Reflection question"
+      },
+      "typeLocked": "The type can't be changed once answers exist.",
+      "typeHints": {
+        "single_choice": "Choose one answer.",
+        "multiple_choice": "Several answers possible.",
+        "free_text": "Write your own answer (private).",
+        "scale": "Choose a value on a scale – not rated.",
+        "checklist": "Tick off items.",
+        "matching": "Match terms to each other.",
+        "reflection": "Open reflection question (private)."
+      },
+      "prompt": "Prompt",
+      "hint": "Hint",
+      "options": "Options",
+      "items": "Items",
+      "optionLabel": "Option {n}",
+      "removeOption": "Remove option {n}",
+      "addOption": "Add option",
+      "placeholder": "Input placeholder",
+      "maxLength": "Maximum length (characters)",
+      "min": "Lowest value",
+      "max": "Highest value",
+      "minLabel": "Start label",
+      "maxLabel": "End label",
+      "pairs": "Pairs",
+      "left": "Term {n}",
+      "right": "Match {n}",
+      "removePair": "Remove pair {n}",
+      "addPair": "Add pair",
+      "invalid": "Please fill in all fields ({locales}).",
+      "editItem": "Edit {item}",
+      "deleteItem": "Delete {item}",
+      "delete": "Delete",
+      "deleteTitle": "Delete exercise?",
+      "deleteText": "Exercises with answers can't be deleted. This can't be undone.",
+      "deleted": "Exercise deleted"
+    },
+    "lists": {
+      "programsLabel": "Programmes (order)",
+      "modulesLabel": "Modules (order)",
+      "contentsLabel": "Content (order)",
+      "noPrograms": "No programmes yet.",
+      "noModules": "No modules yet.",
+      "noContents": "No content yet.",
+      "moduleCount": "{count, plural, one {# module} other {# modules}}",
+      "contentCount": "{count, plural, one {# item} other {# items}}",
+      "modulePrefix": "{n}.",
+      "untitled": "Untitled",
+      "placeholder": "Placeholder"
+    },
+    "versions": {
+      "title": "Versions",
+      "text": "Before every change the previous state is saved (up to 50 versions).",
+      "empty": "No earlier versions yet.",
+      "actions": {
+        "update": "State before an edit",
+        "status": "State before a status change",
+        "restore": "State before a restore"
+      },
+      "restore": "Restore",
+      "restoreTitle": "Restore version?",
+      "restoreText": "Texts and settings are reset to this state. The current state is saved as a version first.",
+      "restored": "Version restored"
+    },
+    "impulses": {
+      "title": "Family prompts",
+      "intro": "Short weekly prompts for parents. Without a published prompt, parents see a marked placeholder.",
+      "add": "Create prompt",
+      "empty": "No prompts yet.",
+      "locale": "Language",
+      "status": "Status",
+      "draft": "Draft",
+      "published": "Published",
+      "body": "Text",
+      "from": "Visible from",
+      "until": "Visible until",
+      "range": "{from} – {until}",
+      "noRange": "No period",
+      "required": "Please fill in title and text.",
+      "dateOrder": "The end date is before the start date.",
+      "edit": "Edit",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleteTitle": "Delete prompt?",
+      "deleteText": "The prompt will be deleted permanently.",
+      "deleted": "Prompt deleted"
+    }
+  },
+  "help": {
+    "title": "Help",
+    "intro": "Answers about using the app and how to reach support.",
+    "sections": {
+      "access": "Sign-in & access",
+      "learning": "Learning",
+      "teaching": "Classes & teachers",
+      "family": "Family",
+      "licenses": "Licences",
+      "administration": "Administration",
+      "privacy": "Privacy"
+    },
+    "faq": {
+      "studentLogin": {
+        "q": "How do I sign in?",
+        "a": "Choose “I'm a student” and enter your username and your 6-digit PIN."
+      },
+      "studentForgotPin": {
+        "q": "I forgot my PIN.",
+        "a": "Ask your teacher for a new one-time code. Use it on the sign-in page under “First access or forgot your PIN?” to set a new PIN."
+      },
+      "joinClass": {
+        "q": "How do I join a class?",
+        "a": "Enter your teacher's class code and choose a username and PIN. You're in the class as soon as your teacher confirms."
+      },
+      "adultForgotPassword": {
+        "q": "I forgot my password.",
+        "a": "Choose “Forgot password?” on the sign-in page. You'll receive an email with a reset link."
+      },
+      "multipleRoles": {
+        "q": "I have several roles – how do I switch?",
+        "a": "If your account has several roles (e.g. teacher and parent), you can switch area in your profile. Roles are only granted by the administration."
+      },
+      "programs": {
+        "q": "Where are my programmes?",
+        "a": "“Programmes” shows the programmes assigned to you or covered by your licence. New modules unlock over time."
+      },
+      "progressRings": {
+        "q": "How is my progress calculated?",
+        "a": "Progress and rings only count completed learning content. Check-ins and moods never affect progress, and nothing is ever deducted."
+      },
+      "offline": {
+        "q": "Can I save content for later?",
+        "a": "Yes. Use “Save” to add content to your saved list, where you can find it quickly."
+      },
+      "classCode": {
+        "q": "How do I create a class and a class code?",
+        "a": "Create a class under “Classes”. Inside the class you can generate a time-limited class code. The code alone gives no access to student data."
+      },
+      "confirmJoin": {
+        "q": "How do I confirm join requests?",
+        "a": "Join requests appear in the class. A child only becomes a member after you confirm."
+      },
+      "studentCodes": {
+        "q": "How do I help with a forgotten PIN?",
+        "a": "Create a one-time code for the child in the class. They use it to set a new PIN themselves."
+      },
+      "parentCode": {
+        "q": "How do I connect parents with a child?",
+        "a": "In a confirmed class, create a parent code for a child (single use, valid for up to 30 days). Parents redeem it under “Children”."
+      },
+      "licenses": {
+        "q": "Where do I see licences and unlocked programmes?",
+        "a": "“Products” shows your school's licences and lets you unlock programmes for classes."
+      },
+      "linkChild": {
+        "q": "How do I connect my account with my child?",
+        "a": "You'll receive a parent code from your child's teacher. Redeem it under “Children”."
+      },
+      "parentView": {
+        "q": "What can I see as a parent?",
+        "a": "You see learning progress (completed modules and learning days) and parent materials for your child's programmes. You never see your child's check-ins, reflections, answers or messages."
+      },
+      "activationCode": {
+        "q": "How do I redeem an activation code?",
+        "a": "Open “Licences” from your profile and enter the code. The programme then appears under “Programmes”."
+      },
+      "adminContent": {
+        "q": "How do I publish content?",
+        "a": "Under “Content” you create programmes, modules and learning content as drafts. People with publishing rights can publish. Every change creates a version."
+      },
+      "adminSupport": {
+        "q": "What can support see?",
+        "a": "Support sees account details, roles, licences and requests – never check-ins, reflections, answers or private messages. There is no “sign in as user”."
+      },
+      "whoSeesCheckins": {
+        "q": "Who sees my check-ins and reflections?",
+        "a": "Only you. Teachers, parents and administrators have no access. You can explicitly share individual entries with a teacher."
+      },
+      "sharing": {
+        "q": "How do I stop sharing?",
+        "a": "Shared entries are marked in the entry itself. You can end sharing there at any time."
+      },
+      "supportData": {
+        "q": "What happens to my support request?",
+        "a": "Only the support team sees your request. Please don't send passwords, PINs or personal entries."
+      }
+    },
+    "contactTitle": "Contact support",
+    "contactText": "Can't find an answer? Write to the support team. You can see your requests and replies here at any time.",
+    "contactButton": "Send a request",
+    "privacyTitle": "Privacy",
+    "privacyText": "See who can see which data and manage what you share.",
+    "privacyButton": "Go to privacy settings"
+  },
+  "support": {
+    "title": "Support",
+    "intro": "Send a request to the support team.",
+    "backToHelp": "Back to help",
+    "backToTickets": "Back to my requests",
+    "topics": {
+      "classes": "Classes & codes",
+      "access": "Sign-in & access",
+      "products": "Programmes & licences",
+      "analytics": "Progress & reports",
+      "technical": "Technical problem",
+      "privacy": "Data protection",
+      "feedback": "Feedback",
+      "other": "Other"
+    },
+    "statuses": {
+      "open": "Open",
+      "in_progress": "In progress",
+      "waiting": "Awaiting reply",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "priorities": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High",
+      "urgent": "Urgent"
+    },
+    "errors": {
+      "notAllowed": "You don't have permission to do this.",
+      "invalidInput": "Please check your input.",
+      "closed": "This request is closed. Please send a new request.",
+      "limitReached": "Too many requests in a short time or too many open requests. Please wait a little.",
+      "notFound": "Not found – please reload the page.",
+      "generic": "That didn't work. Please try again."
+    },
+    "new": {
+      "title": "New request",
+      "text": "Describe your issue as precisely as possible. Please don't send passwords, PINs or personal entries.",
+      "topic": "Topic",
+      "privacyHint": "Data protection requests are handled with priority.",
+      "subject": "Subject",
+      "body": "Message",
+      "bodyHint": "What happened, and what did you expect?",
+      "required": "Please fill in a subject (at least 3 characters) and a message.",
+      "submit": "Send request",
+      "sent": "Request sent"
+    },
+    "mine": {
+      "title": "My requests",
+      "empty": "You haven't sent any requests yet.",
+      "answered": "Reply from support"
+    },
+    "thread": {
+      "historyLabel": "History",
+      "you": "You",
+      "staff": "Support team",
+      "staffNamed": "Support team ({name})",
+      "requester": "Requester",
+      "internalNote": "Internal note",
+      "replyLabel": "Reply",
+      "noteLabel": "Internal note",
+      "send": "Send",
+      "saveNote": "Save note",
+      "sent": "Sent",
+      "noteSaved": "Note saved",
+      "internal": "Internal note",
+      "internalHint": "Only visible to the support team.",
+      "closedText": "This request is closed. Please send a new request for a new issue.",
+      "resolvedHint": "Has your issue been sorted? Then you can close the request.",
+      "markResolved": "Mark as resolved",
+      "markResolvedTitle": "Close request?",
+      "markResolvedText": "If you reply again later, the request will be reopened.",
+      "resolvedDone": "Marked as resolved"
+    },
+    "attachments": {
+      "title": "Attachments",
+      "none": "No attachments.",
+      "unnamed": "Attachment",
+      "add": "Attach file",
+      "hint": "Image (JPEG, PNG, WebP) or PDF, up to 5 MB, up to 5 files. Attachments are deleted 90 days after closing.",
+      "wrongType": "Only images (JPEG, PNG, WebP) or PDF are allowed.",
+      "tooLarge": "The file is larger than 5 MB.",
+      "failed": "The upload failed. Please try again.",
+      "uploaded": "Attachment added",
+      "studentNote": "Attachments aren't available for student accounts. Please describe your issue as text."
+    },
+    "queue": {
+      "title": "Support requests",
+      "intro": "Open requests sorted by urgency.",
+      "filterLabel": "Filter requests",
+      "active": "Open & in progress",
+      "mine": "Assigned to me",
+      "empty": "No requests for this selection.",
+      "student": "student",
+      "assignedTo": "with {name}",
+      "needsReply": "Reply pending",
+      "back": "Back to support requests",
+      "privacyNote": "Support sees account details, roles, licences and requests – never private content. Signing in as another person is not possible."
+    },
+    "staff": {
+      "title": "Handling",
+      "status": "Status",
+      "priority": "Priority",
+      "assignee": "Assigned to",
+      "unassigned": "Nobody",
+      "save": "Save",
+      "saved": "Saved",
+      "requester": "Requester",
+      "toUser": "Open user details",
+      "privacyNote": "Account details only. Private content is not visible to support."
+    }
+  },
+  "adminUsers": {
+    "intro": "Search accounts, manage roles and create invitations. Private content is never shown here.",
+    "searchTitle": "Search users",
+    "searchLabel": "Name, username or email",
+    "searchHint": "Email only as a complete address (adults only).",
+    "roleFilter": "Role",
+    "allRoles": "All roles",
+    "search": "Search",
+    "searchPrompt": "Enter a search term or choose a role.",
+    "noResults": "No accounts found.",
+    "results": "{count, plural, one {# result} other {# results}}",
+    "noRole": "no role",
+    "disabled": "Blocked",
+    "back": "Back to user search",
+    "privacyNote": "Only account details, roles and memberships are shown. Check-ins, reflections, answers and messages are not visible.",
+    "kinds": {
+      "adult": "Adult account",
+      "student": "Student account"
+    },
+    "memberRoles": {
+      "teacher": "Teacher",
+      "student": "Student"
+    },
+    "statuses": {
+      "active": "active",
+      "pending": "awaiting confirmation",
+      "rejected": "rejected",
+      "removed": "removed"
+    },
+    "detail": {
+      "title": "Account details",
+      "kind": "Account type",
+      "username": "Username",
+      "email": "Email",
+      "locale": "Language",
+      "created": "Created on",
+      "parentLinks": "Parent links",
+      "licenses": "Active licences",
+      "memberships": "Schools & classes",
+      "noMemberships": "No memberships.",
+      "class": "Class {name} ({school})"
+    },
+    "roles": {
+      "title": "Roles",
+      "none": "No active roles.",
+      "since": "since {date}",
+      "until": "until {date}",
+      "revoke": "Revoke",
+      "revokeItem": "Revoke role {role}",
+      "revokeTitle": "Revoke role?",
+      "revokeText": "The person immediately loses this role's permissions. This is logged.",
+      "revoked": "Role revoked",
+      "grantLabel": "Grant role",
+      "grantHint": "This is logged. Demo accounts can't receive administrative roles.",
+      "school": "School",
+      "grant": "Grant role",
+      "granted": "Role granted",
+      "selfNote": "You can't change your own roles.",
+      "studentNote": "Student accounts can't receive additional roles."
+    },
+    "access": {
+      "title": "Access",
+      "enabledText": "The account is active. Blocking it prevents sign-in and any further use.",
+      "disabledText": "The account is blocked.",
+      "reason": "Reason",
+      "reasonHint": "Required, will be logged.",
+      "reasonRequired": "Please give a reason (at least 3 characters).",
+      "disable": "Block account",
+      "enable": "Unblock account",
+      "disabledDone": "Account blocked",
+      "enabledDone": "Account unblocked"
+    },
+    "errors": {
+      "notAllowed": "You don't have permission to do this.",
+      "invalidInput": "Please check your input.",
+      "notFound": "Not found – please reload the page.",
+      "duplicate": "This role has already been granted.",
+      "generic": "That didn't work. Please try again."
+    }
+  },
+  "adminSettings": {
+    "title": "Settings",
+    "intro": "Approved app settings. Every change is logged.",
+    "learningTitle": "Learning",
+    "weeklyGoal": "Weekly goal (learning items)",
+    "weeklyGoalHint": "Between 1 and 50. Basis for the weekly ring.",
+    "pointsTitle": "Points",
+    "pointsText": "Points are only given for learning, reached goals and completed project tasks – never for check-ins or moods, and never deducted. Values between 0 and 100.",
+    "points": {
+      "content": "Learning item completed",
+      "module": "Module completed",
+      "goal": "Goal reached",
+      "project_task": "Project task completed",
+      "project": "Project completed"
+    },
+    "invalid": "Please enter whole numbers within the allowed range only.",
+    "save": "Save",
+    "saved": "Settings saved"
   }
 }

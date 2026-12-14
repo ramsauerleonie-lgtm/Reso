@@ -1,3 +1,4 @@
+import { contentImageSrc, RichText } from "@/components/ui/rich-text";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -8,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AudioPlayer } from "@/features/programs/components/audio-player";
 import { BookmarkButton, ExerciseSet, MarkDone, Workbook } from "@/features/programs/components/learning-ui";
-import { BulletList, PlainText } from "@/features/programs/components/program-views";
+import { BulletList } from "@/features/programs/components/program-views";
 import { VideoPlayer } from "@/features/programs/components/video-player";
 import { mediaUrl } from "@/features/programs/media-utils";
 import { getContent, isBookmarked } from "@/features/programs/queries";
@@ -91,7 +92,7 @@ async function ContentView({ params }: Pick<Props, "params">) {
         )
       ) : null}
 
-      {content.body ? <PlainText text={content.body} /> : null}
+      {content.body ? <RichText text={content.body} imageSrc={contentImageSrc(content.id)} /> : null}
       <BulletList title={t("goalsInUnit")} items={content.learningGoals} />
 
       {content.kind === "workbook" ? (

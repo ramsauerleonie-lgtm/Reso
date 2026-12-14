@@ -199,6 +199,28 @@ Migration `20261213000900_family.sql`.
 | `save_family_impulse`, `delete_family_impulse` | Redaktion (`content.manage`), protokolliert |
 | `private.parent_can_view_module`, `private.assert_parent_of` | Prüfungen (Verknüpfung, Rolle, aktive Konten, Demo-Trennung, Freischaltung beim Kind) |
 
+## Administration (Phase 9)
+
+Migration `20261213001000_admin.sql`. Neues Recht `support.manage` (super_admin, support). Module/Inhalte kennen zusätzlich den Status `archived`.
+
+| Tabelle/Funktion | Zweck |
+|---|---|
+| `content_versions` | Stand vor jeder CMS-Änderung (Programm, Modul, Inhalt, Übung), höchstens 50 je Element; lesbar mit `content.manage` |
+| `cms_save_program/module/content/exercise` | Anlegen/Ändern inkl. Übersetzungen (de/en); neues Programm → Entwurf + unveröffentlichtes Produkt |
+| `cms_duplicate_module`, `cms_reorder`, `cms_set_status`, `cms_delete`, `cms_restore_version` | Kopie als Entwurf, Reihenfolge (vollständige Liste), Status (Veröffentlichen nur `content.publish`), Löschen nur Entwürfe ohne Lernspuren, Wiederherstellen |
+| `media_assets` (+ `title`, `original_name`, `status`) | Medien; `cms_create_media` (Typ/Größe geprüft, Pfad `cms/<art>/<id>.<ext>`, 200/h), `cms_media_ready`, `cms_update_media`, `cms_media_usage`, `cms_delete_media` (nur ungenutzt), `cms_media_path` |
+| `content_image(content, asset)`, `program_cover(program)` | Bild nur, wenn der Inhalt sichtbar ist und das Bild im Text steht; Cover für sichtbare Programme |
+| `support_tickets`, `support_messages`, `support_attachments` | Anfragen, Verlauf (interne Notizen, Support-Kennzeichen), Anhänge (Bucket `support-attachments`, 5 MB, Bild/PDF). Keine direkten Rechte |
+| `create_support_ticket`, `my_support_tickets`, `close_my_support_ticket`, `support_ticket_detail`, `add_support_message` | Anfragende Person (5/h, ≤ 10 offen; Datenschutz → hohe Priorität) und Support |
+| `update_support_ticket`, `support_queue`, `support_staff` | Nur Support (`support.manage`), protokolliert |
+| `create_support_attachment`, `support_attachment_ready`, `support_attachment_path` | Anhänge (keine Schülerkonten, ≤ 5 je Ticket) |
+| `private.collect_expired_support_attachments()` | Löscht Anhänge 90 Tage nach Abschluss, gibt Pfade zurück (Aufruf per Zeitplan ab Phase 10) |
+| `admin_search_users`, `admin_user_detail`, `admin_set_account_access` | Suche (Name/Benutzername, exakte E-Mail nur Erwachsene), Stammdaten ohne private Inhalte, Sperren mit Begründung (nicht das eigene Konto) |
+| `admin_stats()` | Nur Zählwerte, ohne Demo-Daten |
+| `admin_settings()`, `admin_set_setting(key, value)` | Nur `learning.weekly_goal` (1–50) und `growth.points` (0–100 je Schlüssel), protokolliert |
+
+Fehlercodes: `RS424` = noch in Verwendung (Medium, Inhaltsart mit Übungen, Übungsart mit Antworten).
+
 ## Wichtige Funktionen (RPC)
 
 | Funktion | Aufrufbar von | Prüfung |

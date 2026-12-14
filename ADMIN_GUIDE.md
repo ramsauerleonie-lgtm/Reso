@@ -9,8 +9,9 @@ Stand: Phase 4 (2026-12-13). Beschreibt die Verwaltungsfunktionen, die bereits u
 | `super_admin` | alle Berechtigungen |
 | `school_admin` | nur für die eigene Schule: Stammdaten, Lehrkräfte einladen, alle Klassen der Schule verwalten |
 | `license_manager` | Lizenzen anlegen, ändern, verlängern, Aktivierungscodes erzeugen |
-| `support` | nur Stammdaten lesen – keine privaten Inhalte |
-| `content_manager`, `moderator` | ab Phase 7/9 |
+| `support` | Stammdaten lesen, Support-Anfragen bearbeiten – keine privaten Inhalte |
+| `content_manager` | Inhalte, Medien, Übungen und Impulse pflegen und veröffentlichen |
+| `moderator` | Community-Moderation |
 
 Keine Rolle gibt Zugriff auf Check-ins, Reflexionen, Tagebuch oder private Nachrichten. Niemand kann die eigenen Rollen ändern. Den ersten Super-Admin einrichten: siehe `DATABASE.md`.
 
@@ -88,5 +89,42 @@ Die Bedienung für Lehrkräfte steht unter `/teach`:
 - Eltern verbinden sich mit einem Eltern-Code der Klassenlehrkraft. Sie sehen Programme, abgeschlossene Module und Lerneinheiten pro Woche – nie Check-ins, Reflexionen, Antworten oder Nachrichten. Das Kind sieht unter **Profil → Datenschutz**, welche Elternkonten verbunden sind.
 - Verbindungen lösen: das Elternteil selbst oder Support mit `users.manage_roles` (protokolliert). Kinder wenden sich an die Lehrkraft.
 - Eltern-Materialien sind Modulinhalte mit Zielgruppe „Eltern“; sie werden sichtbar, sobald das Modul für das Kind freigeschaltet ist.
-- „Impuls für den Familienalltag“: bis zum CMS (Phase 9) per RPC `save_family_impulse` pflegen (Rolle Inhaltsverwaltung). Ohne veröffentlichten Impuls zeigt die App einen gekennzeichneten Platzhalter – keine eigenen Texte erfinden.
+- „Impuls für den Familienalltag“: unter **Inhalte → Familien-Impulse** pflegen (Rolle Inhaltsverwaltung). Ohne veröffentlichten Impuls zeigt die App einen gekennzeichneten Platzhalter – keine eigenen Texte erfinden.
 
+
+## Inhalte (CMS, Phase 9) – `/admin/content`
+
+- **Programme → Module → Inhalte → Übungen.** Alles startet als Entwurf; „Veröffentlichen“ nur mit Freigaberecht. Reihenfolge per Ziehen oder mit den Pfeil-Schaltflächen.
+- **Sprachen:** Texte je Sprache (Deutsch/Englisch) über die Reiter pflegen; leere Sprachen werden nicht gespeichert.
+- **Fehlende Inhalte nie erfinden:** Unbekannte Titel als „[Inhalt folgt]“ bzw. `[PLATZHALTER]`, Module als „Platzhalter-Modul“ markieren.
+- **Archivieren statt Löschen:** Gelöscht werden können nur Entwürfe ohne Lernspuren. Archivierte Inhalte sind für Lernende unsichtbar; Fortschritte bleiben.
+- **Fassungen:** Vor jeder Änderung wird der bisherige Stand gesichert (50 je Element). „Wiederherstellen“ setzt Texte und Einstellungen zurück.
+- **Formatierung:** `## Überschrift`, `- Liste`, `1. Liste`, `**fett**`, `*kursiv*`, `[Link](https://…)`; Bilder über „Bild einfügen“. Kein HTML.
+- **Übungen:** Einfach-/Mehrfachauswahl, Freitext, Reflexionsfrage, Skala, Checkliste, Zuordnung. Die Art lässt sich nicht mehr ändern, sobald Antworten vorliegen. Antworten sind privat und für die Redaktion nicht sichtbar.
+- **Freischaltung:** pro Programm „Monatlich“, „Alle sofort“ oder „Nur manuell“; pro Modul optional „Freischaltung nach Tagen“.
+
+### Medien – `/admin/content/media`
+
+| Art | Formate | Grenze |
+|---|---|---|
+| Video | MP4, WebM | 2 GB |
+| Audio | MP3, M4A/AAC, OGG | 500 MB |
+| PDF | PDF | 100 MB |
+| Bild | JPEG, PNG, WebP | 10 MB |
+| Untertitel | WebVTT (.vtt) | 1 MB |
+
+- Dateien liegen im privaten Bucket `program-media` und werden nur über kurz gültige Links an berechtigte Personen ausgeliefert. Keine Umwandlung – Videos vorher im Zielformat (z. B. H.264/AAC in MP4, sinnvolle Bitrate) exportieren.
+- **Supabase-Einstellung prüfen:** Das globale Upload-Limit des Projekts (Storage → Settings) muss mindestens so groß sein wie das Bucket-Limit (2 GB), sonst gilt das kleinere Limit. Uploads erfolgen in einem Stück; bei Abbruch die Datei erneut hochladen (unvollständige Einträge sind als „Unvollständig“ markiert und können gelöscht werden).
+- Löschen ist nur möglich, wenn die Datei nirgends verwendet wird (Inhalt, Untertitel, Cover, Bild im Text).
+
+## Support (Phase 9) – `/admin/support`
+
+- Warteschlange sortiert nach Priorität; Filter „Offen & laufend“, „Mir zugewiesen“ und je Status. Datenschutzanfragen kommen automatisch mit Priorität „Hoch“.
+- Antworten setzen den Status auf „Wartet auf Antwort“; antwortet die anfragende Person, öffnet sich die Anfrage wieder. Interne Notizen sieht nur das Support-Team.
+- Sichtbar sind nur Stammdaten der anfragenden Person (Name, Rollen, Schulen) – nie Check-ins, Reflexionen, Antworten oder Nachrichten. Es gibt keine Anmeldung „als Benutzer:in“.
+- Anhänge (Bild/PDF bis 5 MB) können nur Erwachsene und der Support hochladen; sie werden 90 Tage nach dem Schließen gelöscht (Zeitplan ab Phase 10).
+
+## Benutzer und Einstellungen (Phase 9)
+
+- `/admin/users`: Suche nach Name oder Benutzername, E-Mail nur als vollständige Adresse (nur Erwachsene). Details zeigen Stammdaten, Schulen/Klassen, Rollen. Rollen vergeben/entziehen und Konten sperren nur mit `users.manage_roles`; Sperren braucht eine Begründung (Audit). Eigene Rollen/das eigene Konto sind nicht änderbar.
+- `/admin/settings`: Wochenziel (1–50) und Punktewerte (0–100). Punkte gibt es nie für Check-ins oder Stimmungen und nie als Abzug.

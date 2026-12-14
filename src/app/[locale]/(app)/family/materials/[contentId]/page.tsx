@@ -1,3 +1,4 @@
+import { contentImageSrc, RichText } from "@/components/ui/rich-text";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Download } from "lucide-react";
@@ -6,7 +7,7 @@ import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AudioPlayer } from "@/features/programs/components/audio-player";
-import { BulletList, PlainText } from "@/features/programs/components/program-views";
+import { BulletList } from "@/features/programs/components/program-views";
 import { VideoPlayer } from "@/features/programs/components/video-player";
 import { mediaUrl } from "@/features/programs/media-utils";
 import { getParentMaterial } from "@/features/family/queries";
@@ -98,7 +99,7 @@ async function Material({ params, searchParams }: Props) {
         )
       ) : null}
 
-      {material.body ? <PlainText text={material.body} /> : null}
+      {material.body ? <RichText text={material.body} imageSrc={contentImageSrc(material.id)} /> : null}
       <BulletList title={tp("goalsInUnit")} items={material.learningGoals} />
 
       {material.kind === "pdf" || material.kind === "workbook" ? (

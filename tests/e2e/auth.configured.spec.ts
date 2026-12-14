@@ -137,6 +137,46 @@ test("protected media is never served without a session", async ({ request }) =>
   expect([400, 404]).toContain(bad.status());
 });
 
+test("administration, content and support areas require a session", async ({ page }) => {
+  const id = "00000000-0000-4000-a000-000000000001";
+  for (const path of [
+    "/de/admin",
+    "/de/admin/content",
+    "/de/admin/content/programs/new",
+    `/de/admin/content/programs/${id}`,
+    `/de/admin/content/programs/${id}/modules/new`,
+    `/de/admin/content/modules/${id}`,
+    `/de/admin/content/modules/${id}/contents/new`,
+    `/de/admin/content/contents/${id}`,
+    "/de/admin/content/media",
+    "/de/admin/content/impulses",
+    "/de/admin/users",
+    `/de/admin/users/${id}`,
+    "/de/admin/support",
+    `/de/admin/support/${id}`,
+    "/de/admin/settings",
+    "/de/help",
+    "/de/help/support",
+    `/de/help/support/${id}`,
+  ]) {
+    await page.goto(path);
+    await expect(page, path).toHaveURL(/\/de\/login/);
+  }
+});
+
+test("protected files are never served without a session", async ({ request }) => {
+  const id = "f0000000-0000-4000-a000-000000000101";
+  for (const query of ["type=asset", "type=cover", "type=support", `type=image&content=${id}`]) {
+    const res = await request.get(`/api/files/${id}?${query}`, { maxRedirects: 0 });
+    expect(res.status(), query).toBe(401);
+    expect(res.headers()["cache-control"] ?? "").toContain("no-store");
+  }
+  for (const url of [`/api/files/${id}`, `/api/files/${id}?type=other`, "/api/files/not-a-uuid?type=asset"]) {
+    const res = await request.get(url, { maxRedirects: 0 });
+    expect(res.status(), url).toBe(404);
+  }
+});
+
 test("a class code from a QR link is prefilled", async ({ page }) => {
   await page.goto("/de/join?code=abcd-efgh", { waitUntil: "networkidle" });
   await expect(page.getByLabel("Klassencode")).toHaveValue("ABCD-EFGH");

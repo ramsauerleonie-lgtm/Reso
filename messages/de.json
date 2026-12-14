@@ -585,7 +585,8 @@
       "privacy": "Datenschutz & Freigaben",
       "community": "Community",
       "messages": "Nachrichten",
-      "projects": "Projekte"
+      "projects": "Projekte",
+      "help": "Hilfe & Support"
     }
   },
   "teach": {
@@ -1022,7 +1023,24 @@
     "toModeration": "Moderation",
     "communicationTitle": "Community & Nachrichten",
     "communicationText": "Legt fest, ob diese Schule Community und Nachrichten nutzt. Änderungen werden protokolliert.",
-    "toProjects": "Schulübergreifende Projekte"
+    "toProjects": "Schulübergreifende Projekte",
+    "noPermissionTitle": "Keine Berechtigung",
+    "noPermissionText": "Deine Verwaltungsrolle umfasst diesen Bereich nicht.",
+    "statUsers": "Konten",
+    "statStudents": "Schüler:innen",
+    "statTeachers": "Lehrkräfte",
+    "statAdults": "Eltern & Private",
+    "statClasses": "Klassen",
+    "statActive7d": "Aktiv Lernende (7 Tage)",
+    "statPrograms": "Veröffentlichte Programme",
+    "statDrafts": "Inhalte im Entwurf",
+    "statTickets": "Offene Support-Anfragen",
+    "statReports": "Offene Meldungen",
+    "noStats": "Keine Kennzahlen verfügbar.",
+    "areasLabel": "Verwaltungsbereiche",
+    "toContent": "Inhalte",
+    "toSupport": "Support",
+    "toSettings": "Einstellungen"
   },
   "demo": {
     "title": "Demo-Zugang",
@@ -2554,5 +2572,648 @@
       "declineText": "Die Partnerschaft kommt nicht zustande.",
       "declined": "Abgelehnt"
     }
+  },
+  "cms": {
+    "title": "Inhalte",
+    "intro": "Programme, Module, Lerninhalte, Übungen und Medien verwalten.",
+    "newProgram": "Neues Programm",
+    "newProgramText": "Neue Programme starten als Entwurf mit einem unveröffentlichten Produkt für Lizenzen.",
+    "toMedia": "Medienbibliothek",
+    "toImpulses": "Familien-Impulse",
+    "programsTitle": "Programme",
+    "contentNote": "Inhalte werden als Entwurf angelegt und erst nach dem Veröffentlichen für Lernende sichtbar. Jede Änderung legt eine Fassung an, die wiederhergestellt werden kann.",
+    "noAccessTitle": "Keine Berechtigung für Inhalte",
+    "noAccessText": "Für die Inhaltsverwaltung ist die Rolle Inhaltsverwaltung oder Super-Admin nötig.",
+    "backToPrograms": "Zur Inhaltsübersicht",
+    "preview": "Vorschau",
+    "modulesTitle": "Module ({count})",
+    "newModule": "Neues Modul",
+    "newModuleText": "Das Modul wird als Entwurf am Ende des Programms angelegt.",
+    "modulePrefix": "Modul {n}:",
+    "contentsTitle": "Inhalte ({count})",
+    "newContent": "Neuer Inhalt",
+    "newContentText": "Der Inhalt wird als Entwurf am Ende des Moduls angelegt.",
+    "untitled": "Ohne Titel",
+    "errors": {
+      "notAllowed": "Dafür fehlt die Berechtigung.",
+      "invalidInput": "Bitte prüfe die Eingaben.",
+      "inUse": "Das wird noch verwendet und kann nicht geändert oder gelöscht werden.",
+      "slugTaken": "Diese Kurzadresse ist bereits vergeben.",
+      "limitReached": "Zu viele Vorgänge in kurzer Zeit. Bitte versuche es später erneut.",
+      "notFound": "Nicht gefunden – bitte lade die Seite neu.",
+      "generic": "Das hat nicht geklappt. Bitte versuche es erneut."
+    },
+    "status": {
+      "draft": "Entwurf",
+      "published": "Veröffentlicht",
+      "archived": "Archiviert",
+      "publish": "Veröffentlichen",
+      "publishedDone": "Veröffentlicht",
+      "unpublish": "Zurück zu Entwurf",
+      "draftDone": "Wieder als Entwurf gespeichert",
+      "restore": "Aus Archiv holen",
+      "archive": "Archivieren",
+      "archiveTitle": "Archivieren?",
+      "archiveText": "Archivierte Inhalte sind für Lernende nicht mehr sichtbar. Fortschritte bleiben erhalten, und du kannst sie jederzeit zurückholen.",
+      "archivedDone": "Archiviert",
+      "delete": "Löschen",
+      "deleteTitle": "Endgültig löschen?",
+      "deleteText": "Nur Entwürfe ohne Lernspuren können gelöscht werden. Das lässt sich nicht rückgängig machen.",
+      "deleted": "Gelöscht",
+      "noPublish": "Veröffentlichen dürfen nur Personen mit Freigaberecht."
+    },
+    "locale": {
+      "label": "Sprache der Inhalte",
+      "de": "Deutsch",
+      "en": "Englisch",
+      "filled": "gepflegt",
+      "empty": "leer"
+    },
+    "sort": {
+      "moved": "{item} ist jetzt an Position {position}.",
+      "up": "{item} nach oben",
+      "down": "{item} nach unten"
+    },
+    "form": {
+      "save": "Speichern",
+      "saved": "Gespeichert",
+      "titleRequired": "Bitte gib mindestens in einer Sprache einen Titel ein.",
+      "texts": "Texte",
+      "settings": "Einstellungen",
+      "title": "Titel",
+      "description": "Beschreibung",
+      "optional": "optional",
+      "onePerLine": "Ein Eintrag pro Zeile.",
+      "locales": {
+        "de": "Deutsch",
+        "en": "Englisch"
+      }
+    },
+    "program": {
+      "slug": "Kurzadresse",
+      "slugHint": "Kleinbuchstaben, Ziffern und Bindestriche; erscheint in der Adresse des Programms.",
+      "slugInvalid": "Die Kurzadresse darf nur Kleinbuchstaben, Ziffern und einzelne Bindestriche enthalten.",
+      "slugTaken": "Diese Kurzadresse ist bereits vergeben.",
+      "audienceLabel": "Zielgruppe (Anzeigetext)",
+      "audienceLabelHint": "Zum Beispiel die Altersangabe auf der Programmkarte.",
+      "contentLocale": "Sprache des Programms",
+      "audience": "Zielgruppe",
+      "unlockMode": "Freischaltung der Module",
+      "unlockModes": {
+        "monthly": "Monatlich",
+        "all": "Alle sofort",
+        "manual": "Nur manuell"
+      },
+      "unlockHints": {
+        "monthly": "Ein Modul pro Monat ab Lizenzbeginn bzw. erster Klassenfreischaltung (je Modul anpassbar).",
+        "all": "Alle veröffentlichten Module sind sofort verfügbar.",
+        "manual": "Module werden einzeln von Lehrkräften freigeschaltet."
+      },
+      "scene": "Titelbild-Motiv",
+      "scenes": {
+        "mountains": "Berge",
+        "london": "Stadt",
+        "beach": "Strand",
+        "teal": "Türkis (neutral)"
+      },
+      "cover": "Eigenes Titelbild",
+      "coverHint": "Optional. Ohne eigenes Bild wird das Motiv angezeigt."
+    },
+    "module": {
+      "titleHint": "Unbekannte Titel nicht erfinden – Platzhalter „[Inhalt folgt]“ verwenden.",
+      "intro": "Einführung",
+      "goals": "Lernziele",
+      "questions": "Reflexionsfragen",
+      "unlockAfter": "Freischaltung nach Tagen",
+      "unlockAfterHint": "Nur bei monatlicher Freischaltung: Tage ab Start. Leer = Standard (ein Monat je Modul).",
+      "daysInvalid": "Bitte eine ganze Zahl zwischen 0 und 3650 eingeben.",
+      "placeholder": "Platzhalter-Modul",
+      "placeholderHint": "Kennzeichnet Module, deren Inhalte noch folgen.",
+      "duplicate": "Duplizieren",
+      "duplicated": "Kopie als Entwurf angelegt"
+    },
+    "content": {
+      "kind": "Art des Inhalts",
+      "kindLocked": "Die Art lässt sich nicht mehr ändern, solange Übungen enthalten sind.",
+      "kindInUse": "Die Art kann nicht geändert werden, weil bereits Übungen oder Antworten bestehen.",
+      "audience": "Für wen",
+      "audiences": {
+        "learner": "Lernende",
+        "teacher": "Lehrkräfte",
+        "parent": "Eltern"
+      },
+      "audienceHints": {
+        "learner": "Erscheint im Modul für Lernende.",
+        "teacher": "Nur für Lehrkräfte sichtbar (Hinweise zur Durchführung).",
+        "parent": "Erscheint als Eltern-Material, wenn das Modul für ein verknüpftes Kind verfügbar ist."
+      },
+      "duration": "Dauer in Minuten",
+      "durationAuto": "Wird beim Hochladen automatisch ermittelt, falls leer.",
+      "durationInvalid": "Bitte eine Dauer zwischen 0 und 1440 Minuten eingeben.",
+      "required": "Pflichtinhalt",
+      "requiredHint": "Zählt für den Modulabschluss.",
+      "media": {
+        "video": "Videodatei",
+        "audio": "Audiodatei",
+        "pdf": "PDF-Datei"
+      },
+      "captions": "Untertitel (WebVTT)",
+      "captionsHint": "Empfohlen für Barrierefreiheit.",
+      "body": "Text",
+      "goals": "Lernziele"
+    },
+    "media": {
+      "title": "Medienbibliothek",
+      "intro": "Dateien liegen in einem privaten Speicher und werden nur über kurz gültige Links an berechtigte Personen ausgeliefert.",
+      "listTitle": "Medien",
+      "search": "Suchen",
+      "filter": "Art",
+      "allKinds": "Alle Arten",
+      "kinds": {
+        "video": "Video",
+        "audio": "Audio",
+        "pdf": "PDF",
+        "image": "Bild",
+        "captions": "Untertitel"
+      },
+      "empty": "Noch keine Medien hochgeladen.",
+      "noMatch": "Keine Medien für diese Auswahl.",
+      "emptyKind": "Noch keine passenden Medien – lade unten eine Datei hoch.",
+      "uploadTitle": "Datei hochladen",
+      "uploadText": "Erlaubt sind MP4/WebM, MP3/M4A/AAC/OGG, PDF, JPEG/PNG/WebP und WebVTT. Es findet keine Umwandlung statt.",
+      "titleLabel": "Titel",
+      "optional": "optional",
+      "choose": "Datei auswählen",
+      "limit": "{kind} bis {max} MB",
+      "progress": "Hochladen: {percent} %",
+      "tooLarge": "Die Datei ist zu groß (höchstens {max} MB).",
+      "wrongType": "Dieser Dateityp ist hier nicht erlaubt.",
+      "uploadFailed": "Das Hochladen ist fehlgeschlagen. Bitte prüfe die Verbindung und versuche es erneut.",
+      "uploaded": "Hochgeladen",
+      "unknownAsset": "Ausgewählte Datei",
+      "none": "Keine Datei ausgewählt",
+      "select": "Auswählen",
+      "change": "Ändern",
+      "remove": "Entfernen",
+      "pending": "Unvollständig",
+      "open": "Öffnen",
+      "locale": "Sprache",
+      "anyLocale": "Alle Sprachen",
+      "editItem": "{item} bearbeiten",
+      "deleteItem": "{item} löschen",
+      "delete": "Löschen",
+      "deleteTitle": "Datei löschen?",
+      "deleteText": "Nur ungenutzte Dateien können gelöscht werden. Die Datei wird endgültig aus dem Speicher entfernt.",
+      "deleted": "Gelöscht"
+    },
+    "editor": {
+      "mode": "Ansicht",
+      "write": "Bearbeiten",
+      "preview": "Vorschau",
+      "toolbar": "Formatierung",
+      "tools": {
+        "h2": "Überschrift",
+        "h3": "Zwischenüberschrift",
+        "bold": "Fett",
+        "italic": "Kursiv",
+        "list": "Aufzählung",
+        "numbered": "Nummerierte Liste",
+        "link": "Link einfügen",
+        "image": "Bild einfügen"
+      },
+      "sample": "Text",
+      "hint": "Einfache Formatierung: ## Überschrift, - Liste, **fett**, *kursiv*, [Link](https://…). Kein HTML.",
+      "emptyPreview": "Noch kein Text.",
+      "linkTitle": "Link einfügen",
+      "linkText2": "Nur sichere Adressen (https) sind erlaubt.",
+      "linkUrl": "Adresse",
+      "linkInvalid": "Bitte eine vollständige https-Adresse eingeben.",
+      "linkInsert": "Einfügen",
+      "linkText": "Linktext",
+      "imageTitle": "Bild einfügen",
+      "imageText": "Bilder sind nur für Personen sichtbar, die diesen Inhalt sehen dürfen. Der Bildtitel dient als Alternativtext."
+    },
+    "exercise": {
+      "title": "Übungen ({count})",
+      "listLabel": "Übungen",
+      "add": "Übung hinzufügen",
+      "empty": "Noch keine Übungen.",
+      "untitled": "Ohne Aufgabenstellung",
+      "new": "Neue Übung",
+      "edit": "Übung bearbeiten",
+      "cancel": "Abbrechen",
+      "type": "Übungsart",
+      "types": {
+        "single_choice": "Einfachauswahl",
+        "multiple_choice": "Mehrfachauswahl",
+        "free_text": "Freitext",
+        "scale": "Skala",
+        "checklist": "Checkliste",
+        "matching": "Zuordnung",
+        "reflection": "Reflexionsfrage"
+      },
+      "typeLocked": "Die Art kann nicht geändert werden, sobald Antworten vorliegen.",
+      "typeHints": {
+        "single_choice": "Eine Antwort wählen.",
+        "multiple_choice": "Mehrere Antworten möglich.",
+        "free_text": "Eigene Antwort schreiben (privat).",
+        "scale": "Wert auf einer Skala wählen – ohne Bewertung.",
+        "checklist": "Punkte abhaken.",
+        "matching": "Begriffe einander zuordnen.",
+        "reflection": "Offene Reflexionsfrage (privat)."
+      },
+      "prompt": "Aufgabenstellung",
+      "hint": "Hinweis",
+      "options": "Auswahlmöglichkeiten",
+      "items": "Punkte",
+      "optionLabel": "Möglichkeit {n}",
+      "removeOption": "Möglichkeit {n} entfernen",
+      "addOption": "Möglichkeit hinzufügen",
+      "placeholder": "Platzhalter im Eingabefeld",
+      "maxLength": "Höchstlänge (Zeichen)",
+      "min": "Kleinster Wert",
+      "max": "Größter Wert",
+      "minLabel": "Beschriftung Anfang",
+      "maxLabel": "Beschriftung Ende",
+      "pairs": "Paare",
+      "left": "Begriff {n}",
+      "right": "Zuordnung {n}",
+      "removePair": "Paar {n} entfernen",
+      "addPair": "Paar hinzufügen",
+      "invalid": "Bitte alle Felder ausfüllen ({locales}).",
+      "editItem": "{item} bearbeiten",
+      "deleteItem": "{item} löschen",
+      "delete": "Löschen",
+      "deleteTitle": "Übung löschen?",
+      "deleteText": "Übungen mit Antworten können nicht gelöscht werden. Das lässt sich nicht rückgängig machen.",
+      "deleted": "Übung gelöscht"
+    },
+    "lists": {
+      "programsLabel": "Programme (Reihenfolge)",
+      "modulesLabel": "Module (Reihenfolge)",
+      "contentsLabel": "Inhalte (Reihenfolge)",
+      "noPrograms": "Noch keine Programme.",
+      "noModules": "Noch keine Module.",
+      "noContents": "Noch keine Inhalte.",
+      "moduleCount": "{count, plural, one {# Modul} other {# Module}}",
+      "contentCount": "{count, plural, one {# Inhalt} other {# Inhalte}}",
+      "modulePrefix": "{n}.",
+      "untitled": "Ohne Titel",
+      "placeholder": "Platzhalter"
+    },
+    "versions": {
+      "title": "Fassungen",
+      "text": "Vor jeder Änderung wird der bisherige Stand gesichert (bis zu 50 Fassungen).",
+      "empty": "Noch keine früheren Fassungen.",
+      "actions": {
+        "update": "Stand vor einer Bearbeitung",
+        "status": "Stand vor einem Statuswechsel",
+        "restore": "Stand vor einer Wiederherstellung"
+      },
+      "restore": "Wiederherstellen",
+      "restoreTitle": "Fassung wiederherstellen?",
+      "restoreText": "Texte und Einstellungen werden auf diesen Stand zurückgesetzt. Der aktuelle Stand wird vorher als Fassung gesichert.",
+      "restored": "Fassung wiederhergestellt"
+    },
+    "impulses": {
+      "title": "Familien-Impulse",
+      "intro": "Kurze wöchentliche Impulse für Eltern. Ohne veröffentlichten Impuls sehen Eltern einen gekennzeichneten Platzhalter.",
+      "add": "Impuls anlegen",
+      "empty": "Noch keine Impulse.",
+      "locale": "Sprache",
+      "status": "Status",
+      "draft": "Entwurf",
+      "published": "Veröffentlicht",
+      "body": "Text",
+      "from": "Sichtbar ab",
+      "until": "Sichtbar bis",
+      "range": "{from} – {until}",
+      "noRange": "Ohne Zeitraum",
+      "required": "Bitte Titel und Text ausfüllen.",
+      "dateOrder": "Das Enddatum liegt vor dem Startdatum.",
+      "edit": "Bearbeiten",
+      "cancel": "Abbrechen",
+      "delete": "Löschen",
+      "deleteTitle": "Impuls löschen?",
+      "deleteText": "Der Impuls wird endgültig gelöscht.",
+      "deleted": "Impuls gelöscht"
+    }
+  },
+  "help": {
+    "title": "Hilfe",
+    "intro": "Antworten zur Bedienung der App und der Weg zum Support.",
+    "sections": {
+      "access": "Anmeldung & Zugang",
+      "learning": "Lernen",
+      "teaching": "Klassen & Lehrkräfte",
+      "family": "Familie",
+      "licenses": "Lizenzen",
+      "administration": "Verwaltung",
+      "privacy": "Privatsphäre"
+    },
+    "faq": {
+      "studentLogin": {
+        "q": "Wie melde ich mich an?",
+        "a": "Wähle „Ich bin Schüler:in“ und gib deinen Benutzernamen und deine 6-stellige PIN ein."
+      },
+      "studentForgotPin": {
+        "q": "Ich habe meine PIN vergessen.",
+        "a": "Bitte deine Lehrkraft um einen neuen Einmalcode. Damit legst du auf der Anmeldeseite unter „Erster Zugang oder PIN vergessen?“ eine neue PIN fest."
+      },
+      "joinClass": {
+        "q": "Wie trete ich einer Klasse bei?",
+        "a": "Gib den Klassencode deiner Lehrkraft ein und wähle einen Benutzernamen und eine PIN. Du bist in der Klasse, sobald deine Lehrkraft den Beitritt bestätigt hat."
+      },
+      "adultForgotPassword": {
+        "q": "Ich habe mein Passwort vergessen.",
+        "a": "Wähle auf der Anmeldeseite „Passwort vergessen?“. Du erhältst eine E-Mail mit einem Link zum Zurücksetzen."
+      },
+      "multipleRoles": {
+        "q": "Ich habe mehrere Rollen – wie wechsle ich?",
+        "a": "Wenn dein Konto mehrere Rollen hat (z. B. Lehrkraft und Elternteil), kannst du den Bereich im Profil wechseln. Rollen werden nur von der Administration vergeben."
+      },
+      "programs": {
+        "q": "Wo finde ich meine Programme?",
+        "a": "Unter „Programme“ siehst du die Programme, die dir zugewiesen sind oder für die du eine Lizenz hast. Neue Module werden nach und nach freigeschaltet."
+      },
+      "progressRings": {
+        "q": "Wie entsteht mein Fortschritt?",
+        "a": "Fortschritt und Ringe zählen nur erledigte Lerninhalte. Check-ins und Stimmungen fließen nie in den Fortschritt ein, und es gibt keine Abzüge."
+      },
+      "offline": {
+        "q": "Kann ich mir Inhalte merken?",
+        "a": "Ja. Mit „Merken“ legst du Inhalte in deiner Merkliste ab und findest sie dort schnell wieder."
+      },
+      "classCode": {
+        "q": "Wie lege ich eine Klasse an und erstelle einen Klassencode?",
+        "a": "Unter „Klassen“ legst du eine Klasse an. In der Klasse erzeugst du einen zeitlich begrenzten Klassencode. Der Code allein gibt keinen Zugriff auf Daten von Schüler:innen."
+      },
+      "confirmJoin": {
+        "q": "Wie bestätige ich Beitritte?",
+        "a": "Beitrittsanfragen erscheinen in der Klasse. Erst nach deiner Bestätigung ist ein Kind Mitglied der Klasse."
+      },
+      "studentCodes": {
+        "q": "Wie helfe ich bei einer vergessenen PIN?",
+        "a": "Erstelle in der Klasse für das Kind einen Einmalcode. Damit legt es selbst eine neue PIN fest."
+      },
+      "parentCode": {
+        "q": "Wie verbinde ich Eltern mit einem Kind?",
+        "a": "In einer bestätigten Klasse erstellst du für ein Kind einen Elterncode (einmalig, höchstens 30 Tage gültig). Eltern lösen ihn unter „Kinder“ ein."
+      },
+      "licenses": {
+        "q": "Wo sehe ich Lizenzen und freigeschaltete Programme?",
+        "a": "Unter „Produkte“ siehst du die Lizenzen deiner Schule und kannst Programme für Klassen freischalten."
+      },
+      "linkChild": {
+        "q": "Wie verbinde ich mein Konto mit meinem Kind?",
+        "a": "Du erhältst einen Elterncode von der Lehrkraft deines Kindes. Löse ihn unter „Kinder“ ein."
+      },
+      "parentView": {
+        "q": "Was sehe ich als Elternteil?",
+        "a": "Du siehst den Lernfortschritt (abgeschlossene Module und Lerntage) sowie Eltern-Materialien zu den Programmen deines Kindes. Check-ins, Reflexionen, Antworten und Nachrichten deines Kindes siehst du nie."
+      },
+      "activationCode": {
+        "q": "Wie löse ich einen Aktivierungscode ein?",
+        "a": "Öffne „Lizenzen“ über dein Profil und gib den Code ein. Das Programm erscheint danach unter „Programme“."
+      },
+      "adminContent": {
+        "q": "Wie veröffentliche ich Inhalte?",
+        "a": "Unter „Inhalte“ legst du Programme, Module und Lerninhalte als Entwurf an. Veröffentlichen dürfen Personen mit Freigaberecht. Jede Änderung legt eine Fassung an."
+      },
+      "adminSupport": {
+        "q": "Was sieht der Support?",
+        "a": "Der Support sieht Stammdaten, Rollen, Lizenzen und Anfragen – nie Check-ins, Reflexionen, Antworten oder private Nachrichten. Eine Anmeldung „als Benutzer:in“ gibt es nicht."
+      },
+      "whoSeesCheckins": {
+        "q": "Wer sieht meine Check-ins und Reflexionen?",
+        "a": "Nur du. Lehrkräfte, Eltern und die Administration haben keinen Zugriff. Du kannst einzelne Einträge ausdrücklich mit einer Lehrkraft teilen."
+      },
+      "sharing": {
+        "q": "Wie nehme ich eine Freigabe zurück?",
+        "a": "Geteilte Einträge findest du im jeweiligen Eintrag. Dort kannst du die Freigabe jederzeit beenden."
+      },
+      "supportData": {
+        "q": "Was passiert mit meiner Support-Anfrage?",
+        "a": "Nur das Support-Team sieht deine Anfrage. Schicke bitte keine Passwörter, PINs oder persönlichen Einträge mit."
+      }
+    },
+    "contactTitle": "Support kontaktieren",
+    "contactText": "Du findest keine Antwort? Schreibe dem Support-Team. Du siehst deine Anfragen und Antworten jederzeit hier.",
+    "contactButton": "Anfrage stellen",
+    "privacyTitle": "Privatsphäre",
+    "privacyText": "Sieh nach, wer welche Daten sieht, und verwalte deine Freigaben.",
+    "privacyButton": "Zu den Privatsphäre-Einstellungen"
+  },
+  "support": {
+    "title": "Support",
+    "intro": "Stelle eine Anfrage an das Support-Team.",
+    "backToHelp": "Zur Hilfe",
+    "backToTickets": "Zu meinen Anfragen",
+    "topics": {
+      "classes": "Klassen & Codes",
+      "access": "Anmeldung & Zugang",
+      "products": "Programme & Lizenzen",
+      "analytics": "Fortschritt & Auswertungen",
+      "technical": "Technisches Problem",
+      "privacy": "Datenschutz",
+      "feedback": "Feedback",
+      "other": "Sonstiges"
+    },
+    "statuses": {
+      "open": "Offen",
+      "in_progress": "In Bearbeitung",
+      "waiting": "Wartet auf Antwort",
+      "resolved": "Erledigt",
+      "closed": "Geschlossen"
+    },
+    "priorities": {
+      "low": "Niedrig",
+      "normal": "Normal",
+      "high": "Hoch",
+      "urgent": "Dringend"
+    },
+    "errors": {
+      "notAllowed": "Dafür fehlt die Berechtigung.",
+      "invalidInput": "Bitte prüfe die Eingaben.",
+      "closed": "Diese Anfrage ist geschlossen. Bitte stelle eine neue Anfrage.",
+      "limitReached": "Zu viele Anfragen in kurzer Zeit oder zu viele offene Anfragen. Bitte warte etwas.",
+      "notFound": "Nicht gefunden – bitte lade die Seite neu.",
+      "generic": "Das hat nicht geklappt. Bitte versuche es erneut."
+    },
+    "new": {
+      "title": "Neue Anfrage",
+      "text": "Beschreibe dein Anliegen möglichst genau. Bitte schicke keine Passwörter, PINs oder persönlichen Einträge mit.",
+      "topic": "Thema",
+      "privacyHint": "Datenschutzanfragen werden vorrangig bearbeitet.",
+      "subject": "Betreff",
+      "body": "Nachricht",
+      "bodyHint": "Was ist passiert, und was hast du erwartet?",
+      "required": "Bitte Betreff (mindestens 3 Zeichen) und Nachricht ausfüllen.",
+      "submit": "Anfrage senden",
+      "sent": "Anfrage gesendet"
+    },
+    "mine": {
+      "title": "Meine Anfragen",
+      "empty": "Du hast noch keine Anfragen gestellt.",
+      "answered": "Antwort vom Support"
+    },
+    "thread": {
+      "historyLabel": "Verlauf",
+      "you": "Du",
+      "staff": "Support-Team",
+      "staffNamed": "Support-Team ({name})",
+      "requester": "Anfragende Person",
+      "internalNote": "Interne Notiz",
+      "replyLabel": "Antwort",
+      "noteLabel": "Interne Notiz",
+      "send": "Senden",
+      "saveNote": "Notiz speichern",
+      "sent": "Gesendet",
+      "noteSaved": "Notiz gespeichert",
+      "internal": "Interne Notiz",
+      "internalHint": "Nur für das Support-Team sichtbar.",
+      "closedText": "Diese Anfrage ist geschlossen. Für ein neues Anliegen stelle bitte eine neue Anfrage.",
+      "resolvedHint": "Hat sich dein Anliegen erledigt? Dann kannst du die Anfrage abschließen.",
+      "markResolved": "Als erledigt markieren",
+      "markResolvedTitle": "Anfrage abschließen?",
+      "markResolvedText": "Wenn du später noch einmal antwortest, wird die Anfrage wieder geöffnet.",
+      "resolvedDone": "Als erledigt markiert"
+    },
+    "attachments": {
+      "title": "Anhänge",
+      "none": "Keine Anhänge.",
+      "unnamed": "Anhang",
+      "add": "Datei anhängen",
+      "hint": "Bild (JPEG, PNG, WebP) oder PDF, höchstens 5 MB, bis zu 5 Dateien. Anhänge werden 90 Tage nach Abschluss gelöscht.",
+      "wrongType": "Nur Bilder (JPEG, PNG, WebP) oder PDF sind erlaubt.",
+      "tooLarge": "Die Datei ist größer als 5 MB.",
+      "failed": "Das Hochladen ist fehlgeschlagen. Bitte versuche es erneut.",
+      "uploaded": "Anhang hinzugefügt",
+      "studentNote": "Anhänge sind für Schülerkonten nicht möglich. Beschreibe dein Anliegen bitte als Text."
+    },
+    "queue": {
+      "title": "Support-Anfragen",
+      "intro": "Offene Anfragen nach Dringlichkeit sortiert.",
+      "filterLabel": "Anfragen filtern",
+      "active": "Offen & laufend",
+      "mine": "Mir zugewiesen",
+      "empty": "Keine Anfragen für diese Auswahl.",
+      "student": "Schüler:in",
+      "assignedTo": "bei {name}",
+      "needsReply": "Antwort ausstehend",
+      "back": "Zu den Support-Anfragen",
+      "privacyNote": "Der Support sieht Stammdaten, Rollen, Lizenzen und Anfragen – nie private Inhalte. Eine Anmeldung als andere Person ist nicht möglich."
+    },
+    "staff": {
+      "title": "Bearbeitung",
+      "status": "Status",
+      "priority": "Priorität",
+      "assignee": "Zuständig",
+      "unassigned": "Niemand",
+      "save": "Speichern",
+      "saved": "Gespeichert",
+      "requester": "Anfragende Person",
+      "toUser": "Benutzerdetails öffnen",
+      "privacyNote": "Nur Stammdaten. Private Inhalte sind für den Support nicht einsehbar."
+    }
+  },
+  "adminUsers": {
+    "intro": "Konten suchen, Rollen verwalten und Einladungen erstellen. Private Inhalte sind hier nie sichtbar.",
+    "searchTitle": "Benutzer:innen suchen",
+    "searchLabel": "Name, Benutzername oder E-Mail",
+    "searchHint": "E-Mail nur als vollständige Adresse (nur Erwachsene).",
+    "roleFilter": "Rolle",
+    "allRoles": "Alle Rollen",
+    "search": "Suchen",
+    "searchPrompt": "Gib einen Suchbegriff ein oder wähle eine Rolle.",
+    "noResults": "Keine Konten gefunden.",
+    "results": "{count, plural, one {# Treffer} other {# Treffer}}",
+    "noRole": "keine Rolle",
+    "disabled": "Gesperrt",
+    "back": "Zur Benutzersuche",
+    "privacyNote": "Angezeigt werden nur Stammdaten, Rollen und Zugehörigkeiten. Check-ins, Reflexionen, Antworten und Nachrichten sind nicht einsehbar.",
+    "kinds": {
+      "adult": "Erwachsenenkonto",
+      "student": "Schülerkonto"
+    },
+    "memberRoles": {
+      "teacher": "Lehrkraft",
+      "student": "Schüler:in"
+    },
+    "statuses": {
+      "active": "aktiv",
+      "pending": "wartet auf Bestätigung",
+      "rejected": "abgelehnt",
+      "removed": "entfernt"
+    },
+    "detail": {
+      "title": "Stammdaten",
+      "kind": "Kontoart",
+      "username": "Benutzername",
+      "email": "E-Mail",
+      "locale": "Sprache",
+      "created": "Angelegt am",
+      "parentLinks": "Eltern-Verknüpfungen",
+      "licenses": "Aktive Lizenzen",
+      "memberships": "Schulen & Klassen",
+      "noMemberships": "Keine Zugehörigkeiten.",
+      "class": "Klasse {name} ({school})"
+    },
+    "roles": {
+      "title": "Rollen",
+      "none": "Keine aktiven Rollen.",
+      "since": "seit {date}",
+      "until": "bis {date}",
+      "revoke": "Entziehen",
+      "revokeItem": "Rolle {role} entziehen",
+      "revokeTitle": "Rolle entziehen?",
+      "revokeText": "Die Person verliert sofort die Rechte dieser Rolle. Der Vorgang wird protokolliert.",
+      "revoked": "Rolle entzogen",
+      "grantLabel": "Rolle vergeben",
+      "grantHint": "Wird protokolliert. Demo-Konten erhalten keine Verwaltungsrollen.",
+      "school": "Schule",
+      "grant": "Rolle vergeben",
+      "granted": "Rolle vergeben",
+      "selfNote": "Eigene Rollen können nicht selbst geändert werden.",
+      "studentNote": "Schülerkonten erhalten keine weiteren Rollen."
+    },
+    "access": {
+      "title": "Zugang",
+      "enabledText": "Das Konto ist aktiv. Eine Sperre verhindert die Anmeldung und jede weitere Nutzung.",
+      "disabledText": "Das Konto ist gesperrt.",
+      "reason": "Begründung",
+      "reasonHint": "Pflichtfeld, wird protokolliert.",
+      "reasonRequired": "Bitte eine Begründung (mindestens 3 Zeichen) angeben.",
+      "disable": "Konto sperren",
+      "enable": "Konto entsperren",
+      "disabledDone": "Konto gesperrt",
+      "enabledDone": "Konto entsperrt"
+    },
+    "errors": {
+      "notAllowed": "Dafür fehlt die Berechtigung.",
+      "invalidInput": "Bitte prüfe die Eingaben.",
+      "notFound": "Nicht gefunden – bitte lade die Seite neu.",
+      "duplicate": "Diese Rolle ist bereits vergeben.",
+      "generic": "Das hat nicht geklappt. Bitte versuche es erneut."
+    }
+  },
+  "adminSettings": {
+    "title": "Einstellungen",
+    "intro": "Freigegebene App-Einstellungen. Jede Änderung wird protokolliert.",
+    "learningTitle": "Lernen",
+    "weeklyGoal": "Wochenziel (Lerninhalte)",
+    "weeklyGoalHint": "Zwischen 1 und 50. Grundlage für den Wochenring.",
+    "pointsTitle": "Punkte",
+    "pointsText": "Punkte gibt es nur für Lernen, erreichte Ziele und erledigte Projektaufgaben – nie für Check-ins oder Stimmungen und nie als Abzug. Werte zwischen 0 und 100.",
+    "points": {
+      "content": "Lerninhalt abgeschlossen",
+      "module": "Modul abgeschlossen",
+      "goal": "Ziel erreicht",
+      "project_task": "Projektaufgabe erledigt",
+      "project": "Projekt abgeschlossen"
+    },
+    "invalid": "Bitte nur ganze Zahlen im erlaubten Bereich eingeben.",
+    "save": "Speichern",
+    "saved": "Einstellungen gespeichert"
   }
 }

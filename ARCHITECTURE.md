@@ -223,3 +223,27 @@ src/app/[locale]/(app)/family/{progress,programs,children,materials/[contentId]}
 - Wochen-Diagramm: eine Reihe (Navy), keine Legende, Tooltip, Tabellenansicht; nur Wochenwerte.
 - Eltern nutzen nicht die `/programs`-Routen (Lernbereich); Materialien haben eine eigene Leseansicht ohne Fortschrittsspeicherung.
 - Navigation: `SECONDARY_NAV` mit `roles`; `secondaryNavFor(role)` blendet Community/Nachrichten/Projekte für private Teilnehmer:innen aus; Layouts von `/community` und `/messages` prüfen `COMMUNITY_ROLES`.
+
+## 17. Umgesetzt in Phase 9 – Administration
+
+```
+src/lib/rich-text/parse.ts            Formatierung (Markdown-Teilmenge) → Blöcke/Inline; nur https-Links, Bilder nur media:<uuid>
+src/components/ui/rich-text.tsx       Darstellung ausschließlich als React-Elemente (nie HTML)
+src/components/ui/select-field.tsx    native Auswahlliste (aus Projekten verschoben)
+src/app/api/files/[id]/route.ts       Bilder in Inhalten, Programmcover, Redaktionsvorschau, Support-Anhänge (Prüfung → signierte URL, no-store)
+src/features/cms/
+  schemas.ts      Zod (Programm/Modul/Inhalt/Übung/Reihenfolge/Status/Upload/Impuls), Medienarten und -grenzen (= DB)
+  queries.ts      server-only: Programme, Module, Inhalte, Medien, Fassungen, Impulse, Rechte
+  actions.ts      cms_* RPCs, Upload: cms_create_media → signierte Upload-URL → Prüfung im Speicher → cms_media_ready
+  components/     Sortierliste (Ziehen + Tasten), Sprachreiter, Status, Formulare, Texteditor, Medienauswahl/-upload,
+                  Übungs-Builder, Fassungen, Medienbibliothek, Impulse
+src/features/support/   schemas, faq (Hilfe je Rolle), queries, actions (Tickets, Antworten, Anhänge), Formulare/Ansichten
+src/features/admin/     queries (Rechte, Suche, Details, Kennzahlen, Einstellungen), user-actions, user-admin (Rollen, Sperre, Einstellungen)
+src/app/[locale]/(app)/admin/{content/…,users/[userId],support/[ticketId],settings}
+src/app/[locale]/(app)/help/{support,support/[ticketId]}
+```
+
+- Admin-Seiten prüfen zusätzlich zur Rolle `admin` das konkrete Recht (`my_permissions`) und zeigen sonst „Keine Berechtigung“; verbindlich prüfen die RPCs.
+- Uploads gehen direkt vom Browser in den privaten Bucket (signierte Upload-URL mit Service-Rolle, nur nach erfolgreicher DB-Prüfung); der Server bestätigt erst, wenn die Datei im Speicher liegt. Speicherpfade verlassen den Server nie.
+- Übersetzungen werden je Sprache gepflegt (Reiter), leere Sprachen nicht gespeichert; Übungsdefinitionen nutzen dieselben Schemas wie die Lernansicht (`definitionSchemas`).
+- Sortieren: HTML5-Drag-and-Drop plus gleichwertige Tasten „Nach oben/unten“ mit Live-Ansage; gespeichert wird die vollständige Reihenfolge (`cms_reorder`).

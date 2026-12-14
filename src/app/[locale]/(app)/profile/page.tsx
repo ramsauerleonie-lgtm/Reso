@@ -1,5 +1,14 @@
 import { getTranslations } from "next-intl/server";
-import { ChevronRight, FolderKanban, KeyRound, MessagesSquare, ShieldCheck, Sprout, UsersRound } from "lucide-react";
+import {
+  ChevronRight,
+  FolderKanban,
+  KeyRound,
+  LifeBuoy,
+  MessagesSquare,
+  ShieldCheck,
+  Sprout,
+  UsersRound,
+} from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Avatar } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
@@ -119,6 +128,16 @@ export default async function ProfilePage() {
           <ChevronRight aria-hidden className="size-5 text-foreground" />
         </Link>
       ) : null}
+      <Link
+        href="/help"
+        className="mt-3 flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
+      >
+        <span className="flex items-center gap-3 font-medium text-foreground">
+          <LifeBuoy aria-hidden className="size-5" />
+          {t("help")}
+        </span>
+        <ChevronRight aria-hidden className="size-5 text-foreground" />
+      </Link>
       <div className="mt-10 lg:max-w-sm">
         <ProfileSignOut />
       </div>

@@ -1,6 +1,6 @@
 # PROJECT_STATUS – RESO | Resonanz Valley
 
-**Aktuelle Phase:** 8 – Eltern und private Teilnehmer:innen (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 9 – Administration · Stand 2026‑12‑13
+**Aktuelle Phase:** 9 – Administration (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 9a – Umfragen/Kalender · Stand 2026‑12‑14
 
 Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage · 4 Schulverwaltung · 5 Programme · 6 Persönliche Entwicklung · 7 Community · **7a Projekte** · 8 Eltern/Private · 9 Administration (CMS, Medien, Übungs-Builder) · 10 Integrationen (Ablefy, E-Mail, Benachrichtigungen, KI) · 11 QA · 12 Deployment-Vorbereitung. (In früheren Fassungen dieser Datei stand fälschlich „4 – Programme & Inhalte“.)
 
@@ -96,8 +96,17 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
 - **Private Teilnehmer:innen:** Lizenzkarte auf „Heute“ (aktive Lizenzen, Gültigkeit, „Lizenzen & Aktivierung“); Community, Nachrichten und Projekte sind für sie ausgeblendet und per Bereichsschutz gesperrt (`COMMUNITY_ROLES`, `PROJECT_ROLES`).
 - **Tests:** 173 Unit-Tests (7 neu: Kindauswahl, Zeiträume, Navigation privater Teilnehmer:innen, Diagramm-Tabelle, Bestätigung beim Lösen), 530 pgTAP-Prüfungen (56 neu: nur eigenes Kind, widerrufene Verknüpfung, Demo-Trennung auch bei Altbestand, Lehrkraft/Kind ohne Elternansicht, keine Antworten/Rohdaten/Uhrzeiten, Zeitraum, Materialien nur freigeschalteter Module, Medienzugriff, Impulse nur veröffentlicht, Redaktionsrechte, Lösen), 130 E2E-Tests (Weiterleitung der Elternbereiche ergänzt). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
 
-## Offen (Phasen 9–12)
-Bilder/Anhänge in Community und Projekten (mit Medienprüfung, Phase 9), Pflege-Oberfläche für Impulse und Eltern-Materialien (CMS, Phase 9), Push-Benachrichtigungen, Wissen, CMS/Medien/Übungs-Builder, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung. Nächste Phase: 9 – Administration.
+### Phase 9 – Administration (CMS, Medien, Support, Benutzer, Einstellungen)
+- **Datenbank** (Migration `20261213001000_admin.sql`): Recht `support.manage`; Archiv-Status für Module/Inhalte; `content_versions` (Stand vor jeder Änderung, höchstens 50 je Element); CMS-RPCs `cms_save_program/module/content/exercise`, `cms_duplicate_module`, `cms_reorder`, `cms_set_status` (Veröffentlichen nur mit `content.publish`), `cms_delete` (nur Entwürfe ohne Lernspuren), `cms_restore_version`; Medien (`cms_create_media` → Pfad + Status „pending“, `cms_media_ready`, `cms_update_media`, `cms_media_usage`, `cms_delete_media` nur ungenutzt, `content_image`, `program_cover`); Support (`support_tickets`, `support_messages` mit internen Notizen, `support_attachments`; RPCs für Anfragende und Support; Löschfrist Anhänge); Benutzerverwaltung (`admin_search_users`, `admin_user_detail`, `admin_set_account_access`), `admin_stats`, `admin_settings`/`admin_set_setting` (nur freigegebene Schlüssel).
+- **CMS-Oberfläche** (`/admin/content`): Programme sortierbar (Ziehen + Tastatur), Programm-/Modul-/Inhaltsformulare je Sprache (de/en), Status (Entwurf/Veröffentlicht/Archiv), Duplizieren von Modulen, Fassungen mit Wiederherstellen, Vorschau in der Lernansicht, Texteditor mit einfacher Formatierung und Vorschau (Überschriften, Listen, fett/kursiv, https-Links, Bilder aus der Medienbibliothek), Übungs-Builder für alle 7 Übungsarten (geprüft mit denselben Zod-Schemas wie die Lernansicht), Medienbibliothek (`/admin/content/media`: Hochladen direkt in den privaten Speicher mit Fortschritt, Titel/Sprache, Löschen nur ungenutzter Dateien), Familien-Impulse (`/admin/content/impulses`).
+- **Lernansicht:** Texte von Lerninhalten und Eltern-Materialien werden mit der sicheren Formatierung dargestellt (`RichText`, nie HTML); Bilder nur über `/api/files` mit Rechteprüfung.
+- **Hilfe & Support:** `/help` (rollenabhängige Antworten zur Bedienung, Weg zum Support, Privatsphäre), `/help/support` (Anfrage + eigene Anfragen), `/help/support/[id]` (Verlauf, Antworten, Anhänge nur für Erwachsene, als erledigt markieren); `/admin/support` (Warteschlange nach Dringlichkeit, Filter), `/admin/support/[id]` (Status, Priorität, Zuständigkeit, interne Notizen, Stammdaten der anfragenden Person). Hilfe ist zusätzlich über das Profil erreichbar (mobil).
+- **Benutzer & Einstellungen:** `/admin/users` (Suche nach Name/Benutzername, exakte E-Mail nur bei Erwachsenen, Rollenfilter, Einladungen), `/admin/users/[id]` (Stammdaten, Schulen/Klassen, Rollen vergeben/entziehen, Konto sperren/entsperren mit Begründung – keine privaten Inhalte, keine Anmeldung als andere Person), `/admin/settings` (Wochenziel, Punktewerte). Admin-Übersicht mit Kennzahlen (ohne Demo-Daten) und Bereichen je Recht.
+- **Dateien:** `/api/files/[id]` liefert Bilder in Inhalten, Programmcover, Redaktionsvorschau und Support-Anhänge nach Rechteprüfung als kurz gültige signierte URL (`no-store`).
+- **Tests:** 196 Unit-Tests (23 neu: Formatierung/XSS/nur https, Editor-Hilfen, Medienarten/-grenzen, Slugs, Übersetzungen, Übungs-Builder für alle Typen, Sortierliste per Tastatur, Anhänge, Hilfe je Rolle), 619 pgTAP-Prüfungen (89 neu: Redaktions- und Freigaberechte, Versionen, Reihenfolge, Löschen nur ohne Lernspuren, Medien-Grenzen/-Verwendung, Bildzugriff nur über sichtbaren Inhalt, Support-Zugriff ohne private Inhalte, interne Notizen, Anhänge nur Erwachsene, Benutzersuche, Sperren mit Begründung, Kennzahlen, Einstellungen), 132 E2E-Tests (Weiterleitung aller neuen Bereiche, `/api/files` ohne Sitzung). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
+
+## Offen (Phasen 9a–12)
+Umfragen und Kalender (Phase 9a), Teilnahmezertifikate (aus Phase 9 verschoben, Vorlage/Text fehlt), Bilder/Anhänge in Community und Projekten (braucht Prüf- und Löschkonzept für Bilder von Kindern), Push-Benachrichtigungen, Wissen, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung, App-Einstellungen für Nutzer:innen (`/settings`). Nächste Phase: 9a – Umfragen/Kalender.
 
 ## Abweichungen zur Erwartung
 - Statt der 21-seitigen PDF wurde eine Word-Datei mit 11 Tafeln geliefert, die nur die Schüler:innen-Sicht zeigt. Für Lehrkräfte, Eltern, Admin, Community, Ablefy, Support, Abmelde-Dialog gibt es keine Vorlage.
@@ -188,6 +197,20 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 6. Impulse wechseln wöchentlich unter den gültigen veröffentlichten Impulsen einer Sprache; Pflege per RPC, Oberfläche im CMS (Phase 9).
 7. Private Teilnehmer:innen sehen auch keine Projekte; Eltern sehen keine Projekte (nur Schule).
 
+## In Phase 9 getroffen
+Vorab freigegeben (2026-12-13): Medien in Supabase Storage (privat, EU, keine Umwandlung, Video bis 2 GB) · einfache Formatierung ohne HTML · Support minimal ohne Übernahme (Stammdaten/Rollen/Lizenzen/Anfragen, nie private Inhalte; Anhänge nur Erwachsene, Bild/PDF bis 5 MB) · Umfragen/Kalender als Phase 9a.
+Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
+1. Fassungen sichern den Stand **vor** jeder Änderung (höchstens 50 je Element); Wiederherstellen sichert vorher den aktuellen Stand.
+2. Neue Programme starten als Entwurf und legen ein unveröffentlichtes Produkt (Schlüssel aus der Kurzadresse) für Lizenzen an; das Produkt wird nur mitgelöscht, solange es keine Lizenzen hat.
+3. Löschen nur für Entwürfe ohne Lernspuren; alles andere wird archiviert (für Lernende unsichtbar, Fortschritt bleibt).
+4. Übungsart und Inhaltsart sind nicht mehr änderbar, sobald Antworten bzw. Übungen existieren; Auswahl-IDs sind in beiden Sprachen gleich.
+5. Medien: Dauer wird im Browser ermittelt; Hochladen in einem Schritt (ohne Fortsetzen bei Abbruch); Bilder in Texten sind nur sichtbar, wenn der Inhalt sichtbar ist; Bildtitel dient als Alternativtext.
+6. Support: Datenschutzanfragen automatisch „hoch“; höchstens 5 neue Anfragen/Stunde und 10 offene je Person; Antwort des Supports setzt „Wartet auf Antwort“, Antwort der anfragenden Person öffnet erledigte Anfragen wieder; Anhänge werden 90 Tage nach Abschluss gelöscht (Aufruf ab Phase 10 per Zeitplan).
+7. Benutzersuche: E-Mail nur als vollständige Adresse und nur bei Erwachsenen; Sperren nur mit Begründung (protokolliert), nie das eigene Konto; Schülerkonten erhalten keine weiteren Rollen.
+8. Einstellungen: nur Wochenziel (1–50) und Punktewerte (0–100); weitere Schlüssel nur per Migration.
+9. Admin-Kennzahlen zählen keine Demo-Konten/-Schulen und enthalten keine Stimmungs- oder Inhaltsdaten.
+10. Hilfe enthält nur Bedienhinweise zur App (keine Inhalte der Resonanzmethode, keine Rechtsauskünfte).
+
 ## Noch offen
 - Modulanzahl School of Joy: Vorlage zeigt 12, Prompt nennt 13. Umsetzung CMS-gesteuert; Seed mit 13 Platzhaltermodulen, bis bestätigt.
 
@@ -205,12 +228,15 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 ## Bekannte Einschränkungen
 - **Nicht gegen ein echtes Supabase-Projekt getestet:** Datenbanklogik gegen PostgreSQL 16 + Nachbildung; Supabase Auth (Registrierung, E-Mail-Links, Schüler-Anmeldung) nicht Ende-zu-Ende (kein Docker, GitHub-Releases in dieser Umgebung gesperrt).
 - Demo-Zugang (`/demo`) noch nicht freigeschaltet; die Seite erklärt das.
-- Wissen, Benachrichtigungen, Einstellungen, Hilfe, Admin-Inhalte: Platzhalter („Dieser Bereich wird gerade aufgebaut“).
+- Wissen und Einstellungen (`/settings`): Platzhalter („Dieser Bereich wird gerade aufgebaut“).
 - Klassenansicht verlinkt auf „Projekt für diese Klasse“ und die Projektideen; ein eigener Reiter „Aktivitäten“ folgt bei Bedarf.
-- Programme/Module/Inhalte werden bis Phase 9 (CMS) per Migration bzw. SQL gepflegt; die RPCs für Freischaltregeln (`admin_set_program_unlock_mode`, `admin_set_module_unlock`) existieren bereits, die Oberfläche fehlt.
+- CMS: Freischaltmodus und Tage je Modul sind im Formular pflegbar; einzelne manuelle Freischaltungen (`admin_set_module_unlock`) haben noch keine eigene Oberfläche.
+- Große Uploads: ein einzelner Upload pro Datei (signierte URL, gültig 2 h); bei Abbruch neu starten. Das globale Dateigrößen-Limit des Supabase-Projekts muss ≥ 2 GB sein, sonst gilt das kleinere Limit (siehe `ADMIN_GUIDE.md`).
+- Vorschau aus dem CMS zeigt die Lernansicht: Modul- und Inhaltsentwürfe sind für die Redaktion sichtbar, Programme erst nach dem Veröffentlichen (die Vorschau-Schaltfläche erscheint deshalb nur bei veröffentlichten Programmen).
+- Löschfrist für Support-Anhänge (`private.collect_expired_support_attachments`) ist vorbereitet, der zeitgesteuerte Aufruf folgt in Phase 10.
 - Workbook: Foto-Upload von Arbeitsblättern noch nicht umgesetzt (braucht Speicher-/Löschkonzept für Bilder von Kindern).
 - Autosave von Antworten/Notizen hat keine eigene Ratenbegrenzung (Größe begrenzt: 8 000 bzw. 5 000 Zeichen); Supabase-API-Limits greifen.
-- Medien: Untertitel-Upload, Kapitel und Offline-Speicherung folgen mit CMS bzw. PWA (keine Medien oder Antworten im Offline-Cache).
+- Medien: Kapitel und Offline-Speicherung folgen mit der PWA (keine Medien oder Antworten im Offline-Cache).
 - Ablauf-Erinnerungen werden erfasst (`collect_license_reminders`), aber noch nicht versendet (Phase 10, geplanter Aufruf per Cron mit Service-Rolle).
 - Lizenzverwaltung über Ablefy (automatische Anlage beim Kauf) folgt in Phase 10.
 - Rechtstexte (Nutzungsbedingungen, Datenschutzerklärung) sind als [PLATZHALTER] gekennzeichnet; die Einwilligung speichert Version `entwurf-1`.
@@ -219,6 +245,7 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 - Mockup-Darstellungen mit KI-Artefakten wurden nicht übernommen (z. B. Logo).
 
 ## Sicherheitsprüfungen
+- Phase 9: Redaktion nur mit `content.manage`, Veröffentlichen nur mit `content.publish`; Medien-Typ/Größe in Browser, Zod und Datenbank; Speicherpfade nie an den Client; Bilder nur über sichtbare Inhalte; Texte nie als HTML (XSS-Tests); Support ohne Zugriff auf private Inhalte, interne Notizen nur für Support, keine Anhänge von Kindern; Benutzerdetails nur Stammdaten, E-Mail nur bei Erwachsenen; Selbstschutz bei Rollen/Sperre (pgTAP + Unit + E2E).
 - Phase 8: Elternansicht nur über RPCs mit `is_parent_of` + aktive Konten + Demo-Trennung; keine Rohdaten (Fortschritt, Ereignisse, Antworten) für Eltern lesbar; Materialien/Medien nur für freigeschaltete Module eines verknüpften Kindes (pgTAP + Unit + E2E).
 - Phase 6: Eigentümer-RLS auf allen persönlichen Tabellen (inkl. Super-Admin/Support ausgeschlossen), Klartext-Sperre per CHECK, AES-GCM mit Bindung an Person/Feld, Teilen nur über geprüfte Funktion, Abrufprotokoll, Grenzen (pgTAP + Unit + E2E).
 - Phase 5: Inhalte nur mit Lizenz + Freischaltung, Entwürfe unsichtbar, Medienpfade nur serverseitig, signierte URLs kurz gültig, Übungsantworten/Notizen nur für die Eigentümer:in (auch nicht für Super-Admins), Lehrkraft-Übersicht nur aggregiert (pgTAP + E2E).
@@ -242,5 +269,5 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 2. Offizielle Modultitel/Inhalte und Medien bereitstellen.
 3. `PRIVATE_CONTENT_KEYS` erzeugen und sicher verwahren (Verlust = Verlust aller Texte).
 4. Community-Regeltext und Rechtsgrundlage für das Aufdecken mit Schule/DSB klären.
-5. Offizielle Texte für „Impuls für den Familienalltag“ und Eltern-Materialien bereitstellen.
-6. Phase 9: Administration (CMS, Medien, Übungs-Builder, Support, Moderation).
+5. Offizielle Texte für „Impuls für den Familienalltag“ und Eltern-Materialien bereitstellen (jetzt direkt im CMS pflegbar).
+6. Phase 9a: Umfragen (§32) und Kalender (§33).

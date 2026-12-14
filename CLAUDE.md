@@ -131,3 +131,11 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Private Teilnehmer:innen: keine Community/Nachrichten/Projekte (`COMMUNITY_ROLES`, `PROJECT_ROLES` in `nav-config.ts`).
 - Freigegeben (Phase 8): Lernfortschritt + Transparenz · Materialien nur aus Programmen des Kindes · Impuls als CMS-Feld + Platzhalter · Private vorerst ohne Community.
 - Freigegeben (Phase 8, nachträglich): Wochenwerte nur Erstabschluss, ≤ 52 Wochen · Module mit Datum ohne Uhrzeit · Eltern sehen Klasse/Schule, keine Personen · Kinder lösen Verbindung nicht selbst · Lehrkräfte ohne Eltern-Materialien · Impulse wöchentlich, Pflege per RPC bis CMS · keine Projekte für Eltern/Private.
+
+## Administration (Phase 9)
+- CMS nur über `cms_*`-RPCs (Fassung + Audit); neue Inhaltsfelder dort und in `src/features/cms/schemas.ts` ergänzen. Veröffentlichen nur mit `content.publish`.
+- Formatierte Texte nur über `RichText` (`src/lib/rich-text/parse.ts`) darstellen – nie `dangerouslySetInnerHTML`; Links nur https, Bilder nur `media:<uuid>` über `/api/files?type=image&content=`.
+- Medien-/Anhang-Uploads: erst DB-Prüfung (`cms_create_media` bzw. `create_support_attachment`), dann signierte Upload-URL, dann Speicherprüfung + „ready“. Grenzen in `MEDIA_LIMITS` und `private.media_limits` gleich halten. Pfade nie an den Client.
+- Support sieht nur Stammdaten/Rollen/Lizenzen/Anfragen; keine Policies oder RPCs ergänzen, die Support/Admins private Inhalte zeigen. Keine „Als Benutzer anmelden“-Funktion.
+- Admin-Seiten prüfen das konkrete Recht (`getMyPermissions`) und zeigen sonst `NoPermission`; Hilfe-Texte (`help.faq`) nur Bedienung, keine Methodeninhalte.
+- Freigegeben (Phase 9): Supabase Storage privat/EU ohne Umwandlung (Video ≤ 2 GB) · einfache Formatierung ohne HTML · Support minimal ohne Übernahme, Anhänge nur Erwachsene (Bild/PDF ≤ 5 MB) · Umfragen/Kalender als Phase 9a.

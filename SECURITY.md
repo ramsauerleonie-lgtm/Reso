@@ -110,6 +110,15 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 - Impulse: nur veröffentlichte lesbar; Schreiben nur mit `content.manage` per RPC (Audit).
 - Private Teilnehmer:innen: Community, Nachrichten und Projekte serverseitig gesperrt (Bereichsschutz) und ausgeblendet; die Datenbank gibt ihnen ohnehin keine Gruppen oder Kontakte.
 
+## Administration, CMS und Support (Phase 9)
+
+- CMS-Schreibwege nur über RPCs mit `private.assert_editor` (`content.manage`, Veröffentlichen `content.publish`), jede Änderung mit Fassung und Audit.
+- Formatierte Texte werden nie als HTML gerendert; Links nur https (`rel="noopener noreferrer nofollow"`), Bilder nur als Verweis auf eigene Medien (`media:<uuid>`) und nur ausgeliefert, wenn der Inhalt für die Person sichtbar ist.
+- Medien: Typ- und Größenprüfung im Browser, in Zod und verbindlich in der Datenbank sowie per Bucket-Grenzen (Video ≤ 2 GB, Audio ≤ 500 MB, PDF ≤ 100 MB, Bild ≤ 10 MB, Untertitel ≤ 1 MB). Upload nur über signierte Upload-URLs nach DB-Prüfung; „fertig“ erst, wenn die Datei im Speicher liegt. Pfade nie an den Client.
+- Support: Zugriff nur für anfragende Person und `support.manage`; interne Notizen nur Support; der Support sieht Stammdaten, Rollen, Lizenzen und Anfragen – nie Check-ins, Reflexionen, Antworten oder private Nachrichten. Keine Anmeldung als andere Person. Anhänge nur Erwachsene, Download über kurzlebige URL, Löschfrist 90 Tage nach Abschluss.
+- Benutzerverwaltung: E-Mail-Adressen nur bei Erwachsenen und nur als exakte Suche; Rollen und Sperre nie für das eigene Konto; Sperre nur mit Begründung im Audit; Schülerkonten erhalten keine weiteren Rollen; Demo-Konten keine Verwaltungsrollen.
+- Einstellungen nur für freigegebene Schlüssel mit Wertprüfung; Punkte nie negativ.
+
 ## Rollen und Rechte
 
 - Rollen stehen nur in `user_roles`. Angemeldete Konten haben keine Schreibrechte darauf.
