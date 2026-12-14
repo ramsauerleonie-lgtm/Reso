@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Award, BarChart3, BookOpen, CalendarDays, Check, ListChecks, MessageCircle, Sparkles } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -21,6 +23,15 @@ import { cn } from "@/lib/utils";
  * Keine Ranglisten, keine Vergleiche mit anderen, keine Stimmungswerte.
  */
 export default async function ProgressPage() {
+  const t = await getTranslations("common");
+  return (
+    <Suspense fallback={<PageSkeleton label={t("loading")} />}>
+      <ProgressContent />
+    </Suspense>
+  );
+}
+
+async function ProgressContent() {
   const t = await getTranslations("progress");
   await appUser();
   const format = await getFormatter();

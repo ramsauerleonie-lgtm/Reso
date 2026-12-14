@@ -1,3 +1,4 @@
+import { dayPart } from "@/lib/day-part";
 import { Suspense } from "react";
 import { BarChart3, BookOpen, HeartHandshake, Lightbulb, MessagesSquare, UsersRound } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -42,7 +43,9 @@ async function FamilyHome({ searchParams }: Pick<PageProps<"/[locale]/family">, 
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={name ? t("app.greeting", { name }) : t("app.greetingAnonymous")} />
+      <PageHeader
+        title={name ? t("app.greeting", { name, part: dayPart() }) : t("app.greetingAnonymous", { part: dayPart() })}
+      />
       {user.isDemo ? <Card className="text-small text-body">{t("app.demoBanner")}</Card> : null}
       {!child ? (
         <EmptyState

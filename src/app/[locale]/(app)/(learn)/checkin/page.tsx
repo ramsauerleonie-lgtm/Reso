@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { getTranslations } from "next-intl/server";
 import { BackLink } from "@/features/growth/components/back-link";
 import { CheckinWizard } from "@/features/growth/components/checkin-form";
@@ -10,6 +12,15 @@ import { appUser } from "@/lib/auth/session";
  * (`my_share_targets` prüft beides in der Datenbank).
  */
 export default async function CheckinPage() {
+  const t = await getTranslations("common");
+  return (
+    <Suspense fallback={<PageSkeleton label={t("loading")} />}>
+      <CheckinContent />
+    </Suspense>
+  );
+}
+
+async function CheckinContent() {
   const t = await getTranslations("growth.checkin");
   await appUser();
   const targets = await getShareTargets();

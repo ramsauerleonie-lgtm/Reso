@@ -16,7 +16,7 @@ export function ActivityChart({ points }: { points: ActivityPoint[] }) {
     <figure className="flex flex-col gap-2">
       <div className="h-44 w-full" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={points} margin={{ top: 8, right: 12, bottom: 0, left: -28 }}>
+          <LineChart data={points} margin={{ top: 8, right: 12, bottom: 0, left: -28 }} accessibilityLayer={false}>
             <CartesianGrid vertical={false} stroke="var(--border)" />
             <XAxis
               dataKey="label"

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/features/app/components/page-header";
 import { BackLink } from "@/features/growth/components/back-link";
@@ -7,6 +9,15 @@ import { appUser } from "@/lib/auth/session";
 
 /** „Meine Stärken“ und „Meine Interessen“ – eigene Worte, keine vorgegebenen Listen. */
 export default async function StrengthsPage() {
+  const t = await getTranslations("common");
+  return (
+    <Suspense fallback={<PageSkeleton label={t("loading")} />}>
+      <StrengthsContent />
+    </Suspense>
+  );
+}
+
+async function StrengthsContent() {
   const t = await getTranslations("growth.traits");
   await appUser();
   const traits = await getTraits();

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { getTranslations } from "next-intl/server";
 import { ShieldCheck } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -14,6 +16,15 @@ import { appUser } from "@/lib/auth/session";
 
 /** „Datenschutz & Freigaben“ (Tafel 10 #3): Voreinstellung, Zählung, Freigaben und Zugriffsverlauf. */
 export default async function PrivacyPage() {
+  const t = await getTranslations("common");
+  return (
+    <Suspense fallback={<PageSkeleton label={t("loading")} />}>
+      <PrivacyContent />
+    </Suspense>
+  );
+}
+
+async function PrivacyContent() {
   const t = await getTranslations("growth.privacy");
   const user = await appUser();
   const isStudent = user.accountKind === "student";

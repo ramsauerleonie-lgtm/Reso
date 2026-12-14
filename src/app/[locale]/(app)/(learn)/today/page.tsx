@@ -1,3 +1,6 @@
+import { dayPart } from "@/lib/day-part";
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { UpcomingHints } from "@/features/events/components/reminders";
 import {
   BookOpen,
@@ -27,6 +30,15 @@ import { appUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export default async function TodayPage() {
+  const t = await getTranslations("common");
+  return (
+    <Suspense fallback={<PageSkeleton label={t("loading")} />}>
+      <TodayContent />
+    </Suspense>
+  );
+}
+
+async function TodayContent() {
   const t = await getTranslations("app");
   const user = await appUser();
   const supabase = await createSupabaseServerClient();
@@ -58,7 +70,9 @@ export default async function TodayPage() {
   const name = user.displayName ?? user.username;
   return (
     <>
-      <PageHeader title={name ? t("greeting", { name }) : t("greetingAnonymous")} />
+      <PageHeader
+        title={name ? t("greeting", { name, part: dayPart() }) : t("greetingAnonymous", { part: dayPart() })}
+      />
       {user.isDemo ? <Card className="mb-4 text-small text-body">{t("demoBanner")}</Card> : null}
       <UpcomingHints />
       <div className="flex flex-col gap-3">

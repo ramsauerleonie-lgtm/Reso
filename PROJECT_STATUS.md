@@ -1,6 +1,8 @@
 # PROJECT_STATUS – RESO | Resonanz Valley
 
-**Aktuelle Phase:** 10 – Integrationen (abgeschlossen, ohne laufendes Supabase-Projekt und ohne eingerichtete externe Dienste) · nächste: 11 – QA · Stand 2026‑12‑14
+**Aktuelle Phase:** 11 – QA (abgeschlossen, gegen lokale Datenbank + Supabase-Nachbildung, ohne echtes Supabase-Projekt) · nächste: 12 – Deployment-Vorbereitung · Stand 2026‑12‑14
+
+**Einsatz:** nur unternehmensintern, keine öffentliche Veröffentlichung (Angabe der Auftraggeberin, 2026‑12‑14). Die Sicherheits- und Datenschutzregeln gelten unverändert.
 
 Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage · 4 Schulverwaltung · 5 Programme · 6 Persönliche Entwicklung · 7 Community · **7a Projekte** · 8 Eltern/Private · 9 Administration (CMS, Medien, Übungs-Builder) · 10 Integrationen (Ablefy, E-Mail, Benachrichtigungen, KI) · 11 QA · 12 Deployment-Vorbereitung. (In früheren Fassungen dieser Datei stand fälschlich „4 – Programme & Inhalte“.)
 
@@ -124,8 +126,20 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
 - **KI (vorbereitet, aus):** austauschbare Anbieter-Schnittstelle (`src/lib/ai`), Adapter für Anthropic Claude über das offizielle SDK. Assistent `/assistant` nur für freigeschaltete Erwachsenen-Rollen (nie Schüler:innen), feste Sicherheitsregeln, keine Speicherung, Rate-Limit. KI-Moderation nur für Beiträge/Kommentare Erwachsener, Ergebnis nur Kategorien in einer Prüfliste für die Moderation, keine automatischen Sanktionen. Ohne Anbieter funktioniert die App vollständig.
 - **Tests:** 232 Unit-Tests (17 neu: Texte aller Hinweisarten in beiden Sprachen, Nachrichtenhinweis ohne Inhalt, nur interne Links, Text-E-Mail mit Abbestellhinweis, Zeitplan-Geheimnis, Testadressen, Kaufschema, Sicherheitsregeln im Systemprompt, Gesprächsgrenzen, keine Schüler:innen-Freischaltung, Einstellungen nur mit erlaubten Kanälen), 796 pgTAP-Prüfungen (110 neu: Eigentümer-Zugriff, Doppelhinweise, Kanäle nur für bestätigte Erwachsene außerhalb der Demo, Versand nur mit Service-Rolle, Abbestellen wirkt sofort, alle Auslöser inkl. Zielgruppe, Verwaltungsmitteilungen mit Bereich/Rollen/Demo-Trennung, Kaufeingang idempotent, unbekanntes Produkt, Testmodus nur fiktive Adressen, Übernahme nach Bestätigung, Verlängerung/Rückerstattung, maskiertes Protokoll, KI-Schalter ohne Schüler:innen, KI-Texte nur von Erwachsenen, Prüfliste nur für Moderation, keine automatische Sanktion), 138 E2E-Tests (neue Bereiche nur mit Sitzung, Zeitpläne ohne Geheimnis 401, Kauf-Webhooks 501, Service Worker ohne Cache). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
 
-## Offen (Phasen 11–12)
-Teilnahmezertifikate (aus Phase 9 verschoben, Vorlage/Text fehlt), Bilder/Anhänge in Community und Projekten (braucht Prüf- und Löschkonzept für Bilder von Kindern), Wissen, Demo-Zugang, PWA/Offline (Phase 12), Datenexport/Löschung, direkte Ablefy-Anbindung (wartet auf Dokumentation/Zugang). Nächste Phase: 11 – QA.
+### Phase 11 – QA
+- **Lokaler QA-Stack** (`scripts/local-stack/`, `npm run test:stack`, Details `TESTING.md`): Da Docker-Images und Supabase-Binärdateien in dieser Umgebung nicht ladbar sind, bildet ein kleiner Node-Server Supabase Auth und PostgREST über einer lokalen PostgreSQL-16-Datenbank mit allen Migrationen nach; RLS greift wie in Supabase. Fiktive QA-Welt „QA-Schule Nord [TEST]“ mit allen Rollen und Admin-Untergruppen.
+- **Rollen-Durchgang:** 13 Konten × (iPhone 14 + Desktop) = 26 Durchgänge, je bis zu 70 Seiten mit echter Anmeldung; geprüft auf Serverfehler, Fehlerseiten, Konsolenfehler, unübersetzte Texte und axe WCAG 2.2 AA. Ergebnis nach den Korrekturen: 26/26 ohne Befund.
+- **Datenschutz-/Mandantenabläufe (4/4 grün):** privater Check-in bleibt für Lehrkraft, Eltern und Support unsichtbar · Lehrkraft einer Schule kann Klasse/Schule/Schülerin einer anderen Schule nicht öffnen · Klasse anlegen → Beitritt per Code → Bestätigung → Anmeldung · Eltern sehen nur das verknüpfte Kind.
+- **Gefundene und behobene Fehler:**
+  - Alle App-Seiten: „Date.now() während des Prerenderings“ (Sitzungsprüfung vor `connection()`) → `connection()` in `getCurrentUser` und `createSupabaseServerClient`.
+  - 15 Seiten luden Daten außerhalb einer Suspense-Grenze (blockierte sofortige Navigation) → eigene Suspense mit Ladeskelett.
+  - Barrierefreiheit: fokussierbare Diagrammelemente in `aria-hidden`-Hüllen (Fortschritt, Eltern-Wochenansicht, Check-in-Verlauf, Umfrageergebnisse) → `accessibilityLayer={false}`; zu geringer Kontrast der Nummer gesperrter Module → `text-body` (Kontrasttest ergänzt).
+  - Avatar-Initialen aus Kennzeichnungen („[D“) → nur Buchstaben/Ziffern („AD“).
+- **Designabgleich** (Tafeln 03, 04, 05, 08, 10 gegen Screenshots iPhone 14): Aufbau, Farben, Karten, Ringe, Tab-Bar stimmen. Angepasst: Begrüßung nach Tageszeit („Guten Morgen/Hallo/Guten Abend“, Europe/Vienna), aktive Segment-Reiter in Navy wie Tafel, „Meine Programme“ im Profil. Verbleibende bewusste Abweichungen siehe „Bekannte Einschränkungen“.
+- **Tests:** 234 Unit-Tests (Übersetzungstest versteht jetzt ICU-Auswahltexte), 796 pgTAP-Prüfungen, 141 E2E-Tests, QA-Stack 26 Rollen-Durchgänge + 4 Abläufe (nach den letzten Änderungen erneut: Schüler:in Demo/QA, Lehrkraft QA, Eltern Demo, privat – mobil + Desktop, 10/10 ohne Befund). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei. Übersicht aller Testebenen: `TESTING.md`.
+
+## Offen (Phase 12)
+Teilnahmezertifikate (aus Phase 9 verschoben, Vorlage/Text fehlt), Bilder/Anhänge in Community und Projekten (braucht Prüf- und Löschkonzept für Bilder von Kindern), Wissen, Demo-Zugang, PWA/Offline (Phase 12), Datenexport/Löschung, direkte Ablefy-Anbindung (wartet auf Dokumentation/Zugang). Nächste Phase: 12 – Deployment-Vorbereitung.
 
 ## Abweichungen zur Erwartung
 - Statt der 21-seitigen PDF wurde eine Word-Datei mit 11 Tafeln geliefert, die nur die Schüler:innen-Sicht zeigt. Für Lehrkräfte, Eltern, Admin, Community, Ablefy, Support, Abmelde-Dialog gibt es keine Vorlage.
@@ -244,7 +258,7 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-14:
 9. Rate-Limits: 30 neue Umfragen/Tag, 30 Antworten/Stunde, 50 neue Veranstaltungen/Tag, 30 Anmeldungen/Stunde je Person.
 10. Namentlicher Export enthält Anzeigename und Datum der Antwort und wird im Audit protokolliert.
 
-## In Phase 10 getroffen
+## In Phase 10 getroffen – alle freigegeben 2026-12-14
 Vorab freigegeben (2026-12-14): Ablefy „neutral + manuell“ (Kauf-Schnittstelle ohne erfundene Endpunkte, Testmodus, Ablefy gesperrt bis Doku/Zugang) · E-Mail über beliebigen SMTP-Anbieter, nur an Erwachsene nach Opt-in, ohne private Inhalte · Push optional, nur nach Zustimmung, nur Erwachsene, ohne Inhalt · KI vorbereitet und aus, Assistent ohne Zugriff auf Check-ins/Reflexionen, Schüler:innen erst nach erneuter Freigabe, KI-Moderation nur als Hinweis ohne Namen.
 Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
 1. Sechs Bereiche für Einstellungen (Lernen, Nachrichten, Veranstaltungen & Umfragen, Lizenzen, Projekte, Verwaltung); Standard: In-App an, E-Mail/Push aus; Mitteilungen der Verwaltung sind in der App nicht abschaltbar.
@@ -261,6 +275,14 @@ Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
 12. KI-Adapter für Anthropic Claude (offizielles SDK); aktiv nur mit `AI_PROVIDER=anthropic`, `ANTHROPIC_API_KEY` **und** Admin-Schalter. Modell per `AI_MODEL` (Standard `claude-opus-5-5`, das leistungsfähigste aktuelle Modell; günstigere Modelle wählbar – Kostenfrage bei der Aktivierung); bei Ablehnungen leitet der Anbieter serverseitig auf ein Ausweichmodell um. Assistent: Verlauf nur im Browser, höchstens 20 Beiträge à 2000 Zeichen, 20 Anfragen je Stunde, Notruf-Hinweis (112).
 13. KI-Moderation: Prüfung im Hintergrund nach dem Veröffentlichen; Ergebnis nur Kategorien (Mobbing, Beleidigung, Diskriminierung, Bedrohung, Unangemessen, persönliche Daten, Spam) in einer Prüfliste für die globale Moderation; „Geprüft – erledigt“ wird protokolliert.
 14. `/settings` ist eine Übersicht (Benachrichtigungen, Datenschutz & Freigaben); die Lizenzseite zeigt den Aktivierungscode nicht erneut (nur gehasht gespeichert), sondern einen Hinweis.
+
+## In Phase 11 getroffen
+Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
+1. Eigener lokaler QA-Stack (Supabase-Nachbildung) statt Docker/Supabase CLI, nur für Tests; ersetzt nicht die einmalige Prüfung gegen ein echtes Supabase-Projekt vor dem Einsatz.
+2. Fiktive QA-Konten unter der nicht zustellbaren Domain `qa.reso.invalid`, gekennzeichnet mit `[TEST]`; nur in `fixtures.sql`, nicht im Seed.
+3. Begrüßung nach Tageszeit (5–10 Uhr „Guten Morgen“, ab 18 Uhr „Guten Abend“, sonst „Hallo“; Zeitzone Europe/Vienna) wie Tafel 03.
+4. Aktive Segment-Reiter (Programm, Wachstum, Klassen) Navy statt weiß, wie Tafel 05/08; CMS-Reiter unverändert.
+5. Profil zeigt „Meine Programme“ (Titel, Klasse, Fortschritt in %) wie Tafel 10.
 
 ## Noch offen
 - Modulanzahl School of Joy: Vorlage zeigt 12, Prompt nennt 13. Umsetzung CMS-gesteuert; Seed mit 13 Platzhaltermodulen, bis bestätigt.
@@ -299,8 +321,11 @@ Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
 - Bewusste Abweichungen von der Vorlage aus Barrierefreiheitsgründen (Navy statt Weiß auf Gold, dunklere Formularrahmen): siehe `DESIGN_SYSTEM.md` §2.
 - Sprachumschalter reagiert erst nach dem Laden des JavaScripts (Hydration).
 - Mockup-Darstellungen mit KI-Artefakten wurden nicht übernommen (z. B. Logo).
+- Designabweichungen (bewusst, Phase 11): Seitentitel „Fortschritt“/„Profil“ statt „Dein Fortschritt“/„Mein Profil“ (kürzer, passt zur Tab-Bezeichnung); Fortschritts-Kopfbereich ohne Illustration (keine Originalgrafik); kein eigener Bereich „Meine Klasse“ im Profil (Klasse steht bei den Programmen).
+- QA-Durchgang gegen die Supabase-Nachbildung: Storage (Medien, Anhänge) und Realtime sind dort nicht nachgebildet und nur über pgTAP/Unit geprüft.
 
 ## Sicherheitsprüfungen
+- Phase 11: Rollen-Durchgang mit echter Anmeldung (RLS aktiv) für alle 13 Rollen/Untergruppen; Abläufe Check-in-Privatsphäre, Mandantentrennung, Klassenbeitritt mit Bestätigung, Eltern nur eigenes Kind. Kein externer Penetrationstest.
 - Phase 10: Hinweise nur für Eigentümer:in; E-Mail/Push nur für bestätigte Erwachsene außerhalb der Demo, erneute Prüfung beim Versand; Push ohne Inhalt; Versand, Zeitpläne und Kaufeingang nur mit Service-Rolle bzw. `CRON_SECRET` (konstanter Vergleich, ohne Geheimnis immer 401); Kaufeingang idempotent, Testmodus nur fiktive Adressen, Protokoll maskiert und nur mit `licenses.manage`; Ablefy-Webhook gesperrt; KI aus, Schüler:innen nicht freischaltbar, nur Texte Erwachsener an den Anbieter, keine Speicherung von Gesprächen, keine automatischen Sanktionen (pgTAP + Unit + E2E).
 - Phase 9a: Zielgruppen serverseitig (Bereich, Rolle, Klasse/Schule, aktives Konto, Demo); Schüler:innen nur anonym (CHECK + RPC); anonyme Antworten ohne Person/Datum, Ergebnisse erst ab 5 bzw. Freitext ab 10, kein Rohexport anonym; Feedback ohne Personenbezug; Meeting-Links nur https und nur für Angemeldete; Teilnehmendenliste nur für Verwaltende; Kalenderdateien nur mit Sitzung (pgTAP + Unit + E2E).
 - Phase 9: Redaktion nur mit `content.manage`, Veröffentlichen nur mit `content.publish`; Medien-Typ/Größe in Browser, Zod und Datenbank; Speicherpfade nie an den Client; Bilder nur über sichtbare Inhalte; Texte nie als HTML (XSS-Tests); Support ohne Zugriff auf private Inhalte, interne Notizen nur für Support, keine Anhänge von Kindern; Benutzerdetails nur Stammdaten, E-Mail nur bei Erwachsenen; Selbstschutz bei Rollen/Sperre (pgTAP + Unit + E2E).
@@ -323,7 +348,7 @@ Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
 - Optimistische Weiterleitung geschützter Bereiche im Proxy (verbindliche Prüfung im Server + RLS).
 
 ## Nächste Schritte
-1. Phase 11 – QA (Barrierefreiheit, Rollen-Durchgänge, Sicherheits- und Datenschutzprüfung, Performance).
+1. Phase 12 – Deployment-Vorbereitung (PWA ohne private Daten im Cache, Produktionskonfiguration, Installations-, Admin-, Backup- und Deployment-Anleitung) – nach Freigabe.
 2. Supabase-Projekt anlegen (EU-Region), Migrationen einspielen, `.env.local` setzen, ersten Super-Admin vergeben, Abläufe einmal Ende-zu-Ende prüfen (nach Freigabe, nach Fertigstellung der App).
 3. Offizielle Modultitel/Inhalte und Medien bereitstellen.
 4. `PRIVATE_CONTENT_KEYS` erzeugen und sicher verwahren (Verlust = Verlust aller Texte).

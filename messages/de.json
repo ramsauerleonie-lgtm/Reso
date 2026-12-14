@@ -527,8 +527,8 @@
     }
   },
   "app": {
-    "greeting": "Hallo {name}",
-    "greetingAnonymous": "Hallo",
+    "greeting": "{part, select, morning {Guten Morgen} evening {Guten Abend} other {Hallo}}, {name}",
+    "greetingAnonymous": "{part, select, morning {Guten Morgen} evening {Guten Abend} other {Hallo}}",
     "demoBanner": "Demo-Konto – alle Inhalte sind fiktiv.",
     "comingSoonTitle": "Dieser Bereich wird gerade aufgebaut",
     "comingSoonText": "Hier erscheinen bald deine Inhalte. Bis dahin gibt es hier noch nichts zu tun.",
@@ -592,7 +592,10 @@
       "events": "Kalender & Veranstaltungen",
       "surveys": "Umfragen",
       "notificationSettings": "Benachrichtigungen",
-      "assistant": "KI-Assistent"
+      "assistant": "KI-Assistent",
+      "programsLabel": "Meine Programme",
+      "classLabel": "Klasse {name}",
+      "percentDone": "{percent} %"
     }
   },
   "teach": {

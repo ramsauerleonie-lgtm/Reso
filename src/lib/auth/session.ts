@@ -27,12 +27,10 @@ export type AppUser = {
  * aus der Datenbank unter RLS. Pro Anfrage einmal ausgeführt (React cache).
  */
 export const getCurrentUser = cache(async (): Promise<AppUser | null> => {
-  if (!isSupabaseConfigured()) {
-    // Erst zur Anfragezeit entscheiden (nicht beim Vorab-Rendern), damit keine
-    // statische Weiterleitung in die Shell gerät.
-    await connection();
-    return null;
-  }
+  // Immer erst zur Anfragezeit: ohne Supabase keine statische Weiterleitung in der Shell,
+  // mit Supabase liest die Sitzungsprüfung Uhrzeit/Cookies (darf nicht vorab gerendert werden).
+  await connection();
+  if (!isSupabaseConfigured()) return null;
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.getClaims();
   const userId = data?.claims?.sub;

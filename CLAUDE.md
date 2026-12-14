@@ -158,3 +158,9 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Push-Service-Worker ohne Cache; PWA-Cache (Phase 12) darf keine `/api`, Benachrichtigungen oder private Seiten speichern.
 - Freigegeben (Phase 10): Ablefy neutral + manuell · E-Mail SMTP neutral, nur Erwachsene nach Opt-in · Push optional ohne Inhalt · KI vorbereitet und aus.
 
+## QA (Phase 11)
+- Seiten mit Datenabfragen rendern ihren Inhalt in einer eigenen `<Suspense fallback={<PageSkeleton/>}>` (sonst blockiert „uncached data“ die Navigation). `getCurrentUser` und `createSupabaseServerClient` rufen `connection()` auf – nicht entfernen.
+- Diagramme in `aria-hidden`-Hüllen mit `accessibilityLayer={false}` (Recharts); Daten zusätzlich als Tabelle.
+- Lokaler QA-Stack (`scripts/local-stack/`, `npm run test:stack`) nur für Tests/Entwicklung, nie in Produktion; Testkonten nur `@qa.reso.invalid` mit `[TEST]`. Details: `TESTING.md`.
+- Neue Rollen-Startseiten in `tests/stack/walkthrough.spec.ts`, neue Datenschutzabläufe in `tests/stack/flows.spec.ts` ergänzen.
+- Freigegeben (Phase 10, nachträglich): alle 14 Entscheidungen laut PROJECT_STATUS. Einsatz nur unternehmensintern, keine öffentliche Veröffentlichung (Sicherheitsregeln gelten unverändert).

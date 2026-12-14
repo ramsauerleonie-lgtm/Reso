@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { getTranslations } from "next-intl/server";
 import { Inbox } from "lucide-react";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -11,6 +13,15 @@ import { appUser } from "@/lib/auth/session";
  * Reflexionen. Keine Übersichten, keine Auswertung über Schüler:innen hinweg.
  */
 export default async function SharedPage() {
+  const t = await getTranslations("common");
+  return (
+    <Suspense fallback={<PageSkeleton label={t("loading")} />}>
+      <SharedContent />
+    </Suspense>
+  );
+}
+
+async function SharedContent() {
   const t = await getTranslations("growth.teacher");
   await appUser();
   const rows = await getSharedWithMe();

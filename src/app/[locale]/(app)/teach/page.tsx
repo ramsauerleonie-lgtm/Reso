@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
 import {
   BookOpen,
   ClipboardList,
@@ -29,6 +31,15 @@ import { appUser } from "@/lib/auth/session";
  * aus Klassen- und Zugangsdaten, nie aus Check-ins.
  */
 export default async function TeachOverviewPage() {
+  const t = await getTranslations("common");
+  return (
+    <Suspense fallback={<PageSkeleton label={t("loading")} />}>
+      <TeachOverviewContent />
+    </Suspense>
+  );
+}
+
+async function TeachOverviewContent() {
   const t = await getTranslations("teach");
   const user = await appUser();
   const [schools, classes, students] = await Promise.all([

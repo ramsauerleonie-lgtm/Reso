@@ -12,7 +12,9 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "db:test": "bash scripts/db/test.sh",
-    "db:types": "bash scripts/db/test.sh types"
+    "db:types": "bash scripts/db/test.sh types",
+    "test:stack": "playwright test -c playwright.stack.config.ts",
+    "stack": "bash scripts/local-stack/start.sh"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
@@ -54,6 +56,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "jsdom": "^31.3.0",
+    "pg": "^8.23.1",
     "prettier": "^3.10.2",
     "supabase": "^3.6.0",
     "tailwindcss": "4.3.3",

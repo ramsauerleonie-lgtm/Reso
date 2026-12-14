@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { getPublicSupabaseEnv } from "@/lib/env";
 import type { Database } from "./database.types";
 
@@ -18,6 +19,8 @@ export class SupabaseNotConfiguredError extends Error {
 export async function createSupabaseServerClient() {
   const env = getPublicSupabaseEnv();
   if (!env) throw new SupabaseNotConfiguredError();
+  // Immer zur Anfragezeit (Sitzungsprüfung liest Uhrzeit/Cookies; nie vorab rendern).
+  await connection();
   const cookieStore = await cookies();
 
   return createServerClient<Database>(env.url, env.anonKey, {

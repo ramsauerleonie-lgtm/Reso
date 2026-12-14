@@ -31,7 +31,11 @@ export function CheckinCharts({
             <p className="mb-1 text-small font-semibold text-foreground">{tc(`dimensions.${d}`)}</p>
             <div className="h-32 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={series[d]} margin={{ top: 6, right: 8, bottom: 0, left: -32 }}>
+                <LineChart
+                  accessibilityLayer={false}
+                  data={series[d]}
+                  margin={{ top: 6, right: 8, bottom: 0, left: -32 }}
+                >
                   <CartesianGrid vertical={false} stroke="var(--border)" />
                   <XAxis
                     dataKey="label"

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { getTranslations } from "next-intl/server";
 import { Award, BarChart3, BookHeart, Bookmark, Heart, Sparkles, Target, TrendingUp } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -9,6 +11,15 @@ import { appUser } from "@/lib/auth/session";
 
 /** „Meine Entwicklung“ (Master-Prompt §25): geschützter persönlicher Bereich – nur für die Person selbst. */
 export default async function GrowthPage() {
+  const t = await getTranslations("common");
+  return (
+    <Suspense fallback={<PageSkeleton label={t("loading")} />}>
+      <GrowthContent />
+    </Suspense>
+  );
+}
+
+async function GrowthContent() {
   const t = await getTranslations("growth.hub");
   await appUser();
   const [journal, goals, traits, achievements] = await Promise.all([

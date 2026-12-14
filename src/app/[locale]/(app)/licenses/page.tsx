@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { redirect } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { KeyRound, Link2 } from "lucide-react";
@@ -14,6 +16,15 @@ import { integrationStatus } from "@/lib/integrations/config";
 
 /** Eigene Lizenzen und „Lizenzcode eingeben“ (Erwachsene; nicht für Schülerkonten). */
 export default async function LicensesPage() {
+  const t = await getTranslations("common");
+  return (
+    <Suspense fallback={<PageSkeleton label={t("loading")} />}>
+      <LicensesContent />
+    </Suspense>
+  );
+}
+
+async function LicensesContent() {
   const user = await appUser();
   const locale = await getLocale();
   if (user.accountKind === "student") redirect(`/${locale}/today`);

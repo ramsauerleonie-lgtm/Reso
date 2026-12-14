@@ -159,9 +159,10 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 
 ## Tests
 
-- `supabase/tests/database/*.sql` (pgTAP, 174 Prüfungen): RLS auf allen Tabellen, keine anon-Rechte, fester `search_path`, keine Selbstvergabe von Rollen, Mandantentrennung, Demo-Isolation, Code-Hashing, Ablauf, Widerruf, Einmaligkeit, Rate-Limits, Einladungen; Phase 4: Mandantentrennung der Schulverwaltung, Platzgrenzen, Lizenzstatus, gesperrte Konten, Demo-Trennung bei Lizenzen.
+- `supabase/tests/database/*.sql` (pgTAP, 796 Prüfungen): RLS auf allen Tabellen, keine anon-Rechte, fester `search_path`, keine Selbstvergabe von Rollen, Mandantentrennung, Demo-Isolation, Code-Hashing, Ablauf, Widerruf, Einmaligkeit, Rate-Limits, Einladungen; Phase 4: Mandantentrennung der Schulverwaltung, Platzgrenzen, Lizenzstatus, gesperrte Konten, Demo-Trennung bei Lizenzen.
 - Unit-Tests: signierte Tokens (Fälschung, Ablauf, Zweckbindung), Passwortableitung, Validierung (PIN, Codes, Weiterleitungsziele).
 - E2E: Weiterleitung geschützter Bereiche, serverseitige Validierung, sicheres Scheitern bei nicht erreichbarer Datenbank, gefälschtes Beitritts-Cookie.
+- QA-Stack (Phase 11, `TESTING.md`): echte Anmeldung aller 13 Rollen/Untergruppen mit aktiver RLS; Abläufe: privater Check-in für Lehrkraft/Eltern/Support unsichtbar, Mandantentrennung über direkte URLs, Klassenbeitritt nur nach Bestätigung, Eltern nur verknüpftes Kind. Die Supabase-Nachbildung nutzt feste Test-Schlüssel und darf nie produktiv laufen.
 
 ## Bekannte Grenzen / offene Punkte
 

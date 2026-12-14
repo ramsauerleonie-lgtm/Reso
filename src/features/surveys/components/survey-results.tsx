@@ -36,7 +36,13 @@ function DistributionChart({ q }: { q: QuestionResult }) {
     <figure className="flex flex-col gap-2">
       <div style={{ height }} className="w-full" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={rows} layout="vertical" margin={{ top: 4, right: 40, bottom: 4, left: 4 }} barCategoryGap={8}>
+          <BarChart
+            accessibilityLayer={false}
+            data={rows}
+            layout="vertical"
+            margin={{ top: 4, right: 40, bottom: 4, left: 4 }}
+            barCategoryGap={8}
+          >
             <XAxis type="number" hide allowDecimals={false} domain={[0, (max: number) => Math.max(1, max)]} />
             <YAxis
               type="category"

@@ -33,7 +33,7 @@ export function ModuleCard({ number, title, status, media, labels, current, clas
             "grid size-8 shrink-0 place-items-center rounded-full text-small font-semibold",
             status === "completed" && "bg-success-fill text-white",
             (status === "started" || status === "available") && "bg-accent text-accent-foreground",
-            locked && "bg-track text-muted",
+            locked && "bg-track text-body",
           )}
         >
           {number}

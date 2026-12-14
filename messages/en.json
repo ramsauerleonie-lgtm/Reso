@@ -527,8 +527,8 @@
     }
   },
   "app": {
-    "greeting": "Hello {name}",
-    "greetingAnonymous": "Hello",
+    "greeting": "{part, select, morning {Good morning} evening {Good evening} other {Hello}}, {name}",
+    "greetingAnonymous": "{part, select, morning {Good morning} evening {Good evening} other {Hello}}",
     "demoBanner": "Demo account – all content is fictional.",
     "comingSoonTitle": "This area is being built",
     "comingSoonText": "Your content will appear here soon. There is nothing to do here yet.",
@@ -592,7 +592,10 @@
       "events": "Calendar & events",
       "surveys": "Surveys",
       "notificationSettings": "Notifications",
-      "assistant": "AI assistant"
+      "assistant": "AI assistant",
+      "programsLabel": "My programmes",
+      "classLabel": "Class {name}",
+      "percentDone": "{percent}%"
     }
   },
   "teach": {

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { getTranslations } from "next-intl/server";
 import { Target } from "lucide-react";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -9,6 +11,15 @@ import { appUser } from "@/lib/auth/session";
 
 /** „Meine Ziele“: selbst gesetzte Ziele mit Schritten. Kein Druck – pausieren ist jederzeit möglich. */
 export default async function GoalsPage() {
+  const t = await getTranslations("common");
+  return (
+    <Suspense fallback={<PageSkeleton label={t("loading")} />}>
+      <GoalsContent />
+    </Suspense>
+  );
+}
+
+async function GoalsContent() {
   const t = await getTranslations("growth.goals");
   await appUser();
   const goals = await getGoals();

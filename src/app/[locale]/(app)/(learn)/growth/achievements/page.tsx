@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { getTranslations } from "next-intl/server";
 import { Award } from "lucide-react";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -9,6 +11,15 @@ import { appUser } from "@/lib/auth/session";
 
 /** Resonanzpunkte, Abzeichen und Meilensteine – nur sichtbar für die Person selbst, ohne Ranglisten. */
 export default async function AchievementsPage() {
+  const t = await getTranslations("common");
+  return (
+    <Suspense fallback={<PageSkeleton label={t("loading")} />}>
+      <AchievementsContent />
+    </Suspense>
+  );
+}
+
+async function AchievementsContent() {
   const t = await getTranslations("growth.achievements");
   await appUser();
   const data = await getAchievements();

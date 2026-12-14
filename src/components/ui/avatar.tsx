@@ -10,14 +10,13 @@ export function Avatar({
   size?: "sm" | "md" | "lg";
   className?: string;
 }) {
-  const initials =
-    name
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((p) => p[0]!.toUpperCase())
-      .join("") || "?";
-  const display = initials.length === 1 ? name.slice(0, 2).toUpperCase() : initials;
+  // Nur Buchstaben/Ziffern berücksichtigen (z. B. „Ada [DEMO]“ → „AD“, nicht „A[“).
+  const words = name
+    .split(/\s+/)
+    .map((w) => w.replace(/[^\p{L}\p{N}]/gu, ""))
+    .filter(Boolean);
+  const display =
+    (words.length >= 2 ? words[0]![0]! + words[1]![0]! : (words[0]?.slice(0, 2) ?? "")).toUpperCase() || "?";
   return (
     <span
       aria-hidden="true"

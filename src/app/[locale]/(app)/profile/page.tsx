@@ -1,7 +1,11 @@
-import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getPrograms } from "@/features/programs/queries";
 import { getAssistantAvailable } from "@/features/assistant/queries";
 import {
   Bell,
+  BookOpen,
   Bot,
   ChevronRight,
   FolderKanban,
@@ -24,12 +28,24 @@ import { COMMUNITY_ROLES, PROJECT_ROLES } from "@/components/layout/nav-config";
 import { appUser } from "@/lib/auth/session";
 
 export default async function ProfilePage() {
+  const t = await getTranslations("common");
+  return (
+    <Suspense fallback={<PageSkeleton label={t("loading")} />}>
+      <ProfileContent />
+    </Suspense>
+  );
+}
+
+async function ProfileContent() {
   const t = await getTranslations("app.profile");
   const user = await appUser();
   const name = user.displayName ?? user.username ?? "";
   const hasCommunity = user.roles.some((r) => (COMMUNITY_ROLES as readonly string[]).includes(r));
   const hasProjects = user.roles.some((r) => (PROJECT_ROLES as readonly string[]).includes(r));
   const assistant = user.accountKind === "adult" ? await getAssistantAvailable() : false;
+  const learner = user.roles.some((r) => r === "student" || r === "private");
+  // Tafel 10 #1: eigene Programme mit Klasse und Fortschritt (nur Lernaktivität).
+  const myPrograms = learner ? (await getPrograms(await getLocale())).filter((p) => p.mine) : [];
   return (
     <>
       <PageHeader title={t("title")} />
@@ -44,6 +60,33 @@ export default async function ProfilePage() {
           ) : null}
         </div>
       </Card>
+      {myPrograms.length ? (
+        <nav aria-label={t("programsLabel")} className="mt-4">
+          <ul className="flex flex-col gap-3">
+            {myPrograms.map((p) => {
+              const percent = p.mine!.total ? Math.round((p.mine!.completed / p.mine!.total) * 100) : 0;
+              return (
+                <li key={p.id}>
+                  <Link
+                    href={`/programs/${p.slug}`}
+                    className="flex min-h-11 items-center gap-3 rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
+                  >
+                    <BookOpen aria-hidden className="size-5 shrink-0 text-foreground" />
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="truncate text-base font-medium text-foreground">{p.title}</span>
+                      {p.mine!.className ? (
+                        <span className="text-small text-body">{t("classLabel", { name: p.mine!.className })}</span>
+                      ) : null}
+                    </span>
+                    <span className="tabular text-small text-body">{t("percentDone", { percent })}</span>
+                    <ChevronRight aria-hidden className="size-5 shrink-0 text-foreground" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      ) : null}
       <dl className="mt-6 flex flex-col gap-4">
         <div className="flex flex-col gap-1">
           <dt className="text-small font-medium text-muted">{t("roles")}</dt>

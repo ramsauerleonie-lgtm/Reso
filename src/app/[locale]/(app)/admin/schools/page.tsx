@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { ChevronRight, School } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -9,6 +11,15 @@ import { appUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export default async function AdminSchoolsPage() {
+  const t = await getTranslations("common");
+  return (
+    <Suspense fallback={<PageSkeleton label={t("loading")} />}>
+      <AdminSchoolsContent />
+    </Suspense>
+  );
+}
+
+async function AdminSchoolsContent() {
   const t = await getTranslations("admin");
   await appUser();
   const supabase = await createSupabaseServerClient();

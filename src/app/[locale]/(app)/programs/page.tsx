@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BookOpen } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -12,6 +14,15 @@ import { appUser } from "@/lib/auth/session";
 
 /** Meine Programme (Tafel 04 #1): zugewiesen über die Klasse bzw. eigene Lizenz. */
 export default async function ProgramsPage() {
+  const t = await getTranslations("common");
+  return (
+    <Suspense fallback={<PageSkeleton label={t("loading")} />}>
+      <ProgramsContent />
+    </Suspense>
+  );
+}
+
+async function ProgramsContent() {
   const t = await getTranslations("programs");
   const locale = await getLocale();
   const user = await appUser();

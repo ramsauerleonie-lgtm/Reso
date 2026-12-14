@@ -40,6 +40,7 @@ const TEXT_PAIRS: [string, string][] = [
   ["--foreground", "--surface"],
   ["--foreground-body", "--surface"],
   ["--foreground-body", "--background"],
+  ["--foreground-body", "--track"],
   ["--foreground-muted", "--surface"],
   ["--foreground-muted", "--background"],
   ["--foreground-muted", "--surface-muted"],

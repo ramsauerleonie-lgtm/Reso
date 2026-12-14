@@ -21,7 +21,12 @@ export function WeeklyChart({ weeks, childName }: { weeks: Week[]; childName: st
     <figure className="flex flex-col gap-2">
       <div className="h-48 w-full" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: -28 }} barCategoryGap={4}>
+          <BarChart
+            accessibilityLayer={false}
+            data={points}
+            margin={{ top: 8, right: 8, bottom: 0, left: -28 }}
+            barCategoryGap={4}
+          >
             <CartesianGrid vertical={false} stroke="var(--border)" />
             <XAxis
               dataKey="label"

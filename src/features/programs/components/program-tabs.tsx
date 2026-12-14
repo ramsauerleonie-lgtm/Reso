@@ -19,7 +19,7 @@ export function ProgramTabs({ active }: { active: "mine" | "discover" }) {
           className={cn(
             "grid h-11 place-items-center rounded-[calc(var(--radius-md)-4px)] text-small font-medium",
             "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
-            tab.key === active ? "bg-surface text-foreground shadow-card" : "text-body hover:text-foreground",
+            tab.key === active ? "bg-accent text-accent-foreground shadow-card" : "text-body hover:text-foreground",
           )}
         >
           {tab.label}

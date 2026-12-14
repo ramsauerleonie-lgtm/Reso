@@ -26,6 +26,7 @@ Ohne Supabase-Werte laufen alle öffentlichen Seiten; Anmeldung und App-Bereiche
 | `npm test` | Unit-Tests (Vitest) |
 | `npm run test:e2e -- --trace off` | E2E- und Barrierefreiheitstests (Playwright: mobil, Desktop, Modus „verbunden“ mit Testkonfiguration) |
 | `npm run db:test` | Migrationen + pgTAP-Tests gegen temporäres PostgreSQL 16 (ohne Docker) |
+| `npm run test:stack -- --trace off` | QA-Durchgang aller Rollen gegen lokale Datenbank + Supabase-Nachbildung (siehe `TESTING.md`) |
 | `npm run db:types` | TypeScript-Typen aus dem Datenbankschema erzeugen |
 
 Interne Seiten in der Entwicklung:
@@ -34,5 +35,5 @@ Interne Seiten in der Entwicklung:
 
 ## Dokumentation
 
-`CLAUDE.md` (Projektregeln) · `PROJECT_STATUS.md` · `ARCHITECTURE.md` · `DATABASE.md` · `SECURITY.md` · `ADMIN_GUIDE.md` · `DESIGN_REFERENCE.md` · `DESIGN_SYSTEM.md`
-Weitere Dokumente (PRIVACY, ABLEFY_INTEGRATION, DEPLOYMENT, TESTING) entstehen in den jeweiligen Phasen.
+`CLAUDE.md` (Projektregeln) · `PROJECT_STATUS.md` · `ARCHITECTURE.md` · `DATABASE.md` · `SECURITY.md` · `ADMIN_GUIDE.md` · `DESIGN_REFERENCE.md` · `DESIGN_SYSTEM.md` · `TESTING.md`
+Weitere Dokumente (PRIVACY, ABLEFY_INTEGRATION, DEPLOYMENT) entstehen in den jeweiligen Phasen.
