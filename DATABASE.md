@@ -272,6 +272,22 @@ Voraussetzungen ohne Docker: PostgreSQL 16 mit `pgcrypto`, `citext` und `pgtap` 
 
 `supabase/seed.sql` enthält ausschließlich fiktive, als `[DEMO]` gekennzeichnete Daten: eine Demo-Schule, eine Lehrkraft, zwei Schüler:innen (eine bestätigt, eine angefragt), ein Elternkonto und eine Demo-Lizenz (School of Joy – Deutsch, 30 Plätze) für die Klasse Demo 7b (seit 65 Tagen freigeschaltet → Module 1–3 verfügbar). Module 1–3 enthalten `[DEMO]`-Einheiten (Video, Audio, Workbook, Übungen, Gruppenaufgabe, Lehrkraft-PDF); die Medienpfade `demo/...` müssen im Bucket nicht existieren. Die Konten haben kein Passwort. Niemals in Produktion einspielen.
 
+## Umfragen, Feedback, Kalender (Phase 9a)
+
+Migration `20261214000100_surveys_events.sql`. Rechte `surveys.manage`, `events.manage` (super_admin, content_manager, school_admin), `feedback.read` (super_admin, content_manager). Alle Tabellen mit RLS ohne Policies und ohne Tabellenrechte – nur RPCs.
+
+| Tabelle | Inhalt |
+|---|---|
+| `surveys` | Bereich (`global`/`school`/`class`), Zielgruppe (Rollen), `is_anonymous` (CHECK: mit Schüler:innen immer anonym), Status, Zeitraum, Wiederholung, `is_demo` |
+| `survey_questions` | Art, Text, Optionen (`[{id,label}]`), Skala, Pflicht |
+| `survey_participations` | Umfrage + Runde + Person (ohne Zeitstempel) – verhindert Doppelantworten |
+| `survey_responses` / `survey_answers` | Antwortbogen; anonym ohne `respondent_id` und ohne Datum |
+| `feedback` | Ziel (App/Programm/Modul/Inhalt/Übung), Art, Bewertung 1–5, Text, **nur Rolle**, Status, Datum |
+| `events` | Bereich/Zielgruppe, Kategorie, Zeit (≤ 14 Tage), Ort, `meeting_url` (nur https), Anmeldung/Plätze/Frist, Status |
+| `event_registrations` | Anmeldung + Erinnerung (60/1440 Minuten) |
+
+RPCs: `save_survey`, `set_survey_status`, `delete_survey`, `my_surveys`, `survey_form`, `submit_survey`, `managed_surveys`, `survey_results` (anonym: < 5 Antworten → keine Zahlen, Freitext erst ab 10, gemischt, ohne Datum), `survey_export` (nur namentlich, Audit), `my_organizer_scopes`, `submit_feedback`, `feedback_inbox`, `set_feedback_status`, `save_event`, `set_event_status`, `delete_event`, `event_calendar`, `event_detail`, `register_event`, `cancel_event_registration`, `set_event_reminder`, `event_participants`, `my_event_reminders`, `my_registered_events`. Hilfsfunktionen: `private.in_audience`, `audience_fits`, `can_organize`, `resolve_scope`, `survey_round`, `can_manage_survey`, `can_manage_event`, `event_visible`.
+
 ## Ersten Super-Admin einrichten
 
 Rollen können nur von Personen mit `users.manage_roles` vergeben werden. Der erste Super-Admin wird deshalb einmalig im SQL-Editor des Supabase-Projekts (als `postgres`) eingetragen, nachdem sich die Person registriert und ihre E-Mail bestätigt hat:

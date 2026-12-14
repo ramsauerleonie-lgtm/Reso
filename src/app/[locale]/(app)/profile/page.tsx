@@ -3,6 +3,8 @@ import {
   ChevronRight,
   FolderKanban,
   KeyRound,
+  CalendarDays,
+  ClipboardList,
   LifeBuoy,
   MessagesSquare,
   ShieldCheck,
@@ -105,6 +107,26 @@ export default async function ProfilePage() {
             <ChevronRight aria-hidden className="size-5 text-foreground" />
           </Link>
         ) : null}
+        <Link
+          href="/events"
+          className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
+        >
+          <span className="flex items-center gap-3 font-medium text-foreground">
+            <CalendarDays aria-hidden className="size-5" />
+            {t("events")}
+          </span>
+          <ChevronRight aria-hidden className="size-5 text-foreground" />
+        </Link>
+        <Link
+          href="/surveys"
+          className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
+        >
+          <span className="flex items-center gap-3 font-medium text-foreground">
+            <ClipboardList aria-hidden className="size-5" />
+            {t("surveys")}
+          </span>
+          <ChevronRight aria-hidden className="size-5 text-foreground" />
+        </Link>
         <Link
           href="/profile/privacy"
           className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"

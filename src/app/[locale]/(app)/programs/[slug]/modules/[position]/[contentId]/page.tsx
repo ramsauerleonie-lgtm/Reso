@@ -1,4 +1,5 @@
 import { contentImageSrc, RichText } from "@/components/ui/rich-text";
+import { FeedbackButton } from "@/features/feedback/components/feedback-button";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -141,9 +142,16 @@ async function ContentView({ params }: Pick<Props, "params">) {
         <MarkDone contentId={content.id} track={track} completed={completed} />
       ) : null}
 
-      <Button variant="ghost" asChild className="self-start">
-        <Link href={moduleHref}>{t("backToModule")}</Link>
-      </Button>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Button variant="ghost" asChild>
+          <Link href={moduleHref}>{t("backToModule")}</Link>
+        </Button>
+        {content.kind === "exercise" && exercises.length === 1 ? (
+          <FeedbackButton targetType="exercise" targetId={exercises[0]!.id} />
+        ) : (
+          <FeedbackButton targetType="content" targetId={content.id} />
+        )}
+      </div>
     </article>
   );
 }

@@ -7,10 +7,10 @@ Stand: Phase 4 (2026-12-13). Beschreibt die Verwaltungsfunktionen, die bereits u
 | Rolle | Wirkung |
 |---|---|
 | `super_admin` | alle Berechtigungen |
-| `school_admin` | nur für die eigene Schule: Stammdaten, Lehrkräfte einladen, alle Klassen der Schule verwalten |
+| `school_admin` | nur für die eigene Schule: Stammdaten, Lehrkräfte einladen, alle Klassen der Schule verwalten, Umfragen und Veranstaltungen der Schule |
 | `license_manager` | Lizenzen anlegen, ändern, verlängern, Aktivierungscodes erzeugen |
 | `support` | Stammdaten lesen, Support-Anfragen bearbeiten – keine privaten Inhalte |
-| `content_manager` | Inhalte, Medien, Übungen und Impulse pflegen und veröffentlichen |
+| `content_manager` | Inhalte, Medien, Übungen und Impulse pflegen und veröffentlichen; Umfragen und Veranstaltungen für alle; Feedback lesen |
 | `moderator` | Community-Moderation |
 
 Keine Rolle gibt Zugriff auf Check-ins, Reflexionen, Tagebuch oder private Nachrichten. Niemand kann die eigenen Rollen ändern. Den ersten Super-Admin einrichten: siehe `DATABASE.md`.
@@ -128,3 +128,23 @@ Die Bedienung für Lehrkräfte steht unter `/teach`:
 
 - `/admin/users`: Suche nach Name oder Benutzername, E-Mail nur als vollständige Adresse (nur Erwachsene). Details zeigen Stammdaten, Schulen/Klassen, Rollen. Rollen vergeben/entziehen und Konten sperren nur mit `users.manage_roles`; Sperren braucht eine Begründung (Audit). Eigene Rollen/das eigene Konto sind nicht änderbar.
 - `/admin/settings`: Wochenziel (1–50) und Punktewerte (0–100). Punkte gibt es nie für Check-ins oder Stimmungen und nie als Abzug.
+
+## Umfragen (Phase 9a) – `/surveys`
+
+- Anlegen: Admins mit `surveys.manage` für alle oder eine Schule, Lehrkräfte für eigene Klassen. Neue Umfragen sind Entwürfe; „Vorschau“ zeigt den Fragebogen ohne zu speichern.
+- Zielgruppe je Bereich: Klasse → Schüler:innen/Eltern, Schule → zusätzlich Lehrkräfte, alle → zusätzlich private Teilnehmer:innen. Mit Schüler:innen ist die Umfrage immer anonym; namentliche Umfragen nur für Erwachsene.
+- Auswertung: anonym erst ab 5 Antworten, Freitext erst ab 10 (gemischt, ohne Datum). CSV: anonym nur Zusammenfassung; namentlich zusätzlich alle Antworten (wird protokolliert).
+- Nach der ersten Antwort sind Fragen, Zielgruppe, Anonymität und Wiederholung fest. Löschen entfernt alle Antworten.
+- Bitte keine Fragen stellen, die einzelne Personen erkennbar machen (z. B. Name, Geburtsdatum, sehr spezielle Merkmale).
+
+## Veranstaltungen (Phase 9a) – `/events`
+
+- Anlegen: Admins mit `events.manage` (alle/Schule), Lehrkräfte für eigene Klassen und ihre Schule. Entwürfe sind nur für Verwaltende sichtbar.
+- Meeting-Links nur https; sichtbar erst nach Anmeldung. Plätze und Anmeldeschluss optional.
+- Mit Anmeldungen kann eine Veranstaltung nur abgesagt, nicht gelöscht werden. Die Teilnehmendenliste (Name + Rolle) sehen nur Verwaltende.
+- Erinnerungen (1 Stunde/1 Tag vorher) erscheinen bis Phase 10 nur in der App.
+
+## Feedback (Phase 9a) – `/admin/feedback`
+
+- Recht `feedback.read`. Feedback enthält keine Namen, nur Rolle, Bewertung, Text und Datum. Status: neu → gelesen → erledigt. Es gibt keine Antwortfunktion; Rückfragen laufen über den Support.
+

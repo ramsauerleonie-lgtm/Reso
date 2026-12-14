@@ -119,6 +119,14 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 - Benutzerverwaltung: E-Mail-Adressen nur bei Erwachsenen und nur als exakte Suche; Rollen und Sperre nie für das eigene Konto; Sperre nur mit Begründung im Audit; Schülerkonten erhalten keine weiteren Rollen; Demo-Konten keine Verwaltungsrollen.
 - Einstellungen nur für freigegebene Schlüssel mit Wertprüfung; Punkte nie negativ.
 
+## Umfragen, Feedback und Kalender (Phase 9a)
+
+- Zielgruppenprüfung serverseitig (`private.in_audience`): Bereich, Rolle, aktive Klassen-/Schulzugehörigkeit bzw. aktives verknüpftes Kind, aktives Konto, Demo-Trennung.
+- Schüler:innen nur in anonymen Umfragen (CHECK + RPC). Anonyme Antworten ohne Person und Datum; die Teilnahme wird getrennt und ohne Zeitstempel vermerkt. Ergebnisse erst ab 5 Antworten, Freitext erst ab 10 und gemischt; Rohdaten-Export nur bei namentlichen Umfragen (nur Erwachsene), protokolliert. Kleine Gruppen bleiben ein Restrisiko (Kontextwissen).
+- Feedback speichert keine Person, nur die Rolle; kein Antwortkanal.
+- Meeting-Links nur https, nur für Angemeldete/Verwaltende (bzw. bei Terminen ohne Anmeldung für die Zielgruppe). Teilnehmendenlisten nur für Verwaltende. `.ics`-Dateien nur mit Sitzung, ohne Teilnehmende, `no-store`; kein Abo-Link.
+- Rate-Limits für Anlegen, Antworten, Anmelden und Feedback.
+
 ## Rollen und Rechte
 
 - Rollen stehen nur in `user_roles`. Angemeldete Konten haben keine Schreibrechte darauf.

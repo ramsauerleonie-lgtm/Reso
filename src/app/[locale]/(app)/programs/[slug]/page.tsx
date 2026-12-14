@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { FeedbackButton } from "@/features/feedback/components/feedback-button";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BookOpen, CheckCircle2, Lock, Users } from "lucide-react";
@@ -119,6 +120,9 @@ async function ProgramDetail({ params }: Pick<Props, "params">) {
         <Button variant="secondary" size="lg" asChild>
           <Link href={`/programs/${program.slug}/modules`}>{t("viewModules")}</Link>
         </Button>
+      </div>
+      <div>
+        <FeedbackButton targetType="program" targetId={program.id} />
       </div>
     </article>
   );

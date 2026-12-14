@@ -140,3 +140,10 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Admin-Seiten prüfen das konkrete Recht (`getMyPermissions`) und zeigen sonst `NoPermission`; Hilfe-Texte (`help.faq`) nur Bedienung, keine Methodeninhalte.
 - Freigegeben (Phase 9): Supabase Storage privat/EU ohne Umwandlung (Video ≤ 2 GB) · einfache Formatierung ohne HTML · Support minimal ohne Übernahme, Anhänge nur Erwachsene (Bild/PDF ≤ 5 MB) · Umfragen/Kalender als Phase 9a.
 - Freigegeben (Phase 9, nachträglich): Löschen nur Entwürfe ohne Lernspuren, sonst Archiv; 50 Fassungen · neues Programm legt unveröffentlichtes Produkt an · Übungsart fest ab erster Antwort · Upload in einem Stück, Dauer im Browser · Support: Datenschutz hohe Priorität, 5/h, ≤ 10 offen, Anhänge 90 Tage · E-Mail-Suche nur exakt/Erwachsene, kein Selbstsperren · Einstellungen nur Wochenziel/Punkte · Hilfe nur Bedienung · Programmvorschau nur veröffentlicht.
+
+## Umfragen, Feedback, Kalender (Phase 9a)
+- Umfrage-, Feedback- und Veranstaltungstabellen nie direkt freigeben; Zugriff nur über RPCs mit `private.in_audience` (Zielgruppe) bzw. `can_manage_survey`/`can_manage_event`.
+- Schüler:innen nur in anonymen Umfragen; anonyme Antworten nie mit Person oder Datum speichern; Ergebnisse nur über `survey_results` (5/10-Grenzen) – nie eigene Auswertungen an den Grenzen vorbei.
+- Feedback ohne Personenbezug (nur Rolle); keine Antwortfunktion.
+- Meeting-Links nur https und nur für Angemeldete/Verwaltende; Teilnehmendenlisten nur für Verwaltende; Kalenderdateien ohne Teilnehmende.
+- Freigegeben (Phase 9a): Umfragen Admins + Lehrkräfte (eigene Klassen), Kinder nur anonym · Ergebnisse ab 5, Freitext ab 10, CSV anonym nur Zusammenfassung · Veranstaltungen Admins + Lehrkräfte, Links nur https für Angemeldete · Feedback ohne Namen.

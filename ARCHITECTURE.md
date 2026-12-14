@@ -247,3 +247,12 @@ src/app/[locale]/(app)/help/{support,support/[ticketId]}
 - Uploads gehen direkt vom Browser in den privaten Bucket (signierte Upload-URL mit Service-Rolle, nur nach erfolgreicher DB-Prüfung); der Server bestätigt erst, wenn die Datei im Speicher liegt. Speicherpfade verlassen den Server nie.
 - Übersetzungen werden je Sprache gepflegt (Reiter), leere Sprachen nicht gespeichert; Übungsdefinitionen nutzen dieselben Schemas wie die Lernansicht (`definitionSchemas`).
 - Sortieren: HTML5-Drag-and-Drop plus gleichwertige Tasten „Nach oben/unten“ mit Live-Ansage; gespeichert wird die vollständige Reihenfolge (`cms_reorder`).
+
+## 18. Umgesetzt in Phase 9a – Umfragen, Feedback, Kalender
+
+- `src/features/events/` – `schemas.ts` (Kategorien, Zielgruppen je Bereich, https-Prüfung, Monatsbereiche), `ics.ts` (RFC-5545-Export ohne Teilnehmende), `organizer.ts` (`my_organizer_scopes` für Umfragen und Veranstaltungen), `queries.ts`, `actions.ts`, Komponenten `scope-picker` (gemeinsam mit Umfragen), `event-form`, `event-actions`, `event-list`, `reminders` (`UpcomingHints` auf Heute/Benachrichtigungen).
+- `src/features/surveys/` – `schemas.ts` (Fragen, Antworten, Mindestzahlen, CSV-Zusammenfassung), `queries.ts`, `actions.ts`, Komponenten `survey-builder`, `survey-response`, `survey-results` (Recharts, Tabellenansicht, CSV im Browser), `survey-manage`.
+- `src/features/feedback/` – `FeedbackButton` (Dialog), `getFeedbackInbox`, Statuswahl.
+- Routen: `/events`, `/events/new`, `/events/[id]`, `/events/[id]/edit`, `/surveys`, `/surveys/new`, `/surveys/[id]`, `/surveys/[id]/edit`, `/surveys/[id]/results`, `/admin/feedback`, Route Handler `/api/calendar/[id|mine]`.
+- Navigation: `SECONDARY_NAV` um Kalender und Umfragen ergänzt (Desktop); mobil über das Profil.
+

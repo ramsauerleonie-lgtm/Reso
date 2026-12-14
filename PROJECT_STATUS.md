@@ -1,6 +1,6 @@
 # PROJECT_STATUS – RESO | Resonanz Valley
 
-**Aktuelle Phase:** 9 – Administration (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 9a – Umfragen/Kalender · Stand 2026‑12‑14
+**Aktuelle Phase:** 9a – Umfragen, Feedback, Kalender (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 10 – Ablefy, E-Mail, Benachrichtigungen · Stand 2026‑12‑14
 
 Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage · 4 Schulverwaltung · 5 Programme · 6 Persönliche Entwicklung · 7 Community · **7a Projekte** · 8 Eltern/Private · 9 Administration (CMS, Medien, Übungs-Builder) · 10 Integrationen (Ablefy, E-Mail, Benachrichtigungen, KI) · 11 QA · 12 Deployment-Vorbereitung. (In früheren Fassungen dieser Datei stand fälschlich „4 – Programme & Inhalte“.)
 
@@ -105,8 +105,16 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
 - **Dateien:** `/api/files/[id]` liefert Bilder in Inhalten, Programmcover, Redaktionsvorschau und Support-Anhänge nach Rechteprüfung als kurz gültige signierte URL (`no-store`).
 - **Tests:** 196 Unit-Tests (23 neu: Formatierung/XSS/nur https, Editor-Hilfen, Medienarten/-grenzen, Slugs, Übersetzungen, Übungs-Builder für alle Typen, Sortierliste per Tastatur, Anhänge, Hilfe je Rolle), 619 pgTAP-Prüfungen (89 neu: Redaktions- und Freigaberechte, Versionen, Reihenfolge, Löschen nur ohne Lernspuren, Medien-Grenzen/-Verwendung, Bildzugriff nur über sichtbaren Inhalt, Support-Zugriff ohne private Inhalte, interne Notizen, Anhänge nur Erwachsene, Benutzersuche, Sperren mit Begründung, Kennzahlen, Einstellungen), 132 E2E-Tests (Weiterleitung aller neuen Bereiche, `/api/files` ohne Sitzung). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
 
-## Offen (Phasen 9a–12)
-Umfragen und Kalender (Phase 9a), Teilnahmezertifikate (aus Phase 9 verschoben, Vorlage/Text fehlt), Bilder/Anhänge in Community und Projekten (braucht Prüf- und Löschkonzept für Bilder von Kindern), Push-Benachrichtigungen, Wissen, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung, App-Einstellungen für Nutzer:innen (`/settings`). Nächste Phase: 9a – Umfragen/Kalender.
+### Phase 9a – Umfragen, Feedback, Kalender
+- **Datenbank** (Migration `20261214000100_surveys_events.sql`): Rechte `surveys.manage`, `events.manage`, `feedback.read`; gemeinsame Zielgruppenprüfung `private.in_audience` (Bereich global/Schule/Klasse + Rollen + aktives Konto + Demo-Trennung; Eltern nur über ein aktives Kind in Schule/Klasse); alle neuen Tabellen ohne direkte Rechte, Zugriff nur über RPCs.
+- **Umfragen** (`/surveys`): Builder mit Einfach-/Mehrfachauswahl, Skala, Freitext, Pflichtfragen, Zeitraum, Wiederholung (wöchentlich/monatlich); Zielgruppe nach Bereich; Schüler:innen nur anonym (auch per CHECK in der Datenbank). Anonyme Antworten ohne Person und ohne Datum; Teilnahme wird nur vermerkt, damit niemand doppelt antwortet. Auswertung (`/surveys/[id]/results`) mit Balkendiagrammen + Tabellenansicht; anonym erst ab 5 Antworten, Freitext ab 10 in zufälliger Reihenfolge; CSV anonym nur als Zusammenfassung, namentliche Umfragen (nur Erwachsene) auch alle Antworten (Export protokolliert).
+- **Feedback:** Knopf auf Programm-, Modul-, Inhalts-/Übungsseiten und in der Hilfe (App); gespeichert werden nur Ziel, Art, Bewertung, Text, Rolle und Datum – keine Person. Postfach `/admin/feedback` (Recht `feedback.read`) nach Status/Bereich gefiltert und nach Programm gruppiert; keine Antwortfunktion.
+- **Kalender** (`/events`): Monatsansicht als Liste je Tag, Veranstaltungsseite, Anlegen/Bearbeiten (Kategorie, Zeit, Ort, https-Meeting-Link, Anmeldung mit Plätzen/Frist), Veröffentlichen/Absagen/Löschen, Teilnehmendenliste nur für Verwaltende, Selbst-Anmeldung mit Erinnerung (1 Stunde/1 Tag vorher). Meeting-Links nur für Angemeldete (bzw. bei Terminen ohne Anmeldung für die Zielgruppe). Kalenderdatei `.ics` für einen Termin und für alle eigenen Anmeldungen (`/api/calendar/[id|mine]`, nur mit Sitzung, `no-store`).
+- **Hinweise:** anstehende Erinnerungen und offene Umfragen auf „Heute“ und unter „Benachrichtigungen“ (nur in der App). Navigation: Kalender und Umfragen in der Desktop-Seitenleiste und im Profil (mobil).
+- **Tests:** 215 Unit-Tests (19 neu: ICS-Maskierung/Zeilenfaltung/kein Teilnehmerbezug, https-Links, Zielgruppe je Bereich, Zeiten, Monatsbereiche, Umfrage-/Antwort-Schemas, Schüler:innen nur anonym, Mindestzahlen in der Darstellung, CSV-Zusammenfassung mit Formelschutz, Pflichtfragen, Feedback-Schema), 686 pgTAP-Prüfungen (67 neu: Lehrkräfte nur eigene Klassen, Zielgruppen, Entwurf unsichtbar, einmal je Runde, anonyme Antworten ohne Person/Datum, 5/10-Grenzen, kein Rohexport anonym, Fragen fest nach Antworten, Schuladministration, Support ohne Umfragen, Demo-Trennung, Feedback ohne Personenbezug, https-Links, Link erst nach Anmeldung, Plätze, Teilnehmende nur für Verwaltende), E2E (Weiterleitung aller neuen Bereiche, `/api/calendar` ohne Sitzung). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
+
+## Offen (Phasen 10–12)
+Teilnahmezertifikate (aus Phase 9 verschoben, Vorlage/Text fehlt), Bilder/Anhänge in Community und Projekten (braucht Prüf- und Löschkonzept für Bilder von Kindern), Push-Benachrichtigungen, Wissen, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung, App-Einstellungen für Nutzer:innen (`/settings`). Nächste Phase: 10 – Ablefy, E-Mail, Benachrichtigungen (inkl. Versand von Termin-Erinnerungen, Löschfristen per Zeitplan).
 
 ## Abweichungen zur Erwartung
 - Statt der 21-seitigen PDF wurde eine Word-Datei mit 11 Tafeln geliefert, die nur die Schüler:innen-Sicht zeigt. Für Lehrkräfte, Eltern, Admin, Community, Ablefy, Support, Abmelde-Dialog gibt es keine Vorlage.
@@ -211,6 +219,20 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-14:
 9. Admin-Kennzahlen zählen keine Demo-Konten/-Schulen und enthalten keine Stimmungs- oder Inhaltsdaten.
 10. Hilfe enthält nur Bedienhinweise zur App (keine Inhalte der Resonanzmethode, keine Rechtsauskünfte).
 
+## In Phase 9a getroffen
+Vorab freigegeben (2026-12-14): Umfragen durch Admins (global/Schule) und Lehrkräfte (eigene Klassen), Schüler:innen nur anonym, namentlich nur Erwachsene · anonyme Ergebnisse ab 5, Freitext ab 10 (zufällig, ohne Zeitstempel), CSV anonym nur Zusammenfassung · Veranstaltungen durch Admins und Lehrkräfte (eigene Klasse/Schule), Schüler:innen nur Klasse/Schule mit Selbst-Anmeldung, Meeting-Links nur https und nur für Angemeldete · Feedback ohne Namen, keine Antworten.
+Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
+1. Wiederkehrende Umfragen: eine Antwort je Kalenderwoche (ab Montag) bzw. Kalendermonat, Zeitzone Europe/Vienna; die Auswertung zeigt standardmäßig die letzte Runde mit Antworten, frühere Runden wählbar.
+2. Nach der ersten Antwort sind Fragen, Zielgruppe, Anonymität und Wiederholung fest (Titel, Text, Zeitraum bleiben änderbar); „zurück zu Entwurf“ nur ohne Antworten. Löschen einer Umfrage entfernt alle Antworten (protokolliert).
+3. Rechte: `content_manager` und `super_admin` erhalten `surveys.manage`, `events.manage`, `feedback.read` (global, also auch Klassenumfragen von Lehrkräften – Auswertung nur mit den Mindestzahlen); `school_admin` erhält `surveys.manage` und `events.manage` für die eigene Schule. Lehrkräfte verwalten nur eigene Umfragen/Veranstaltungen.
+4. Veranstaltungen: höchstens 14 Tage Dauer; Anmeldung endet spätestens mit Beginn; Abmelden jederzeit; mit Anmeldungen nur absagen statt löschen; Verwaltende sehen Anzeigename + Rolle der Angemeldeten, Teilnehmende sehen einander nicht.
+5. Eltern sehen Schul-/Klassentermine und -umfragen nur, solange ein verknüpftes Kind aktiv in dieser Schule/Klasse ist; private Teilnehmer:innen nur globale.
+6. Erinnerungen 1 Stunde oder 1 Tag vorher, zunächst nur in der App (Heute/Benachrichtigungen); E-Mail/Push folgen in Phase 10.
+7. Kalenderexport nur als Datei-Download, kein Abo-Link (bräuchte einen dauerhaften Zugangsschlüssel in der URL).
+8. Feedback: nur Datum (ohne Uhrzeit) und Rolle; höchstens 10 je Stunde; Übungs-Feedback bei Inhalten mit genau einer Übung, sonst Feedback zum Inhalt.
+9. Rate-Limits: 30 neue Umfragen/Tag, 30 Antworten/Stunde, 50 neue Veranstaltungen/Tag, 30 Anmeldungen/Stunde je Person.
+10. Namentlicher Export enthält Anzeigename und Datum der Antwort und wird im Audit protokolliert.
+
 ## Noch offen
 - Modulanzahl School of Joy: Vorlage zeigt 12, Prompt nennt 13. Umsetzung CMS-gesteuert; Seed mit 13 Platzhaltermodulen, bis bestätigt.
 
@@ -234,6 +256,8 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-14:
 - Große Uploads: ein einzelner Upload pro Datei (signierte URL, gültig 2 h); bei Abbruch neu starten. Das globale Dateigrößen-Limit des Supabase-Projekts muss ≥ 2 GB sein, sonst gilt das kleinere Limit (siehe `ADMIN_GUIDE.md`).
 - Vorschau aus dem CMS zeigt die Lernansicht: Modul- und Inhaltsentwürfe sind für die Redaktion sichtbar, Programme erst nach dem Veröffentlichen (die Vorschau-Schaltfläche erscheint deshalb nur bei veröffentlichten Programmen).
 - Löschfrist für Support-Anhänge (`private.collect_expired_support_attachments`) ist vorbereitet, der zeitgesteuerte Aufruf folgt in Phase 10.
+- Termin-Erinnerungen erscheinen nur in der App; E-Mail/Push folgen in Phase 10. Kein Kalender-Abo (nur Datei-Download).
+- Umfragen: Mindestzahlen schützen vor direkter Zuordnung, bei sehr kleinen Gruppen und wenigen Fragen sind Rückschlüsse aus dem Kontext trotzdem nicht völlig ausgeschlossen – Lehrkräfte sollten keine identifizierenden Fragen stellen.
 - Workbook: Foto-Upload von Arbeitsblättern noch nicht umgesetzt (braucht Speicher-/Löschkonzept für Bilder von Kindern).
 - Autosave von Antworten/Notizen hat keine eigene Ratenbegrenzung (Größe begrenzt: 8 000 bzw. 5 000 Zeichen); Supabase-API-Limits greifen.
 - Medien: Kapitel und Offline-Speicherung folgen mit der PWA (keine Medien oder Antworten im Offline-Cache).
@@ -245,6 +269,7 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-14:
 - Mockup-Darstellungen mit KI-Artefakten wurden nicht übernommen (z. B. Logo).
 
 ## Sicherheitsprüfungen
+- Phase 9a: Zielgruppen serverseitig (Bereich, Rolle, Klasse/Schule, aktives Konto, Demo); Schüler:innen nur anonym (CHECK + RPC); anonyme Antworten ohne Person/Datum, Ergebnisse erst ab 5 bzw. Freitext ab 10, kein Rohexport anonym; Feedback ohne Personenbezug; Meeting-Links nur https und nur für Angemeldete; Teilnehmendenliste nur für Verwaltende; Kalenderdateien nur mit Sitzung (pgTAP + Unit + E2E).
 - Phase 9: Redaktion nur mit `content.manage`, Veröffentlichen nur mit `content.publish`; Medien-Typ/Größe in Browser, Zod und Datenbank; Speicherpfade nie an den Client; Bilder nur über sichtbare Inhalte; Texte nie als HTML (XSS-Tests); Support ohne Zugriff auf private Inhalte, interne Notizen nur für Support, keine Anhänge von Kindern; Benutzerdetails nur Stammdaten, E-Mail nur bei Erwachsenen; Selbstschutz bei Rollen/Sperre (pgTAP + Unit + E2E).
 - Phase 8: Elternansicht nur über RPCs mit `is_parent_of` + aktive Konten + Demo-Trennung; keine Rohdaten (Fortschritt, Ereignisse, Antworten) für Eltern lesbar; Materialien/Medien nur für freigeschaltete Module eines verknüpften Kindes (pgTAP + Unit + E2E).
 - Phase 6: Eigentümer-RLS auf allen persönlichen Tabellen (inkl. Super-Admin/Support ausgeschlossen), Klartext-Sperre per CHECK, AES-GCM mit Bindung an Person/Feld, Teilen nur über geprüfte Funktion, Abrufprotokoll, Grenzen (pgTAP + Unit + E2E).
@@ -270,4 +295,4 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-14:
 3. `PRIVATE_CONTENT_KEYS` erzeugen und sicher verwahren (Verlust = Verlust aller Texte).
 4. Community-Regeltext und Rechtsgrundlage für das Aufdecken mit Schule/DSB klären.
 5. Offizielle Texte für „Impuls für den Familienalltag“ und Eltern-Materialien bereitstellen (jetzt direkt im CMS pflegbar).
-6. Phase 9a: Umfragen (§32) und Kalender (§33).
+6. Phase 10: Ablefy, E-Mail, Benachrichtigungen, Zeitpläne (Lizenz-/Termin-Erinnerungen, Löschfristen).

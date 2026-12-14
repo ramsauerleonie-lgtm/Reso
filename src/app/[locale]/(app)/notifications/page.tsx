@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { UpcomingHints } from "@/features/events/components/reminders";
 import { getTranslations } from "next-intl/server";
 import { Bell, MessagesSquare } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -29,6 +30,7 @@ async function Notifications() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
       <PageHeader title={t("title")} description={t("subtitle")} action={unread ? <MarkNoticesRead /> : undefined} />
+      <UpcomingHints />
       {status.unreadMessages ? (
         <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-surface p-4">
           <MessagesSquare aria-hidden className="size-5 text-foreground" />

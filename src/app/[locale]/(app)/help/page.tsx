@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { FeedbackButton } from "@/features/feedback/components/feedback-button";
 import { LifeBuoy, ShieldCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -54,6 +55,9 @@ async function Help() {
             <Button asChild variant="primary">
               <Link href="/help/support">{t("contactButton")}</Link>
             </Button>
+            <div>
+              <FeedbackButton targetType="app" variant="secondary" />
+            </div>
           </Card>
           <Card className="flex flex-col gap-3">
             <ShieldCheck aria-hidden className="size-6 text-foreground" />

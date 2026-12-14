@@ -126,6 +126,9 @@ async function AdminOverview() {
     { href: "/admin/support", label: t("toSupport"), perm: "support.manage" },
     { href: "/moderation", label: t("toModeration"), perm: "moderation.manage" },
     { href: "/admin/projects", label: t("toProjects"), perm: "schools.manage" },
+    { href: "/admin/feedback", label: t("toFeedback"), perm: "feedback.read" },
+    { href: "/surveys", label: t("toSurveys"), perm: "surveys.manage" },
+    { href: "/events", label: t("toEvents"), perm: "events.manage" },
     { href: "/admin/settings", label: t("toSettings"), perm: "settings.manage" },
   ].filter((l) => has(l.perm));
   return (

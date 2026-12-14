@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { FeedbackButton } from "@/features/feedback/components/feedback-button";
 import { notFound } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Lock } from "lucide-react";
@@ -152,6 +153,9 @@ async function ModuleView({ params }: Pick<Props, "params">) {
       <section id="notes" className="scroll-mt-24">
         <ModuleNote moduleId={module.id} initial={note} />
       </section>
+      <div>
+        <FeedbackButton targetType="module" targetId={module.id} />
+      </div>
     </div>
   );
 }

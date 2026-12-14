@@ -1,6 +1,8 @@
 import {
   BarChart3,
   Bell,
+  CalendarDays,
+  ClipboardList,
   BookOpen,
   FileText,
   FolderKanban,
@@ -82,6 +84,8 @@ export const SECONDARY_NAV: NavItem[] = [
   { key: "community", href: "/community", icon: UsersRound, roles: COMMUNITY_ROLES },
   { key: "messages", href: "/messages", icon: MessagesSquare, roles: COMMUNITY_ROLES },
   { key: "projects", href: "/projects", icon: FolderKanban, roles: PROJECT_ROLES },
+  { key: "events", href: "/events", icon: CalendarDays },
+  { key: "surveys", href: "/surveys", icon: ClipboardList },
   { key: "notifications", href: "/notifications", icon: Bell },
   { key: "settings", href: "/settings", icon: Settings },
   { key: "help", href: "/help", icon: LifeBuoy },

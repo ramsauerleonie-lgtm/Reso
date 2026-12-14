@@ -177,6 +177,36 @@ test("protected files are never served without a session", async ({ request }) =
   }
 });
 
+test("calendar, surveys and feedback require a session", async ({ page }) => {
+  const id = "00000000-0000-4000-a000-000000000002";
+  for (const path of [
+    "/de/events",
+    "/de/events?m=2026-12",
+    "/de/events/new",
+    `/de/events/${id}`,
+    `/de/events/${id}/edit`,
+    "/de/surveys",
+    "/de/surveys/new",
+    `/de/surveys/${id}`,
+    `/de/surveys/${id}/edit`,
+    `/de/surveys/${id}/results`,
+    "/de/admin/feedback",
+  ]) {
+    await page.goto(path);
+    await expect(page, path).toHaveURL(/\/de\/login/);
+  }
+});
+
+test("calendar files are never served without a session", async ({ request }) => {
+  for (const id of ["mine", "f0000000-0000-4000-a000-000000000102"]) {
+    const res = await request.get(`/api/calendar/${id}`, { maxRedirects: 0 });
+    expect(res.status(), id).toBe(401);
+    expect(res.headers()["cache-control"] ?? "").toContain("no-store");
+  }
+  const bad = await request.get("/api/calendar/not-a-uuid", { maxRedirects: 0 });
+  expect(bad.status()).toBe(404);
+});
+
 test("a class code from a QR link is prefilled", async ({ page }) => {
   await page.goto("/de/join?code=abcd-efgh", { waitUntil: "networkidle" });
   await expect(page.getByLabel("Klassencode")).toHaveValue("ABCD-EFGH");
