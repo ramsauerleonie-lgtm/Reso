@@ -156,7 +156,8 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
   2. **Keine automatischen Tabellenrechte** mehr für Objekte der Migrationen → ohne Korrektur hätte die App in echtem Supabase nicht funktioniert („permission denied“). Neue Migration `20261214000300_explicit_grants.sql` setzt die bisher geprüften Rechte ausdrücklich – strenger als vorher (kein `truncate`/`trigger`/`references`/`maintain` für `authenticated`, nichts für `anon`; 2 neue Tests).
   3. `auth.users.id` ohne Standardwert, Token-Spalten dürfen nicht NULL sein → Test-Hilfen und Seed angepasst.
   Die Nachbildung (`scripts/db/supabase-shim.sql`) verhält sich jetzt in allen drei Punkten wie echtes Supabase.
-- **GitHub:** privates Repository `ramsauerleonie-lgtm/reso` verbunden; Hochladen wartet auf die Installation der Claude GitHub App.
+- **App mit den neuen ausdrücklichen Rechten geprüft:** kompletter QA-Stack-Lauf 30/30 (26 Rollen-Durchgänge mobil + Desktop, 0 Befunde; 4 Datenschutzabläufe), lokal 798 pgTAP.
+- **GitHub:** privates Repository `ramsauerleonie-lgtm/reso`, Branch `main` hochgeladen (keine Geheimnisse im Verlauf).
 - **Zugangstoken:** Das Supabase-Zugangstoken stand einmal im Chatverlauf → nach der Einrichtung in Supabase löschen und bei Bedarf neu erzeugen (nur im Umgebungs-Formular hinterlegen).
 
 ## Offen (nach Phase 12)
