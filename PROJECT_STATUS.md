@@ -221,7 +221,7 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-14:
 
 ## In Phase 9a getroffen
 Vorab freigegeben (2026-12-14): Umfragen durch Admins (global/Schule) und Lehrkräfte (eigene Klassen), Schüler:innen nur anonym, namentlich nur Erwachsene · anonyme Ergebnisse ab 5, Freitext ab 10 (zufällig, ohne Zeitstempel), CSV anonym nur Zusammenfassung · Veranstaltungen durch Admins und Lehrkräfte (eigene Klasse/Schule), Schüler:innen nur Klasse/Schule mit Selbst-Anmeldung, Meeting-Links nur https und nur für Angemeldete · Feedback ohne Namen, keine Antworten.
-Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
+Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-14:
 1. Wiederkehrende Umfragen: eine Antwort je Kalenderwoche (ab Montag) bzw. Kalendermonat, Zeitzone Europe/Vienna; die Auswertung zeigt standardmäßig die letzte Runde mit Antworten, frühere Runden wählbar.
 2. Nach der ersten Antwort sind Fragen, Zielgruppe, Anonymität und Wiederholung fest (Titel, Text, Zeitraum bleiben änderbar); „zurück zu Entwurf“ nur ohne Antworten. Löschen einer Umfrage entfernt alle Antworten (protokolliert).
 3. Rechte: `content_manager` und `super_admin` erhalten `surveys.manage`, `events.manage`, `feedback.read` (global, also auch Klassenumfragen von Lehrkräften – Auswertung nur mit den Mindestzahlen); `school_admin` erhält `surveys.manage` und `events.manage` für die eigene Schule. Lehrkräfte verwalten nur eigene Umfragen/Veranstaltungen.
