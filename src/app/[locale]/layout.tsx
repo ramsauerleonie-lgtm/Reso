@@ -11,6 +11,7 @@ import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { themeScript } from "@/components/layout/theme-script";
 import { ToastProvider } from "@/components/ui/toast";
+import { PwaProvider } from "@/components/pwa/pwa-provider";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -23,7 +24,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t("description"),
     applicationName: "RESO",
     appleWebApp: { capable: true, title: "RESO", statusBarStyle: "default" },
+    manifest: "/manifest.webmanifest",
+    icons: { apple: "/icons/apple-touch-icon.png" },
     formatDetection: { telephone: false },
+    // Interne Anwendung: nicht indexieren.
+    robots: { index: false, follow: false },
   };
 }
 
@@ -50,7 +55,10 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
       <body className="min-h-full">
         <NextIntlClientProvider>
           <ThemeProvider>
-            <ToastProvider closeLabel={t("close")}>{children}</ToastProvider>
+            <ToastProvider closeLabel={t("close")}>
+              {children}
+              <PwaProvider />
+            </ToastProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

@@ -36,6 +36,8 @@ export default defineConfig({
       url: `http://127.0.0.1:${STACK_PORT}/health`,
       reuseExistingServer: true,
       timeout: 120_000,
+      // SIGTERM statt SIGKILL, damit start.sh PostgreSQL stoppt und aufräumt.
+      gracefulShutdown: { signal: "SIGTERM", timeout: 10_000 },
       env: { STACK_PORT: String(STACK_PORT) },
     },
     {

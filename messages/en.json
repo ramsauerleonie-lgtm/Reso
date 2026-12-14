@@ -3923,5 +3923,21 @@
       "unavailable": "The assistant is not reachable right now.",
       "refused": "The assistant cannot answer this. For important matters, please talk to a trusted person or a counselling service."
     }
+  },
+  "pwa": {
+    "update": {
+      "title": "New version available",
+      "text": "Reload to use the latest version. Unsaved input will be lost.",
+      "action": "Update",
+      "later": "Later"
+    },
+    "install": {
+      "title": "Install the app",
+      "text": "Install RESO on this device. It then opens like its own app, without the browser bar.",
+      "action": "Install",
+      "installed": "RESO is installed on this device.",
+      "ios": "In Safari, tap “Share” and choose “Add to Home Screen”.",
+      "other": "In the browser menu, choose “Install app” or “Add to Home screen”."
+    }
   }
 }

@@ -3923,5 +3923,21 @@
       "unavailable": "Der Assistent ist gerade nicht erreichbar.",
       "refused": "Dazu kann der Assistent nicht antworten. Bei wichtigen Anliegen wende dich bitte an eine Vertrauensperson oder Fachstelle."
     }
+  },
+  "pwa": {
+    "update": {
+      "title": "Neue Version verfügbar",
+      "text": "Lade neu, um die aktuelle Version zu nutzen. Nicht gespeicherte Eingaben gehen dabei verloren.",
+      "action": "Aktualisieren",
+      "later": "Später"
+    },
+    "install": {
+      "title": "App installieren",
+      "text": "Installiere RESO auf diesem Gerät. Die App öffnet sich dann wie eine eigene App, ohne Browserleiste.",
+      "action": "Installieren",
+      "installed": "RESO ist auf diesem Gerät installiert.",
+      "ios": "In Safari auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.",
+      "other": "Im Browsermenü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen."
+    }
   }
 }

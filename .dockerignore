@@ -1,0 +1,15 @@
+# Nie ins Image: Geheimnisse, Abhängigkeiten (werden neu installiert), Build-Ordner, Tests, Entwurfsmaterial
+.env
+.env.*
+!.env.example
+node_modules
+.next
+.next-*
+.git
+test-results
+playwright-report
+tests
+docs
+scripts/local-stack
+supabase/tests
+*.log

@@ -1,6 +1,6 @@
 # ADMIN_GUIDE – RESO | Resonanz Valley
 
-Stand: Phase 4 (2026-12-13). Beschreibt die Verwaltungsfunktionen, die bereits umgesetzt sind. CMS, Medien, Moderation und Ablefy folgen in späteren Phasen.
+Stand: Phase 12 (2026-12-14). Beschreibt alle umgesetzten Verwaltungsfunktionen. Installation und Betrieb: `DEPLOYMENT.md`; Kauf-Anbindung: `ABLEFY_INTEGRATION.md`.
 
 ## Rollen in der Administration
 
@@ -171,3 +171,20 @@ Die Bedienung für Lehrkräfte steht unter `/teach`:
 - Voraussetzung: `AI_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`, optional `AI_MODEL`; vorher AV-Vertrag und Abstimmung mit Schule/DSB.
 - Assistent: einschalten und Rollen wählen (Lehrkräfte, Eltern, private Teilnehmer:innen, Administration). Schüler:innen sind bewusst nicht wählbar. Der Assistent stellt keine Diagnosen, ersetzt keine Beratung und sieht keine Check-ins oder Reflexionen.
 - KI-Moderation: prüft neue Beiträge/Kommentare Erwachsener und markiert sie in der Moderation („KI-Hinweise“). Entscheidung trifft immer ein Mensch; „Geprüft – erledigt“ entfernt den Hinweis (protokolliert).
+
+## App auf Geräten (Phase 12)
+
+- RESO ist eine installierbare Web-App (PWA). Unter `/settings` → „App installieren“:
+  - **Android/Chrome/Edge:** Schaltfläche „Installieren“ (falls der Browser sie anbietet), sonst Browsermenü → „App installieren“.
+  - **iPhone/iPad (Safari):** „Teilen“ → „Zum Home-Bildschirm“.
+- Die installierte App startet im Bereich der jeweiligen Rolle. Ohne Internet zeigt sie nur einen Hinweis – aus Datenschutzgründen werden keine Inhalte auf dem Gerät gespeichert. Abmelden auf geteilten Geräten (z. B. Klassen-Tablets) nicht vergessen.
+- Nach einem Update erscheint „Neue Version verfügbar – Aktualisieren“. Wer „Später“ wählt, erhält die neue Fassung spätestens, nachdem die App vollständig geschlossen und wieder geöffnet wurde.
+- App-Symbol: derzeit Platzhalter, bis das Originallogo vorliegt.
+
+## Betrieb, Backup, Wiederherstellung
+
+Installation, Updates, Zeitpläne, Backup-Strategie und Wiederherstellungsprobe: `DEPLOYMENT.md`. Datenschutz-Angaben für Schulen und Datenschutzbeauftragte: `PRIVACY.md`.
+Kurz für Administrator:innen:
+- Vor jeder größeren Änderung (z. B. Löschen eines Programms) prüfen, ob das letzte Backup gelungen ist.
+- Betroffenenanfragen (Auskunft, Löschung eines Kontos) werden derzeit manuell bearbeitet (siehe `PRIVACY.md` §6) – Vorgang dokumentieren.
+- Sicherheitsvorfall (z. B. verlorenes Admin-Gerät): Konto unter `/admin/users` sperren, Passwort zurücksetzen lassen, Vorfall an die verantwortliche Stelle melden.

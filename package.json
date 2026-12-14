@@ -14,7 +14,10 @@
     "db:test": "bash scripts/db/test.sh",
     "db:types": "bash scripts/db/test.sh types",
     "test:stack": "playwright test -c playwright.stack.config.ts",
-    "stack": "bash scripts/local-stack/start.sh"
+    "stack": "bash scripts/local-stack/start.sh",
+    "icons": "node scripts/pwa/icons.mjs",
+    "test:pwa": "playwright test -c playwright.pwa.config.ts",
+    "check:env": "node scripts/check-env.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
@@ -62,5 +65,8 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

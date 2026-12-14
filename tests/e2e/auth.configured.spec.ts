@@ -249,14 +249,35 @@ test("purchase webhooks are locked until a verified adapter exists", async ({ re
   }
 });
 
-test("the push service worker caches nothing", async ({ request }) => {
-  const res = await request.get("/push-sw.js");
+test("the service worker caches only static files and is never cached itself", async ({ request }) => {
+  const res = await request.get("/sw.js");
   expect(res.status()).toBe(200);
   expect(res.headers()["cache-control"] ?? "").toContain("no-store");
   const body = await res.text();
   expect(body).toContain('addEventListener("push"');
-  expect(body).not.toContain("caches.");
-  expect(body).not.toContain('addEventListener("fetch"');
+  // Nur Programmdateien/Icons werden gespeichert; Seiten gehen ins Netz (ohne Netz: Offline-Seite).
+  expect(body).toContain('url.pathname.startsWith("/_next/static/")');
+  // Verhalten (was tatsächlich gespeichert wird) prüft tests/pwa im Produktions-Build.
+});
+
+test("the app is installable and not indexed", async ({ request }) => {
+  const manifest = await request.get("/manifest.webmanifest");
+  expect(manifest.status()).toBe(200);
+  const json = await manifest.json();
+  expect(json.display).toBe("standalone");
+  expect(json.start_url).toBe("/home");
+  for (const icon of json.icons as { src: string }[]) expect((await request.get(icon.src)).status()).toBe(200);
+  expect((await request.get("/icons/apple-touch-icon.png")).status()).toBe(200);
+  expect((await request.get("/offline.html")).status()).toBe(200);
+  expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
+  const page = await request.get("/de");
+  expect(page.headers()["x-robots-tag"]).toBe("noindex, nofollow");
+  expect(page.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
+});
+
+test("the installed app opens the start page without a session", async ({ page }) => {
+  await page.goto("/home");
+  await expect(page).toHaveURL(/\/de$/);
 });
 
 test("a class code from a QR link is prefilled", async ({ page }) => {

@@ -1,6 +1,6 @@
 # TESTING – RESO | Resonanz Valley
 
-Übersicht über alle automatisierten Prüfungen und den QA-Stand (Phase 11). Projektregeln: `CLAUDE.md`.
+Übersicht über alle automatisierten Prüfungen und den QA-Stand (Phasen 11–12). Projektregeln: `CLAUDE.md`.
 
 ## Testebenen
 
@@ -10,6 +10,8 @@
 | Unit (Vitest) | `npm test` | Kontraste (WCAG light/dark), Übersetzungen vollständig, Navigation je Rolle, Validierung (Zod), Verschlüsselung, Rich-Text/XSS, CSV-Schutz, Benachrichtigungstexte, KI-Sicherheitsregeln u. a. |
 | Datenbank (pgTAP) | `npm run db:test` | RLS jeder Tabelle, Rollen, Mandanten- und Demo-Trennung, Codes (Hash/Ablauf/Rate-Limit), alle RPCs; temporäres PostgreSQL 16 mit Supabase-Nachbildung, ohne Docker |
 | E2E ohne Datenbank | `npm run test:e2e -- --trace off` | Öffentliche Seiten, Navigation, Sprache, 404, Formularverdrahtung, geschützte Bereiche/Routen ohne Sitzung, axe WCAG 2.2 AA; iPhone 14 + Desktop |
+| PWA (Phase 12) | `npm run test:pwa -- --trace off` | Produktions-Build: Service Worker speichert nur Programmdateien/Icons/Offline-Seite, Offline-Seite ohne Netz, Manifest, Apple-Icon, `noindex` |
+| Konfiguration | `npm run check:env -- <datei>` | Produktionswerte vor dem Deployment (ohne Werte auszugeben) |
 | QA-Stack (Phase 11) | `npm run test:stack -- --trace off` | Echte Anmeldung aller Rollen gegen lokale Datenbank, Durchgang aller erreichbaren Seiten, axe, Datenschutz- und Mandantenabläufe (siehe unten) |
 
 ## QA-Stack (`scripts/local-stack/`)

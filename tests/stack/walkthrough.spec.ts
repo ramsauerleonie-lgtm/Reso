@@ -11,6 +11,7 @@ const ACCOUNTS: Account[] = [
     username: "demo.ada",
     start: [
       "/de/today",
+      "/de/settings",
       "/de/programs",
       "/de/library",
       "/de/progress",

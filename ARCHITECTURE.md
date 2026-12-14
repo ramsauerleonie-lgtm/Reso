@@ -263,5 +263,18 @@ src/app/[locale]/(app)/help/{support,support/[ticketId]}
 - `src/lib/ai/`: `AiProvider`-Interface (`chat`, `classify`), `anthropic.ts` (offizielles SDK, Ausweichmodell bei Ablehnung, strukturierte Ausgabe für Moderation), `safety.ts` (Systemprompt mit festen Regeln, Gesprächsgrenzen), `moderation.ts` (Hintergrundprüfung per `after()` nach dem Veröffentlichen). Ohne Anbieter liefert `getAiProvider()` `null`; alle Oberflächen blenden die Funktion dann aus.
 - `src/features/notifications/` (Liste, Einstellungen, Push-Gerät), `src/features/integrations/` (Lizenzverbindung, Admin-Integrationen, Testkäufe, Mitteilungen, KI-Einstellungen, KI-Hinweise), `src/features/assistant/` (Chat, Verlauf nur im Browser).
 - Routen: `/notifications` (erweitert), `/settings`, `/settings/notifications`, `/assistant`, `/admin/integrations`, `/admin/notices`; `/licenses` mit Verbindungskarte; `/moderation` mit KI-Prüfliste.
-- `public/push-sw.js`: nur `push`/`notificationclick`, kein Cache (Zusammenführung mit dem PWA-Service-Worker in Phase 12).
+- Push lief zunächst über `public/push-sw.js`; seit Phase 12 übernimmt `public/sw.js` Push und PWA (§21).
 - Abschnitte §7 (Ablefy) und §8 (KI) oben beschreiben die ursprüngliche Planung; maßgeblich ist dieser Abschnitt.
+
+## 20. Umgesetzt in Phase 11 – QA
+- Lokaler QA-Stack (`scripts/local-stack/`): Supabase-Nachbildung (Auth + PostgREST-Teilmenge) über PostgreSQL mit RLS, nur für Tests. Rollen-Durchgänge und Datenschutzabläufe in `tests/stack/` (`TESTING.md`).
+- Muster: Seiten mit Daten in eigener Suspense; `connection()` vor Sitzungsprüfung und Supabase-Client.
+
+## 21. Umgesetzt in Phase 12 – PWA und Produktionsvorbereitung
+- **Manifest** `src/app/manifest.ts` (Start `/home` → `src/app/[locale]/home/page.tsx` leitet je Rolle weiter), Icons `public/icons/` aus `scripts/pwa/icons.mjs` (Logo-Platzhalter), Favicon `src/app/favicon.ico`.
+- **Service Worker** `public/sw.js`: Cache-first nur für `/_next/static/` und `/icons/`, Seitenaufrufe Netz-only mit Offline-Fallback `public/offline.html`, sonst keine Eingriffe; Push/Benachrichtigungsklick. Versionierte Caches (`VERSION`), Aktivierung erst nach Bestätigung (`SKIP_WAITING`). In der Entwicklung `?cache=0` (kein Zwischenspeicher).
+- **Client** `src/lib/browser/service-worker.ts` (Registrierung, Installationsangebot), `src/components/pwa/pwa-provider.tsx` (Registrierung nur im Produktions-Build, stündliche/sichtbarkeitsabhängige Update-Prüfung, Hinweis „Neue Version verfügbar“), `src/components/pwa/install-card.tsx` (in `/settings`).
+- **Produktionskonfiguration** `next.config.ts`: zusätzliche Header (CSP ohne Skript-Regeln: `frame-ancestors`, `base-uri`, `form-action`, `object-src`; HSTS; COOP; `X-Robots-Tag: noindex`), `robots.ts` sperrt alles, `NEXT_OUTPUT=standalone` für `Dockerfile`. `scripts/check-env.mjs` prüft die Produktionswerte.
+- Tests: `tests/pwa/` gegen Produktions-Build (`npm run test:pwa`).
+- Bewusst nicht umgesetzt: Offline-Lerninhalte (Entscheidung offen), Nonce-basierte Skript-CSP (würde statisches/teilweises Vorab-Rendern verhindern).
+

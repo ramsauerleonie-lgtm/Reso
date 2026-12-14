@@ -3,7 +3,9 @@
 Bildungs-, Persönlichkeitsentwicklungs- und Community-Plattform (PWA).
 *Einzigartigkeit entdecken. Miteinander wachsen. Selbstständig denken.*
 
-> Status: in Entwicklung – siehe `PROJECT_STATUS.md`. Kein produktiver Einsatz.
+> Status: Phasen 1–12 umgesetzt, noch nicht gegen ein echtes Supabase-Projekt in Betrieb genommen – siehe `PROJECT_STATUS.md`. Einsatz nur unternehmensintern. Kein produktives Deployment ohne ausdrückliche Freigabe.
+
+**Voraussetzungen:** Node.js 22 (`.nvmrc`), npm. Für Datenbanktests zusätzlich PostgreSQL 16 mit pgTAP (siehe `TESTING.md`). Installation in Produktion: `DEPLOYMENT.md`.
 
 ## Schnellstart
 
@@ -27,6 +29,9 @@ Ohne Supabase-Werte laufen alle öffentlichen Seiten; Anmeldung und App-Bereiche
 | `npm run test:e2e -- --trace off` | E2E- und Barrierefreiheitstests (Playwright: mobil, Desktop, Modus „verbunden“ mit Testkonfiguration) |
 | `npm run db:test` | Migrationen + pgTAP-Tests gegen temporäres PostgreSQL 16 (ohne Docker) |
 | `npm run test:stack -- --trace off` | QA-Durchgang aller Rollen gegen lokale Datenbank + Supabase-Nachbildung (siehe `TESTING.md`) |
+| `npm run test:pwa -- --trace off` | PWA-Prüfung im Produktions-Build (Zwischenspeicher, Offline-Seite, Manifest) |
+| `npm run check:env -- <datei>` | Produktionskonfiguration prüfen (zeigt nur Namen, nie Werte) |
+| `npm run icons` | App-Icons aus dem Logo erzeugen (derzeit Platzhalter) |
 | `npm run db:types` | TypeScript-Typen aus dem Datenbankschema erzeugen |
 
 Interne Seiten in der Entwicklung:
@@ -35,5 +40,14 @@ Interne Seiten in der Entwicklung:
 
 ## Dokumentation
 
-`CLAUDE.md` (Projektregeln) · `PROJECT_STATUS.md` · `ARCHITECTURE.md` · `DATABASE.md` · `SECURITY.md` · `ADMIN_GUIDE.md` · `DESIGN_REFERENCE.md` · `DESIGN_SYSTEM.md` · `TESTING.md`
-Weitere Dokumente (PRIVACY, ABLEFY_INTEGRATION, DEPLOYMENT) entstehen in den jeweiligen Phasen.
+| Dokument | Inhalt |
+|---|---|
+| `CLAUDE.md` | verbindliche Projektregeln (auch für künftige Claude-Code-Sitzungen) |
+| `PROJECT_STATUS.md` | Stand, Entscheidungen, offene Punkte, fehlende Materialien |
+| `ARCHITECTURE.md` · `DATABASE.md` | Aufbau der App, Datenmodell, RLS, RPCs |
+| `SECURITY.md` · `PRIVACY.md` | Sicherheitsmaßnahmen · technische Datenschutz-Dokumentation |
+| `DEPLOYMENT.md` | Installation, Updates, Backup und Wiederherstellung, Betrieb |
+| `ADMIN_GUIDE.md` | Administrationsanleitung |
+| `ABLEFY_INTEGRATION.md` | Stand der Kauf-Anbindung |
+| `DESIGN_REFERENCE.md` · `DESIGN_SYSTEM.md` | Designvorlage, Designsystem |
+| `TESTING.md` | Testebenen, QA-Stack |

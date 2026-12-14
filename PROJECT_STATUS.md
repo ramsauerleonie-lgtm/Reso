@@ -1,6 +1,6 @@
 # PROJECT_STATUS – RESO | Resonanz Valley
 
-**Aktuelle Phase:** 11 – QA (abgeschlossen, gegen lokale Datenbank + Supabase-Nachbildung, ohne echtes Supabase-Projekt) · nächste: 12 – Deployment-Vorbereitung · Stand 2026‑12‑14
+**Aktuelle Phase:** 12 – Deployment-Vorbereitung (abgeschlossen; **kein Deployment erfolgt**) · Alle Phasen 1–12 umgesetzt · nächster Schritt: Inbetriebnahme nach Freigabe (`DEPLOYMENT.md`) · Stand 2026‑12‑14
 
 **Einsatz:** nur unternehmensintern, keine öffentliche Veröffentlichung (Angabe der Auftraggeberin, 2026‑12‑14). Die Sicherheits- und Datenschutzregeln gelten unverändert.
 
@@ -136,10 +136,17 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
   - Barrierefreiheit: fokussierbare Diagrammelemente in `aria-hidden`-Hüllen (Fortschritt, Eltern-Wochenansicht, Check-in-Verlauf, Umfrageergebnisse) → `accessibilityLayer={false}`; zu geringer Kontrast der Nummer gesperrter Module → `text-body` (Kontrasttest ergänzt).
   - Avatar-Initialen aus Kennzeichnungen („[D“) → nur Buchstaben/Ziffern („AD“).
 - **Designabgleich** (Tafeln 03, 04, 05, 08, 10 gegen Screenshots iPhone 14): Aufbau, Farben, Karten, Ringe, Tab-Bar stimmen. Angepasst: Begrüßung nach Tageszeit („Guten Morgen/Hallo/Guten Abend“, Europe/Vienna), aktive Segment-Reiter in Navy wie Tafel, „Meine Programme“ im Profil. Verbleibende bewusste Abweichungen siehe „Bekannte Einschränkungen“.
-- **Tests:** 234 Unit-Tests (Übersetzungstest versteht jetzt ICU-Auswahltexte), 796 pgTAP-Prüfungen, 141 E2E-Tests, QA-Stack 26 Rollen-Durchgänge + 4 Abläufe (nach den letzten Änderungen erneut: Schüler:in Demo/QA, Lehrkraft QA, Eltern Demo, privat – mobil + Desktop, 10/10 ohne Befund). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei. Übersicht aller Testebenen: `TESTING.md`.
+- **Tests:** 234 Unit-Tests (Übersetzungstest versteht jetzt ICU-Auswahltexte), 796 pgTAP-Prüfungen, 138 E2E-Tests, QA-Stack 26 Rollen-Durchgänge + 4 Abläufe (nach den letzten Änderungen erneut: Schüler:in Demo/QA, Lehrkraft QA, Eltern Demo, privat – mobil + Desktop, 10/10 ohne Befund). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei. Übersicht aller Testebenen: `TESTING.md`.
 
-## Offen (Phase 12)
-Teilnahmezertifikate (aus Phase 9 verschoben, Vorlage/Text fehlt), Bilder/Anhänge in Community und Projekten (braucht Prüf- und Löschkonzept für Bilder von Kindern), Wissen, Demo-Zugang, PWA/Offline (Phase 12), Datenexport/Löschung, direkte Ablefy-Anbindung (wartet auf Dokumentation/Zugang). Nächste Phase: 12 – Deployment-Vorbereitung.
+### Phase 12 – Deployment-Vorbereitung
+- **PWA:** Manifest (Name, Farben, Start `/home` → Bereich der Rolle), App-Icons und Favicon aus dem **Logo-Platzhalter** (`npm run icons`, Originallogo fehlt), gemeinsamer Service Worker `public/sw.js` für Offline-Seite und Push. Gespeichert werden nur öffentliche Programmdateien, Icons und die Offline-Seite – keine Seiten, Daten, Medien, Check-ins oder Benachrichtigungen. Ohne Netz: zweisprachige Offline-Seite. Neue Fassungen: Hinweis „Neue Version verfügbar – Aktualisieren/Später“, kein automatisches Neuladen. „App installieren“ unter `/settings` (Schaltfläche oder Anleitung für iOS/andere Browser).
+- **Behoben beim Testen:** Die erste Registrierung des Service Workers hätte die Seite ungefragt neu geladen – jetzt nur nach „Aktualisieren“.
+- **Produktionskonfiguration:** zusätzliche Sicherheits-Header (CSP-Grundregeln, HSTS, COOP), interne App nicht indexierbar (`noindex` in Metadaten/Header, `robots.txt`), `npm run check:env` prüft Produktionswerte ohne sie auszugeben, Standalone-Build + `Dockerfile` (ohne Root, Geheimnisse nur zur Laufzeit, Healthcheck) – lokal als Standalone-Server geprüft; ein Docker-Build war in dieser Umgebung nicht möglich. Node 22 (`.nvmrc`, `engines`).
+- **Dokumentation:** `DEPLOYMENT.md` (Installation Supabase + Vercel oder Container, Zeitpläne, erster Super-Admin, Abnahme-Checkliste, Updates/Rückfall, Backup-Strategie, Wiederherstellung und -probe, Betrieb, „nie in Produktion“), `PRIVACY.md` (Datenkategorien, Empfänger, Gerät/Offline, umgesetzte Löschfristen, offene Punkte, Betroffenenrechte – ausdrücklich keine Rechtsberatung), `ABLEFY_INTEGRATION.md` (Stand, Schnittstelle, benötigte Unterlagen), `ADMIN_GUIDE.md` (App auf Geräten, Betrieb), README (Dokumentübersicht, Befehle), `ARCHITECTURE.md` §20–21, `SECURITY.md`, `TESTING.md`, `CLAUDE.md`.
+- **Tests:** Lint, Typecheck, Prettier sauber · 245 Unit-Tests (neu: `check-env`) · 796 pgTAP · 140 E2E (118 Desktop/Mobil + 22 konfiguriert; neu: Service-Worker-, Manifest-/Header-, `/home`-Tests) · 2 PWA-Tests im Produktions-Build (`test:pwa`: Cache enthält nur statische Dateien, Offline-Seite, Rückkehr online, Manifest/Icons) · Rollen-Durchgänge auf dem QA-Stack erneut für student-demo, private (mobil + Desktop, je 70 Seiten inkl. `/settings` mit Installationskarte) und parent-qa – 0 axe-/Fehlerbefunde · Produktions-Build sauber (512 Seiten) · Standalone-Server lokal geprüft. Gefunden und behoben: der erste Service-Worker-Start löste ein ungewolltes Neuladen der Seite aus; der QA-Stack hinterließ nach Playwright-Läufen eine laufende Datenbank (jetzt `gracefulShutdown`).
+
+## Offen (nach Phase 12)
+Teilnahmezertifikate (aus Phase 9 verschoben, Vorlage/Text fehlt), Bilder/Anhänge in Community und Projekten (braucht Prüf- und Löschkonzept für Bilder von Kindern), Wissen, Demo-Zugang, Offline-Lerninhalte (Entscheidung offen), Datenexport/Kontolöschung als Selbstbedienung, direkte Ablefy-Anbindung (wartet auf Dokumentation/Zugang). Nächster Schritt: Inbetriebnahme nach Freigabe.
 
 ## Abweichungen zur Erwartung
 - Statt der 21-seitigen PDF wurde eine Word-Datei mit 11 Tafeln geliefert, die nur die Schüler:innen-Sicht zeigt. Für Lehrkräfte, Eltern, Admin, Community, Ablefy, Support, Abmelde-Dialog gibt es keine Vorlage.
@@ -203,7 +210,7 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-13:
 6. Lehrkräfte- und Elternräume gibt es zusätzlich schulübergreifend (nur Erwachsene).
 7. Community-Regeln als `[ENTWURF]` (Version „draft-2026-12“), Zustimmung vor dem ersten Beitrag; bei neuer Version erneut.
 
-**Offen (Freigabe/Klärung):** Rechtsgrundlage für das Aufdecken anonymer Beiträge (Schule/DSB) · endgültiger Regeltext · Aufbewahrungsdauer von Meldungen und Nachrichten · ggf. automatisches Ausblenden nach mehreren Meldungen · Push-Benachrichtigungen (Phase 12).
+**Offen (Freigabe/Klärung):** Rechtsgrundlage für das Aufdecken anonymer Beiträge (Schule/DSB) · endgültiger Regeltext · Aufbewahrungsdauer von Meldungen und Nachrichten · ggf. automatisches Ausblenden nach mehreren Meldungen · Push-Benachrichtigungen (umgesetzt in Phase 10/12, inhaltsleer).
 
 ## In Phase 7a getroffen
 Vorab freigegeben (2026-12-13): Lehrkräfte legen an + Ideen von Schüler:innen · schulübergreifend nur mit Zustimmung beider Schulen · Ergebnisse stufenweise mit Freigabe · Punkte nur für erledigte Aufgaben (+ einmalig Projektabschluss).
@@ -276,13 +283,29 @@ Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
 13. KI-Moderation: Prüfung im Hintergrund nach dem Veröffentlichen; Ergebnis nur Kategorien (Mobbing, Beleidigung, Diskriminierung, Bedrohung, Unangemessen, persönliche Daten, Spam) in einer Prüfliste für die globale Moderation; „Geprüft – erledigt“ wird protokolliert.
 14. `/settings` ist eine Übersicht (Benachrichtigungen, Datenschutz & Freigaben); die Lizenzseite zeigt den Aktivierungscode nicht erneut (nur gehasht gespeichert), sondern einen Hinweis.
 
-## In Phase 11 getroffen
-Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
+## In Phase 11 getroffen – freigegeben 2026-12-14
 1. Eigener lokaler QA-Stack (Supabase-Nachbildung) statt Docker/Supabase CLI, nur für Tests; ersetzt nicht die einmalige Prüfung gegen ein echtes Supabase-Projekt vor dem Einsatz.
 2. Fiktive QA-Konten unter der nicht zustellbaren Domain `qa.reso.invalid`, gekennzeichnet mit `[TEST]`; nur in `fixtures.sql`, nicht im Seed.
 3. Begrüßung nach Tageszeit (5–10 Uhr „Guten Morgen“, ab 18 Uhr „Guten Abend“, sonst „Hallo“; Zeitzone Europe/Vienna) wie Tafel 03.
 4. Aktive Segment-Reiter (Programm, Wachstum, Klassen) Navy statt weiß, wie Tafel 05/08; CMS-Reiter unverändert.
 5. Profil zeigt „Meine Programme“ (Titel, Klasse, Fortschritt in %) wie Tafel 10.
+
+## In Phase 12 getroffen
+Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
+1. Offline nur Offline-Seite + Programmdateien; **keine Offline-Lerninhalte** (siehe „Zur Entscheidung“).
+2. Service Worker nur im Produktions-Build; Updates erst nach Bestätigung („Aktualisieren“/„Später“), Update-Prüfung stündlich und beim Zurückkehren in die App.
+3. Installierte App startet über `/home` im Bereich der Rolle, ohne Anmeldung auf der Startseite.
+4. App-Icons aus dem bestehenden Logo-Platzhalter (goldener Kreis, „R“) – werden ersetzt, sobald das Originallogo vorliegt.
+5. Interne App: nicht indexierbar (Metadaten, Header, `robots.txt`).
+6. CSP ohne Skript-Regeln (Nonce-CSP würde alle Seiten dynamisch machen); HSTS 2 Jahre.
+7. Zwei Bereitstellungswege dokumentiert (Vercel EU / eigener Container), Empfehlung offen bis zur Entscheidung über Kosten und Hosting.
+8. Backup-Vorschlag: tägliche Supabase-Backups + eigener verschlüsselter Dump, 30 Tage täglich / 12 Monate monatlich, PITR empfohlen, halbjährliche Wiederherstellungsprobe; Schlüssel getrennt vom Backup.
+9. Offline-Seite enthält ihre Texte (DE/EN) direkt, da offline keine Übersetzungsdateien geladen werden.
+
+**Zur Entscheidung vor der Inbetriebnahme:**
+- Hosting: Vercel (EU) oder eigener Server/Container; Supabase-Tarif (Backups, PITR, Dateigrößen-Limit); Zeitplan-Plattform.
+- Offline-Lerninhalte: ja/nein und welche (z. B. nur Audios ausgewählter Module, Lizenzprüfung beim Wiederverbinden) – betrifft Lizenzen, Datenschutz und Speicher auf Geräten.
+- Aufbewahrungsfristen für Audit-Log, Community-Inhalte, Nachrichten, inaktive Konten und Backups (`PRIVACY.md` §5).
 
 ## Noch offen
 - Modulanzahl School of Joy: Vorlage zeigt 12, Prompt nennt 13. Umsetzung CMS-gesteuert; Seed mit 13 Platzhaltermodulen, bis bestätigt.
@@ -292,31 +315,33 @@ Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
 - Vollständige 21-seitige PDF bzw. Designs für Nicht-Schüler-Rollen (falls vorhanden).
 - Bestätigte Hilfsangebote (DE/AT/CH) für den Hilfe-Hinweis.
 - Offizielle Modultitel 5–13 und alle Lerninhalte, Medien, Workbooks.
-- Supabase-Projekt (URL, anon key, service role key) und SMTP-Versand für Bestätigungs-E-Mails. Ohne Projekt sind die Auth-Abläufe nur bis zur Netzwerkgrenze getestet.
+- Supabase-Projekt (URL, anon key, service role key) und SMTP-Versand für Bestätigungs-E-Mails. Ohne Projekt sind die Auth-Abläufe nur gegen die lokale Nachbildung getestet.
+- Domain (intern) und TLS-Zertifikat bzw. Hosting-Zugang.
 - Ablefy-Zugang + offizielle API-/Webhook-Dokumentation (Ereignisse, Felder, Signaturverfahren) – erst dann wird der Adapter umgesetzt.
 - E-Mail-Versand (SMTP-Zugang eines Anbieters mit EU-Verarbeitung + AV-Vertrag), VAPID-Schlüssel für Push, Zeitplan-Plattform.
 - Optional KI-Anbieter: Entscheidung über Nutzung, Modell/Kosten und AV-Vertrag; Zustimmung von Schule/DSB vor Aktivierung.
-- Rechtstexte: Impressum, Datenschutzerklärung, AV-Verträge.
+- Rechtstexte: Impressum, Datenschutzerklärung, Nutzungsbedingungen, AV-Verträge; Verzeichnis der Verarbeitungstätigkeiten und Datenschutz-Folgenabschätzung (Grundlage: `PRIVACY.md`).
 - GitHub-Repository als dauerhafter Speicherort (Container ist vergänglich).
 
 ## Bekannte Einschränkungen
-- **Nicht gegen ein echtes Supabase-Projekt getestet:** Datenbanklogik gegen PostgreSQL 16 + Nachbildung; Supabase Auth (Registrierung, E-Mail-Links, Schüler-Anmeldung) nicht Ende-zu-Ende (kein Docker, GitHub-Releases in dieser Umgebung gesperrt).
+- **Nicht gegen ein echtes Supabase-Projekt getestet:** Datenbanklogik gegen PostgreSQL 16 + Nachbildung; Anmeldung, Rollen und RLS gegen die lokale Supabase-Nachbildung (Phase 11); echte E-Mail-Links, Storage-Uploads und Realtime erst bei der Inbetriebnahme prüfbar (kein Docker/Supabase in dieser Umgebung).
 - Demo-Zugang (`/demo`) noch nicht freigeschaltet; die Seite erklärt das.
 - Wissen: Platzhalter („Dieser Bereich wird gerade aufgebaut“).
 - Klassenansicht verlinkt auf „Projekt für diese Klasse“ und die Projektideen; ein eigener Reiter „Aktivitäten“ folgt bei Bedarf.
 - CMS: Freischaltmodus und Tage je Modul sind im Formular pflegbar; einzelne manuelle Freischaltungen (`admin_set_module_unlock`) haben noch keine eigene Oberfläche.
 - Große Uploads: ein einzelner Upload pro Datei (signierte URL, gültig 2 h); bei Abbruch neu starten. Das globale Dateigrößen-Limit des Supabase-Projekts muss ≥ 2 GB sein, sonst gilt das kleinere Limit (siehe `ADMIN_GUIDE.md`).
 - Vorschau aus dem CMS zeigt die Lernansicht: Modul- und Inhaltsentwürfe sind für die Redaktion sichtbar, Programme erst nach dem Veröffentlichen (die Vorschau-Schaltfläche erscheint deshalb nur bei veröffentlichten Programmen).
-- Zeitpläne (Versand, Erinnerungen, Löschfristen inkl. Support-Anhänge) laufen erst, wenn eine Plattform `/api/cron/*` mit `CRON_SECRET` aufruft (Phase 12). Kein Kalender-Abo (nur Datei-Download).
+- Zeitpläne (Versand, Erinnerungen, Löschfristen inkl. Support-Anhänge) laufen erst, wenn eine Plattform `/api/cron/*` mit `CRON_SECRET` aufruft (Einrichtung: `DEPLOYMENT.md`). Kein Kalender-Abo (nur Datei-Download).
 - E-Mail/Push nicht gegen echte Dienste getestet (keine Zugangsdaten); Versandlogik, Warteschlange und Abbestellen sind per pgTAP/Unit geprüft. Die E-Mail-Bestätigung bei der Registrierung versendet weiterhin Supabase Auth (eigene SMTP-Einstellung im Supabase-Projekt).
-- Push-Service-Worker (`/push-sw.js`) ist bewusst ohne Cache; der PWA-Service-Worker aus Phase 12 muss die Push-Ereignisse übernehmen oder mit ihm zusammengeführt werden.
+- Push und PWA nutzen seit Phase 12 einen gemeinsamen Service Worker (`/sw.js`). Installation auf echten iOS-/Android-Geräten noch nicht geprüft (Abnahme-Checkliste).
+- Container-Build (`Dockerfile`) nicht ausgeführt (Docker-Registry hier nicht erreichbar); der Standalone-Server wurde lokal geprüft.
 - Ablefy: keine direkte Anbindung (Webhook antwortet 501); Freischaltung per Aktivierungscode/Admin. Der Testmodus darf in Produktion nicht aktiv sein.
 - KI nicht gegen den Anbieter getestet (kein Schlüssel); der Adapter ist typgeprüft. Der Systemprompt ist eine Schutzmaßnahme, keine Garantie – Antworten können fehlerhaft sein.
 - Bei großen Mitteilungen der Verwaltung (sehr viele Empfänger:innen) läuft das Anlegen in einer Transaktion; für Tausende Empfänger:innen ggf. später in Stapel aufteilen.
 - Umfragen: Mindestzahlen schützen vor direkter Zuordnung, bei sehr kleinen Gruppen und wenigen Fragen sind Rückschlüsse aus dem Kontext trotzdem nicht völlig ausgeschlossen – Lehrkräfte sollten keine identifizierenden Fragen stellen.
 - Workbook: Foto-Upload von Arbeitsblättern noch nicht umgesetzt (braucht Speicher-/Löschkonzept für Bilder von Kindern).
 - Autosave von Antworten/Notizen hat keine eigene Ratenbegrenzung (Größe begrenzt: 8 000 bzw. 5 000 Zeichen); Supabase-API-Limits greifen.
-- Medien: Kapitel und Offline-Speicherung folgen mit der PWA (keine Medien oder Antworten im Offline-Cache).
+- Medien: keine Kapitelmarken; keine Offline-Speicherung von Medien oder Antworten (Offline-Lerninhalte nicht freigegeben).
 - Rechtstexte (Nutzungsbedingungen, Datenschutzerklärung) sind als [PLATZHALTER] gekennzeichnet; die Einwilligung speichert Version `entwurf-1`.
 - Bewusste Abweichungen von der Vorlage aus Barrierefreiheitsgründen (Navy statt Weiß auf Gold, dunklere Formularrahmen): siehe `DESIGN_SYSTEM.md` §2.
 - Sprachumschalter reagiert erst nach dem Laden des JavaScripts (Hydration).
@@ -348,9 +373,11 @@ Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
 - Optimistische Weiterleitung geschützter Bereiche im Proxy (verbindliche Prüfung im Server + RLS).
 
 ## Nächste Schritte
-1. Phase 12 – Deployment-Vorbereitung (PWA ohne private Daten im Cache, Produktionskonfiguration, Installations-, Admin-, Backup- und Deployment-Anleitung) – nach Freigabe.
-2. Supabase-Projekt anlegen (EU-Region), Migrationen einspielen, `.env.local` setzen, ersten Super-Admin vergeben, Abläufe einmal Ende-zu-Ende prüfen (nach Freigabe, nach Fertigstellung der App).
-3. Offizielle Modultitel/Inhalte und Medien bereitstellen.
-4. `PRIVATE_CONTENT_KEYS` erzeugen und sicher verwahren (Verlust = Verlust aller Texte).
-5. Community-Regeltext und Rechtsgrundlage für das Aufdecken mit Schule/DSB klären.
-6. SMTP-Anbieter, VAPID-Schlüssel, Zeitplan-Plattform wählen; Ablefy-Dokumentation/Zugang bereitstellen; über KI-Nutzung entscheiden.
+1. Entscheidungen vor der Inbetriebnahme treffen (Hosting, Supabase-Tarif, Offline-Lerninhalte, Aufbewahrungsfristen – siehe „In Phase 12 getroffen“).
+2. GitHub-Repository als dauerhafter Speicherort einrichten (nach Freigabe).
+3. Supabase-Projekt (EU) anlegen und App nach `DEPLOYMENT.md` in einer **Testumgebung** in Betrieb nehmen; Abnahme-Checkliste §2.6 durchgehen (erste Prüfung gegen echtes Supabase).
+4. Geheimnisse erzeugen und sicher verwahren (`PRIVATE_CONTENT_KEYS`, `STUDENT_PASSWORD_PEPPER` getrennt vom Backup).
+5. Originallogo, offizielle Modultitel/Inhalte/Medien, Hilfsangebote, Rechtstexte bereitstellen.
+6. Community-Regeltext und Rechtsgrundlage für das Aufdecken mit Schule/DSB klären.
+7. SMTP-Anbieter, VAPID-Schlüssel wählen; Ablefy-Dokumentation/Zugang bereitstellen; über KI-Nutzung entscheiden.
+8. Produktives Deployment erst nach ausdrücklicher Freigabe.

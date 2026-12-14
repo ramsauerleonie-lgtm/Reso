@@ -136,6 +136,13 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 - KI standardmäßig aus; aktiv nur mit Server-Schlüssel **und** Admin-Schalter; Schüler:innen-Rolle in der Datenbank abgelehnt. Der Assistent erhält nur, was die Person in den Chat schreibt; Check-ins, Reflexionen und Profildaten werden nicht übergeben, Gespräche nicht gespeichert. KI-Moderation sendet nur Texte Erwachsener außerhalb der Demo, ohne Namen; Ergebnis ist nur ein Hinweis für Menschen, keine automatische Sanktion.
 - Push-Service-Worker ohne `fetch`-Handler und ohne Cache, selbst `no-store`.
 
+## PWA und Produktion (Phase 12)
+- Service Worker speichert nur öffentliche, unveränderliche Programmdateien (`/_next/static/`), Icons und die Offline-Seite; nie Seiten, Daten, `/api`, Medien, Dateien oder Benachrichtigungen. Automatisiert geprüft im Produktions-Build (`npm run test:pwa`). Service Worker und Offline-Seite werden nie per HTTP zwischengespeichert (`no-store`, `updateViaCache: none`).
+- Neue Fassungen aktivieren sich erst nach Bestätigung; alte Zwischenspeicher werden beim Versionswechsel gelöscht.
+- Header: `Content-Security-Policy` (`frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`), `Strict-Transport-Security` (2 Jahre, Subdomains), `Cross-Origin-Opener-Policy: same-origin`, `X-Robots-Tag: noindex, nofollow`, dazu die bisherigen (`nosniff`, `X-Frame-Options: DENY`, Referrer-/Permissions-Policy).
+- `npm run check:env` verhindert typische Fehlkonfigurationen (fehlende/kurze/doppelte Geheimnisse, Testwerte, http, Testmodus, Geheimnisse mit `NEXT_PUBLIC_`) und gibt keine Werte aus.
+- Container ohne Root-Rechte; Geheimnisse nur zur Laufzeit, nie im Image. Hinter eigenem Proxy muss `X-Forwarded-For` vom Proxy gesetzt werden (Rate-Limits).
+
 ## Rollen und Rechte
 
 - Rollen stehen nur in `user_roles`. Angemeldete Konten haben keine Schreibrechte darauf.
@@ -166,10 +173,10 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 
 ## Bekannte Grenzen / offene Punkte
 
-- **Nicht gegen ein echtes Supabase-Projekt getestet.** Die Datenbanklogik läuft gegen PostgreSQL 16 mit einer Supabase-Nachbildung; die Abläufe mit Supabase Auth (Registrierung, E-Mail-Bestätigung, Schüler-Anmeldung) sind nur bis zur Netzwerkgrenze getestet.
+- CSP ohne `script-src`-Regeln: Next.js braucht Inline-Skripte; eine Nonce-CSP würde alle Seiten dynamisch machen. Schutz vor XSS beruht auf React-Escaping und dem Verzicht auf HTML-Rendering (`RichText`).
+- **Nicht gegen ein echtes Supabase-Projekt getestet.** Die Datenbanklogik läuft gegen PostgreSQL 16 mit einer Supabase-Nachbildung; die Abläufe mit Supabase Auth (Registrierung, E-Mail-Bestätigung, Schüler-Anmeldung) sind gegen die lokale Supabase-Nachbildung getestet (Phase 11), nicht gegen Supabase selbst – vor dem Livegang einmal im echten Projekt prüfen (`DEPLOYMENT.md` §2.6).
 - `x-forwarded-for` ist nur hinter einem vertrauenswürdigen Proxy (z. B. Vercel) verlässlich; beim Self-Hosting muss der Reverse Proxy den Header setzen und überschreiben.
 - Die Sperre je Benutzername kann von Dritten ausgelöst werden (15 Minuten). Bewusster Kompromiss zugunsten des Schutzes vor PIN-Erraten.
-- Keine Content-Security-Policy mit Nonces bisher (geplant mit dem Produktions-Deployment).
 - Supabase-eigene Rate-Limits und SMTP müssen im Projekt konfiguriert werden (`supabase/config.jsonc` ist die lokale Vorlage).
 - `PRIVATE_CONTENT_KEYS` muss sicher gesichert werden; Verlust macht verschlüsselte Texte unlesbar. Rotation: neuen Schlüssel voranstellen, alten behalten (Neuverschlüsselung bestehender Texte noch nicht automatisiert).
 - Signierte Medien-URLs können innerhalb ihrer Gültigkeit weitergegeben werden; Wasserzeichen/DRM sind nicht umgesetzt.

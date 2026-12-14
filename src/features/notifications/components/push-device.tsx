@@ -5,9 +5,8 @@ import { useTranslations } from "next-intl";
 import { BellRing } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
+import { registerServiceWorker } from "@/lib/browser/service-worker";
 import { deletePushSubscriptionAction, savePushSubscriptionAction } from "../actions";
-
-const SW_URL = "/push-sw.js";
 
 type State = "checking" | "unsupported" | "denied" | "off" | "on";
 
@@ -64,7 +63,7 @@ export function PushDevice({ publicKey, devices }: { publicKey: string; devices:
           setState(permission === "denied" ? "denied" : "off");
           return;
         }
-        const reg = await navigator.serviceWorker.register(SW_URL, { scope: "/" });
+        const reg = await registerServiceWorker();
         await navigator.serviceWorker.ready;
         const sub =
           (await reg.pushManager.getSubscription()) ??

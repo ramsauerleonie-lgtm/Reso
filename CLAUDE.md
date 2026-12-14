@@ -17,7 +17,7 @@ Next.js App Router + TypeScript strict, Tailwind + CSS-Tokens, shadcn/ui, Lucide
 - Farben nur über Tokens (`src/styles/tokens.css`). Gold #FCBC28 = Aktivierung/Anmeldung/Speichern von Verwaltung; Navy #003060 = Lernen starten, Check-in, Übungen, Posten; Sekundär = weiß + Navy-Rahmen; Destruktiv = weiß + roter Rahmen + Bestätigungsdialog.
 - Mobil: fixer Header + fixe Bottom-Tab-Bar mit 5 rollenabhängigen Tabs, Safe Areas, **kein Hamburger, keine Seitenleiste**. Desktop: permanente linke Sidebar.
 - Vermeiden: violette Verläufe, Neon, übertriebene Rundungen/Animationen, Ranglisten, generische SaaS-Optik.
-- Logo: Originaldatei fehlt → nur `public/brand/logo-placeholder.svg` (gekennzeichnet). Logo nie selbst „nachzeichnen“.
+- Logo: Originaldatei fehlt → nur der gekennzeichnete Platzhalter in `src/components/brand/logo.tsx` (App-Icons daraus per `npm run icons`). Logo nie selbst „nachzeichnen“.
 
 ## Rollen
 admin (Untergruppen: super_admin, content_manager, support, moderator, school_admin, license_manager) · teacher · student · parent · private_participant. Rollen nur in `user_roles`, nie vom Nutzer änderbar.
@@ -155,7 +155,7 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Versand/Zeitpläne/Kaufeingang nur mit Service-Rolle über `/api/cron/*` (`CRON_SECRET`) bzw. Adapter. Keine Massenhinweise für globale Bereiche.
 - Kauf-Anbieter nur als `PurchaseAdapter` mit dokumentierter Signaturprüfung; **keine Ablefy-Endpunkte ohne offizielle Doku**. Testmodus nur per Env + fiktive Adressen.
 - KI nur über `getAiProvider()`; ohne Anbieter Funktion ausblenden. Nie Check-ins, Reflexionen, Profildaten oder Texte von Schüler:innen/Demo an Anbieter; Schüler:innen-Chat erst nach erneuter Freigabe. KI-Moderation nur Hinweis für Menschen, nie automatische Sanktion. Systemprompt-Regeln in `src/lib/ai/safety.ts` nicht abschwächen.
-- Push-Service-Worker ohne Cache; PWA-Cache (Phase 12) darf keine `/api`, Benachrichtigungen oder private Seiten speichern.
+- Push läuft über den gemeinsamen Service Worker `public/sw.js` (Phase 12); dessen Cache darf keine `/api`, Benachrichtigungen oder Seiten speichern.
 - Freigegeben (Phase 10): Ablefy neutral + manuell · E-Mail SMTP neutral, nur Erwachsene nach Opt-in · Push optional ohne Inhalt · KI vorbereitet und aus.
 
 ## QA (Phase 11)
@@ -164,3 +164,14 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Lokaler QA-Stack (`scripts/local-stack/`, `npm run test:stack`) nur für Tests/Entwicklung, nie in Produktion; Testkonten nur `@qa.reso.invalid` mit `[TEST]`. Details: `TESTING.md`.
 - Neue Rollen-Startseiten in `tests/stack/walkthrough.spec.ts`, neue Datenschutzabläufe in `tests/stack/flows.spec.ts` ergänzen.
 - Freigegeben (Phase 10, nachträglich): alle 14 Entscheidungen laut PROJECT_STATUS. Einsatz nur unternehmensintern, keine öffentliche Veröffentlichung (Sicherheitsregeln gelten unverändert).
+- Freigegeben (Phase 11, nachträglich): QA-Stack nur für Tests · QA-Konten `qa.reso.invalid` · Begrüßung nach Tageszeit · Navy-Segmentreiter · „Meine Programme“ im Profil.
+
+## PWA & Produktion (Phase 12)
+- Service Worker `public/sw.js` speichert **nur** `/_next/static/`, `/icons/` und `offline.html`. Nie Seiten (HTML), RSC-/Datenabrufe, `/api`, Medien, Dateien, Benachrichtigungen. Änderungen an der Cache-Regel nur mit Freigabe und Test in `tests/pwa/`; bei jeder Änderung `VERSION` erhöhen.
+- Registrierung nur im Produktions-Build; neue Fassungen erst nach „Aktualisieren“ aktivieren (kein automatisches Neuladen).
+- Offline-Lerninhalte sind nicht freigegeben – nicht ohne ausdrückliche Freigabe einbauen.
+- Interne App: `noindex` (Metadaten, Header, `robots.ts`) beibehalten.
+- Neue Umgebungsvariablen in `.env.example` **und** `scripts/check-env.mjs` aufnehmen; Geheimnisse nie `NEXT_PUBLIC_`, nie Build-Argument im `Dockerfile`.
+- Deployment, Backup, Wiederherstellung: `DEPLOYMENT.md`; Datenschutz-Angaben: `PRIVACY.md` (bei neuen Datenarten/Fristen mitpflegen); Kauf-Anbindung: `ABLEFY_INTEGRATION.md`.
+- Tests zusätzlich: `npm run test:pwa -- --trace off`, `npm run test:stack -- --trace off`.
+

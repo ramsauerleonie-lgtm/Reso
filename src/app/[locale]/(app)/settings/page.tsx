@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { PageHeader } from "@/features/app/components/page-header";
 import { appUser } from "@/lib/auth/session";
+import { InstallCard } from "@/components/pwa/install-card";
 
 export default async function SettingsPage() {
   const t = await getTranslations("common");
@@ -43,6 +44,7 @@ async function Settings() {
           </Link>
         ))}
       </nav>
+      <InstallCard />
     </div>
   );
 }
