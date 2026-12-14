@@ -521,6 +521,9 @@ begin
   delete from public.notifications where read_at is not null and read_at < now() - interval '90 days';
   get diagnostics v_n = row_count;
   delete from public.notifications where created_at < now() - interval '365 days';
+  -- Nicht zustellbare Einträge (z. B. Kanal nie eingerichtet) verfallen nach 7 Tagen.
+  update private.delivery_queue set status = 'skipped', last_error = 'expired'
+   where status in ('pending', 'sending') and created_at < now() - interval '7 days';
   delete from private.delivery_queue where status in ('sent', 'failed', 'skipped') and created_at < now() - interval '30 days';
   get diagnostics v_q = row_count;
   return jsonb_build_object('notifications', v_n, 'deliveries', v_q);
@@ -831,6 +834,8 @@ create table public.moderation_ai_flags (
   categories text[] not null check (categories <@ array['bullying', 'insult', 'discrimination', 'threat',
                                                         'inappropriate', 'personal_data', 'spam']),
   created_at timestamptz not null default now(),
+  reviewed_at timestamptz,
+  reviewed_by uuid references public.profiles (id) on delete set null,
   unique (target_type, target_id)
 );
 
@@ -854,7 +859,39 @@ create function public.record_ai_flags(p_type text, p_id uuid, p_categories text
 returns void language sql volatile security definer set search_path = '' as $$
   insert into public.moderation_ai_flags (target_type, target_id, categories)
   select p_type, p_id, p_categories where cardinality(p_categories) > 0
-  on conflict (target_type, target_id) do update set categories = excluded.categories, created_at = now()
+  on conflict (target_type, target_id) do update
+    set categories = excluded.categories, created_at = now(), reviewed_at = null, reviewed_by = null
+$$;
+
+-- Prüfliste für die Moderation: noch sichtbare Inhalte mit KI-Hinweis, ohne Namen der Autor:innen.
+create function public.ai_flag_queue()
+returns table (target_type text, target_id uuid, post_id uuid, group_id uuid, body text, categories text[],
+               flagged_at timestamptz)
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not private.has_permission('moderation.manage') then raise exception 'not allowed' using errcode = '42501'; end if;
+  return query
+    select f.target_type, f.target_id, coalesce(c.post_id, p.id), coalesce(p.group_id, cp.group_id),
+           coalesce(p.body, c.body), f.categories, f.created_at
+      from public.moderation_ai_flags f
+      left join public.community_posts p on f.target_type = 'post' and p.id = f.target_id
+      left join public.community_comments c on f.target_type = 'comment' and c.id = f.target_id
+      left join public.community_posts cp on cp.id = c.post_id
+     where f.reviewed_at is null and coalesce(p.status, c.status) in ('published', 'pending')
+     order by f.created_at desc
+     limit 100;
+end;
+$$;
+
+create function public.dismiss_ai_flag(p_type text, p_id uuid)
+returns void language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if not private.has_permission('moderation.manage') then raise exception 'not allowed' using errcode = '42501'; end if;
+  update public.moderation_ai_flags set reviewed_at = now(), reviewed_by = auth.uid()
+   where target_type = p_type and target_id = p_id and reviewed_at is null;
+  if not found then raise exception 'not found' using errcode = 'P0002'; end if;
+  perform private.audit('moderation.ai_flag_reviewed', 'moderation_ai_flags', p_id);
+end;
 $$;
 
 create function public.ai_flags_for(p_ids uuid[])
@@ -899,7 +936,8 @@ begin
        'my_notifications', 'notification_unread_count', 'mark_notifications_read', 'my_notification_settings',
        'set_notification_setting', 'save_push_subscription', 'delete_push_subscription', 'send_admin_notice',
        'claim_my_purchases', 'purchase_event_log', 'retry_purchase_event', 'ignore_purchase_event',
-       'set_product_ref', 'integration_products', 'ai_chat_status', 'ai_chat_begin', 'ai_flags_for',
+       'set_product_ref', 'integration_products', 'ai_chat_status', 'ai_chat_begin', 'ai_flags_for', 'ai_flag_queue',
+       'dismiss_ai_flag',
        'admin_set_setting')
   loop
     execute format('revoke all on function %s from public, anon', r.sig);

@@ -14,6 +14,8 @@ import {
   getModerationReports,
   getRestrictions,
 } from "@/features/community/queries";
+import { AiFlagList } from "@/features/integrations/components/ai-flags";
+import { getAiFlagQueue, getAiFlagsFor } from "@/features/integrations/queries";
 import { appUser } from "@/lib/auth/session";
 
 export default async function ModerationPage() {
@@ -44,6 +46,11 @@ async function Moderation() {
     .flat()
     .filter((c) => c.kind === "student" && c.context);
 
+  // KI-Hinweise nur für die globale Moderation (Prüfung durch Menschen, ohne Namen).
+  const [aiFlags, aiQueueFlags] = status.isModerator
+    ? await Promise.all([getAiFlagQueue(), getAiFlagsFor(queue.map((q) => q.id))])
+    : [[], {}];
+
   if (!isTeacher && !status.isModerator) {
     return (
       <div className="flex flex-col gap-6">
@@ -61,8 +68,22 @@ async function Moderation() {
         <h2 id="mod-queue" className="text-h2">
           {t("queue.title")} <span className="tabular text-muted">({queue.length})</span>
         </h2>
-        {queue.length === 0 ? <p className="text-body">{t("queue.empty")}</p> : <QueueList items={queue} />}
+        {queue.length === 0 ? (
+          <p className="text-body">{t("queue.empty")}</p>
+        ) : (
+          <QueueList items={queue} aiFlags={aiQueueFlags} />
+        )}
       </section>
+
+      {aiFlags.length > 0 ? (
+        <section aria-labelledby="mod-ai" className="flex flex-col gap-3">
+          <h2 id="mod-ai" className="text-h2">
+            {t("aiFlags.title")} <span className="tabular text-muted">({aiFlags.length})</span>
+          </h2>
+          <p className="text-small text-body">{t("aiFlags.intro")}</p>
+          <AiFlagList flags={aiFlags} />
+        </section>
+      ) : null}
 
       <section aria-labelledby="mod-reports" className="flex flex-col gap-3">
         <h2 id="mod-reports" className="text-h2">

@@ -207,6 +207,58 @@ test("calendar files are never served without a session", async ({ request }) =>
   expect(bad.status()).toBe(404);
 });
 
+test("notifications, settings, assistant and integrations require a session", async ({ page }) => {
+  for (const path of [
+    "/de/notifications",
+    "/de/settings",
+    "/de/settings/notifications",
+    "/de/assistant",
+    "/de/admin/integrations",
+    "/de/admin/integrations?status=failed",
+    "/de/admin/notices",
+  ]) {
+    await page.goto(path);
+    await expect(page, path).toHaveURL(/\/de\/login/);
+  }
+});
+
+test("scheduled jobs never run without the secret", async ({ request }) => {
+  for (const job of ["dispatch", "scheduled", "cleanup", "unknown"]) {
+    const variants: Record<string, string>[] = [
+      {},
+      { authorization: "Bearer falsch" },
+      { authorization: "x".repeat(40) },
+    ];
+    for (const headers of variants) {
+      const get = await request.get(`/api/cron/${job}`, { headers, maxRedirects: 0 });
+      expect(get.status(), job).toBe(401);
+      expect(get.headers()["cache-control"] ?? "").toContain("no-store");
+      const post = await request.post(`/api/cron/${job}`, { headers, maxRedirects: 0 });
+      expect(post.status(), job).toBe(401);
+    }
+  }
+});
+
+test("purchase webhooks are locked until a verified adapter exists", async ({ request }) => {
+  for (const provider of ["ablefy", "test", "other"]) {
+    const res = await request.post(`/api/webhooks/purchases/${provider}`, {
+      data: { event: "purchase", email: "kim@example.test" },
+      maxRedirects: 0,
+    });
+    expect(res.status(), provider).toBe(501);
+  }
+});
+
+test("the push service worker caches nothing", async ({ request }) => {
+  const res = await request.get("/push-sw.js");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["cache-control"] ?? "").toContain("no-store");
+  const body = await res.text();
+  expect(body).toContain('addEventListener("push"');
+  expect(body).not.toContain("caches.");
+  expect(body).not.toContain('addEventListener("fetch"');
+});
+
 test("a class code from a QR link is prefilled", async ({ page }) => {
   await page.goto("/de/join?code=abcd-efgh", { waitUntil: "networkidle" });
   await expect(page.getByLabel("Klassencode")).toHaveValue("ABCD-EFGH");

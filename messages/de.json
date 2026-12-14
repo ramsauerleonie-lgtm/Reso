@@ -590,7 +590,9 @@
       "projects": "Projekte",
       "help": "Hilfe & Support",
       "events": "Kalender & Veranstaltungen",
-      "surveys": "Umfragen"
+      "surveys": "Umfragen",
+      "notificationSettings": "Benachrichtigungen",
+      "assistant": "KI-Assistent"
     }
   },
   "teach": {
@@ -1047,7 +1049,9 @@
     "toSettings": "Einstellungen",
     "toFeedback": "Feedback",
     "toSurveys": "Umfragen",
-    "toEvents": "Veranstaltungen"
+    "toEvents": "Veranstaltungen",
+    "toIntegrations": "Integrationen & Käufe",
+    "toNotices": "Mitteilungen senden"
   },
   "demo": {
     "title": "Demo-Zugang",
@@ -2151,6 +2155,10 @@
       "submit": "Einschränken",
       "done": "Einschränkung gespeichert",
       "unknown": "Ohne Namen"
+    },
+    "aiFlags": {
+      "title": "KI-Hinweise zur Prüfung",
+      "intro": "Automatische Hinweise auf mögliche Probleme in Beiträgen Erwachsener. Sie sind keine Entscheidung: Bitte selbst prüfen und bei Bedarf über die üblichen Moderationswege handeln."
     }
   },
   "notices": {
@@ -3566,6 +3574,351 @@
         "admin": "Verwaltung"
       },
       "privacyNote": "Feedback wird ohne Personenbezug gespeichert. Es gibt bewusst keine Antwortfunktion."
+    }
+  },
+  "notifications": {
+    "unread": "Ungelesen",
+    "markAllRead": "Alle als gelesen markieren",
+    "markOneRead": "„{title}“ als gelesen markieren",
+    "markOneReadShort": "Gelesen",
+    "settingsLink": "Einstellungen",
+    "moderationNotices": "Hinweise aus der Community",
+    "errors": {
+      "notAllowed": "Dafür fehlt die Berechtigung.",
+      "invalidInput": "Bitte Eingaben prüfen.",
+      "limitReached": "Zu viele Geräte oder Anfragen. Bitte später erneut versuchen.",
+      "generic": "Das hat nicht geklappt. Bitte erneut versuchen."
+    },
+    "kind": {
+      "module_available": {
+        "title": "Neues Modul verfügbar",
+        "body": "„{title}“ ist jetzt freigeschaltet."
+      },
+      "program_unlocked": {
+        "title": "Programm freigeschaltet",
+        "body": "„{product}“ steht dir jetzt zur Verfügung."
+      },
+      "project_task": {
+        "title": "Neue Aufgabe im Projekt",
+        "body": "„{task}“ im Projekt „{project}“."
+      },
+      "message": {
+        "title": "Neue Nachricht",
+        "body": "In einer deiner Unterhaltungen gibt es eine neue Nachricht."
+      },
+      "event_published": {
+        "title": "Neue Veranstaltung",
+        "body": "„{title}“ am {date}."
+      },
+      "event_reminder": {
+        "title": "Erinnerung an eine Veranstaltung",
+        "body": "„{title}“ beginnt am {date}."
+      },
+      "event_cancelled": {
+        "title": "Veranstaltung abgesagt",
+        "body": "„{title}“ findet nicht statt."
+      },
+      "survey_open": {
+        "title": "Neue Umfrage",
+        "body": "„{title}“ – die Teilnahme ist freiwillig."
+      },
+      "license_activated": {
+        "title": "Zugang freigeschaltet",
+        "body": "„{product}“ ist jetzt aktiv."
+      },
+      "license_expiring": {
+        "title": "Zugang läuft bald ab",
+        "body": "„{product}“ ist bis {date} gültig."
+      },
+      "admin_notice": {
+        "title": "Mitteilung der Verwaltung"
+      },
+      "fallback": {
+        "title": "Neue Benachrichtigung"
+      }
+    },
+    "email": {
+      "subjectPrefix": "RESO:",
+      "open": "In RESO öffnen",
+      "footer": "Du erhältst diese E-Mail, weil du E-Mail-Benachrichtigungen für diesen Bereich eingeschaltet hast.",
+      "settings": "Einstellungen ändern"
+    },
+    "pushPayload": {
+      "title": "RESO",
+      "body": "Neue Benachrichtigung in RESO"
+    },
+    "settingsHub": {
+      "title": "Einstellungen",
+      "notifications": "Benachrichtigungen",
+      "notificationsText": "Was du in der App, per E-Mail oder als Push erhältst.",
+      "privacy": "Datenschutz & Freigaben",
+      "privacyText": "Freigaben, Voreinstellungen und Zugriffsverlauf."
+    },
+    "settings": {
+      "title": "Benachrichtigungen",
+      "subtitle": "Lege fest, worüber und wie du informiert wirst.",
+      "back": "Zurück zu den Einstellungen",
+      "principles": "RESO sendet keine Erinnerungen, die Druck machen – nur sachliche Hinweise. Du kannst alles jederzeit ändern.",
+      "onlyInApp": "Für dein Konto gibt es Hinweise nur in der App (keine E-Mails, kein Push).",
+      "emailNotConfigured": "E-Mail-Benachrichtigungen sind noch nicht eingerichtet.",
+      "emailNeedsConfirmation": "E-Mails sind erst nach Bestätigung deiner E-Mail-Adresse möglich.",
+      "pushNotConfigured": "Push-Benachrichtigungen sind noch nicht eingerichtet.",
+      "inApp": "In der App",
+      "email": "Per E-Mail",
+      "push": "Als Push auf meinen Geräten",
+      "adminAlwaysInApp": "Mitteilungen der Verwaltung erscheinen immer in der App.",
+      "saved": "Gespeichert.",
+      "categories": {
+        "learning": {
+          "title": "Lernen",
+          "text": "Neue Module und freigeschaltete Programme."
+        },
+        "messages": {
+          "title": "Nachrichten",
+          "text": "Hinweis auf neue Nachrichten – ohne Inhalt, höchstens einmal je Unterhaltung und Tag."
+        },
+        "events": {
+          "title": "Veranstaltungen & Umfragen",
+          "text": "Neue Termine, Erinnerungen, Absagen und offene Umfragen."
+        },
+        "licenses": {
+          "title": "Lizenzen",
+          "text": "Freischaltungen und rechtzeitige Hinweise vor dem Ablauf."
+        },
+        "projects": {
+          "title": "Projekte",
+          "text": "Neue Aufgaben, die dir zugeteilt wurden."
+        },
+        "admin": {
+          "title": "Mitteilungen der Verwaltung",
+          "text": "Wichtige Informationen der Schule bzw. von RESO."
+        }
+      }
+    },
+    "push": {
+      "title": "Push auf diesem Gerät",
+      "text": "Push-Nachrichten enthalten nur „Neue Benachrichtigung in RESO“ – keine Namen oder Inhalte. Du kannst sie jederzeit wieder ausschalten.",
+      "checking": "Status wird geprüft …",
+      "state": {
+        "unsupported": "Dieser Browser unterstützt keine Push-Nachrichten.",
+        "denied": "Push ist in diesem Browser blockiert. Du kannst das in den Browser-Einstellungen ändern.",
+        "off": "Auf diesem Gerät ausgeschaltet.",
+        "on": "Auf diesem Gerät eingeschaltet."
+      },
+      "enable": "Auf diesem Gerät einschalten",
+      "disable": "Auf diesem Gerät ausschalten",
+      "disableAll": "Auf allen Geräten ausschalten ({count})",
+      "enabled": "Push ist auf diesem Gerät eingeschaltet.",
+      "disabled": "Push ist ausgeschaltet."
+    }
+  },
+  "integrations": {
+    "title": "Integrationen & Käufe",
+    "intro": "Verbindung zum Verkauf, Produktzuordnung und Protokoll. Geheime Schlüssel werden hier nie angezeigt.",
+    "status": {
+      "title": "Status",
+      "on": "eingerichtet",
+      "off": "nicht eingerichtet",
+      "ablefy": {
+        "title": "Ablefy",
+        "on": "Käufe werden automatisch übernommen.",
+        "off": "Gesperrt, bis die offizielle Dokumentation und Zugangsdaten vorliegen. Freischaltung bis dahin per Aktivierungscode."
+      },
+      "email": {
+        "title": "E-Mail (SMTP)",
+        "on": "E-Mails werden versendet.",
+        "off": "Nicht eingerichtet – es werden keine E-Mails versendet."
+      },
+      "push": {
+        "title": "Web-Push",
+        "on": "Push-Hinweise ohne Inhalt sind möglich.",
+        "off": "Nicht eingerichtet – kein Push."
+      },
+      "cron": {
+        "title": "Zeitpläne",
+        "on": "Erinnerungen, Versand und Aufräumen laufen über den geschützten Zeitplan.",
+        "off": "Kein Zeitplan-Geheimnis gesetzt – Erinnerungen und Versand laufen nicht automatisch."
+      },
+      "ai": {
+        "title": "KI-Anbieter",
+        "on": "Eingerichtet. Nutzung nur nach Freischaltung in den Einstellungen.",
+        "off": "Nicht eingerichtet – KI ist aus."
+      },
+      "testMode": {
+        "title": "Testmodus",
+        "on": "Aktiv: fiktive Käufe können erzeugt werden. Nie in Produktion verwenden.",
+        "off": "Aus."
+      }
+    },
+    "products": {
+      "title": "Produktzuordnung",
+      "intro": "Trage je Produkt die Kennung ein, unter der es beim Verkaufsanbieter geführt wird. Jede Kennung darf nur einmal vergeben werden.",
+      "draft": "Entwurf",
+      "ref": "Produktkennung beim Anbieter",
+      "refHint": "Buchstaben, Ziffern, _ . : - (leer = keine Zuordnung)",
+      "refInvalid": "Nur Buchstaben, Ziffern und _ . : - erlaubt.",
+      "save": "Speichern",
+      "saved": "Zuordnung gespeichert."
+    },
+    "log": {
+      "title": "Protokoll der Kaufereignisse",
+      "filter": "Nach Status filtern",
+      "all": "Alle",
+      "status": {
+        "received": "Eingegangen",
+        "processed": "Verarbeitet",
+        "awaiting_account": "Wartet auf Konto",
+        "failed": "Fehler",
+        "ignored": "Ignoriert"
+      },
+      "type": {
+        "purchase": "Kauf",
+        "renewal": "Verlängerung",
+        "refund": "Rückerstattung",
+        "cancellation": "Kündigung",
+        "expiry": "Ablauf"
+      },
+      "test": "Test",
+      "details": "Produkt: {product} · Kauf: {purchase} · Käufer:in: {buyer} · Versuche: {attempts}",
+      "error": {
+        "unknown_product": "Unbekanntes Produkt – bitte Produktzuordnung prüfen.",
+        "license_not_found": "Keine passende Lizenz zu diesem Kauf gefunden."
+      },
+      "retry": "Erneut versuchen",
+      "retried": "Erneut verarbeitet.",
+      "ignore": "Ignorieren",
+      "ignored": "Ereignis ignoriert.",
+      "emptyTitle": "Keine Ereignisse",
+      "emptyText": "Hier erscheinen eingehende Käufe, Verlängerungen und Fehler."
+    },
+    "test": {
+      "title": "Testmodus: fiktiver Kauf",
+      "intro": "Erzeugt ein fiktives Kaufereignis, das genauso verarbeitet wird wie ein echtes. Nur fiktive Adressen (z. B. name@example.test).",
+      "noRefs": "Bitte zuerst eine Produktkennung zuordnen.",
+      "type": "Ereignis",
+      "product": "Produktkennung",
+      "purchaseRef": "Kaufnummer",
+      "purchaseRefHint": "Gleiche Kaufnummer = gleiche Lizenz (für Verlängerung/Rückerstattung).",
+      "email": "E-Mail der Käufer:in (fiktiv)",
+      "emailHint": "Nur bei Kauf/Verlängerung nötig.",
+      "submit": "Testereignis erzeugen",
+      "created": "Testereignis verarbeitet."
+    },
+    "connection": {
+      "title": "Verbindung",
+      "connected": "Verbunden",
+      "notConnected": "Nicht verbunden",
+      "via": "Freigeschaltet über",
+      "viaNone": "Noch keine Freischaltung",
+      "source": {
+        "manual": "Verwaltung",
+        "activation_code": "Aktivierungscode",
+        "purchase": "Online-Kauf"
+      },
+      "code": "Aktivierungscode",
+      "codeHidden": "Aus Sicherheitsgründen nicht erneut anzeigbar.",
+      "validUntil": "Gültig bis",
+      "products": "Freigeschaltete Produkte",
+      "purchasesActive": "Online-Käufe werden automatisch deinem Konto zugeordnet, sobald deine E-Mail-Adresse bestätigt ist.",
+      "purchasesManual": "Die automatische Übernahme von Online-Käufen ist noch nicht eingerichtet. Freischaltung per Aktivierungscode.",
+      "newCode": "Neuen Code eingeben",
+      "claim": "Käufe übernehmen",
+      "claimed": "{count, plural, =0 {Keine offenen Käufe gefunden.} one {Ein Kauf übernommen.} other {# Käufe übernommen.}}"
+    },
+    "errors": {
+      "notAllowed": "Dafür fehlt die Berechtigung.",
+      "invalidInput": "Bitte Eingaben prüfen.",
+      "notFound": "Nicht gefunden oder bereits erledigt.",
+      "refTaken": "Diese Kennung ist schon einem anderen Produkt zugeordnet.",
+      "testModeDisabled": "Der Testmodus ist nicht aktiv.",
+      "testAddress": "Im Testmodus nur fiktive Adressen (z. B. name@example.test).",
+      "limitReached": "Tageslimit erreicht. Bitte morgen erneut versuchen.",
+      "generic": "Das hat nicht geklappt. Bitte erneut versuchen."
+    },
+    "ai": {
+      "title": "KI (optional)",
+      "intro": "Standardmäßig aus. Die KI ersetzt keine Fachleute und trifft keine Entscheidungen. Check-ins, Reflexionen und Texte von Schüler:innen werden nie an einen KI-Anbieter übertragen.",
+      "providerConfigured": "Ein KI-Anbieter ist auf dem Server eingerichtet.",
+      "providerMissing": "Kein KI-Anbieter eingerichtet – die Schalter wirken erst, wenn einer eingerichtet ist.",
+      "chatbot": "KI-Assistent",
+      "chatbotText": "Beantwortet Fragen zur Bedienung und allgemeine Fragen. Feste Sicherheitsregeln, keine Speicherung der Gespräche.",
+      "roles": "Freigeschaltet für",
+      "role": {
+        "teacher": "Lehrkräfte",
+        "parent": "Eltern",
+        "private_participant": "Private Teilnehmer:innen",
+        "admin": "Verwaltung"
+      },
+      "studentsLocked": "Für Schüler:innen nicht verfügbar (erfordert eine eigene, erneute Freigabe).",
+      "moderation": "KI-Hinweise für die Moderation",
+      "moderationText": "Prüft nur Beiträge Erwachsener und markiert mögliche Probleme zur menschlichen Prüfung – ohne Namen, ohne automatische Sanktion.",
+      "save": "KI-Einstellungen speichern",
+      "saved": "KI-Einstellungen gespeichert."
+    },
+    "notices": {
+      "title": "Mitteilungen senden",
+      "subtitle": "Sachliche Informationen an ausgewählte Rollen.",
+      "intro": "Die Mitteilung erscheint in der App; Erwachsene erhalten sie zusätzlich per E-Mail/Push, wenn sie das eingeschaltet haben. Bitte ohne Druck formulieren und keine personenbezogenen Daten anderer aufnehmen.",
+      "allSchools": "Alle (global)",
+      "scope": "Empfänger:innen aus",
+      "roles": "Rollen",
+      "role": {
+        "student": "Schüler:innen",
+        "teacher": "Lehrkräfte",
+        "parent": "Eltern",
+        "private_participant": "Private Teilnehmer:innen"
+      },
+      "titleLabel": "Titel",
+      "body": "Text",
+      "bodyHint": "Höchstens 2000 Zeichen, nur Text.",
+      "invalid": "Bitte mindestens eine Rolle wählen und einen Titel eingeben.",
+      "send": "Mitteilung senden",
+      "sent": "{count, plural, =0 {Niemand erreicht.} one {An eine Person gesendet.} other {An # Personen gesendet.}}"
+    },
+    "aiFlags": {
+      "badge": "KI-Hinweis",
+      "category": {
+        "bullying": "Mobbing",
+        "insult": "Beleidigung",
+        "discrimination": "Diskriminierung",
+        "threat": "Bedrohung",
+        "inappropriate": "Unangemessen",
+        "personal_data": "Persönliche Daten",
+        "spam": "Spam"
+      },
+      "type": {
+        "post": "Beitrag",
+        "comment": "Kommentar"
+      },
+      "open": "Beitrag öffnen",
+      "dismiss": "Geprüft – erledigt",
+      "dismissed": "Hinweis als erledigt markiert."
+    }
+  },
+  "assistant": {
+    "title": "KI-Assistent",
+    "subtitle": "Hilfe zur Bedienung und allgemeine Fragen.",
+    "offTitle": "Der Assistent ist nicht verfügbar",
+    "offText": "Der KI-Assistent ist für dein Konto nicht freigeschaltet. Bei Fragen hilft dir die Hilfe-Seite.",
+    "disclaimer": "Du schreibst mit einer KI, nicht mit einem Menschen. Sie stellt keine Diagnosen und ersetzt keine Beratung. Bitte keine persönlichen Daten anderer eingeben. Das Gespräch wird nicht gespeichert.",
+    "crisis": "Bei akuter Gefahr: Notruf 112 und eine Vertrauensperson.",
+    "helpLink": "Zur Hilfe-Seite",
+    "conversation": "Gespräch",
+    "you": "Du",
+    "assistant": "Assistent",
+    "thinking": "Antwort wird erstellt …",
+    "empty": "Stell eine Frage, z. B. „Wie lade ich Eltern zu einer Veranstaltung ein?“",
+    "full": "Das Gespräch ist sehr lang geworden. Bitte beginne ein neues.",
+    "question": "Deine Frage",
+    "questionHint": "Strg/⌘ + Enter zum Senden",
+    "send": "Senden",
+    "clear": "Neues Gespräch",
+    "errors": {
+      "notAllowed": "Der Assistent ist für dein Konto nicht freigeschaltet.",
+      "invalidInput": "Bitte eine kürzere Frage stellen.",
+      "limitReached": "Du hast viele Fragen gestellt. Bitte später erneut versuchen.",
+      "unavailable": "Der Assistent ist gerade nicht erreichbar.",
+      "refused": "Dazu kann der Assistent nicht antworten. Bei wichtigen Anliegen wende dich bitte an eine Vertrauensperson oder Fachstelle."
     }
   }
 }

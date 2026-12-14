@@ -22,6 +22,7 @@ import {
 import type { QueueItem, ReportItem } from "../queries";
 import { LIMITS } from "../schemas";
 import { PlainText, useGroupTitle } from "./community-ui";
+import { AiFlagBadges } from "@/features/integrations/components/ai-flags";
 
 function useRun() {
   const tErr = useTranslations("community.errors");
@@ -39,7 +40,7 @@ function useRun() {
 }
 
 /** Vorab-Freigabe: Beiträge/Kommentare in vorab moderierten Gruppen. */
-export function QueueList({ items }: { items: QueueItem[] }) {
+export function QueueList({ items, aiFlags = {} }: { items: QueueItem[]; aiFlags?: Record<string, string[]> }) {
   const t = useTranslations("moderation.queue");
   const tp = useTranslations("community.post");
   const format = useFormatter();
@@ -59,6 +60,7 @@ export function QueueList({ items }: { items: QueueItem[] }) {
                 · {item.anonymous ? tp("anonymous") : (item.authorName ?? tp("unknown"))} ·{" "}
                 {format.dateTime(new Date(item.createdAt), { dateStyle: "medium", timeStyle: "short" })}
               </span>
+              <AiFlagBadges categories={aiFlags[item.id] ?? []} />
             </div>
             <PlainText text={item.body} />
             <div className="flex flex-wrap gap-2">

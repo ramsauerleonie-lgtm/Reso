@@ -590,7 +590,9 @@
       "projects": "Projects",
       "help": "Help & support",
       "events": "Calendar & events",
-      "surveys": "Surveys"
+      "surveys": "Surveys",
+      "notificationSettings": "Notifications",
+      "assistant": "AI assistant"
     }
   },
   "teach": {
@@ -1047,7 +1049,9 @@
     "toSettings": "Settings",
     "toFeedback": "Feedback",
     "toSurveys": "Surveys",
-    "toEvents": "Events"
+    "toEvents": "Events",
+    "toIntegrations": "Integrations & purchases",
+    "toNotices": "Send notices"
   },
   "demo": {
     "title": "Demo access",
@@ -2151,6 +2155,10 @@
       "submit": "Restrict",
       "done": "Restriction saved",
       "unknown": "No name"
+    },
+    "aiFlags": {
+      "title": "AI hints to review",
+      "intro": "Automatic hints about possible problems in posts by adults. They are not decisions: please check yourself and act through the usual moderation tools if needed."
     }
   },
   "notices": {
@@ -3566,6 +3574,351 @@
         "admin": "Administration"
       },
       "privacyNote": "Feedback is stored without personal reference. There is deliberately no reply function."
+    }
+  },
+  "notifications": {
+    "unread": "Unread",
+    "markAllRead": "Mark all as read",
+    "markOneRead": "Mark “{title}” as read",
+    "markOneReadShort": "Read",
+    "settingsLink": "Settings",
+    "moderationNotices": "Community notices",
+    "errors": {
+      "notAllowed": "You are not allowed to do this.",
+      "invalidInput": "Please check your input.",
+      "limitReached": "Too many devices or requests. Please try again later.",
+      "generic": "That did not work. Please try again."
+    },
+    "kind": {
+      "module_available": {
+        "title": "New module available",
+        "body": "“{title}” is now unlocked."
+      },
+      "program_unlocked": {
+        "title": "Program unlocked",
+        "body": "“{product}” is now available to you."
+      },
+      "project_task": {
+        "title": "New project task",
+        "body": "“{task}” in the project “{project}”."
+      },
+      "message": {
+        "title": "New message",
+        "body": "There is a new message in one of your conversations."
+      },
+      "event_published": {
+        "title": "New event",
+        "body": "“{title}” on {date}."
+      },
+      "event_reminder": {
+        "title": "Event reminder",
+        "body": "“{title}” starts on {date}."
+      },
+      "event_cancelled": {
+        "title": "Event cancelled",
+        "body": "“{title}” will not take place."
+      },
+      "survey_open": {
+        "title": "New survey",
+        "body": "“{title}” – taking part is voluntary."
+      },
+      "license_activated": {
+        "title": "Access activated",
+        "body": "“{product}” is now active."
+      },
+      "license_expiring": {
+        "title": "Access ends soon",
+        "body": "“{product}” is valid until {date}."
+      },
+      "admin_notice": {
+        "title": "Administrative notice"
+      },
+      "fallback": {
+        "title": "New notification"
+      }
+    },
+    "email": {
+      "subjectPrefix": "RESO:",
+      "open": "Open in RESO",
+      "footer": "You receive this email because you turned on email notifications for this area.",
+      "settings": "Change settings"
+    },
+    "pushPayload": {
+      "title": "RESO",
+      "body": "New notification in RESO"
+    },
+    "settingsHub": {
+      "title": "Settings",
+      "notifications": "Notifications",
+      "notificationsText": "What you receive in the app, by email or as push.",
+      "privacy": "Privacy & sharing",
+      "privacyText": "Sharing, defaults and access history."
+    },
+    "settings": {
+      "title": "Notifications",
+      "subtitle": "Choose what you are told about and how.",
+      "back": "Back to settings",
+      "principles": "RESO does not send reminders that create pressure – only factual notes. You can change everything at any time.",
+      "onlyInApp": "Your account receives notes in the app only (no emails, no push).",
+      "emailNotConfigured": "Email notifications have not been set up yet.",
+      "emailNeedsConfirmation": "Emails are possible once your email address is confirmed.",
+      "pushNotConfigured": "Push notifications have not been set up yet.",
+      "inApp": "In the app",
+      "email": "By email",
+      "push": "As push on my devices",
+      "adminAlwaysInApp": "Administrative notices always appear in the app.",
+      "saved": "Saved.",
+      "categories": {
+        "learning": {
+          "title": "Learning",
+          "text": "New modules and unlocked programs."
+        },
+        "messages": {
+          "title": "Messages",
+          "text": "A hint about new messages – without content, at most once per conversation and day."
+        },
+        "events": {
+          "title": "Events & surveys",
+          "text": "New events, reminders, cancellations and open surveys."
+        },
+        "licenses": {
+          "title": "Licenses",
+          "text": "Activations and timely notes before expiry."
+        },
+        "projects": {
+          "title": "Projects",
+          "text": "New tasks assigned to you."
+        },
+        "admin": {
+          "title": "Administrative notices",
+          "text": "Important information from your school or RESO."
+        }
+      }
+    },
+    "push": {
+      "title": "Push on this device",
+      "text": "Push messages only say “New notification in RESO” – no names or content. You can turn them off at any time.",
+      "checking": "Checking status …",
+      "state": {
+        "unsupported": "This browser does not support push messages.",
+        "denied": "Push is blocked in this browser. You can change this in the browser settings.",
+        "off": "Off on this device.",
+        "on": "On on this device."
+      },
+      "enable": "Turn on for this device",
+      "disable": "Turn off for this device",
+      "disableAll": "Turn off on all devices ({count})",
+      "enabled": "Push is on for this device.",
+      "disabled": "Push is off."
+    }
+  },
+  "integrations": {
+    "title": "Integrations & purchases",
+    "intro": "Sales connection, product mapping and log. Secret keys are never shown here.",
+    "status": {
+      "title": "Status",
+      "on": "set up",
+      "off": "not set up",
+      "ablefy": {
+        "title": "Ablefy",
+        "on": "Purchases are applied automatically.",
+        "off": "Locked until the official documentation and credentials are available. Until then, access via activation codes."
+      },
+      "email": {
+        "title": "Email (SMTP)",
+        "on": "Emails are sent.",
+        "off": "Not set up – no emails are sent."
+      },
+      "push": {
+        "title": "Web push",
+        "on": "Push hints without content are possible.",
+        "off": "Not set up – no push."
+      },
+      "cron": {
+        "title": "Schedules",
+        "on": "Reminders, delivery and clean-up run via the protected schedule.",
+        "off": "No schedule secret set – reminders and delivery do not run automatically."
+      },
+      "ai": {
+        "title": "AI provider",
+        "on": "Set up. Used only after it is enabled in the settings.",
+        "off": "Not set up – AI is off."
+      },
+      "testMode": {
+        "title": "Test mode",
+        "on": "Active: fictitious purchases can be created. Never use in production.",
+        "off": "Off."
+      }
+    },
+    "products": {
+      "title": "Product mapping",
+      "intro": "Enter the ID each product has at the sales provider. Each ID can only be used once.",
+      "draft": "Draft",
+      "ref": "Product ID at the provider",
+      "refHint": "Letters, digits, _ . : - (empty = no mapping)",
+      "refInvalid": "Only letters, digits and _ . : - are allowed.",
+      "save": "Save",
+      "saved": "Mapping saved."
+    },
+    "log": {
+      "title": "Purchase event log",
+      "filter": "Filter by status",
+      "all": "All",
+      "status": {
+        "received": "Received",
+        "processed": "Processed",
+        "awaiting_account": "Awaiting account",
+        "failed": "Error",
+        "ignored": "Ignored"
+      },
+      "type": {
+        "purchase": "Purchase",
+        "renewal": "Renewal",
+        "refund": "Refund",
+        "cancellation": "Cancellation",
+        "expiry": "Expiry"
+      },
+      "test": "Test",
+      "details": "Product: {product} · Purchase: {purchase} · Buyer: {buyer} · Attempts: {attempts}",
+      "error": {
+        "unknown_product": "Unknown product – please check the product mapping.",
+        "license_not_found": "No matching license found for this purchase."
+      },
+      "retry": "Try again",
+      "retried": "Processed again.",
+      "ignore": "Ignore",
+      "ignored": "Event ignored.",
+      "emptyTitle": "No events",
+      "emptyText": "Incoming purchases, renewals and errors appear here."
+    },
+    "test": {
+      "title": "Test mode: fictitious purchase",
+      "intro": "Creates a fictitious purchase event that is processed exactly like a real one. Fictitious addresses only (e.g. name@example.test).",
+      "noRefs": "Please map a product ID first.",
+      "type": "Event",
+      "product": "Product ID",
+      "purchaseRef": "Purchase number",
+      "purchaseRefHint": "Same purchase number = same license (for renewal/refund).",
+      "email": "Buyer email (fictitious)",
+      "emailHint": "Only needed for purchase/renewal.",
+      "submit": "Create test event",
+      "created": "Test event processed."
+    },
+    "connection": {
+      "title": "Connection",
+      "connected": "Connected",
+      "notConnected": "Not connected",
+      "via": "Activated via",
+      "viaNone": "No activation yet",
+      "source": {
+        "manual": "Administration",
+        "activation_code": "Activation code",
+        "purchase": "Online purchase"
+      },
+      "code": "Activation code",
+      "codeHidden": "Cannot be shown again for security reasons.",
+      "validUntil": "Valid until",
+      "products": "Unlocked products",
+      "purchasesActive": "Online purchases are linked to your account automatically once your email address is confirmed.",
+      "purchasesManual": "Automatic linking of online purchases has not been set up yet. Activate with an activation code.",
+      "newCode": "Enter a new code",
+      "claim": "Link purchases",
+      "claimed": "{count, plural, =0 {No open purchases found.} one {One purchase linked.} other {# purchases linked.}}"
+    },
+    "errors": {
+      "notAllowed": "You are not allowed to do this.",
+      "invalidInput": "Please check your input.",
+      "notFound": "Not found or already done.",
+      "refTaken": "This ID is already mapped to another product.",
+      "testModeDisabled": "Test mode is not active.",
+      "testAddress": "Test mode only accepts fictitious addresses (e.g. name@example.test).",
+      "limitReached": "Daily limit reached. Please try again tomorrow.",
+      "generic": "That did not work. Please try again."
+    },
+    "ai": {
+      "title": "AI (optional)",
+      "intro": "Off by default. The AI does not replace professionals and makes no decisions. Check-ins, reflections and texts by students are never sent to an AI provider.",
+      "providerConfigured": "An AI provider is set up on the server.",
+      "providerMissing": "No AI provider set up – the switches only take effect once one is set up.",
+      "chatbot": "AI assistant",
+      "chatbotText": "Answers questions about using the app and general questions. Fixed safety rules, conversations are not stored.",
+      "roles": "Enabled for",
+      "role": {
+        "teacher": "Teachers",
+        "parent": "Parents",
+        "private_participant": "Private participants",
+        "admin": "Administration"
+      },
+      "studentsLocked": "Not available for students (requires a separate, renewed approval).",
+      "moderation": "AI hints for moderation",
+      "moderationText": "Checks posts by adults only and marks possible problems for human review – without names, without automatic sanctions.",
+      "save": "Save AI settings",
+      "saved": "AI settings saved."
+    },
+    "notices": {
+      "title": "Send notices",
+      "subtitle": "Factual information for selected roles.",
+      "intro": "The notice appears in the app; adults also get it by email/push if they turned that on. Please write without pressure and do not include other people's personal data.",
+      "allSchools": "All (global)",
+      "scope": "Recipients from",
+      "roles": "Roles",
+      "role": {
+        "student": "Students",
+        "teacher": "Teachers",
+        "parent": "Parents",
+        "private_participant": "Private participants"
+      },
+      "titleLabel": "Title",
+      "body": "Text",
+      "bodyHint": "At most 2000 characters, plain text.",
+      "invalid": "Please choose at least one role and enter a title.",
+      "send": "Send notice",
+      "sent": "{count, plural, =0 {Nobody reached.} one {Sent to one person.} other {Sent to # people.}}"
+    },
+    "aiFlags": {
+      "badge": "AI hint",
+      "category": {
+        "bullying": "Bullying",
+        "insult": "Insult",
+        "discrimination": "Discrimination",
+        "threat": "Threat",
+        "inappropriate": "Inappropriate",
+        "personal_data": "Personal data",
+        "spam": "Spam"
+      },
+      "type": {
+        "post": "Post",
+        "comment": "Comment"
+      },
+      "open": "Open post",
+      "dismiss": "Reviewed – done",
+      "dismissed": "Hint marked as done."
+    }
+  },
+  "assistant": {
+    "title": "AI assistant",
+    "subtitle": "Help with using the app and general questions.",
+    "offTitle": "The assistant is not available",
+    "offText": "The AI assistant is not enabled for your account. The help page can answer your questions.",
+    "disclaimer": "You are writing with an AI, not a person. It makes no diagnoses and does not replace counselling. Please do not enter other people's personal data. The conversation is not stored.",
+    "crisis": "In acute danger: call 112 and contact a trusted person.",
+    "helpLink": "Go to the help page",
+    "conversation": "Conversation",
+    "you": "You",
+    "assistant": "Assistant",
+    "thinking": "Writing an answer …",
+    "empty": "Ask a question, e.g. “How do I invite parents to an event?”",
+    "full": "This conversation has become very long. Please start a new one.",
+    "question": "Your question",
+    "questionHint": "Ctrl/⌘ + Enter to send",
+    "send": "Send",
+    "clear": "New conversation",
+    "errors": {
+      "notAllowed": "The assistant is not enabled for your account.",
+      "invalidInput": "Please ask a shorter question.",
+      "limitReached": "You have asked many questions. Please try again later.",
+      "unavailable": "The assistant is not reachable right now.",
+      "refused": "The assistant cannot answer this. For important matters, please talk to a trusted person or a counselling service."
     }
   }
 }

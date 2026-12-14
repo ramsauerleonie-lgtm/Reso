@@ -1,6 +1,6 @@
 # PROJECT_STATUS – RESO | Resonanz Valley
 
-**Aktuelle Phase:** 9a – Umfragen, Feedback, Kalender (abgeschlossen, ohne laufendes Supabase-Projekt) · nächste: 10 – Ablefy, E-Mail, Benachrichtigungen · Stand 2026‑12‑14
+**Aktuelle Phase:** 10 – Integrationen (abgeschlossen, ohne laufendes Supabase-Projekt und ohne eingerichtete externe Dienste) · nächste: 11 – QA · Stand 2026‑12‑14
 
 Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage · 4 Schulverwaltung · 5 Programme · 6 Persönliche Entwicklung · 7 Community · **7a Projekte** · 8 Eltern/Private · 9 Administration (CMS, Medien, Übungs-Builder) · 10 Integrationen (Ablefy, E-Mail, Benachrichtigungen, KI) · 11 QA · 12 Deployment-Vorbereitung. (In früheren Fassungen dieser Datei stand fälschlich „4 – Programme & Inhalte“.)
 
@@ -113,8 +113,19 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
 - **Hinweise:** anstehende Erinnerungen und offene Umfragen auf „Heute“ und unter „Benachrichtigungen“ (nur in der App). Navigation: Kalender und Umfragen in der Desktop-Seitenleiste und im Profil (mobil).
 - **Tests:** 215 Unit-Tests (19 neu: ICS-Maskierung/Zeilenfaltung/kein Teilnehmerbezug, https-Links, Zielgruppe je Bereich, Zeiten, Monatsbereiche, Umfrage-/Antwort-Schemas, Schüler:innen nur anonym, Mindestzahlen in der Darstellung, CSV-Zusammenfassung mit Formelschutz, Pflichtfragen, Feedback-Schema), 686 pgTAP-Prüfungen (67 neu: Lehrkräfte nur eigene Klassen, Zielgruppen, Entwurf unsichtbar, einmal je Runde, anonyme Antworten ohne Person/Datum, 5/10-Grenzen, kein Rohexport anonym, Fragen fest nach Antworten, Schuladministration, Support ohne Umfragen, Demo-Trennung, Feedback ohne Personenbezug, https-Links, Link erst nach Anmeldung, Plätze, Teilnehmende nur für Verwaltende), E2E (Weiterleitung aller neuen Bereiche, `/api/calendar` ohne Sitzung). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
 
-## Offen (Phasen 10–12)
-Teilnahmezertifikate (aus Phase 9 verschoben, Vorlage/Text fehlt), Bilder/Anhänge in Community und Projekten (braucht Prüf- und Löschkonzept für Bilder von Kindern), Push-Benachrichtigungen, Wissen, Ablefy, E-Mail-Versand, Benachrichtigungen, KI, Demo-Zugang, PWA/Offline, Datenexport/Löschung, App-Einstellungen für Nutzer:innen (`/settings`). Nächste Phase: 10 – Ablefy, E-Mail, Benachrichtigungen (inkl. Versand von Termin-Erinnerungen, Löschfristen per Zeitplan).
+### Phase 10 – Integrationen (Benachrichtigungen, E-Mail, Push, Kauf-Schnittstelle, KI)
+- **Datenbank** (Migration `20261214000200_integrations.sql`): Benachrichtigungen (`notifications`, nur Eigentümer:in über RPCs), Einstellungen je Bereich, Push-Abos, Versand-Warteschlange (`private.delivery_queue`), Kaufereignisse (`purchase_events`), KI-Hinweise (`moderation_ai_flags`); alle ohne direkte Tabellenrechte. Auslöser für Nachrichten, Projektaufgaben, Lizenz-/Programmfreischaltungen, veröffentlichte/abgesagte Veranstaltungen und Umfragen; Zeitpläne für Lizenzablauf, Termin-Erinnerungen und neue Module.
+- **Benachrichtigungen** (`/notifications`): App-Hinweise und Community-Hinweise zusammen, gelesen/ungelesen, einzeln oder alle als gelesen markieren, Zähler am Glockensymbol. Sachliche Texte ohne Druck, in der Sprache der Person.
+- **Einstellungen** (`/settings`, `/settings/notifications`): je Bereich In-App/E-Mail/Push; E-Mail und Push nur für bestätigte Erwachsenenkonten außerhalb der Demo und nur, wenn der Kanal auf dem Server eingerichtet ist. Push je Gerät erst nach Klick und Browser-Zustimmung; Inhalt nur „Neue Benachrichtigung in RESO“.
+- **Versand:** SMTP (beliebiger Anbieter, `nodemailer`, nur Text-E-Mails) und Web-Push (`web-push`, VAPID) – ohne Konfiguration wird nichts gesendet. Zeitpläne über `/api/cron/dispatch|scheduled|cleanup` mit `Authorization: Bearer CRON_SECRET` (Vergleich in konstanter Zeit); `cleanup` löscht auch abgelaufene Support-Anhänge im Speicher.
+- **Kauf-Schnittstelle (neutral):** Eingang `ingest_purchase_event` mit Doppelerkennung, Produktzuordnung, Anlage/Verlängerung/Widerruf von Lizenzen, Fehlerstatus und Protokoll; Zuordnung über die bestätigte E-Mail-Adresse, sonst „wartet auf Konto“ bis „Käufe übernehmen“. **Ablefy bleibt gesperrt** (`/api/webhooks/purchases/[provider]` → 501), bis offizielle Dokumentation und Zugang vorliegen; bis dahin Aktivierungscodes + Admin-Zuordnung. Testmodus (`PURCHASE_TEST_MODE=true`) erzeugt fiktive Käufe durch dieselbe Verarbeitung.
+- **Admin:** `/admin/integrations` (Status der Kanäle ohne Geheimnisse, Produktzuordnung, Protokoll mit „Erneut versuchen“/„Ignorieren“, Testmodus), `/admin/notices` (Mitteilungen an Rollen, global bzw. eigene Schule), KI-Schalter unter `/admin/settings`.
+- **Lizenzseite:** Karte „Verbindung“ mit Status, Freischaltweg, Code-Hinweis (nicht erneut anzeigbar), gültig bis, freigeschaltete Produkte, „Neuen Code eingeben“ und – sobald Käufe angebunden sind – „Käufe übernehmen“.
+- **KI (vorbereitet, aus):** austauschbare Anbieter-Schnittstelle (`src/lib/ai`), Adapter für Anthropic Claude über das offizielle SDK. Assistent `/assistant` nur für freigeschaltete Erwachsenen-Rollen (nie Schüler:innen), feste Sicherheitsregeln, keine Speicherung, Rate-Limit. KI-Moderation nur für Beiträge/Kommentare Erwachsener, Ergebnis nur Kategorien in einer Prüfliste für die Moderation, keine automatischen Sanktionen. Ohne Anbieter funktioniert die App vollständig.
+- **Tests:** 232 Unit-Tests (17 neu: Texte aller Hinweisarten in beiden Sprachen, Nachrichtenhinweis ohne Inhalt, nur interne Links, Text-E-Mail mit Abbestellhinweis, Zeitplan-Geheimnis, Testadressen, Kaufschema, Sicherheitsregeln im Systemprompt, Gesprächsgrenzen, keine Schüler:innen-Freischaltung, Einstellungen nur mit erlaubten Kanälen), 796 pgTAP-Prüfungen (110 neu: Eigentümer-Zugriff, Doppelhinweise, Kanäle nur für bestätigte Erwachsene außerhalb der Demo, Versand nur mit Service-Rolle, Abbestellen wirkt sofort, alle Auslöser inkl. Zielgruppe, Verwaltungsmitteilungen mit Bereich/Rollen/Demo-Trennung, Kaufeingang idempotent, unbekanntes Produkt, Testmodus nur fiktive Adressen, Übernahme nach Bestätigung, Verlängerung/Rückerstattung, maskiertes Protokoll, KI-Schalter ohne Schüler:innen, KI-Texte nur von Erwachsenen, Prüfliste nur für Moderation, keine automatische Sanktion), 138 E2E-Tests (neue Bereiche nur mit Sitzung, Zeitpläne ohne Geheimnis 401, Kauf-Webhooks 501, Service Worker ohne Cache). Lint, Typecheck, Prettier, Produktions-Build fehlerfrei.
+
+## Offen (Phasen 11–12)
+Teilnahmezertifikate (aus Phase 9 verschoben, Vorlage/Text fehlt), Bilder/Anhänge in Community und Projekten (braucht Prüf- und Löschkonzept für Bilder von Kindern), Wissen, Demo-Zugang, PWA/Offline (Phase 12), Datenexport/Löschung, direkte Ablefy-Anbindung (wartet auf Dokumentation/Zugang). Nächste Phase: 11 – QA.
 
 ## Abweichungen zur Erwartung
 - Statt der 21-seitigen PDF wurde eine Word-Datei mit 11 Tafeln geliefert, die nur die Schüler:innen-Sicht zeigt. Für Lehrkräfte, Eltern, Admin, Community, Ablefy, Support, Abmelde-Dialog gibt es keine Vorlage.
@@ -130,7 +141,7 @@ Teilnahmezertifikate (aus Phase 9 verschoben, Vorlage/Text fehlt), Bilder/Anhän
 2. **PIN genau 6 Ziffern** statt „4–6“ laut Vorlage; triviale PINs werden abgelehnt.
 3. **„Auf diesem Gerät angemeldet bleiben“ (Tafel 01) entfällt vorerst:** Die Sitzung bleibt bis zum Abmelden bestehen. Für geteilte Schulgeräte könnte später eine kurze Sitzungsdauer ergänzt werden.
 4. **Teilen-Optionen im Onboarding:** nur „Jedes Mal entscheiden“ und „Immer privat“; die Vorlagen-Option „Mit meinem Trainer teilen“ entfällt (gemäß freigegebener Entscheidung „nur einzeln teilen“).
-5. **Lehrkräfte** registrieren sich selbst, erhalten die Rolle aber nur per Einladungscode (Schul-Admin/Super-Admin). Freischaltung über Ablefy-Lizenzen folgt in Phase 10.
+5. **Lehrkräfte** registrieren sich selbst, erhalten die Rolle aber nur per Einladungscode (Schul-Admin/Super-Admin). Freischaltung über Ablefy-Lizenzen wartet auf die offizielle Ablefy-Dokumentation (Phase 10: neutrale Kauf-Schnittstelle vorbereitet).
 6. **Codeformat:** Klassencode 8 Zeichen `XXXX-XXXX` (zufällig) statt des lesbaren Musters `JOY-7B-2026` aus der Vorlage, weil lesbare Codes erratbar wären.
 7. **Klassencode-Bestätigung** zeigt Schule und Klasse (keine Platz- oder Programmangaben, keine Personendaten).
 8. **Fehlerfarbe** von #C94C4C auf #B83E3E abgedunkelt (Kontrast auf hellrotem Hintergrund 4,8:1).
@@ -138,11 +149,11 @@ Teilnahmezertifikate (aus Phase 9 verschoben, Vorlage/Text fehlt), Bilder/Anhän
 ## In Phase 4 getroffen – 1, 2, 4, 6, 7 freigegeben 2026-12-13 (3, 5, 8, 9 ohne gesonderte Rückfrage umgesetzt, Einwände jederzeit möglich)
 1. **Von Lehrkräften angelegte Schülerkonten** sind sofort aktive Mitglieder der Klasse (keine zusätzliche Beitrittsbestätigung). Die Lehrkraft gibt einen Anzeigenamen ein; die Oberfläche empfiehlt Vorname oder Alias statt vollständiger Namen (Datensparsamkeit). Die Schüler:in legt die PIN beim ersten Zugang mit dem Einmalcode selbst fest.
 2. **Platzzählung:** Ein Platz = eine aktive Schüler:in in einer nicht archivierten Klasse, für die die Lizenz freigeschaltet ist (jede Person zählt je Lizenz einmal). Ist die Grenze erreicht, werden Beitritte, Anlegen, Import und Klassenwechsel abgelehnt.
-3. **Ablauf:** Abgelaufene, pausierte oder widerrufene Lizenzen sperren die Inhalte; Konten, Klassen und Zuordnungen bleiben bestehen. Erinnerungen 30 und 7 Tage vor Ablauf werden erfasst; der Versand folgt mit Phase 10 (E-Mail).
+3. **Ablauf:** Abgelaufene, pausierte oder widerrufene Lizenzen sperren die Inhalte; Konten, Klassen und Zuordnungen bleiben bestehen. Erinnerungen 30 und 7 Tage vor Ablauf werden seit Phase 10 als Benachrichtigung (App, nach Opt-in E-Mail/Push) versendet.
 4. **Klasse löschen** nur archiviert, nur durch die Eigentümer:in (oder `classes.manage_all`), mit Eingabe des Klassennamens. Gelöscht werden Klasse, Mitgliedschaften, Codes und Zuordnungen; Schülerkonten bleiben bestehen (Kontolöschung kommt mit Datenexport/Löschung). **Aufbewahrungsfristen müssen mit der Schule / dem Datenschutzbeauftragten festgelegt werden.**
 5. **Übertrag ins neue Schuljahr:** neue Klasse mit Lehrkräften, aktiven Schüler:innen und Programmfreischaltungen; alte Klasse wird archiviert, Klassencodes werden nicht übernommen.
 6. **„Geschützter CSV-Export“** der Zugangscodes: Die Datei entsteht nur im Browser (keine Kopie auf dem Server), Zellen sind gegen Formel-Injektion geschützt, ein Hinweis fordert sichere Aufbewahrung und Löschung. Kein passwortgeschütztes Archiv (würde ein zusätzliches Paket bzw. Passwortverteilung erfordern). Codes sind nach dem Schließen nicht erneut abrufbar – nur neu ausstellbar.
-7. **Lizenz-Aktivierungscodes:** 16 Zeichen, Gültigkeit bis 365 Tage, einlösbar nur von Erwachsenen-Konten (Lehrkraft, Eltern, Privat) als persönliche Lizenz; Schullizenzen vergibt die Administration direkt. Verknüpfung mit Ablefy-Käufen folgt in Phase 10.
+7. **Lizenz-Aktivierungscodes:** 16 Zeichen, Gültigkeit bis 365 Tage, einlösbar nur von Erwachsenen-Konten (Lehrkraft, Eltern, Privat) als persönliche Lizenz; Schullizenzen vergibt die Administration direkt. Kauf-Schnittstelle seit Phase 10 vorbereitet; Ablefy-Adapter folgt mit Dokumentation.
 8. **Import:** höchstens 200 Zeilen je Import, CSV (Komma/Semikolon/Tab) und XLSX bis 2 MB; das Protokoll speichert nur Zeilennummern und Status, keine Namen.
 9. **Produkte:** Die vier Programme sind als Produkte angelegt; „Resonanz Basics“ nur als unveröffentlichter Entwurf. Englische Produkttitel sind noch die deutschen Namen, bis offizielle Titel vorliegen.
 
@@ -213,7 +224,7 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-14:
 3. Löschen nur für Entwürfe ohne Lernspuren; alles andere wird archiviert (für Lernende unsichtbar, Fortschritt bleibt).
 4. Übungsart und Inhaltsart sind nicht mehr änderbar, sobald Antworten bzw. Übungen existieren; Auswahl-IDs sind in beiden Sprachen gleich.
 5. Medien: Dauer wird im Browser ermittelt; Hochladen in einem Schritt (ohne Fortsetzen bei Abbruch); Bilder in Texten sind nur sichtbar, wenn der Inhalt sichtbar ist; Bildtitel dient als Alternativtext.
-6. Support: Datenschutzanfragen automatisch „hoch“; höchstens 5 neue Anfragen/Stunde und 10 offene je Person; Antwort des Supports setzt „Wartet auf Antwort“, Antwort der anfragenden Person öffnet erledigte Anfragen wieder; Anhänge werden 90 Tage nach Abschluss gelöscht (Aufruf ab Phase 10 per Zeitplan).
+6. Support: Datenschutzanfragen automatisch „hoch“; höchstens 5 neue Anfragen/Stunde und 10 offene je Person; Antwort des Supports setzt „Wartet auf Antwort“, Antwort der anfragenden Person öffnet erledigte Anfragen wieder; Anhänge werden 90 Tage nach Abschluss gelöscht (Zeitplan `cleanup` seit Phase 10).
 7. Benutzersuche: E-Mail nur als vollständige Adresse und nur bei Erwachsenen; Sperren nur mit Begründung (protokolliert), nie das eigene Konto; Schülerkonten erhalten keine weiteren Rollen.
 8. Einstellungen: nur Wochenziel (1–50) und Punktewerte (0–100); weitere Schlüssel nur per Migration.
 9. Admin-Kennzahlen zählen keine Demo-Konten/-Schulen und enthalten keine Stimmungs- oder Inhaltsdaten.
@@ -227,11 +238,29 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-14:
 3. Rechte: `content_manager` und `super_admin` erhalten `surveys.manage`, `events.manage`, `feedback.read` (global, also auch Klassenumfragen von Lehrkräften – Auswertung nur mit den Mindestzahlen); `school_admin` erhält `surveys.manage` und `events.manage` für die eigene Schule. Lehrkräfte verwalten nur eigene Umfragen/Veranstaltungen.
 4. Veranstaltungen: höchstens 14 Tage Dauer; Anmeldung endet spätestens mit Beginn; Abmelden jederzeit; mit Anmeldungen nur absagen statt löschen; Verwaltende sehen Anzeigename + Rolle der Angemeldeten, Teilnehmende sehen einander nicht.
 5. Eltern sehen Schul-/Klassentermine und -umfragen nur, solange ein verknüpftes Kind aktiv in dieser Schule/Klasse ist; private Teilnehmer:innen nur globale.
-6. Erinnerungen 1 Stunde oder 1 Tag vorher, zunächst nur in der App (Heute/Benachrichtigungen); E-Mail/Push folgen in Phase 10.
+6. Erinnerungen 1 Stunde oder 1 Tag vorher, in der App (Heute/Benachrichtigungen), seit Phase 10 nach Opt-in auch per E-Mail/Push.
 7. Kalenderexport nur als Datei-Download, kein Abo-Link (bräuchte einen dauerhaften Zugangsschlüssel in der URL).
 8. Feedback: nur Datum (ohne Uhrzeit) und Rolle; höchstens 10 je Stunde; Übungs-Feedback bei Inhalten mit genau einer Übung, sonst Feedback zum Inhalt.
 9. Rate-Limits: 30 neue Umfragen/Tag, 30 Antworten/Stunde, 50 neue Veranstaltungen/Tag, 30 Anmeldungen/Stunde je Person.
 10. Namentlicher Export enthält Anzeigename und Datum der Antwort und wird im Audit protokolliert.
+
+## In Phase 10 getroffen
+Vorab freigegeben (2026-12-14): Ablefy „neutral + manuell“ (Kauf-Schnittstelle ohne erfundene Endpunkte, Testmodus, Ablefy gesperrt bis Doku/Zugang) · E-Mail über beliebigen SMTP-Anbieter, nur an Erwachsene nach Opt-in, ohne private Inhalte · Push optional, nur nach Zustimmung, nur Erwachsene, ohne Inhalt · KI vorbereitet und aus, Assistent ohne Zugriff auf Check-ins/Reflexionen, Schüler:innen erst nach erneuter Freigabe, KI-Moderation nur als Hinweis ohne Namen.
+Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
+1. Sechs Bereiche für Einstellungen (Lernen, Nachrichten, Veranstaltungen & Umfragen, Lizenzen, Projekte, Verwaltung); Standard: In-App an, E-Mail/Push aus; Mitteilungen der Verwaltung sind in der App nicht abschaltbar.
+2. Nachrichtenhinweis höchstens einmal je Unterhaltung und Tag, ohne Inhalt, nicht an die Absender:in.
+3. Globale Veranstaltungen/Umfragen erzeugen keine Massenhinweise (erscheinen im Kalender bzw. unter „Umfragen“); Klassen-/Schulbereiche benachrichtigen die Zielgruppe.
+4. Lizenzablauf: Hinweise 30 und 7 Tage vorher an die Inhaber:in bzw. die Schuladministration; sachlich, ohne Druck.
+5. Neue Module: Hinweis innerhalb von 3 Tagen nach der monatlichen Freischaltung (Zeitplan stündlich).
+6. Aufbewahrung: gelesene Hinweise 90 Tage, alle Hinweise höchstens 365 Tage, Versandprotokoll 30 Tage; nicht zustellbare Einträge verfallen nach 7 Tagen.
+7. E-Mails sind reiner Text (kein HTML): Art, öffentlicher Titel (z. B. Termin, Produkt, Mitteilung der Verwaltung), Link, Abbestellhinweis; nie Nachrichteninhalte, Check-ins oder Namen anderer.
+8. Push: höchstens 10 Geräte je Person; abgelaufene Abos werden automatisch entfernt; eigener Service Worker nur für Push, ohne Cache.
+9. Mitteilungen der Verwaltung: `super_admin` global, `school_admin` für die eigene Schule (Rollen Schüler:innen/Lehrkräfte/Eltern; Private nur global); 10 je Tag; Audit mit Empfängerzahl (ohne Namen).
+10. Käufe: Zuordnung nur über die bestätigte E-Mail eines Erwachsenenkontos (nicht Demo); E-Mail wird nach Zuordnung/Ignorieren gelöscht und im Protokoll maskiert. Kauf legt Lizenz mit der Standardlaufzeit des Produkts an, Verlängerung verlängert ab dem späteren Zeitpunkt (Ende/heute), Rückerstattung widerruft, Ablauf beendet, Kündigung wird nur protokolliert (Zugang bis Laufzeitende). Produktkennung in der vorhandenen Spalte `ablefy_product_ref`.
+11. Zeitpläne als geschützte Route (`/api/cron/[job]`, `CRON_SECRET`): `dispatch` alle 5–15 Minuten, `scheduled` stündlich, `cleanup` täglich; die Plattform (z. B. Vercel Cron, Supabase pg_cron/Edge-Funktion) wird in Phase 12 festgelegt.
+12. KI-Adapter für Anthropic Claude (offizielles SDK); aktiv nur mit `AI_PROVIDER=anthropic`, `ANTHROPIC_API_KEY` **und** Admin-Schalter. Modell per `AI_MODEL` (Standard `claude-opus-5-5`, das leistungsfähigste aktuelle Modell; günstigere Modelle wählbar – Kostenfrage bei der Aktivierung); bei Ablehnungen leitet der Anbieter serverseitig auf ein Ausweichmodell um. Assistent: Verlauf nur im Browser, höchstens 20 Beiträge à 2000 Zeichen, 20 Anfragen je Stunde, Notruf-Hinweis (112).
+13. KI-Moderation: Prüfung im Hintergrund nach dem Veröffentlichen; Ergebnis nur Kategorien (Mobbing, Beleidigung, Diskriminierung, Bedrohung, Unangemessen, persönliche Daten, Spam) in einer Prüfliste für die globale Moderation; „Geprüft – erledigt“ wird protokolliert.
+14. `/settings` ist eine Übersicht (Benachrichtigungen, Datenschutz & Freigaben); die Lizenzseite zeigt den Aktivierungscode nicht erneut (nur gehasht gespeichert), sondern einen Hinweis.
 
 ## Noch offen
 - Modulanzahl School of Joy: Vorlage zeigt 12, Prompt nennt 13. Umsetzung CMS-gesteuert; Seed mit 13 Platzhaltermodulen, bis bestätigt.
@@ -242,33 +271,37 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-14:
 - Bestätigte Hilfsangebote (DE/AT/CH) für den Hilfe-Hinweis.
 - Offizielle Modultitel 5–13 und alle Lerninhalte, Medien, Workbooks.
 - Supabase-Projekt (URL, anon key, service role key) und SMTP-Versand für Bestätigungs-E-Mails. Ohne Projekt sind die Auth-Abläufe nur bis zur Netzwerkgrenze getestet.
-- Ablefy-Zugang + offizielle API-/Webhook-Dokumentation.
-- E-Mail-Versand (SMTP/Provider), optional KI-Provider.
+- Ablefy-Zugang + offizielle API-/Webhook-Dokumentation (Ereignisse, Felder, Signaturverfahren) – erst dann wird der Adapter umgesetzt.
+- E-Mail-Versand (SMTP-Zugang eines Anbieters mit EU-Verarbeitung + AV-Vertrag), VAPID-Schlüssel für Push, Zeitplan-Plattform.
+- Optional KI-Anbieter: Entscheidung über Nutzung, Modell/Kosten und AV-Vertrag; Zustimmung von Schule/DSB vor Aktivierung.
 - Rechtstexte: Impressum, Datenschutzerklärung, AV-Verträge.
 - GitHub-Repository als dauerhafter Speicherort (Container ist vergänglich).
 
 ## Bekannte Einschränkungen
 - **Nicht gegen ein echtes Supabase-Projekt getestet:** Datenbanklogik gegen PostgreSQL 16 + Nachbildung; Supabase Auth (Registrierung, E-Mail-Links, Schüler-Anmeldung) nicht Ende-zu-Ende (kein Docker, GitHub-Releases in dieser Umgebung gesperrt).
 - Demo-Zugang (`/demo`) noch nicht freigeschaltet; die Seite erklärt das.
-- Wissen und Einstellungen (`/settings`): Platzhalter („Dieser Bereich wird gerade aufgebaut“).
+- Wissen: Platzhalter („Dieser Bereich wird gerade aufgebaut“).
 - Klassenansicht verlinkt auf „Projekt für diese Klasse“ und die Projektideen; ein eigener Reiter „Aktivitäten“ folgt bei Bedarf.
 - CMS: Freischaltmodus und Tage je Modul sind im Formular pflegbar; einzelne manuelle Freischaltungen (`admin_set_module_unlock`) haben noch keine eigene Oberfläche.
 - Große Uploads: ein einzelner Upload pro Datei (signierte URL, gültig 2 h); bei Abbruch neu starten. Das globale Dateigrößen-Limit des Supabase-Projekts muss ≥ 2 GB sein, sonst gilt das kleinere Limit (siehe `ADMIN_GUIDE.md`).
 - Vorschau aus dem CMS zeigt die Lernansicht: Modul- und Inhaltsentwürfe sind für die Redaktion sichtbar, Programme erst nach dem Veröffentlichen (die Vorschau-Schaltfläche erscheint deshalb nur bei veröffentlichten Programmen).
-- Löschfrist für Support-Anhänge (`private.collect_expired_support_attachments`) ist vorbereitet, der zeitgesteuerte Aufruf folgt in Phase 10.
-- Termin-Erinnerungen erscheinen nur in der App; E-Mail/Push folgen in Phase 10. Kein Kalender-Abo (nur Datei-Download).
+- Zeitpläne (Versand, Erinnerungen, Löschfristen inkl. Support-Anhänge) laufen erst, wenn eine Plattform `/api/cron/*` mit `CRON_SECRET` aufruft (Phase 12). Kein Kalender-Abo (nur Datei-Download).
+- E-Mail/Push nicht gegen echte Dienste getestet (keine Zugangsdaten); Versandlogik, Warteschlange und Abbestellen sind per pgTAP/Unit geprüft. Die E-Mail-Bestätigung bei der Registrierung versendet weiterhin Supabase Auth (eigene SMTP-Einstellung im Supabase-Projekt).
+- Push-Service-Worker (`/push-sw.js`) ist bewusst ohne Cache; der PWA-Service-Worker aus Phase 12 muss die Push-Ereignisse übernehmen oder mit ihm zusammengeführt werden.
+- Ablefy: keine direkte Anbindung (Webhook antwortet 501); Freischaltung per Aktivierungscode/Admin. Der Testmodus darf in Produktion nicht aktiv sein.
+- KI nicht gegen den Anbieter getestet (kein Schlüssel); der Adapter ist typgeprüft. Der Systemprompt ist eine Schutzmaßnahme, keine Garantie – Antworten können fehlerhaft sein.
+- Bei großen Mitteilungen der Verwaltung (sehr viele Empfänger:innen) läuft das Anlegen in einer Transaktion; für Tausende Empfänger:innen ggf. später in Stapel aufteilen.
 - Umfragen: Mindestzahlen schützen vor direkter Zuordnung, bei sehr kleinen Gruppen und wenigen Fragen sind Rückschlüsse aus dem Kontext trotzdem nicht völlig ausgeschlossen – Lehrkräfte sollten keine identifizierenden Fragen stellen.
 - Workbook: Foto-Upload von Arbeitsblättern noch nicht umgesetzt (braucht Speicher-/Löschkonzept für Bilder von Kindern).
 - Autosave von Antworten/Notizen hat keine eigene Ratenbegrenzung (Größe begrenzt: 8 000 bzw. 5 000 Zeichen); Supabase-API-Limits greifen.
 - Medien: Kapitel und Offline-Speicherung folgen mit der PWA (keine Medien oder Antworten im Offline-Cache).
-- Ablauf-Erinnerungen werden erfasst (`collect_license_reminders`), aber noch nicht versendet (Phase 10, geplanter Aufruf per Cron mit Service-Rolle).
-- Lizenzverwaltung über Ablefy (automatische Anlage beim Kauf) folgt in Phase 10.
 - Rechtstexte (Nutzungsbedingungen, Datenschutzerklärung) sind als [PLATZHALTER] gekennzeichnet; die Einwilligung speichert Version `entwurf-1`.
 - Bewusste Abweichungen von der Vorlage aus Barrierefreiheitsgründen (Navy statt Weiß auf Gold, dunklere Formularrahmen): siehe `DESIGN_SYSTEM.md` §2.
 - Sprachumschalter reagiert erst nach dem Laden des JavaScripts (Hydration).
 - Mockup-Darstellungen mit KI-Artefakten wurden nicht übernommen (z. B. Logo).
 
 ## Sicherheitsprüfungen
+- Phase 10: Hinweise nur für Eigentümer:in; E-Mail/Push nur für bestätigte Erwachsene außerhalb der Demo, erneute Prüfung beim Versand; Push ohne Inhalt; Versand, Zeitpläne und Kaufeingang nur mit Service-Rolle bzw. `CRON_SECRET` (konstanter Vergleich, ohne Geheimnis immer 401); Kaufeingang idempotent, Testmodus nur fiktive Adressen, Protokoll maskiert und nur mit `licenses.manage`; Ablefy-Webhook gesperrt; KI aus, Schüler:innen nicht freischaltbar, nur Texte Erwachsener an den Anbieter, keine Speicherung von Gesprächen, keine automatischen Sanktionen (pgTAP + Unit + E2E).
 - Phase 9a: Zielgruppen serverseitig (Bereich, Rolle, Klasse/Schule, aktives Konto, Demo); Schüler:innen nur anonym (CHECK + RPC); anonyme Antworten ohne Person/Datum, Ergebnisse erst ab 5 bzw. Freitext ab 10, kein Rohexport anonym; Feedback ohne Personenbezug; Meeting-Links nur https und nur für Angemeldete; Teilnehmendenliste nur für Verwaltende; Kalenderdateien nur mit Sitzung (pgTAP + Unit + E2E).
 - Phase 9: Redaktion nur mit `content.manage`, Veröffentlichen nur mit `content.publish`; Medien-Typ/Größe in Browser, Zod und Datenbank; Speicherpfade nie an den Client; Bilder nur über sichtbare Inhalte; Texte nie als HTML (XSS-Tests); Support ohne Zugriff auf private Inhalte, interne Notizen nur für Support, keine Anhänge von Kindern; Benutzerdetails nur Stammdaten, E-Mail nur bei Erwachsenen; Selbstschutz bei Rollen/Sperre (pgTAP + Unit + E2E).
 - Phase 8: Elternansicht nur über RPCs mit `is_parent_of` + aktive Konten + Demo-Trennung; keine Rohdaten (Fortschritt, Ereignisse, Antworten) für Eltern lesbar; Materialien/Medien nur für freigeschaltete Module eines verknüpften Kindes (pgTAP + Unit + E2E).
@@ -290,9 +323,9 @@ Ohne gesonderte Rückfrage umgesetzt, freigegeben 2026-12-14:
 - Optimistische Weiterleitung geschützter Bereiche im Proxy (verbindliche Prüfung im Server + RLS).
 
 ## Nächste Schritte
-1. Supabase-Projekt anlegen (EU-Region), Migrationen einspielen, `.env.local` setzen, ersten Super-Admin vergeben, Abläufe einmal Ende-zu-Ende prüfen.
-2. Offizielle Modultitel/Inhalte und Medien bereitstellen.
-3. `PRIVATE_CONTENT_KEYS` erzeugen und sicher verwahren (Verlust = Verlust aller Texte).
-4. Community-Regeltext und Rechtsgrundlage für das Aufdecken mit Schule/DSB klären.
-5. Offizielle Texte für „Impuls für den Familienalltag“ und Eltern-Materialien bereitstellen (jetzt direkt im CMS pflegbar).
-6. Phase 10: Ablefy, E-Mail, Benachrichtigungen, Zeitpläne (Lizenz-/Termin-Erinnerungen, Löschfristen).
+1. Phase 11 – QA (Barrierefreiheit, Rollen-Durchgänge, Sicherheits- und Datenschutzprüfung, Performance).
+2. Supabase-Projekt anlegen (EU-Region), Migrationen einspielen, `.env.local` setzen, ersten Super-Admin vergeben, Abläufe einmal Ende-zu-Ende prüfen (nach Freigabe, nach Fertigstellung der App).
+3. Offizielle Modultitel/Inhalte und Medien bereitstellen.
+4. `PRIVATE_CONTENT_KEYS` erzeugen und sicher verwahren (Verlust = Verlust aller Texte).
+5. Community-Regeltext und Rechtsgrundlage für das Aufdecken mit Schule/DSB klären.
+6. SMTP-Anbieter, VAPID-Schlüssel, Zeitplan-Plattform wählen; Ablefy-Dokumentation/Zugang bereitstellen; über KI-Nutzung entscheiden.

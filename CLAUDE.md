@@ -148,3 +148,13 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Meeting-Links nur https und nur für Angemeldete/Verwaltende; Teilnehmendenlisten nur für Verwaltende; Kalenderdateien ohne Teilnehmende.
 - Freigegeben (Phase 9a): Umfragen Admins + Lehrkräfte (eigene Klassen), Kinder nur anonym · Ergebnisse ab 5, Freitext ab 10, CSV anonym nur Zusammenfassung · Veranstaltungen Admins + Lehrkräfte, Links nur https für Angemeldete · Feedback ohne Namen.
 - Freigegeben (Phase 9a, nachträglich): Runden je Kalenderwoche/-monat · Fragen/Zielgruppe/Anonymität fest ab erster Antwort, Löschen entfernt Antworten · content_manager/super_admin global, school_admin eigene Schule · Termine ≤ 14 Tage, mit Anmeldungen nur absagen · Eltern nur über aktives Kind · Erinnerungen nur in der App bis Phase 10 · nur .ics-Download, kein Abo · Feedback nur Datum, 10/h · Rate-Limits laut PROJECT_STATUS · namentlicher Export mit Name/Datum, protokolliert.
+
+## Integrationen (Phase 10)
+- Hinweise nur über `private.notify_user` erzeugen (Einstellungen, `dedupe_key`, Warteschlange); Parameter nur öffentliche Titel/Zahlen – nie Nachrichteninhalte, Check-ins, Reflexionen, Namen anderer. Neue Arten in `NOTIFICATION_KINDS` (`src/features/notifications/format.ts`) und `notifications.kind.*` in beiden Sprachen ergänzen.
+- E-Mail/Push nur über `private.can_receive_external` (bestätigt, erwachsen, nicht Demo, aktiv); Push-Nutzlast ohne Inhalt; E-Mails nur Text. Ohne Konfiguration nichts senden, keine Fehler für Nutzer:innen.
+- Versand/Zeitpläne/Kaufeingang nur mit Service-Rolle über `/api/cron/*` (`CRON_SECRET`) bzw. Adapter. Keine Massenhinweise für globale Bereiche.
+- Kauf-Anbieter nur als `PurchaseAdapter` mit dokumentierter Signaturprüfung; **keine Ablefy-Endpunkte ohne offizielle Doku**. Testmodus nur per Env + fiktive Adressen.
+- KI nur über `getAiProvider()`; ohne Anbieter Funktion ausblenden. Nie Check-ins, Reflexionen, Profildaten oder Texte von Schüler:innen/Demo an Anbieter; Schüler:innen-Chat erst nach erneuter Freigabe. KI-Moderation nur Hinweis für Menschen, nie automatische Sanktion. Systemprompt-Regeln in `src/lib/ai/safety.ts` nicht abschwächen.
+- Push-Service-Worker ohne Cache; PWA-Cache (Phase 12) darf keine `/api`, Benachrichtigungen oder private Seiten speichern.
+- Freigegeben (Phase 10): Ablefy neutral + manuell · E-Mail SMTP neutral, nur Erwachsene nach Opt-in · Push optional ohne Inhalt · KI vorbereitet und aus.
+

@@ -1,6 +1,6 @@
 -- Phase 10: Benachrichtigungen (In-App/E-Mail/Push), neutrale Kauf-Schnittstelle mit Testmodus, KI-Schalter.
 begin;
-select plan(105);
+select plan(110);
 
 -- Aufbau (alle Namen fiktiv) -----------------------------------------------------
 select tests.create_user('lehrer10@example.test');
@@ -309,6 +309,12 @@ select throws_ok($$ select * from ai_flags_for(array[pg_temp.f('post_adult')]) $
 select tests.authenticate_as('admin10@example.test');
 select is((select categories from ai_flags_for(array[pg_temp.f('post_adult')])), array['spam'],
   'Moderation sieht nur Kategorien');
+select is((select count(*)::int from ai_flag_queue()), 1, 'Prüfliste für die Moderation');
+select is((select body from ai_flag_queue()), 'Text Erwachsene', 'Prüfliste ohne Namen, nur Text');
+select lives_ok($$ select dismiss_ai_flag('post', pg_temp.f('post_adult')) $$, 'Hinweis erledigt');
+select is((select count(*)::int from ai_flag_queue()), 0, 'Erledigte Hinweise verschwinden');
+select tests.authenticate_as('lehrer10@example.test');
+select throws_ok($$ select * from ai_flag_queue() $$, '42501', null, 'Prüfliste nur für Moderation');
 select tests.clear_authentication();
 select is((select status from community_posts where id = pg_temp.f('post_adult')), 'published',
   'Keine automatische Sanktion');

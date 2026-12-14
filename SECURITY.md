@@ -127,6 +127,15 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 - Meeting-Links nur https, nur für Angemeldete/Verwaltende (bzw. bei Terminen ohne Anmeldung für die Zielgruppe). Teilnehmendenlisten nur für Verwaltende. `.ics`-Dateien nur mit Sitzung, ohne Teilnehmende, `no-store`; kein Abo-Link.
 - Rate-Limits für Anlegen, Antworten, Anmelden und Feedback.
 
+## Benachrichtigungen, Kauf-Schnittstelle und KI (Phase 10)
+
+- Hinweise nur für Eigentümer:in (RPCs); Texte enthalten nie Nachrichteninhalte, Check-ins, Reflexionen oder Namen anderer Personen; Links nur intern.
+- E-Mail und Push nur für bestätigte Erwachsenenkonten außerhalb der Demo, nur nach Opt-in je Bereich; die Berechtigung wird beim Einreihen **und** beim Versand geprüft. Push-Nutzlast ohne Inhalt; E-Mails als reiner Text mit Abbestellhinweis.
+- Versand, Zeitpläne und Kaufeingang nur mit Service-Rolle; `/api/cron/*` nur mit `Authorization: Bearer CRON_SECRET` (Hash + `timingSafeEqual`), sonst 401 (vor jeder weiteren Prüfung).
+- Kaufeingang idempotent (Anbieter + externe ID), unbekannte Produkte als Fehler sichtbar, Zuordnung nur zu bestätigten Erwachsenenkonten, Käufer-E-Mail nach Zuordnung gelöscht, Protokoll maskiert. Ablefy-Webhook bleibt gesperrt (501), bis Signaturverfahren und Ereignisse offiziell dokumentiert sind. Testmodus nur per Umgebungsvariable und nur mit fiktiven Adressen (`@example.com/.org/.net`, `.test`, `.invalid`).
+- KI standardmäßig aus; aktiv nur mit Server-Schlüssel **und** Admin-Schalter; Schüler:innen-Rolle in der Datenbank abgelehnt. Der Assistent erhält nur, was die Person in den Chat schreibt; Check-ins, Reflexionen und Profildaten werden nicht übergeben, Gespräche nicht gespeichert. KI-Moderation sendet nur Texte Erwachsener außerhalb der Demo, ohne Namen; Ergebnis ist nur ein Hinweis für Menschen, keine automatische Sanktion.
+- Push-Service-Worker ohne `fetch`-Handler und ohne Cache, selbst `no-store`.
+
 ## Rollen und Rechte
 
 - Rollen stehen nur in `user_roles`. Angemeldete Konten haben keine Schreibrechte darauf.
@@ -164,6 +173,8 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 - `PRIVATE_CONTENT_KEYS` muss sicher gesichert werden; Verlust macht verschlüsselte Texte unlesbar. Rotation: neuen Schlüssel voranstellen, alten behalten (Neuverschlüsselung bestehender Texte noch nicht automatisiert).
 - Signierte Medien-URLs können innerhalb ihrer Gültigkeit weitergegeben werden; Wasserzeichen/DRM sind nicht umgesetzt.
 - Rotation von `STUDENT_PASSWORD_PEPPER` sperrt alle Schüler:innen aus (Wiederherstellung nur über Einmalcodes).
+- E-Mail/Push und KI wurden nicht gegen echte Dienste getestet. Vor Aktivierung: AV-Vertrag mit SMTP-/KI-Anbieter, Datenschutz-Folgenabschätzung bzw. Abstimmung mit Schule/DSB; Systemprompts sind Schutzmaßnahmen, keine Garantie.
+- `PURCHASE_TEST_MODE` darf in Produktion nicht gesetzt sein.
 
 ## Meldung von Sicherheitslücken
 

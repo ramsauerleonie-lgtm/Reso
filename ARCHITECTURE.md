@@ -256,3 +256,12 @@ src/app/[locale]/(app)/help/{support,support/[ticketId]}
 - Routen: `/events`, `/events/new`, `/events/[id]`, `/events/[id]/edit`, `/surveys`, `/surveys/new`, `/surveys/[id]`, `/surveys/[id]/edit`, `/surveys/[id]/results`, `/admin/feedback`, Route Handler `/api/calendar/[id|mine]`.
 - Navigation: `SECONDARY_NAV` um Kalender und Umfragen ergänzt (Desktop); mobil über das Profil.
 
+## 19. Umgesetzt in Phase 10 – Integrationen
+
+- `src/lib/integrations/` (nur Server): `config.ts` (SMTP, VAPID, `CRON_SECRET`, Testmodus, KI – jeweils nur aktiv, wenn vollständig konfiguriert), `mailer.ts` (nodemailer, reiner Text, TLS), `push.ts` (web-push, Nutzlast ohne Inhalt), `dispatch.ts` (Texte über next-intl in der Sprache der Person, Warteschlange abarbeiten), `cron.ts` (Aufträge `dispatch`/`scheduled`/`cleanup`), `purchases.ts` (normalisiertes Kaufereignis, Adapter-Interface `PurchaseAdapter` – derzeit ohne Adapter, Testmodus).
+- Route Handler: `/api/cron/[job]` (GET/POST, Bearer-Geheimnis), `/api/webhooks/purchases/[provider]` (501 ohne Adapter).
+- `src/lib/ai/`: `AiProvider`-Interface (`chat`, `classify`), `anthropic.ts` (offizielles SDK, Ausweichmodell bei Ablehnung, strukturierte Ausgabe für Moderation), `safety.ts` (Systemprompt mit festen Regeln, Gesprächsgrenzen), `moderation.ts` (Hintergrundprüfung per `after()` nach dem Veröffentlichen). Ohne Anbieter liefert `getAiProvider()` `null`; alle Oberflächen blenden die Funktion dann aus.
+- `src/features/notifications/` (Liste, Einstellungen, Push-Gerät), `src/features/integrations/` (Lizenzverbindung, Admin-Integrationen, Testkäufe, Mitteilungen, KI-Einstellungen, KI-Hinweise), `src/features/assistant/` (Chat, Verlauf nur im Browser).
+- Routen: `/notifications` (erweitert), `/settings`, `/settings/notifications`, `/assistant`, `/admin/integrations`, `/admin/notices`; `/licenses` mit Verbindungskarte; `/moderation` mit KI-Prüfliste.
+- `public/push-sw.js`: nur `push`/`notificationclick`, kein Cache (Zusammenführung mit dem PWA-Service-Worker in Phase 12).
+- Abschnitte §7 (Ablefy) und §8 (KI) oben beschreiben die ursprüngliche Planung; maßgeblich ist dieser Abschnitt.

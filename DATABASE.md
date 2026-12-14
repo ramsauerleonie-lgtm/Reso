@@ -288,6 +288,23 @@ Migration `20261214000100_surveys_events.sql`. Rechte `surveys.manage`, `events.
 
 RPCs: `save_survey`, `set_survey_status`, `delete_survey`, `my_surveys`, `survey_form`, `submit_survey`, `managed_surveys`, `survey_results` (anonym: < 5 Antworten → keine Zahlen, Freitext erst ab 10, gemischt, ohne Datum), `survey_export` (nur namentlich, Audit), `my_organizer_scopes`, `submit_feedback`, `feedback_inbox`, `set_feedback_status`, `save_event`, `set_event_status`, `delete_event`, `event_calendar`, `event_detail`, `register_event`, `cancel_event_registration`, `set_event_reminder`, `event_participants`, `my_event_reminders`, `my_registered_events`. Hilfsfunktionen: `private.in_audience`, `audience_fits`, `can_organize`, `resolve_scope`, `survey_round`, `can_manage_survey`, `can_manage_event`, `event_visible`.
 
+## Integrationen (Phase 10)
+
+Migration `20261214000200_integrations.sql`. Neues Recht `notices.send` (super_admin global, school_admin eigene Schule). Alle Tabellen mit RLS ohne Policies und ohne Tabellenrechte – nur RPCs.
+
+| Tabelle | Inhalt |
+|---|---|
+| `notifications` | Empfänger:in, Art (`kind`), Parameter (nur öffentliche Titel/Zahlen), interner Link, `dedupe_key` (unique je Person), gelesen |
+| `notification_preferences` | je Person und Bereich (`learning`, `messages`, `events`, `licenses`, `projects`, `admin`): In-App/E-Mail/Push |
+| `push_subscriptions` | Endpunkt (nur https), Schlüssel, höchstens 10 je Person |
+| `private.delivery_queue` | E-Mail/Push-Aufträge (pending → sending → sent/failed/skipped), Ablauf nach 7 Tagen |
+| `purchase_events` | Anbieter + externe ID (unique, Idempotenz), Ereignis, Produktkennung, Käufer-E-Mail (nach Zuordnung gelöscht), Status, Fehler, Lizenz, Testkauf |
+| `moderation_ai_flags` | Beitrag/Kommentar, Kategorien, geprüft am/von – ohne Namen |
+
+Erzeugt werden Hinweise ausschließlich in `private.notify_user` (Einstellungen, Doppelschutz, Warteschlange nur bei `private.can_receive_external`: bestätigte E-Mail, erwachsen, nicht Demo, aktiv). Auslöser: `on_message_insert`, `on_project_task`, `on_license_change`, `on_class_assignment`, `on_event_status`, `on_survey_status`.
+
+RPCs für Angemeldete: `my_notifications`, `notification_unread_count`, `mark_notifications_read`, `my_notification_settings`, `set_notification_setting`, `save_push_subscription`, `delete_push_subscription`, `send_admin_notice`, `claim_my_purchases`, `purchase_event_log`, `retry_purchase_event`, `ignore_purchase_event`, `set_product_ref`, `integration_products` (alle vier mit `licenses.manage`), `ai_chat_status`, `ai_chat_begin` (Rate-Limit), `ai_flag_queue`, `dismiss_ai_flag`, `ai_flags_for` (`moderation.manage`). Nur Service-Rolle: `claim_deliveries`, `finish_delivery`, `push_targets`, `remove_push_endpoint`, `run_scheduled_jobs` (Lizenzablauf, Termin-Erinnerungen, neue Module), `cleanup_notifications`, `collect_expired_support_files`, `ingest_purchase_event`, `ai_moderation_enabled`, `ai_moderation_target`, `record_ai_flags`. KI-Schalter über `admin_set_setting` (`ai.chat_enabled`, `ai.chat_roles` ohne `student`, `ai.moderation_enabled`).
+
 ## Ersten Super-Admin einrichten
 
 Rollen können nur von Personen mit `users.manage_roles` vergeben werden. Der erste Super-Admin wird deshalb einmalig im SQL-Editor des Supabase-Projekts (als `postgres`) eingetragen, nachdem sich die Person registriert und ihre E-Mail bestätigt hat:

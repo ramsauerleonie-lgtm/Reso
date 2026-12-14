@@ -2242,6 +2242,8 @@ export type Database = {
           categories: string[];
           created_at: string;
           id: string;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
           target_id: string;
           target_type: string;
         };
@@ -2250,6 +2252,8 @@ export type Database = {
           categories: string[];
           created_at?: string;
           id?: string;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
           target_id: string;
           target_type: string;
         };
@@ -2257,10 +2261,20 @@ export type Database = {
           categories?: string[];
           created_at?: string;
           id?: string;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
           target_id?: string;
           target_type?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "moderation_ai_flags_reviewed_by_fkey";
+            columns: ["reviewed_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       module_contents: {
         Row: {
@@ -4735,6 +4749,18 @@ export type Database = {
       admin_user_detail: { Args: { p_user: string }; Returns: Json };
       ai_chat_begin: { Args: Record<PropertyKey, never>; Returns: undefined };
       ai_chat_status: { Args: Record<PropertyKey, never>; Returns: boolean };
+      ai_flag_queue: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          body: string;
+          categories: string[];
+          flagged_at: string;
+          group_id: string;
+          post_id: string;
+          target_id: string;
+          target_type: string;
+        }[];
+      };
       ai_flags_for: {
         Args: { p_ids: string[] };
         Returns: {
@@ -5034,6 +5060,7 @@ export type Database = {
       delete_project_team: { Args: { p_team: string }; Returns: undefined };
       delete_push_subscription: { Args: { p_endpoint?: string }; Returns: undefined };
       delete_survey: { Args: { p_id: string }; Returns: undefined };
+      dismiss_ai_flag: { Args: { p_id: string; p_type: string }; Returns: undefined };
       end_project_partnership: { Args: { p_partnership: string }; Returns: undefined };
       enroll_created_student: { Args: { p_class: string; p_student: string }; Returns: string };
       event_calendar: {

@@ -1,5 +1,8 @@
 import { getTranslations } from "next-intl/server";
+import { getAssistantAvailable } from "@/features/assistant/queries";
 import {
+  Bell,
+  Bot,
   ChevronRight,
   FolderKanban,
   KeyRound,
@@ -26,6 +29,7 @@ export default async function ProfilePage() {
   const name = user.displayName ?? user.username ?? "";
   const hasCommunity = user.roles.some((r) => (COMMUNITY_ROLES as readonly string[]).includes(r));
   const hasProjects = user.roles.some((r) => (PROJECT_ROLES as readonly string[]).includes(r));
+  const assistant = user.accountKind === "adult" ? await getAssistantAvailable() : false;
   return (
     <>
       <PageHeader title={t("title")} />
@@ -128,6 +132,16 @@ export default async function ProfilePage() {
           <ChevronRight aria-hidden className="size-5 text-foreground" />
         </Link>
         <Link
+          href="/settings/notifications"
+          className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
+        >
+          <span className="flex items-center gap-3 font-medium text-foreground">
+            <Bell aria-hidden className="size-5" />
+            {t("notificationSettings")}
+          </span>
+          <ChevronRight aria-hidden className="size-5 text-foreground" />
+        </Link>
+        <Link
           href="/profile/privacy"
           className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
         >
@@ -146,6 +160,18 @@ export default async function ProfilePage() {
           <span className="flex items-center gap-3 font-medium text-foreground">
             <KeyRound aria-hidden className="size-5" />
             {t("licenses")}
+          </span>
+          <ChevronRight aria-hidden className="size-5 text-foreground" />
+        </Link>
+      ) : null}
+      {assistant ? (
+        <Link
+          href="/assistant"
+          className="mt-3 flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card hover:border-accent"
+        >
+          <span className="flex items-center gap-3 font-medium text-foreground">
+            <Bot aria-hidden className="size-5" />
+            {t("assistant")}
           </span>
           <ChevronRight aria-hidden className="size-5 text-foreground" />
         </Link>

@@ -95,5 +95,15 @@ export async function getSettings() {
   const map = new Map((data ?? []).map((s) => [s.key, s.value as unknown]));
   const goal = Number(map.get("learning.weekly_goal") ?? 5);
   const points = (map.get("growth.points") ?? {}) as Record<string, number>;
-  return { weeklyGoal: Number.isFinite(goal) ? goal : 5, points };
+  const chatbot = (map.get("ai.chatbot") ?? {}) as { enabled?: boolean; roles?: string[] };
+  const moderation = (map.get("ai.moderation") ?? {}) as { enabled?: boolean };
+  return {
+    weeklyGoal: Number.isFinite(goal) ? goal : 5,
+    points,
+    ai: {
+      chatbotEnabled: Boolean(chatbot.enabled),
+      chatbotRoles: Array.isArray(chatbot.roles) ? chatbot.roles.map(String) : [],
+      moderationEnabled: Boolean(moderation.enabled),
+    },
+  };
 }

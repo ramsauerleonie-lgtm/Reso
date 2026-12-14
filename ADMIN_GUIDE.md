@@ -142,9 +142,32 @@ Die Bedienung für Lehrkräfte steht unter `/teach`:
 - Anlegen: Admins mit `events.manage` (alle/Schule), Lehrkräfte für eigene Klassen und ihre Schule. Entwürfe sind nur für Verwaltende sichtbar.
 - Meeting-Links nur https; sichtbar erst nach Anmeldung. Plätze und Anmeldeschluss optional.
 - Mit Anmeldungen kann eine Veranstaltung nur abgesagt, nicht gelöscht werden. Die Teilnehmendenliste (Name + Rolle) sehen nur Verwaltende.
-- Erinnerungen (1 Stunde/1 Tag vorher) erscheinen bis Phase 10 nur in der App.
+- Erinnerungen (1 Stunde/1 Tag vorher) erscheinen in der App und – nach Opt-in, wenn eingerichtet – per E-Mail/Push.
 
 ## Feedback (Phase 9a) – `/admin/feedback`
 
 - Recht `feedback.read`. Feedback enthält keine Namen, nur Rolle, Bewertung, Text und Datum. Status: neu → gelesen → erledigt. Es gibt keine Antwortfunktion; Rückfragen laufen über den Support.
 
+## Integrationen (Phase 10) – `/admin/integrations`
+
+- Recht `licenses.manage`. Zeigt, welche Kanäle eingerichtet sind (E-Mail, Push, Zeitpläne, Kauf-Anbindung, Testmodus, KI) – ohne Geheimnisse.
+- **Produktzuordnung:** je Produkt die Kennung des Shops eintragen (Buchstaben, Ziffern, `-_.:`); jede Kennung nur einmal.
+- **Kaufprotokoll:** E-Mail-Adressen maskiert. Status: verarbeitet, wartet auf Konto (Käufer:in muss sich mit derselben bestätigten Adresse registrieren und auf `/licenses` „Käufe übernehmen“ wählen), Fehler (z. B. unbekanntes Produkt → Zuordnung ergänzen, dann „Erneut versuchen“), ignoriert, doppelt.
+- **Testmodus** (`PURCHASE_TEST_MODE=true`, nur Test-/Staging-Umgebung): fiktive Käufe mit Adressen wie `name@example.com` durchlaufen dieselbe Verarbeitung.
+- **Ablefy:** Eine direkte Anbindung ist noch nicht aktiv, weil die offizielle Dokumentation fehlt. Bis dahin Lizenzen per Aktivierungscode oder direkt unter `/admin/licenses` vergeben.
+
+## Mitteilungen der Verwaltung (Phase 10) – `/admin/notices`
+
+- Recht `notices.send`: Super-Admin an alle oder eine Schule, Schul-Admin nur an die eigene Schule. Zielrollen wählbar (private Teilnehmer:innen nur global). Höchstens 10 Mitteilungen pro Tag. Nur sachliche Inhalte, keine Werbung, kein Druck.
+
+## Benachrichtigungen und Zeitpläne (Phase 10)
+
+- Nutzer:innen stellen unter `/settings/notifications` je Bereich ein, ob sie Hinweise in der App, per E-Mail oder Push erhalten (E-Mail/Push nur Erwachsene, nur wenn eingerichtet).
+- E-Mail: `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`. Push: VAPID-Schlüsselpaar erzeugen (`npx web-push generate-vapid-keys`), `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`.
+- Zeitpläne: `CRON_SECRET` (mind. 32 Zeichen) setzen und die Plattform so einrichten, dass sie `/api/cron/dispatch` (alle 5–15 Min.), `/api/cron/scheduled` (stündlich) und `/api/cron/cleanup` (täglich) mit `Authorization: Bearer <CRON_SECRET>` aufruft. Ohne Zeitplan bleiben Hinweise in der App sichtbar, aber E-Mails/Push, Lizenz- und Termin-Erinnerungen sowie Löschfristen laufen nicht.
+
+## KI (Phase 10, standardmäßig aus) – `/admin/settings`
+
+- Voraussetzung: `AI_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`, optional `AI_MODEL`; vorher AV-Vertrag und Abstimmung mit Schule/DSB.
+- Assistent: einschalten und Rollen wählen (Lehrkräfte, Eltern, private Teilnehmer:innen, Administration). Schüler:innen sind bewusst nicht wählbar. Der Assistent stellt keine Diagnosen, ersetzt keine Beratung und sieht keine Check-ins oder Reflexionen.
+- KI-Moderation: prüft neue Beiträge/Kommentare Erwachsener und markiert sie in der Moderation („KI-Hinweise“). Entscheidung trifft immer ein Mensch; „Geprüft – erledigt“ entfernt den Hinweis (protokolliert).

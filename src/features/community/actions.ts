@@ -1,6 +1,8 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { after } from "next/server";
+import { flagCommunityText } from "@/lib/ai/moderation";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -104,6 +106,8 @@ export async function createPostAction(input: PostInput): Promise<CommunityResul
   );
   if (!result.ok) return result;
   const data = (result.data ?? {}) as { id?: string; status?: string };
+  // KI-Hinweis für die Moderation (nur falls eingeschaltet und nur für Erwachsene; prüft die Datenbank).
+  if (data.id) after(() => flagCommunityText("post", String(data.id)));
   return { ok: true, data: { id: String(data.id ?? ""), pending: data.status === "pending" } };
 }
 
@@ -149,7 +153,8 @@ export async function createCommentAction(
     }),
   );
   if (!result.ok) return result;
-  const data = (result.data ?? {}) as { status?: string };
+  const data = (result.data ?? {}) as { id?: string; status?: string };
+  if (data.id) after(() => flagCommunityText("comment", String(data.id)));
   return { ok: true, data: { pending: data.status === "pending" } };
 }
 
