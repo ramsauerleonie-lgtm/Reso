@@ -49,3 +49,6 @@ next-env.d.ts
 !.env.example
 # alle weiteren Build-Ordner (E2E, QA-Stack, PWA-Test, Standalone)
 /.next-*/
+
+# Testzugang (npm run testenv:prepare) – nie einchecken
+/TESTZUGANG.txt
