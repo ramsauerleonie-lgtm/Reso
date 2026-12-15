@@ -157,6 +157,8 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
   3. `auth.users.id` ohne Standardwert, Token-Spalten dürfen nicht NULL sein → Test-Hilfen und Seed angepasst.
   Die Nachbildung (`scripts/db/supabase-shim.sql`) verhält sich jetzt in allen drei Punkten wie echtes Supabase.
 - **App mit den neuen ausdrücklichen Rechten geprüft:** kompletter QA-Stack-Lauf 30/30 (26 Rollen-Durchgänge mobil + Desktop, 0 Befunde; 4 Datenschutzabläufe), lokal 798 pgTAP.
+- **Testkonten im Testprojekt:** die QA-Konten (`@qa.reso.invalid`, `[TEST]`) und Demo-Konten mit eigenem, zufälligem Passwort und eigenem Pepper (nicht die öffentlichen Werte aus dem Repository); Anmeldung gegen Supabase-Auth geprüft.
+- **App gegen das Testprojekt geprüft** (`playwright.remote.config.ts`): Rollen-Durchgänge Schüler:in, Lehrkraft, Eltern, Privat, Super-Admin – 302 Seiten, 0 Befunde, keine Serverfehler.
 - **GitHub:** privates Repository `ramsauerleonie-lgtm/reso`, Branch `main` hochgeladen (keine Geheimnisse im Verlauf).
 - **Zugangstoken:** Das Supabase-Zugangstoken stand einmal im Chatverlauf → nach der Einrichtung in Supabase löschen und bei Bedarf neu erzeugen (nur im Umgebungs-Formular hinterlegen).
 

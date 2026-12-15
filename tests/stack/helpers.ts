@@ -1,7 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
 
-export const QA_PASSWORD = "Reso-QA-2026!";
+// Lokaler Stapel: fest; gegen das Supabase-Testprojekt per Umgebungsvariable (nie einchecken).
+export const QA_PASSWORD = process.env.QA_PASSWORD ?? "Reso-QA-2026!";
 export const QA_PIN = "482916";
 
 export type Account =
