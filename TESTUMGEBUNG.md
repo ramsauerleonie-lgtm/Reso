@@ -27,6 +27,15 @@ Die App läuft lokal im Browser und ist mit dem **Supabase-Testprojekt** verbund
 
 In PowerShell im Ordner `C:\RESO`: `npm run start` → http://localhost:3000. Nach einem Code-Update zuerst `npm ci` und `npm run build`.
 
+## Demo-Zugang einschalten
+
+1. Supabase → **SQL Editor**: Inhalt von `supabase/migrations/20261217000100_demo_access.sql` einfügen → **Run**.
+2. Danach ebenso den Inhalt von `supabase/demo.sql` → **Run**.
+3. In `.env.local` muss `DEMO_ACCESS_ENABLED=true` stehen (`npm run testenv:prepare` ergänzt das).
+4. `npm ci`, `npm run build`, `npm run start` → Startseite → **Demo-Konto testen**.
+
+Die Demo-Konten sind danach nur noch zum Ansehen. Zum Ausprobieren mit Speichern die `[TEST]`-Konten verwenden.
+
 ## Hinweise
 
 - E-Mails (Registrierung, Passwort vergessen) laufen im Testprojekt über den eingebauten Supabase-Versand mit sehr niedrigem Limit; zum Ausprobieren die vorbereiteten Konten verwenden.

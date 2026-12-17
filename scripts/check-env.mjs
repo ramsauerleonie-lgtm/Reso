@@ -77,6 +77,8 @@ for (let i = 0; i < secrets.length; i++)
 
 // --- Verboten in Produktion ---
 if (val("PURCHASE_TEST_MODE") === "true") errors.push("PURCHASE_TEST_MODE darf in Produktion nicht aktiv sein");
+if (val("DEMO_ACCESS_ENABLED") === "true")
+  warnings.push("DEMO_ACCESS_ENABLED=true: Demo-Zugang ist ohne Anmeldung erreichbar");
 if (val("ENABLE_DESIGN_SYSTEM") === "true") warnings.push("ENABLE_DESIGN_SYSTEM=true zeigt interne Designseiten");
 if (has("NEXT_PUBLIC_ENABLE_SW")) warnings.push("NEXT_PUBLIC_ENABLE_SW ist nur für Tests gedacht");
 const PUBLIC_OK = new Set(["NEXT_PUBLIC_SUPABASE_ANON_KEY", "NEXT_PUBLIC_VAPID_PUBLIC_KEY"]);

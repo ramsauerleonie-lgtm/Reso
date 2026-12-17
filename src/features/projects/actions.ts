@@ -32,7 +32,7 @@ import {
  */
 
 export type ProjectError =
-  "notAllowed" | "invalidInput" | "restricted" | "limitReached" | "confirmMismatch" | "generic";
+  "notAllowed" | "invalidInput" | "restricted" | "limitReached" | "confirmMismatch" | "demoReadOnly" | "generic";
 export type ProjectResultState<T = undefined> = { ok: true; data?: T } | { ok: false; error: ProjectError };
 
 type DbError = { code?: string; message?: string } | null;
@@ -52,6 +52,8 @@ function dbError(error: DbError): ProjectError {
     case "22007":
     case "22008":
       return "invalidInput";
+    case "RS451":
+      return "demoReadOnly";
     default:
       return "generic";
   }

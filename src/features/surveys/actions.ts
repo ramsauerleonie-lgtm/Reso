@@ -12,7 +12,14 @@ import { answersSchema, SURVEY_STATUSES, surveySchema, type Answers, type Survey
  */
 
 export type SurveyError =
-  "notAllowed" | "invalidInput" | "alreadyAnswered" | "hasAnswers" | "limitReached" | "notFound" | "generic";
+  | "notAllowed"
+  | "invalidInput"
+  | "alreadyAnswered"
+  | "hasAnswers"
+  | "limitReached"
+  | "notFound"
+  | "demoReadOnly"
+  | "generic";
 export type SurveyResult<T = undefined> = { ok: true; data?: T } | { ok: false; error: SurveyError };
 
 function dbError(error: { code?: string } | null): SurveyError {
@@ -29,6 +36,8 @@ function dbError(error: { code?: string } | null): SurveyError {
       return "limitReached";
     case "P0002":
       return "notFound";
+    case "RS451":
+      return "demoReadOnly";
     default:
       return "generic";
   }

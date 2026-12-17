@@ -338,7 +338,10 @@
     "productAlreadyEnabled": "This product is already enabled for the class through another licence.",
     "invalidInput": "The input is invalid.",
     "invalidHolder": "This licence cannot be assigned to this account.",
-    "importInvalid": "The import data is invalid. Please check the preview again."
+    "importInvalid": "The import data is invalid. Please check the preview again.",
+    "demoUnavailable": "The demo is not available right now. Please try again later.",
+    "demoSignedIn": "You are already signed in. Please sign out first to open the demo.",
+    "demoReadOnly": "Nothing is saved in the demo."
   },
   "notConfigured": {
     "title": "Not connected yet",
@@ -1057,9 +1060,34 @@
     "toNotices": "Send notices"
   },
   "demo": {
-    "title": "Demo access",
-    "text": "Demo access with fictional content will be unlocked in a later stage. Demo accounts are strictly separated from real data.",
-    "back": "Back to start"
+    "title": "Try RESO",
+    "text": "Choose a role and look around. All people and content are fictional; real data is never visible here.",
+    "readOnly": "View only: nothing is saved in the demo.",
+    "disabled": "Demo access is not switched on in this environment.",
+    "back": "Back to start",
+    "listLabel": "Demo roles",
+    "roles": {
+      "student": {
+        "title": "As a student",
+        "description": "Programmes, check-in and class space"
+      },
+      "teacher": {
+        "title": "As a teacher",
+        "description": "Classes, students and programmes"
+      },
+      "parent": {
+        "title": "As a parent",
+        "description": "Learning progress and materials"
+      },
+      "private_participant": {
+        "title": "As a private participant",
+        "description": "Use programmes without a school"
+      }
+    },
+    "banner": {
+      "text": "Demo: everything is fictional and changes are not saved.",
+      "leave": "Leave demo"
+    }
   },
   "licenses": {
     "state": {
@@ -1394,7 +1422,8 @@
       "unavailable": "Texts can't be stored securely right now (encryption not set up). You can still save values and topics.",
       "shareFailed": "Saved, but sharing didn't work. The entry stays private.",
       "generic": "Something went wrong. Please try again.",
-      "unreadable": "Part of this entry can't be shown right now."
+      "unreadable": "Part of this entry can't be shown right now.",
+      "demoReadOnly": "Nothing is saved in the demo."
     },
     "checkin": {
       "backToToday": "Back to Today",
@@ -1796,7 +1825,8 @@
       "restricted": "You cannot write right now (temporary restriction).",
       "limitReached": "Too many at once right now. Please try again later.",
       "anonymousNotAllowed": "Anonymous posts are turned off in this group.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "demoReadOnly": "Nothing is saved in the demo."
     },
     "post": {
       "anonymous": "Anonymous",
@@ -2269,7 +2299,8 @@
       "restricted": "You can only read right now.",
       "limitReached": "Limit reached. Please try again later.",
       "confirmMismatch": "The title you entered does not match.",
-      "generic": "That did not work. Please try again."
+      "generic": "That did not work. Please try again.",
+      "demoReadOnly": "Nothing is saved in the demo."
     },
     "form": {
       "title": "Title",
@@ -3056,7 +3087,8 @@
       "closed": "This request is closed. Please send a new request.",
       "limitReached": "Too many requests in a short time or too many open requests. Please wait a little.",
       "notFound": "Not found – please reload the page.",
-      "generic": "That didn't work. Please try again."
+      "generic": "That didn't work. Please try again.",
+      "demoReadOnly": "Nothing is saved in the demo."
     },
     "new": {
       "title": "New request",
@@ -3321,7 +3353,8 @@
       "hasRegistrations": "There are already registrations. Cancel the event instead.",
       "limitReached": "Too many requests. Please try again later.",
       "notFound": "Not found.",
-      "generic": "That didn't work. Please try again."
+      "generic": "That didn't work. Please try again.",
+      "demoReadOnly": "Nothing is saved in the demo."
     },
     "registration": {
       "title": "Registration",
@@ -3410,7 +3443,8 @@
       "hasAnswers": "There are already responses – questions, audience and anonymity are now fixed.",
       "limitReached": "Too many requests. Please try again later.",
       "notFound": "Not found.",
-      "generic": "That didn't work. Please try again."
+      "generic": "That didn't work. Please try again.",
+      "demoReadOnly": "Nothing is saved in the demo."
     },
     "builder": {
       "title": "Title",
@@ -3540,7 +3574,8 @@
       "invalidInput": "Please check your input.",
       "limitReached": "You've sent a lot of feedback recently. Please try again later.",
       "notFound": "Not found.",
-      "generic": "That didn't work. Please try again."
+      "generic": "That didn't work. Please try again.",
+      "demoReadOnly": "Nothing is saved in the demo."
     },
     "inbox": {
       "title": "Feedback",
@@ -3590,7 +3625,8 @@
       "notAllowed": "You are not allowed to do this.",
       "invalidInput": "Please check your input.",
       "limitReached": "Too many devices or requests. Please try again later.",
-      "generic": "That did not work. Please try again."
+      "generic": "That did not work. Please try again.",
+      "demoReadOnly": "Nothing is saved in the demo."
     },
     "kind": {
       "module_available": {

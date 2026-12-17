@@ -102,4 +102,4 @@ SVG-Szenen: `mountains` (School of Joy DE, mit Sonnen-/Logo-Kreis zentral oder r
 
 ## 8. Logo
 
-`src/components/brand/logo.tsx` ist ein **gekennzeichneter Platzhalter** (`data-placeholder="logo"`, Tooltip „Logo-Platzhalter – Originaldatei fehlt“). Sobald die Originaldatei (SVG) da ist, wird nur diese Datei ersetzt.
+`src/components/brand/logo.tsx` zeigt das Originallogo (PNG aus `public/brand/`, Quelle `docs/design/logo/`; nur der weiße Hintergrund wurde entfernt). Im Dark Mode steht es auf weißer Fläche, weil der blaue Schriftzug nicht umgefärbt wird. Eine SVG-Fassung wäre für große Darstellungen besser.

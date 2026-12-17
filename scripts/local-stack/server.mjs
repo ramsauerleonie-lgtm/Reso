@@ -638,6 +638,17 @@ async function handleAuth(req, res, path, url, body) {
       return send(res, 200, session(await userRow(c, "id = $1", [entry.userId])));
     });
   }
+  if (path === "/admin/generate_link" && req.method === "POST") {
+    requireService(req);
+    if (body.type !== "magiclink") throw authErr(422, "validation_failed", "only magiclink is emulated");
+    return db(async (c) => {
+      const u = await userRow(c, "lower(email) = lower($1)", [body.email]);
+      if (!u) throw authErr(404, "user_not_found", "User not found");
+      const hash = randomBytes(16).toString("hex");
+      otpTokens.set(hash, { userId: u.id, type: "magiclink" });
+      return send(res, 200, { ...userJson(u), action_link: "", email_otp: "", hashed_token: hash, redirect_to: "", verification_type: "magiclink" });
+    });
+  }
   if (path === "/recover" && req.method === "POST") return send(res, 200, {});
   if (path === "/logout") return send(res, 204, null);
   if (path === "/user") {

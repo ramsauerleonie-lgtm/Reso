@@ -13,7 +13,7 @@
  * Updates: Eine neue Fassung wartet, bis die Person in der App „Aktualisieren“ wählt
  * (Nachricht SKIP_WAITING). Bei Änderungen an dieser Datei VERSION erhöhen.
  */
-const VERSION = "reso-sw-1";
+const VERSION = "reso-sw-2";
 const STATIC_CACHE = `${VERSION}-static`;
 const SHELL_CACHE = `${VERSION}-shell`;
 const OFFLINE_URL = "/offline.html";

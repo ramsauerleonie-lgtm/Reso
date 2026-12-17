@@ -29,6 +29,7 @@ Nur für Tests und Entwicklung – **nie in Produktion verwenden**.
 
 ### Tests (`tests/stack/`)
 - `walkthrough.spec.ts`: 13 Konten (Schüler:in Demo/QA, Lehrkraft Demo/QA, Eltern Demo/QA, privat, Super-Admin, Inhalte, Support, Moderation, Schuladmin, Lizenzen) melden sich an und besuchen bis zu 70 interne Seiten. Fehler sind: HTTP ≥ 500, Fehlerseite, Dev-Fehleranzeige, `[object Object]`, unübersetzte Schlüssel, Konsolenfehler, axe-Verstöße (WCAG 2.2 AA, Desktop). Mobil (iPhone 14) und Desktop.
+- `demo.spec.ts`: Demo-Zugang je Rolle (Anmelden ohne Passwort, Seiten, Beenden) und Ablehnung von Schreibversuchen.
 - `flows.spec.ts` (Desktop):
   1. Check-in mit privater Notiz: nur für die Schülerin sichtbar – nicht für Lehrkraft, Eltern oder Support.
   2. Mandantentrennung: Lehrkraft der Demo-Schule kann Klasse, Schule und Schülerin der QA-Schule nicht öffnen.

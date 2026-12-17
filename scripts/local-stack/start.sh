@@ -33,6 +33,7 @@ PSQL=(psql -X -q -h "$WORK" -p "$DB_PORT" -U postgres -d postgres -v ON_ERROR_ST
 for f in "$ROOT"/supabase/migrations/*.sql; do "${PSQL[@]}" -f "$f" >/dev/null; done
 "${PSQL[@]}" -f "$ROOT/supabase/seed.sql" >/dev/null
 "${PSQL[@]}" -v qa_password="$QA_PASSWORD" -v pepper="$PEPPER" -f "$ROOT/scripts/local-stack/fixtures.sql" >/dev/null
+"${PSQL[@]}" -f "$ROOT/supabase/demo.sql" >/dev/null
 echo "▸ Datenbank bereit (Port $DB_PORT)"
 
 export STACK_DB_URL="postgresql://postgres@127.0.0.1:$DB_PORT/postgres"

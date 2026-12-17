@@ -12,7 +12,8 @@ import { attachmentSchema, messageSchema, ticketSchema, ticketUpdateSchema, type
  * und Protokoll liegen in den Datenbankfunktionen; hier Sitzung + Zod.
  */
 
-export type SupportError = "notAllowed" | "invalidInput" | "closed" | "limitReached" | "notFound" | "generic";
+export type SupportError =
+  "notAllowed" | "invalidInput" | "closed" | "limitReached" | "notFound" | "demoReadOnly" | "generic";
 export type SupportResult<T = undefined> = { ok: true; data?: T } | { ok: false; error: SupportError };
 
 const BUCKET = "support-attachments";
@@ -29,6 +30,8 @@ function dbError(error: { code?: string } | null): SupportError {
       return "limitReached";
     case "P0002":
       return "notFound";
+    case "RS451":
+      return "demoReadOnly";
     default:
       return "generic";
   }

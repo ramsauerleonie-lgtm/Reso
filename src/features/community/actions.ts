@@ -33,7 +33,14 @@ import {
  */
 
 export type CommunityError =
-  "notAllowed" | "invalidInput" | "rulesRequired" | "restricted" | "limitReached" | "anonymousNotAllowed" | "generic";
+  | "notAllowed"
+  | "invalidInput"
+  | "rulesRequired"
+  | "restricted"
+  | "limitReached"
+  | "anonymousNotAllowed"
+  | "demoReadOnly"
+  | "generic";
 
 export type CommunityResult<T = undefined> = { ok: true; data?: T } | { ok: false; error: CommunityError };
 
@@ -52,6 +59,8 @@ function dbError(error: { code?: string; message?: string } | null): CommunityEr
     case "22023":
     case "23514":
       return error.message?.includes("anonymous") ? "anonymousNotAllowed" : "invalidInput";
+    case "RS451":
+      return "demoReadOnly";
     default:
       return "generic";
   }

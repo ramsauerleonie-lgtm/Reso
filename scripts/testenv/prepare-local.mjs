@@ -67,6 +67,7 @@ const defaults = {
   CRON_SECRET: secret(),
   PRIVATE_CONTENT_KEYS: `k1:${randomBytes(32).toString("base64")}`,
   PURCHASE_TEST_MODE: "true",
+  DEMO_ACCESS_ENABLED: "true",
 };
 const added = [];
 for (const [k, v] of Object.entries(defaults)) {

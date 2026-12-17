@@ -17,7 +17,7 @@ Next.js App Router + TypeScript strict, Tailwind + CSS-Tokens, shadcn/ui, Lucide
 - Farben nur über Tokens (`src/styles/tokens.css`). Gold #FCBC28 = Aktivierung/Anmeldung/Speichern von Verwaltung; Navy #003060 = Lernen starten, Check-in, Übungen, Posten; Sekundär = weiß + Navy-Rahmen; Destruktiv = weiß + roter Rahmen + Bestätigungsdialog.
 - Mobil: fixer Header + fixe Bottom-Tab-Bar mit 5 rollenabhängigen Tabs, Safe Areas, **kein Hamburger, keine Seitenleiste**. Desktop: permanente linke Sidebar.
 - Vermeiden: violette Verläufe, Neon, übertriebene Rundungen/Animationen, Ranglisten, generische SaaS-Optik.
-- Logo: Originaldatei fehlt → nur der gekennzeichnete Platzhalter in `src/components/brand/logo.tsx` (App-Icons daraus per `npm run icons`). Logo nie selbst „nachzeichnen“.
+- Logo: Originaldateien in `docs/design/logo/`, freigestellt in `public/brand/` (App-Icons daraus per `npm run icons`). Nie nachzeichnen oder umfärben; im Dark Mode steht es auf weißer Fläche. SVG fehlt noch.
 
 ## Rollen
 admin (Untergruppen: super_admin, content_manager, support, moderator, school_admin, license_manager) · teacher · student · parent · private_participant. Rollen nur in `user_roles`, nie vom Nutzer änderbar.
@@ -176,3 +176,8 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Deployment, Backup, Wiederherstellung: `DEPLOYMENT.md`; Datenschutz-Angaben: `PRIVACY.md` (bei neuen Datenarten/Fristen mitpflegen); Kauf-Anbindung: `ABLEFY_INTEGRATION.md`.
 - Tests zusätzlich: `npm run test:pwa -- --trace off`, `npm run test:stack -- --trace off`.
 
+## Demo-Zugang (`/demo`)
+- Nur aktiv mit `DEMO_ACCESS_ENABLED=true`; Beispieldaten in `supabase/demo.sql` (wiederholbar, nach `seed.sql`).
+- Schaukonten (`private.demo_showcase`) werden von allen Besucher:innen gemeinsam genutzt und sind **nur lesend**: Trigger `aa_block_showcase_writes` auf allen Tabellen, Fehlercode `RS451` → `demoReadOnly`.
+- **Jede Migration mit neuen Tabellen endet mit `select private.protect_from_showcase();`** (Test `150-demo-access.sql`).
+- Server-Abläufe mit Service-Rolle umgehen den Trigger: dort zuerst eine RPC als angemeldete Person ausführen oder `user.isShowcase` prüfen.

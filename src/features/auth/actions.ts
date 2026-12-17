@@ -128,7 +128,7 @@ export async function resetPasswordAction(_prev: ActionState, formData: FormData
   if (!parsed.success) return { status: "error", fieldErrors: toFieldErrors(parsed.error) };
 
   const user = await getCurrentUser();
-  if (!user || user.accountKind === "student") return fail("sessionExpired");
+  if (!user || user.accountKind === "student" || user.isShowcase) return fail("sessionExpired");
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) {

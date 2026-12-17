@@ -6,13 +6,14 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { NOTIFICATION_CATEGORIES } from "./format";
 
-export type NotificationError = "notAllowed" | "invalidInput" | "limitReached" | "generic";
+export type NotificationError = "notAllowed" | "invalidInput" | "limitReached" | "demoReadOnly" | "generic";
 export type NotificationResult = { ok: true } | { ok: false; error: NotificationError };
 
 function dbError(code?: string): NotificationError {
   if (code === "42501") return "notAllowed";
   if (code === "22023") return "invalidInput";
   if (code === "RS429") return "limitReached";
+  if (code === "RS451") return "demoReadOnly";
   return "generic";
 }
 

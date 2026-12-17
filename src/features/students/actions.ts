@@ -23,6 +23,7 @@ function errorKey(code: string | undefined) {
   if (code === "42501") return "notAllowed";
   if (code === "RS409") return "seatsExhausted";
   if (code === "55000") return "notPossible";
+  if (code === "RS451") return "demoReadOnly";
   return "generic";
 }
 

@@ -73,7 +73,7 @@ async function TodayContent() {
       <PageHeader
         title={name ? t("greeting", { name, part: dayPart() }) : t("greetingAnonymous", { part: dayPart() })}
       />
-      {user.isDemo ? <Card className="mb-4 text-small text-body">{t("demoBanner")}</Card> : null}
+      {user.isDemo && !user.isShowcase ? <Card className="mb-4 text-small text-body">{t("demoBanner")}</Card> : null}
       <UpcomingHints />
       <div className="flex flex-col gap-3">
         {(memberships ?? []).map((m) =>

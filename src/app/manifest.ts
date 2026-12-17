@@ -2,8 +2,7 @@ import type { MetadataRoute } from "next";
 import de from "../../messages/de.json";
 
 /**
- * Web-App-Manifest (PWA). Icons sind aus dem Logo-Platzhalter erzeugt (`npm run icons`),
- * bis die Originaldatei vorliegt. Sprache: Standardsprache Deutsch.
+ * Web-App-Manifest (PWA). Icons sind aus dem Originallogo erzeugt (`npm run icons`). Sprache: Standardsprache Deutsch.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {

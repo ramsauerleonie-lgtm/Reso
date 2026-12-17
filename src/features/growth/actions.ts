@@ -24,7 +24,7 @@ import {
 
 export type GrowthResult = { ok: true; id?: string; shared?: boolean } | { ok: false; error: GrowthError };
 export type GrowthError =
-  "notAllowed" | "invalidInput" | "empty" | "limitReached" | "unavailable" | "shareFailed" | "generic";
+  "notAllowed" | "invalidInput" | "empty" | "limitReached" | "unavailable" | "shareFailed" | "demoReadOnly" | "generic";
 
 const idSchema = z.uuid();
 
@@ -32,6 +32,7 @@ function dbError(code: string | undefined): GrowthError {
   if (code === "42501") return "notAllowed";
   if (code === "RS429") return "limitReached";
   if (code === "23514" || code === "22023") return "invalidInput";
+  if (code === "RS451") return "demoReadOnly";
   return "generic";
 }
 

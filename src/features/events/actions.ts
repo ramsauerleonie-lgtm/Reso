@@ -9,7 +9,15 @@ import { eventSchema, EVENT_STATUSES, REMINDERS, type EventInput } from "./schem
 /** Veranstaltungen – Schreibwege. Rechte, Zielgruppen, Plätze und Fristen prüft die Datenbank. */
 
 export type EventError =
-  "notAllowed" | "invalidInput" | "full" | "closed" | "hasRegistrations" | "limitReached" | "notFound" | "generic";
+  | "notAllowed"
+  | "invalidInput"
+  | "full"
+  | "closed"
+  | "hasRegistrations"
+  | "limitReached"
+  | "notFound"
+  | "demoReadOnly"
+  | "generic";
 export type EventResult<T = undefined> = { ok: true; data?: T } | { ok: false; error: EventError };
 
 function dbError(error: { code?: string } | null): EventError {
@@ -28,6 +36,8 @@ function dbError(error: { code?: string } | null): EventError {
       return "limitReached";
     case "P0002":
       return "notFound";
+    case "RS451":
+      return "demoReadOnly";
     default:
       return "generic";
   }

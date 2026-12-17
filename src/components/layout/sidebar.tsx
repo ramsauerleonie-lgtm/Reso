@@ -70,8 +70,8 @@ export function Sidebar({
   };
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-(--sidebar-width) flex-col border-r border-border bg-surface lg:flex">
-      <div className="flex h-20 items-center px-5">
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-(--sidebar-width) flex-col overflow-y-auto border-r border-border bg-surface lg:flex">
+      <div className="flex h-20 shrink-0 items-center px-5">
         <Link href={hrefPrefix + homeHref(role)} className="rounded-md">
           <Logo label={tc("logoHome")} />
         </Link>
@@ -90,7 +90,7 @@ export function Sidebar({
           )}
         </ul>
       </nav>
-      <div className="mt-auto border-t border-border p-3">
+      <div className="mt-auto shrink-0 border-t border-border p-3">
         <Link
           href={hrefPrefix + "/profile"}
           className="mb-1 flex items-center gap-3 rounded-md p-2 hover:bg-surface-muted"

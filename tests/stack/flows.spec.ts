@@ -5,10 +5,12 @@ import { login, QA_PIN, type Account } from "./helpers";
 // Läuft nur im Desktop-Projekt (siehe playwright.stack.config.ts); die Abläufe verändern Daten und bauen aufeinander auf.
 test.describe.configure({ mode: "serial" });
 
-const ADA: Account = { key: "ada", kind: "student", username: "demo.ada", start: [] };
+// Demo-Konten sind Schaukonten (nur lesend) – schreibende Abläufe nutzen die QA-Konten.
+const MIA: Account = { key: "mia", kind: "student", username: "qa.mia", start: [] };
 const DEMO_TEACHER: Account = { key: "t", kind: "adult", email: "demo.lehrkraft@demo.reso.invalid", start: [] };
 const DEMO_PARENT: Account = { key: "p", kind: "adult", email: "demo.eltern@demo.reso.invalid", start: [] };
 const QA_TEACHER: Account = { key: "qt", kind: "adult", email: "lehrkraft@qa.reso.invalid", start: [] };
+const QA_PARENT: Account = { key: "qp", kind: "adult", email: "eltern@qa.reso.invalid", start: [] };
 const SUPPORT: Account = { key: "s", kind: "adult", email: "support@qa.reso.invalid", start: [] };
 const SECRET = `QA-Geheimnis-${Date.now()}`;
 
@@ -20,7 +22,7 @@ async function asUser(browser: Browser, account: Account) {
 }
 
 test("student saves a private check-in; it stays visible only to the student", async ({ browser }) => {
-  const s = await asUser(browser, ADA);
+  const s = await asUser(browser, MIA);
   await s.page.goto("/de/checkin", { waitUntil: "networkidle" });
   await s.page.getByLabel("Was beschäftigt dich heute?").fill(SECRET);
   await s.page.getByRole("button", { name: "Weiter" }).click();
@@ -41,11 +43,11 @@ test("student saves a private check-in; it stays visible only to the student", a
   // Lehrkraft, Eltern und Support sehen den Text nirgends.
   for (const [account, paths] of [
     [
-      DEMO_TEACHER,
-      ["/de/teach", "/de/teach/shared", "/de/teach/students", "/de/teach/classes/00000000-0000-4000-c000-000000000001"],
+      QA_TEACHER,
+      ["/de/teach", "/de/teach/shared", "/de/teach/students", "/de/teach/classes/00000000-0000-4000-c000-0000000000a1"],
     ],
-    [DEMO_PARENT, ["/de/family", "/de/family/progress", "/de/family/children"]],
-    [SUPPORT, ["/de/admin/users/00000000-0000-4000-a000-000000000002", "/de/admin/support"]],
+    [QA_PARENT, ["/de/family", "/de/family/progress", "/de/family/children"]],
+    [SUPPORT, ["/de/admin/users/00000000-0000-4000-a000-0000000000b1", "/de/admin/support"]],
   ] as const) {
     const o = await asUser(browser, account);
     for (const path of paths) {

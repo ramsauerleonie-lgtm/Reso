@@ -46,7 +46,7 @@ async function FamilyHome({ searchParams }: Pick<PageProps<"/[locale]/family">, 
       <PageHeader
         title={name ? t("app.greeting", { name, part: dayPart() }) : t("app.greetingAnonymous", { part: dayPart() })}
       />
-      {user.isDemo ? <Card className="text-small text-body">{t("app.demoBanner")}</Card> : null}
+      {user.isDemo && !user.isShowcase ? <Card className="text-small text-body">{t("app.demoBanner")}</Card> : null}
       {!child ? (
         <EmptyState
           icon={<HeartHandshake />}

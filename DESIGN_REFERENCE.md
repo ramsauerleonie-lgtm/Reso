@@ -139,7 +139,7 @@ Karten weiß, Radius ~14–16 px, 1 px Rahmen #E4E8EE, sehr weicher Schatten. Gr
 ## 4. Logo
 
 Sichtbar: goldgelber Kreis mit weißem, stilisiertem „R“; Wortmarke „resonanz valley“ in Navy, darunter „GUNDL KUTSCHERA“ in Kapitälchen.
-**Status: Originaldatei fehlt.** Die Mockup-Darstellung ist ein KI-Rendering und wird nicht als Logo verwendet. Bis zur Lieferung (SVG bevorzugt) wird ein klar als `PLATZHALTER` markiertes Logo verwendet (`public/brand/logo-placeholder.svg`).
+**Status (2026-12-17): Originaldateien (PNG) liegen vor** und sind eingebaut (`docs/design/logo/`, `public/brand/`). Eine SVG-Fassung fehlt noch.
 
 ## 5. Nicht in der Vorlage enthalten (Screens werden abgeleitet)
 

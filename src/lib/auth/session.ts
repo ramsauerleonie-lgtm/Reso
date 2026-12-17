@@ -14,6 +14,8 @@ export type AppUser = {
   username: string | null;
   locale: "de" | "en";
   isDemo: boolean;
+  /** Gemeinsam genutztes Schaukonto des Demo-Zugangs: die Datenbank lehnt jedes Schreiben ab. */
+  isShowcase: boolean;
   onboardingCompleted: boolean;
   /** Raw role keys from the database (e.g. "teacher", "super_admin"). */
   roleKeys: string[];
@@ -46,6 +48,7 @@ export const getCurrentUser = cache(async (): Promise<AppUser | null> => {
   ]);
   const profile = profileResult.data;
   if (!profile) return null;
+  const showcase = profile.is_demo ? (await supabase.rpc("is_demo_showcase")).data === true : false;
   const roleKeys = (rolesResult.data ?? []).map((row) => row.role_key);
 
   return {
@@ -55,6 +58,7 @@ export const getCurrentUser = cache(async (): Promise<AppUser | null> => {
     username: profile.username,
     locale: profile.locale === "en" ? "en" : "de",
     isDemo: profile.is_demo,
+    isShowcase: showcase,
     onboardingCompleted: profile.onboarding_completed_at !== null,
     roleKeys,
     roles: toAppRoles(roleKeys),

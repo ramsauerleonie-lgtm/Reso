@@ -12,6 +12,7 @@ export type LearnResult = { ok: true; savedAt?: string; status?: string } | { ok
 function errorKey(code: string | undefined) {
   if (code === "42501") return "notAllowed";
   if (code === "22023") return "invalidInput";
+  if (code === "RS451") return "demoReadOnly";
   return "generic";
 }
 

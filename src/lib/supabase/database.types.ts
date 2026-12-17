@@ -5060,6 +5060,7 @@ export type Database = {
       delete_project_team: { Args: { p_team: string }; Returns: undefined };
       delete_push_subscription: { Args: { p_endpoint?: string }; Returns: undefined };
       delete_survey: { Args: { p_id: string }; Returns: undefined };
+      demo_showcase_login: { Args: { p_role: string }; Returns: string };
       dismiss_ai_flag: { Args: { p_id: string; p_type: string }; Returns: undefined };
       end_project_partnership: { Args: { p_partnership: string }; Returns: undefined };
       enroll_created_student: { Args: { p_class: string; p_student: string }; Returns: string };
@@ -5168,6 +5169,7 @@ export type Database = {
         }[];
       };
       invite_partner_school: { Args: { p_project: string; p_school: string }; Returns: string };
+      is_demo_showcase: { Args: Record<PropertyKey, never>; Returns: boolean };
       leave_conversation: { Args: { p_conversation: string }; Returns: undefined };
       lift_restriction: { Args: { p_restriction: string }; Returns: undefined };
       list_class_join_codes: {

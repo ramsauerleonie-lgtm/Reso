@@ -338,7 +338,10 @@
     "productAlreadyEnabled": "Dieses Produkt ist für die Klasse bereits über eine andere Lizenz freigeschaltet.",
     "invalidInput": "Die Eingaben sind ungültig.",
     "invalidHolder": "Diese Lizenz kann diesem Konto nicht zugewiesen werden.",
-    "importInvalid": "Die Importdaten sind ungültig. Bitte prüfe die Vorschau erneut."
+    "importInvalid": "Die Importdaten sind ungültig. Bitte prüfe die Vorschau erneut.",
+    "demoUnavailable": "Die Demo ist gerade nicht verfügbar. Bitte versuche es später erneut.",
+    "demoSignedIn": "Du bist bereits angemeldet. Bitte melde dich zuerst ab, um die Demo zu öffnen.",
+    "demoReadOnly": "In der Demo wird nichts gespeichert."
   },
   "notConfigured": {
     "title": "Noch nicht verbunden",
@@ -1057,9 +1060,34 @@
     "toNotices": "Mitteilungen senden"
   },
   "demo": {
-    "title": "Demo-Zugang",
-    "text": "Der Demo-Zugang mit fiktiven Inhalten wird in einer späteren Ausbaustufe freigeschaltet. Demo-Konten sind technisch strikt von echten Daten getrennt.",
-    "back": "Zurück zum Start"
+    "title": "RESO ausprobieren",
+    "text": "Wähle eine Rolle und sieh dich um. Alle Personen und Inhalte sind erfunden, echte Daten sind hier nie sichtbar.",
+    "readOnly": "Nur zum Ansehen: In der Demo wird nichts gespeichert.",
+    "disabled": "Der Demo-Zugang ist in dieser Umgebung nicht eingeschaltet.",
+    "back": "Zurück zum Start",
+    "listLabel": "Demo-Rollen",
+    "roles": {
+      "student": {
+        "title": "Als Schüler:in",
+        "description": "Programme, Check-in und Klassenraum"
+      },
+      "teacher": {
+        "title": "Als Lehrkraft",
+        "description": "Klassen, Schüler:innen und Programme"
+      },
+      "parent": {
+        "title": "Als Elternteil",
+        "description": "Lernfortschritt und Materialien"
+      },
+      "private_participant": {
+        "title": "Als private Teilnehmer:in",
+        "description": "Programme ohne Schule nutzen"
+      }
+    },
+    "banner": {
+      "text": "Demo: Alles ist erfunden, Änderungen werden nicht gespeichert.",
+      "leave": "Demo beenden"
+    }
   },
   "licenses": {
     "state": {
@@ -1394,7 +1422,8 @@
       "unavailable": "Texte können gerade nicht sicher gespeichert werden (Verschlüsselung nicht eingerichtet). Werte und Themen kannst du trotzdem speichern.",
       "shareFailed": "Gespeichert, aber das Teilen hat nicht geklappt. Der Eintrag bleibt privat.",
       "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
-      "unreadable": "Ein Teil dieses Eintrags kann gerade nicht angezeigt werden."
+      "unreadable": "Ein Teil dieses Eintrags kann gerade nicht angezeigt werden.",
+      "demoReadOnly": "In der Demo wird nichts gespeichert."
     },
     "checkin": {
       "backToToday": "Zurück zu Heute",
@@ -1796,7 +1825,8 @@
       "restricted": "Du kannst gerade nichts schreiben (vorübergehende Einschränkung).",
       "limitReached": "Gerade sind es zu viele auf einmal. Bitte versuche es später erneut.",
       "anonymousNotAllowed": "In dieser Gruppe sind anonyme Beiträge ausgeschaltet.",
-      "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+      "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+      "demoReadOnly": "In der Demo wird nichts gespeichert."
     },
     "post": {
       "anonymous": "Anonym",
@@ -2269,7 +2299,8 @@
       "restricted": "Du kannst gerade nur lesen.",
       "limitReached": "Grenze erreicht. Bitte versuche es später erneut.",
       "confirmMismatch": "Der eingegebene Titel stimmt nicht überein.",
-      "generic": "Das hat nicht geklappt. Bitte versuche es erneut."
+      "generic": "Das hat nicht geklappt. Bitte versuche es erneut.",
+      "demoReadOnly": "In der Demo wird nichts gespeichert."
     },
     "form": {
       "title": "Titel",
@@ -3056,7 +3087,8 @@
       "closed": "Diese Anfrage ist geschlossen. Bitte stelle eine neue Anfrage.",
       "limitReached": "Zu viele Anfragen in kurzer Zeit oder zu viele offene Anfragen. Bitte warte etwas.",
       "notFound": "Nicht gefunden – bitte lade die Seite neu.",
-      "generic": "Das hat nicht geklappt. Bitte versuche es erneut."
+      "generic": "Das hat nicht geklappt. Bitte versuche es erneut.",
+      "demoReadOnly": "In der Demo wird nichts gespeichert."
     },
     "new": {
       "title": "Neue Anfrage",
@@ -3321,7 +3353,8 @@
       "hasRegistrations": "Es gibt bereits Anmeldungen. Sag die Veranstaltung stattdessen ab.",
       "limitReached": "Zu viele Anfragen. Bitte später erneut versuchen.",
       "notFound": "Nicht gefunden.",
-      "generic": "Das hat nicht geklappt. Bitte erneut versuchen."
+      "generic": "Das hat nicht geklappt. Bitte erneut versuchen.",
+      "demoReadOnly": "In der Demo wird nichts gespeichert."
     },
     "registration": {
       "title": "Anmeldung",
@@ -3410,7 +3443,8 @@
       "hasAnswers": "Es gibt bereits Antworten – Fragen, Zielgruppe und Anonymität sind jetzt fest.",
       "limitReached": "Zu viele Anfragen. Bitte später erneut versuchen.",
       "notFound": "Nicht gefunden.",
-      "generic": "Das hat nicht geklappt. Bitte erneut versuchen."
+      "generic": "Das hat nicht geklappt. Bitte erneut versuchen.",
+      "demoReadOnly": "In der Demo wird nichts gespeichert."
     },
     "builder": {
       "title": "Titel",
@@ -3540,7 +3574,8 @@
       "invalidInput": "Bitte die Eingaben prüfen.",
       "limitReached": "Du hast in letzter Zeit viel Feedback geschickt. Bitte später erneut versuchen.",
       "notFound": "Nicht gefunden.",
-      "generic": "Das hat nicht geklappt. Bitte erneut versuchen."
+      "generic": "Das hat nicht geklappt. Bitte erneut versuchen.",
+      "demoReadOnly": "In der Demo wird nichts gespeichert."
     },
     "inbox": {
       "title": "Feedback",
@@ -3590,7 +3625,8 @@
       "notAllowed": "Dafür fehlt die Berechtigung.",
       "invalidInput": "Bitte Eingaben prüfen.",
       "limitReached": "Zu viele Geräte oder Anfragen. Bitte später erneut versuchen.",
-      "generic": "Das hat nicht geklappt. Bitte erneut versuchen."
+      "generic": "Das hat nicht geklappt. Bitte erneut versuchen.",
+      "demoReadOnly": "In der Demo wird nichts gespeichert."
     },
     "kind": {
       "module_available": {

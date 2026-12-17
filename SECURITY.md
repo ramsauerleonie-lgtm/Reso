@@ -154,7 +154,7 @@ Keine dieser Variablen trägt das Präfix `NEXT_PUBLIC_`, außer den beiden öff
 
 - Demo-Konten und Demo-Schulen sind per Trigger strikt getrennt (keine Mitgliedschaft, Eltern-Verknüpfung oder Einladung über die Grenze hinweg).
 - Demo-Konten erhalten keine Admin-Rollen.
-- Der Demo-Zugang selbst folgt später (`/demo` erklärt das).
+- Demo-Zugang (`/demo`): nur mit `DEMO_ACCESS_ENABLED=true`; Anmeldung über ein serverseitig erzeugtes, sofort eingelöstes Einmal-Token, Rate-Limit je IP. Schaukonten können nichts schreiben (Trigger auf allen Tabellen, `RS451`), nur Demo-Konten ohne Verwaltungsrolle sind zulässig.
 
 ## Weitere Maßnahmen
 

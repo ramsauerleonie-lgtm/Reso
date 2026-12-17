@@ -21,6 +21,7 @@ function errorKey(code: string | undefined) {
   if (code === "55000") return "notPossible";
   if (code === "22023") return "invalidInput";
   if (code === "23514") return "invalidHolder";
+  if (code === "RS451") return "demoReadOnly";
   return "generic";
 }
 

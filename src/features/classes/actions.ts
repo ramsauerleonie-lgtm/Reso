@@ -18,6 +18,7 @@ function errorKey(code: string | undefined) {
   if (code === "42501") return "notAllowed";
   if (code === "55000") return "notPossible";
   if (code === "22023") return "confirmMismatch";
+  if (code === "RS451") return "demoReadOnly";
   return "generic";
 }
 

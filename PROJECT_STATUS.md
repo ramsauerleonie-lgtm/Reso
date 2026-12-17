@@ -162,8 +162,14 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
 - **GitHub:** privates Repository `ramsauerleonie-lgtm/reso`, Branch `main` hochgeladen (keine Geheimnisse im Verlauf).
 - **Zugangstoken:** Das Supabase-Zugangstoken stand einmal im Chatverlauf → nach der Einrichtung in Supabase löschen und bei Bedarf neu erzeugen (nur im Umgebungs-Formular hinterlegen).
 
+## Logo und Demo-Zugang (2026-12-17, Branch `claude/logo-und-demo`)
+- **Originallogo** (PNG) ersetzt den Platzhalter in App, App-Icons und Favicon; Seitenleiste schneidet es auf niedrigen Bildschirmen nicht mehr ab.
+- **Demo-Zugang** `/demo` für vier Rollen ohne Passwort. Migration `20261217000100_demo_access.sql`, Beispieldaten `supabase/demo.sql`.
+- Ohne gesonderte Rückfrage umgesetzt, Einwände jederzeit möglich: Demo nur lesend (gemeinsam genutzte Konten, sonst sähen Besucher:innen Texte anderer) · Schalter standardmäßig aus · bisherige Demo-Konten im Testprojekt werden durch `demo.sql` ebenfalls nur lesend, zum Ausprobieren mit Speichern dienen die `[TEST]`-Konten.
+- **Noch nicht** im Supabase-Testprojekt eingespielt. Abweichung bekannt: `03 – Design – Reso.pdf` (21 Seiten, mit Lehrkräfte-/Eltern-Screens) ist noch nicht ausgewertet.
+
 ## Offen (nach Phase 12)
-Teilnahmezertifikate (aus Phase 9 verschoben, Vorlage/Text fehlt), Bilder/Anhänge in Community und Projekten (braucht Prüf- und Löschkonzept für Bilder von Kindern), Wissen, Demo-Zugang, Offline-Lerninhalte (Entscheidung offen), Datenexport/Kontolöschung als Selbstbedienung, direkte Ablefy-Anbindung (wartet auf Dokumentation/Zugang). Nächster Schritt: Inbetriebnahme nach Freigabe.
+Teilnahmezertifikate (aus Phase 9 verschoben, Vorlage/Text fehlt), Bilder/Anhänge in Community und Projekten (braucht Prüf- und Löschkonzept für Bilder von Kindern), Wissen, Offline-Lerninhalte (Entscheidung offen), Datenexport/Kontolöschung als Selbstbedienung, direkte Ablefy-Anbindung (wartet auf Dokumentation/Zugang). Nächster Schritt: Inbetriebnahme nach Freigabe.
 
 ## Abweichungen zur Erwartung
 - Statt der 21-seitigen PDF wurde eine Word-Datei mit 11 Tafeln geliefert, die nur die Schüler:innen-Sicht zeigt. Für Lehrkräfte, Eltern, Admin, Community, Ablefy, Support, Abmelde-Dialog gibt es keine Vorlage.
@@ -328,7 +334,7 @@ Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
 - Modulanzahl School of Joy: Vorlage zeigt 12, Prompt nennt 13. Umsetzung CMS-gesteuert; Seed mit 13 Platzhaltermodulen, bis bestätigt.
 
 ## Fehlende Materialien / Zugangsdaten
-- Originallogo (SVG) – Platzhalter in Verwendung.
+- Logo als SVG (PNG-Original ist eingebaut, seit 2026-12-17).
 - Vollständige 21-seitige PDF bzw. Designs für Nicht-Schüler-Rollen (falls vorhanden).
 - Bestätigte Hilfsangebote (DE/AT/CH) für den Hilfe-Hinweis.
 - Offizielle Modultitel 5–13 und alle Lerninhalte, Medien, Workbooks.
@@ -342,7 +348,7 @@ Ohne gesonderte Rückfrage umgesetzt (Einwände jederzeit möglich):
 
 ## Bekannte Einschränkungen
 - **Nicht gegen ein echtes Supabase-Projekt getestet:** Datenbanklogik gegen PostgreSQL 16 + Nachbildung; Anmeldung, Rollen und RLS gegen die lokale Supabase-Nachbildung (Phase 11); echte E-Mail-Links, Storage-Uploads und Realtime erst bei der Inbetriebnahme prüfbar (kein Docker/Supabase in dieser Umgebung).
-- Demo-Zugang (`/demo`) noch nicht freigeschaltet; die Seite erklärt das.
+- Demo-Zugang (`/demo`): nur lesend, standardmäßig aus (`DEMO_ACCESS_ENABLED`); Medien der Demo-Inhalte sind Platzhalter.
 - Wissen: Platzhalter („Dieser Bereich wird gerade aufgebaut“).
 - Klassenansicht verlinkt auf „Projekt für diese Klasse“ und die Projektideen; ein eigener Reiter „Aktivitäten“ folgt bei Bedarf.
 - CMS: Freischaltmodus und Tage je Modul sind im Formular pflegbar; einzelne manuelle Freischaltungen (`admin_set_module_unlock`) haben noch keine eigene Oberfläche.

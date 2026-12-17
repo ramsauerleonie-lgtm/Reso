@@ -33,7 +33,7 @@ Ohne Supabase-Werte laufen alle öffentlichen Seiten; Anmeldung und App-Bereiche
 | `npm run test:stack -- --trace off` | QA-Durchgang aller Rollen gegen lokale Datenbank + Supabase-Nachbildung (siehe `TESTING.md`) |
 | `npm run test:pwa -- --trace off` | PWA-Prüfung im Produktions-Build (Zwischenspeicher, Offline-Seite, Manifest) |
 | `npm run check:env -- <datei>` | Produktionskonfiguration prüfen (zeigt nur Namen, nie Werte) |
-| `npm run icons` | App-Icons aus dem Logo erzeugen (derzeit Platzhalter) |
+| `npm run icons` | App-Icons aus dem Logo erzeugen (Originaldatei `public/brand/logo-mark.png`) |
 | `npm run db:types` | TypeScript-Typen aus dem Datenbankschema erzeugen |
 
 Interne Seiten in der Entwicklung:

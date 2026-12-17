@@ -42,11 +42,12 @@ test("join steps without a valid join token fall back to the code entry", async 
   await expect(page).toHaveURL(/\/de\/join$/);
 });
 
-test("demo page is honest about the missing demo", async ({ page }) => {
+test("demo page explains when demo access is switched off", async ({ page }) => {
   await page.goto("/de");
   await page.getByRole("link", { name: "Demo-Konto testen" }).click();
   await expect(page).toHaveURL(/\/de\/demo$/);
-  await expect(page.getByRole("heading", { name: "Demo-Zugang" })).toBeVisible();
+  await expect(page.getByText("nicht eingeschaltet")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Als Schüler:in" })).toHaveCount(0);
 });
 
 test("register page offers exactly the self-service roles", async ({ page }) => {

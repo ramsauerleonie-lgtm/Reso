@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { AuthedAppShell } from "@/features/app/components/authed-app-shell";
 import { getCommunityStatus } from "@/features/community/queries";
+import { DemoBanner } from "@/features/demo/components/demo-banner";
 import { getUnreadNotificationCount } from "@/features/notifications/queries";
 import { requireUser } from "@/lib/auth/session";
 
@@ -42,6 +43,7 @@ async function AppFrame({ children }: { children: React.ReactNode }) {
       unreadNotices={(status?.unreadNotices ?? 0) + unread}
       unreadMessages={status?.unreadMessages ?? 0}
     >
+      {user.isShowcase ? <DemoBanner /> : null}
       {children}
     </AuthedAppShell>
   );

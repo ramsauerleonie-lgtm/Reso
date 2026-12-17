@@ -1,28 +1,27 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * TEMPORARY PLACEHOLDER – the original Resonanz Valley logo file has not been delivered yet.
- * Do not redraw or "improve" the original mark here. Replace this component's internals with the
- * official SVG (public/brand/logo.svg) once available; all usages go through <Logo>/<LogoMark>.
- * See PROJECT_STATUS.md → „Fehlende Materialien“.
+ * Original Resonanz Valley logo (raster files supplied by the client, see docs/design/logo/).
+ * Only the white background was removed – never redraw or recolour the mark.
+ * Replace the files in public/brand/ once an official SVG is available.
  */
-export const LOGO_IS_PLACEHOLDER = true;
+const FILES = {
+  mark: { src: "/brand/logo-mark.png", width: 342, height: 342 },
+  inline: { src: "/brand/logo-inline.png", width: 413, height: 129 },
+  stacked: { src: "/brand/logo-stacked.png", width: 873, height: 804 },
+} as const;
 
+/** Decorative round mark; pass `title` when it carries meaning on its own. */
 export function LogoMark({ className, title }: { className?: string; title?: string }) {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      className={cn("shrink-0", className)}
-      role={title ? "img" : undefined}
-      aria-hidden={title ? undefined : true}
-      data-placeholder="logo"
-    >
-      {title ? <title>{title}</title> : null}
-      <circle cx="32" cy="32" r="32" fill="var(--rv-gold)" />
-      <text x="32" y="44" textAnchor="middle" fontFamily="var(--font-sans)" fontWeight="800" fontSize="36" fill="#fff">
-        R
-      </text>
-    </svg>
+    <Image
+      {...FILES.mark}
+      alt={title ?? ""}
+      unoptimized
+      loading="eager"
+      className={cn("shrink-0 object-contain", className)}
+    />
   );
 }
 
@@ -37,27 +36,21 @@ type LogoProps = {
 export function Logo({ layout = "inline", className, label }: LogoProps) {
   const stacked = layout === "stacked";
   return (
+    // Dark mode: white plate, because the navy wordmark must not be recoloured.
     <span
-      role="img"
-      aria-label={label}
-      title="Logo-Platzhalter – Originaldatei fehlt"
-      data-placeholder="logo"
-      className={cn("inline-flex items-center text-foreground", stacked ? "flex-col gap-3" : "gap-2", className)}
+      className={cn(
+        "inline-flex w-fit items-center dark:rounded-md dark:bg-white",
+        stacked ? "dark:p-4" : "dark:px-2 dark:py-1",
+        className,
+      )}
     >
-      <LogoMark className={stacked ? "size-24" : "size-9"} />
-      <span aria-hidden className={cn("flex flex-col leading-[0.85]", stacked && "items-center")}>
-        <span className={cn("font-bold tracking-tight lowercase", stacked ? "text-[2.1rem]" : "text-[1.02rem]")}>
-          resonanz
-        </span>
-        <span className={cn("font-bold tracking-tight lowercase", stacked ? "text-[2.1rem]" : "text-[1.02rem]")}>
-          valley
-        </span>
-        <span
-          className={cn("mt-1 font-medium tracking-[0.2em] uppercase", stacked ? "text-[0.62rem]" : "text-[0.34rem]")}
-        >
-          Gundl Kutschera
-        </span>
-      </span>
+      <Image
+        {...FILES[layout]}
+        alt={label}
+        unoptimized
+        loading="eager"
+        className={cn("w-auto", stacked ? "h-44" : "h-9")}
+      />
     </span>
   );
 }

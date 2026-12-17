@@ -6,7 +6,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { FEEDBACK_STATUSES, feedbackSchema, type FeedbackInput } from "./schemas";
 
-export type FeedbackError = "notAllowed" | "invalidInput" | "limitReached" | "notFound" | "generic";
+export type FeedbackError = "notAllowed" | "invalidInput" | "limitReached" | "notFound" | "demoReadOnly" | "generic";
 export type FeedbackResult = { ok: true } | { ok: false; error: FeedbackError };
 
 function dbError(code?: string): FeedbackError {
@@ -14,6 +14,7 @@ function dbError(code?: string): FeedbackError {
   if (code === "22023") return "invalidInput";
   if (code === "RS429") return "limitReached";
   if (code === "P0002") return "notFound";
+  if (code === "RS451") return "demoReadOnly";
   return "generic";
 }
 

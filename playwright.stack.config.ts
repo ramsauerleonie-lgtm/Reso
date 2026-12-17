@@ -56,6 +56,7 @@ export default defineConfig({
         PRIVATE_CONTENT_KEYS: "e2e:ZTJlLW9ubHktcHJpdmF0ZS1jb250ZW50LWtleS0zMmI=",
         CRON_SECRET: "stack-only-cron-secret-0123456789abcdef",
         PURCHASE_TEST_MODE: "true",
+        DEMO_ACCESS_ENABLED: "true",
       },
     },
   ],
