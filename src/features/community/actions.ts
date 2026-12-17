@@ -44,7 +44,7 @@ export type CommunityError =
 
 export type CommunityResult<T = undefined> = { ok: true; data?: T } | { ok: false; error: CommunityError };
 
-const idSchema = z.uuid();
+const idSchema = z.guid();
 
 function dbError(error: { code?: string; message?: string } | null): CommunityError {
   switch (error?.code) {
@@ -175,7 +175,7 @@ export async function deleteCommentAction(commentId: string): Promise<CommunityR
   return result.ok ? { ok: true } : result;
 }
 
-const reactionSchema = z.object({ postId: z.uuid(), kind: z.enum(REACTIONS).nullable() });
+const reactionSchema = z.object({ postId: z.guid(), kind: z.enum(REACTIONS).nullable() });
 
 export async function setReactionAction(postId: string, kind: string | null): Promise<CommunityResult> {
   const ctx = await rpcClient();
@@ -209,7 +209,7 @@ export async function hidePostAction(postId: string): Promise<CommunityResult> {
 
 export async function votePollAction(postId: string, option: number): Promise<CommunityResult> {
   const ctx = await rpcClient();
-  const parsed = z.object({ postId: z.uuid(), option: z.number().int().min(1).max(6) }).safeParse({ postId, option });
+  const parsed = z.object({ postId: z.guid(), option: z.number().int().min(1).max(6) }).safeParse({ postId, option });
   if (!ctx || !parsed.success) return { ok: false, error: "invalidInput" };
   const result = await run(() =>
     ctx.supabase.rpc("vote_poll", { p_post: parsed.data.postId, p_option: parsed.data.option }),
@@ -280,7 +280,7 @@ export async function moderateAction(input: z.input<typeof moderateSchema>): Pro
 
 export async function moderateMessageAction(messageId: string, action: "hide" | "restore"): Promise<CommunityResult> {
   const ctx = await rpcClient();
-  const parsed = z.object({ id: z.uuid(), action: z.enum(["hide", "restore"]) }).safeParse({ id: messageId, action });
+  const parsed = z.object({ id: z.guid(), action: z.enum(["hide", "restore"]) }).safeParse({ id: messageId, action });
   if (!ctx || !parsed.success) return { ok: false, error: "invalidInput" };
   const result = await run(() =>
     ctx.supabase.rpc("moderate_message", { p_message: parsed.data.id, p_action: parsed.data.action }),
@@ -396,7 +396,7 @@ export async function updateGroupAction(input: GroupSettingsInput): Promise<Comm
 
 export async function setGroupMembersAction(groupId: string, members: string[]): Promise<CommunityResult> {
   const ctx = await rpcClient();
-  const parsed = z.object({ groupId: z.uuid(), members: z.array(z.uuid()).max(200) }).safeParse({ groupId, members });
+  const parsed = z.object({ groupId: z.guid(), members: z.array(z.guid()).max(200) }).safeParse({ groupId, members });
   if (!ctx || !parsed.success) return { ok: false, error: "invalidInput" };
   const result = await run(() =>
     ctx.supabase.rpc("set_group_members", { p_group: parsed.data.groupId, p_members: parsed.data.members }),

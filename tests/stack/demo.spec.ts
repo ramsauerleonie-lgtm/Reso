@@ -6,12 +6,28 @@ const ROLES = [
   {
     name: "Als Schüler:in",
     start: "/de/today",
-    pages: ["/de/programs", "/de/progress", "/de/growth", "/de/community", "/de/profile", "/de/progress/checkins"],
+    pages: [
+      "/de/programs",
+      "/de/programs/school-of-joy-de/modules/1/00000000-0000-4000-f000-000000000104",
+      "/de/progress",
+      "/de/growth",
+      "/de/community",
+      "/de/profile",
+      "/de/progress/checkins",
+    ],
   },
   {
     name: "Als Lehrkraft",
     start: "/de/teach",
-    pages: ["/de/teach/classes", "/de/teach/students", "/de/teach/products", "/de/community", "/de/notifications"],
+    pages: [
+      "/de/teach/classes",
+      "/de/teach/classes/00000000-0000-4000-c000-000000000001",
+      "/de/teach/classes/00000000-0000-4000-c000-000000000001?tab=students",
+      "/de/teach/students",
+      "/de/teach/products",
+      "/de/community",
+      "/de/notifications",
+    ],
   },
   {
     name: "Als Elternteil",

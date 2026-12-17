@@ -24,7 +24,7 @@ export default async function ProjectSettingsPage({ params }: Props) {
 /** Einstellungen – nur Projektlehrkräfte; Status, Partner und Löschen nur Trägerschule. */
 async function ProjectSettings({ params }: Pick<Props, "params">) {
   const { projectId } = await params;
-  if (!z.uuid().safeParse(projectId).success) notFound();
+  if (!z.guid().safeParse(projectId).success) notFound();
   const t = await getTranslations("projects");
   const project = await getProject(projectId);
   if (!project || project.role !== "lead") notFound();

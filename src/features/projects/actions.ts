@@ -59,7 +59,7 @@ function dbError(error: DbError): ProjectError {
   }
 }
 
-const id = z.uuid();
+const id = z.guid();
 
 async function client() {
   const user = await getCurrentUser();

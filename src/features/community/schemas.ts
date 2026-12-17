@@ -37,7 +37,7 @@ export const LIMITS = {
   groupDescription: 300,
 } as const;
 
-const id = z.uuid();
+const id = z.guid();
 const text = (max: number, min = 1) =>
   z
     .string()

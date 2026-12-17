@@ -25,7 +25,7 @@ export default async function AdminLicensePage({ params }: Props) {
 async function LicenseDetail({ params }: Pick<Props, "params">) {
   await appUser();
   const { licenseId } = await params;
-  if (!z.uuid().safeParse(licenseId).success) notFound();
+  if (!z.guid().safeParse(licenseId).success) notFound();
   const license = await getLicense(licenseId);
   if (!license) notFound();
   const t = await getTranslations("licenses.admin");

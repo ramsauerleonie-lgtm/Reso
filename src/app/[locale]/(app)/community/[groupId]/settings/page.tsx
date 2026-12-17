@@ -22,7 +22,7 @@ export default async function GroupSettingsPage({ params }: Props) {
 
 async function GroupSettings({ params }: Pick<Props, "params">) {
   const { groupId } = await params;
-  if (!z.uuid().safeParse(groupId).success) notFound();
+  if (!z.guid().safeParse(groupId).success) notFound();
   const t = await getTranslations("community");
   const group = await getGroup(groupId);
   if (!group || !group.canModerate) notFound();

@@ -41,10 +41,10 @@ export function isMeetingUrl(value: string) {
 
 export const eventSchema = z
   .object({
-    id: z.uuid().nullable(),
+    id: z.guid().nullable(),
     scope: z.enum(SCOPES),
-    schoolId: z.uuid().nullable(),
-    classId: z.uuid().nullable(),
+    schoolId: z.guid().nullable(),
+    classId: z.guid().nullable(),
     audience: z.array(z.enum(AUDIENCE_ROLES)).min(1).max(4),
     category: z.enum(EVENT_CATEGORIES),
     title: z.string().trim().min(1).max(160),

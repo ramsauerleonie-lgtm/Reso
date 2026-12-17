@@ -9,7 +9,7 @@ export function isPeriod(value: unknown): value is Period {
   return typeof value === "string" && (PERIODS as readonly string[]).includes(value);
 }
 
-export const childIdSchema = z.uuid();
+export const childIdSchema = z.guid();
 
 /** Ausgewähltes Kind aus `?child=` – sonst das erste verknüpfte Kind. */
 export function pickChild<T extends { childId: string }>(children: T[], param: unknown): T | null {

@@ -96,7 +96,7 @@ export async function saveModuleAction(input: ModuleInput): Promise<CmsResult<st
 }
 
 export async function duplicateModuleAction(moduleId: string): Promise<CmsResult<string>> {
-  const v = z.uuid().safeParse(moduleId);
+  const v = z.guid().safeParse(moduleId);
   if (!v.success) return { ok: false, error: "invalidInput" };
   return call<string>("cms_duplicate_module", { p_id: v.data });
 }
@@ -147,7 +147,7 @@ export async function deleteEntityAction(input: z.input<typeof deleteSchema>): P
 }
 
 export async function restoreVersionAction(versionId: string): Promise<CmsResult> {
-  const v = z.uuid().safeParse(versionId);
+  const v = z.guid().safeParse(versionId);
   if (!v.success) return { ok: false, error: "invalidInput" };
   return call("cms_restore_version", { p_version: v.data });
 }
@@ -181,7 +181,7 @@ export async function createUploadAction(
 
 /** Upload abschließen: Server prüft, dass die Datei wirklich im Speicher liegt. */
 export async function finishUploadAction(assetId: string, durationSeconds: number | null): Promise<CmsResult> {
-  const v = z.uuid().safeParse(assetId);
+  const v = z.guid().safeParse(assetId);
   const d = z.number().int().min(0).max(86400).nullable().safeParse(durationSeconds);
   if (!v.success || !d.success) return { ok: false, error: "invalidInput" };
   if (!(await getCurrentUser())) return { ok: false, error: "notAllowed" };
@@ -204,7 +204,7 @@ export async function updateMediaAction(
   locale: "de" | "en" | null,
 ): Promise<CmsResult> {
   const v = z
-    .object({ id: z.uuid(), title: z.string().trim().max(120), locale: z.enum(["de", "en"]).nullable() })
+    .object({ id: z.guid(), title: z.string().trim().max(120), locale: z.enum(["de", "en"]).nullable() })
     .safeParse({ id: assetId, title, locale });
   if (!v.success) return { ok: false, error: "invalidInput" };
   return call("cms_update_media", { p_id: v.data.id, p_title: v.data.title, p_locale: v.data.locale });
@@ -212,7 +212,7 @@ export async function updateMediaAction(
 
 /** Ungenutzte Medien löschen (Datenbank prüft die Verwendung, dann wird die Datei entfernt). */
 export async function deleteMediaAction(assetId: string): Promise<CmsResult> {
-  const v = z.uuid().safeParse(assetId);
+  const v = z.guid().safeParse(assetId);
   if (!v.success) return { ok: false, error: "invalidInput" };
   const result = await call<string>("cms_delete_media", { p_id: v.data });
   if (result.ok && result.data) {
@@ -236,7 +236,7 @@ export async function saveImpulseAction(input: ImpulseInput): Promise<CmsResult<
 }
 
 export async function deleteImpulseAction(impulseId: string): Promise<CmsResult> {
-  const v = z.uuid().safeParse(impulseId);
+  const v = z.guid().safeParse(impulseId);
   if (!v.success) return { ok: false, error: "invalidInput" };
   return call("delete_family_impulse", { p_id: v.data });
 }

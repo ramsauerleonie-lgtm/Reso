@@ -21,7 +21,7 @@ export default async function EditResultPage({ params }: Props) {
 
 async function EditResult({ params }: Pick<Props, "params">) {
   const { resultId } = await params;
-  if (!z.uuid().safeParse(resultId).success) notFound();
+  if (!z.guid().safeParse(resultId).success) notFound();
   const t = await getTranslations("projects");
   const result = await getResult(resultId);
   if (!result || !result.canEdit) notFound();

@@ -42,7 +42,7 @@ export const checkinSchema = z
     note: optionalText(LIMITS.note),
     reflection: optionalText(LIMITS.reflection),
     topics: z.array(z.enum(TOPICS)).max(4).default([]),
-    shareWith: z.uuid().nullable().optional(),
+    shareWith: z.guid().nullable().optional(),
   })
   .refine(
     (v) =>

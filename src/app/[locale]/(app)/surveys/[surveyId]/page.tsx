@@ -25,7 +25,7 @@ export default async function SurveyPage({ params }: Props) {
 async function Survey({ params }: Pick<Props, "params">) {
   await appUser();
   const { surveyId } = await params;
-  if (!z.uuid().safeParse(surveyId).success) notFound();
+  if (!z.guid().safeParse(surveyId).success) notFound();
   const survey = await getSurveyForm(surveyId);
   if (!survey) notFound();
   const t = await getTranslations("surveys");

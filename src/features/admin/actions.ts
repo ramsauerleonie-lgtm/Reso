@@ -41,7 +41,7 @@ export async function createSchoolAction(_prev: ActionState, formData: FormData)
 export async function updateSchoolAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const locale = readLocale(formData);
   await requireRole(locale, ["admin"]);
-  const schoolId = z.uuid().safeParse(readString(formData, "schoolId"));
+  const schoolId = z.guid().safeParse(readString(formData, "schoolId"));
   const values = schoolValues(formData);
   if (!schoolId.success) return fail("generic", values);
   const parsed = schoolFormSchema.safeParse(values);
@@ -64,7 +64,7 @@ export async function updateSchoolAction(_prev: ActionState, formData: FormData)
 
 const invitationSchema = z.object({
   role: z.enum(DB_ROLE_KEYS.filter((key) => key !== "student") as [string, ...string[]]),
-  schoolId: z.union([z.uuid(), z.literal("")]),
+  schoolId: z.union([z.guid(), z.literal("")]),
   email: z.union([emailSchema, z.literal("")]),
   validDays: z.coerce.number().int().min(1).max(30),
 });

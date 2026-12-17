@@ -21,7 +21,7 @@ export default async function EditEntryPage({ params }: Props) {
 
 async function EditEntry({ params }: Pick<Props, "params">) {
   const { id } = await params;
-  if (!z.uuid().safeParse(id).success) notFound();
+  if (!z.guid().safeParse(id).success) notFound();
   const t = await getTranslations("growth.entry");
   const entry = await getCheckin(id);
   if (!entry) notFound();

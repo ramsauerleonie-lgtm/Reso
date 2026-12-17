@@ -26,7 +26,7 @@ export type GrowthResult = { ok: true; id?: string; shared?: boolean } | { ok: f
 export type GrowthError =
   "notAllowed" | "invalidInput" | "empty" | "limitReached" | "unavailable" | "shareFailed" | "demoReadOnly" | "generic";
 
-const idSchema = z.uuid();
+const idSchema = z.guid();
 
 function dbError(code: string | undefined): GrowthError {
   if (code === "42501") return "notAllowed";
@@ -148,7 +148,7 @@ export async function deleteJournalAction(id: string): Promise<GrowthResult> {
 
 // --- Teilen ----------------------------------------------------------------------------
 
-const shareSchema = z.object({ type: z.enum(["checkin", "journal"]), entryId: z.uuid(), teacherId: z.uuid() });
+const shareSchema = z.object({ type: z.enum(["checkin", "journal"]), entryId: z.guid(), teacherId: z.guid() });
 
 export async function shareEntryAction(input: z.input<typeof shareSchema>): Promise<GrowthResult> {
   const user = await session();
@@ -216,7 +216,7 @@ export async function createGoalAction(input: GoalInput): Promise<GrowthResult> 
   return { ok: true, id: data.id };
 }
 
-const goalStatusSchema = z.object({ id: z.uuid(), status: z.enum(["active", "achieved", "paused"]) });
+const goalStatusSchema = z.object({ id: z.guid(), status: z.enum(["active", "achieved", "paused"]) });
 
 export async function setGoalStatusAction(input: z.input<typeof goalStatusSchema>): Promise<GrowthResult> {
   const user = await session();
@@ -238,7 +238,7 @@ export async function deleteGoalAction(id: string): Promise<GrowthResult> {
   return deleteOwn("personal_goals", id);
 }
 
-const stepSchema = z.object({ id: z.uuid(), done: z.boolean() });
+const stepSchema = z.object({ id: z.guid(), done: z.boolean() });
 
 export async function toggleGoalStepAction(input: z.input<typeof stepSchema>): Promise<GrowthResult> {
   const user = await session();

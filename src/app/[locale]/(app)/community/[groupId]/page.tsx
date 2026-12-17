@@ -32,7 +32,7 @@ export default async function GroupPage({ params, searchParams }: Props) {
 async function GroupFeed({ params, searchParams }: Pick<Props, "params" | "searchParams">) {
   const { groupId } = await params;
   const sp = await searchParams;
-  if (!z.uuid().safeParse(groupId).success) notFound();
+  if (!z.guid().safeParse(groupId).success) notFound();
   const locale = await getLocale();
   const t = await getTranslations("community");
   const [group, categories, status] = await Promise.all([

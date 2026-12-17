@@ -21,7 +21,7 @@ export default async function NewResultPage({ params }: Props) {
 
 async function NewResult({ params }: Pick<Props, "params">) {
   const { projectId } = await params;
-  if (!z.uuid().safeParse(projectId).success) notFound();
+  if (!z.guid().safeParse(projectId).success) notFound();
   const t = await getTranslations("projects");
   const project = await getProject(projectId);
   if (!project || project.status === "archived") notFound();

@@ -50,8 +50,8 @@ export const LIMITS = {
   note: 500,
 } as const;
 
-const id = z.uuid();
-const optionalId = z.uuid().nullable();
+const id = z.guid();
+const optionalId = z.guid().nullable();
 const isoDate = z.iso.date().nullable();
 const trimmed = (min: number, max: number) => z.string().trim().min(min).max(max);
 const optionalText = (max: number) => z.string().trim().max(max).default("");

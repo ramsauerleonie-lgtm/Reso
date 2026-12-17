@@ -29,7 +29,7 @@ export default async function EventPage({ params }: Props) {
 async function EventDetailView({ params }: Pick<Props, "params">) {
   await appUser();
   const { eventId } = await params;
-  if (!z.uuid().safeParse(eventId).success) notFound();
+  if (!z.guid().safeParse(eventId).success) notFound();
   const event = await getEventDetail(eventId);
   if (!event) notFound();
   const t = await getTranslations("events");

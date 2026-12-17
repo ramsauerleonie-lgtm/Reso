@@ -25,7 +25,7 @@ export default async function ConversationPage({ params }: Props) {
 
 async function Conversation({ params }: Pick<Props, "params">) {
   const { id } = await params;
-  if (!z.uuid().safeParse(id).success) notFound();
+  if (!z.guid().safeParse(id).success) notFound();
   const user = await appUser();
   const t = await getTranslations("messages");
   const [conversation, messages, status] = await Promise.all([

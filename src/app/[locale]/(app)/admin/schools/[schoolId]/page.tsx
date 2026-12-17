@@ -28,7 +28,7 @@ export default async function AdminSchoolPage({ params }: Props) {
 async function SchoolDetail({ params }: Pick<Props, "params">) {
   await appUser();
   const { schoolId } = await params;
-  if (!z.uuid().safeParse(schoolId).success) notFound();
+  if (!z.guid().safeParse(schoolId).success) notFound();
   const supabase = await createSupabaseServerClient();
   const { data: school } = await supabase
     .from("schools")

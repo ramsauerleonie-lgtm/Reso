@@ -34,7 +34,7 @@ export async function markAllNotificationsReadAction(): Promise<NotificationResu
 }
 
 export async function markNotificationReadAction(id: string): Promise<NotificationResult> {
-  const v = z.uuid().safeParse(id);
+  const v = z.guid().safeParse(id);
   const supabase = await client();
   if (!supabase || !v.success) return { ok: false, error: "invalidInput" };
   const { error } = await supabase.rpc("mark_notifications_read", { p_ids: [v.data] });

@@ -33,7 +33,7 @@ async function call(fn: string, args: Record<string, unknown>): Promise<AdminRes
   return { ok: true };
 }
 
-const accessSchema = z.object({ userId: z.uuid(), enabled: z.boolean(), reason: z.string().trim().min(3).max(500) });
+const accessSchema = z.object({ userId: z.guid(), enabled: z.boolean(), reason: z.string().trim().min(3).max(500) });
 
 export async function setAccountAccessAction(input: z.input<typeof accessSchema>): Promise<AdminResult> {
   const v = accessSchema.safeParse(input);
@@ -46,9 +46,9 @@ export async function setAccountAccessAction(input: z.input<typeof accessSchema>
 }
 
 const grantSchema = z.object({
-  userId: z.uuid(),
+  userId: z.guid(),
   role: z.enum(DB_ROLE_KEYS).exclude(["student"]),
-  schoolId: z.uuid().nullable(),
+  schoolId: z.guid().nullable(),
 });
 
 export async function grantRoleAction(input: z.input<typeof grantSchema>): Promise<AdminResult> {
@@ -63,7 +63,7 @@ export async function grantRoleAction(input: z.input<typeof grantSchema>): Promi
 }
 
 export async function revokeRoleAction(userRoleId: string): Promise<AdminResult> {
-  const v = z.uuid().safeParse(userRoleId);
+  const v = z.guid().safeParse(userRoleId);
   if (!v.success) return { ok: false, error: "invalidInput" };
   return call("admin_revoke_role", { p_user_role_id: v.data });
 }

@@ -25,7 +25,7 @@ export default async function EditSurveyPage({ params }: Props) {
 async function EditSurvey({ params }: Pick<Props, "params">) {
   await appUser();
   const { surveyId } = await params;
-  if (!z.uuid().safeParse(surveyId).success) notFound();
+  if (!z.guid().safeParse(surveyId).success) notFound();
   const [form, managed, scopes] = await Promise.all([
     getSurveyForm(surveyId),
     getManagedSurveys(),

@@ -26,7 +26,7 @@ export default async function EntryPage({ params }: Props) {
 /** Eintragsdetails (Tafel 08 #3): Werte, Reflexion, Sichtbarkeit, Bearbeiten, Freigabe ändern. */
 async function Entry({ params }: Pick<Props, "params">) {
   const { id } = await params;
-  if (!z.uuid().safeParse(id).success) notFound();
+  if (!z.guid().safeParse(id).success) notFound();
   const t = await getTranslations("growth.entry");
   const format = await getFormatter();
   const [entry, targets, privacy] = await Promise.all([getCheckin(id), getShareTargets(), getPrivacyOverview()]);

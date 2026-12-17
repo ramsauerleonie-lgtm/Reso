@@ -56,7 +56,7 @@ export function guessMime(file: { name: string; type: string }) {
   return /\.vtt$/i.test(file.name) ? "text/vtt" : "";
 }
 
-const id = z.uuid();
+const id = z.guid();
 const trimmed = (max: number) => z.string().trim().max(max);
 const lines = (maxItems: number, maxLen: number) =>
   z

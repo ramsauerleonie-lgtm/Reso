@@ -35,7 +35,7 @@ export async function submitFeedbackAction(input: FeedbackInput): Promise<Feedba
 }
 
 export async function setFeedbackStatusAction(id: string, status: string): Promise<FeedbackResult> {
-  const v = z.object({ id: z.uuid(), status: z.enum(FEEDBACK_STATUSES) }).safeParse({ id, status });
+  const v = z.object({ id: z.guid(), status: z.enum(FEEDBACK_STATUSES) }).safeParse({ id, status });
   if (!v.success) return { ok: false, error: "invalidInput" };
   if (!(await getCurrentUser())) return { ok: false, error: "notAllowed" };
   const supabase = await createSupabaseServerClient();

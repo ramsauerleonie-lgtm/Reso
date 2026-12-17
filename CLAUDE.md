@@ -73,6 +73,7 @@ School of Joy – Deutsch · School of Joy – English · Mentaler Urlaub · Men
 - Interne Tabellen/Hilfsfunktionen ins Schema `private`; `SECURITY DEFINER` immer mit `set search_path = ''` und voll qualifizierten Namen.
 - Datenzugriff in Seiten/Actions nur über `src/lib/auth/session.ts` (`appUser`, `requireRole`) und `createSupabaseServerClient` (RLS). `createSupabaseAdminClient` (Service-Rolle) nur für eng begrenzte Server-Abläufe.
 - Server Actions: `locale` als Hidden-Feld, Zod-Schema aus `src/lib/validation`, Rückgabe `ActionState`, Fehlertexte als Schlüssel (`validation.*`, `authErrors.*`).
+- IDs mit `z.guid()` prüfen, nicht `z.uuid()`: Die festen Demo-/Test-IDs sind für Postgres gültig, aber keine RFC-UUIDs (sonst 404 auf Klassen- und Lektionsseiten).
 - Codes nie im Klartext speichern oder erneut anzeigen; Einlöse-Funktionen geben `{ok:false, reason}` zurück statt zu werfen (sonst rollt das Rate-Limit zurück).
 
 ## Tests

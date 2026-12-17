@@ -28,7 +28,7 @@ export default async function AdminUserPage({ params }: Props) {
 async function AdminUser({ params }: Pick<Props, "params">) {
   await appUser();
   const { userId } = await params;
-  if (!z.uuid().safeParse(userId).success) notFound();
+  if (!z.guid().safeParse(userId).success) notFound();
   const perms = await getMyPermissions();
   if (!perms.has("users.read")) return <NoPermission />;
   const user = await getUserDetail(userId);

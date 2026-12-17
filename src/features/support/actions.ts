@@ -73,7 +73,7 @@ export async function addMessageAction(input: z.input<typeof messageSchema>): Pr
 }
 
 export async function closeMyTicketAction(ticketId: string): Promise<SupportResult> {
-  const v = z.uuid().safeParse(ticketId);
+  const v = z.guid().safeParse(ticketId);
   if (!v.success) return { ok: false, error: "invalidInput" };
   return call("close_my_support_ticket", { p_ticket: v.data });
 }
@@ -112,7 +112,7 @@ export async function createAttachmentAction(
 
 /** Anhang abschließen, sobald die Datei nachweislich im Speicher liegt. */
 export async function finishAttachmentAction(attachmentId: string): Promise<SupportResult> {
-  const v = z.uuid().safeParse(attachmentId);
+  const v = z.guid().safeParse(attachmentId);
   if (!v.success) return { ok: false, error: "invalidInput" };
   if (!(await getCurrentUser())) return { ok: false, error: "notAllowed" };
   const admin = createSupabaseAdminClient();

@@ -91,7 +91,7 @@ export function AudioPlayer(props: AudioPlayerProps) {
   return (
     <div className="flex flex-col items-center gap-5">
       <div className="relative size-56 overflow-hidden rounded-full shadow-card sm:size-64">
-        <MountainScene className="absolute inset-0" withSun sunPosition="center" />
+        <MountainScene className="absolute inset-0" />
         <LogoMark className="absolute top-1/2 left-1/2 size-16 -translate-x-1/2 -translate-y-1/2" />
       </div>
 

@@ -29,7 +29,7 @@ export default async function CmsModulePage({ params }: Props) {
 async function CmsModule({ params }: Pick<Props, "params">) {
   await appUser();
   const { moduleId } = await params;
-  if (!z.uuid().safeParse(moduleId).success) notFound();
+  if (!z.guid().safeParse(moduleId).success) notFound();
   const t = await getTranslations("cms");
   const access = await getCmsAccess();
   if (!access.canEdit) return <CmsNoAccess />;

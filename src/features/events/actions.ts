@@ -57,7 +57,7 @@ async function call<T>(fn: string, args: Record<string, unknown>): Promise<Event
   return { ok: true, data };
 }
 
-const id = z.uuid();
+const id = z.guid();
 const reminder = z.union([z.literal(REMINDERS[0]), z.literal(REMINDERS[1])]).nullable();
 
 export async function saveEventAction(input: EventInput): Promise<EventResult<string>> {

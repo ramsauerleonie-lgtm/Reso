@@ -12,7 +12,7 @@ import { fail, type ActionState } from "@/features/auth/action-state";
 import { readLocale, readString } from "@/features/auth/server-utils";
 import { toFieldErrors } from "@/lib/validation/auth";
 
-const uuid = z.uuid();
+const uuid = z.guid();
 
 function errorKey(code: string | undefined) {
   if (code === "42501") return "notAllowed";

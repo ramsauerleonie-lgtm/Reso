@@ -29,20 +29,20 @@ export const ticketSchema = z.object({
 export type TicketInput = z.input<typeof ticketSchema>;
 
 export const messageSchema = z.object({
-  ticketId: z.uuid(),
+  ticketId: z.guid(),
   body: z.string().trim().min(1).max(5000),
   internal: z.boolean(),
 });
 
 export const ticketUpdateSchema = z.object({
-  ticketId: z.uuid(),
+  ticketId: z.guid(),
   status: z.enum(TICKET_STATUSES),
   priority: z.enum(PRIORITIES),
-  assigneeId: z.uuid().nullable(),
+  assigneeId: z.guid().nullable(),
 });
 
 export const attachmentSchema = z.object({
-  ticketId: z.uuid(),
+  ticketId: z.guid(),
   mime: z.enum(ATTACHMENT_MIMES),
   size: z.number().int().min(1).max(ATTACHMENT_MAX_BYTES),
   name: z.string().trim().max(200),

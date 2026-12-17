@@ -11,7 +11,7 @@ export type FeedbackStatus = (typeof FEEDBACK_STATUSES)[number];
 export const feedbackSchema = z
   .object({
     targetType: z.enum(FEEDBACK_TARGETS),
-    targetId: z.uuid().nullable(),
+    targetId: z.guid().nullable(),
     kind: z.enum(FEEDBACK_KINDS),
     rating: z.number().int().min(1).max(5).nullable(),
     body: z.string().max(2000),

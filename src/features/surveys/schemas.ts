@@ -44,10 +44,10 @@ export type QuestionInput = z.input<typeof questionSchema>;
 
 export const surveySchema = z
   .object({
-    id: z.uuid().nullable(),
+    id: z.guid().nullable(),
     scope: z.enum(SCOPES),
-    schoolId: z.uuid().nullable(),
-    classId: z.uuid().nullable(),
+    schoolId: z.guid().nullable(),
+    classId: z.guid().nullable(),
     audience: z.array(z.enum(AUDIENCE_ROLES)).min(1).max(4),
     anonymous: z.boolean(),
     title: z.string().trim().min(1).max(160),
@@ -76,7 +76,7 @@ export const answerSchema = z.union([
   z.object({ text: z.string().max(2000) }),
   z.object({ scale: z.number().int().min(0).max(10) }),
 ]);
-export const answersSchema = z.record(z.uuid(), answerSchema);
+export const answersSchema = z.record(z.guid(), answerSchema);
 export type Answers = z.infer<typeof answersSchema>;
 
 export type SurveyQuestion = {

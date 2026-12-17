@@ -23,7 +23,7 @@ export default async function ImportPage({ params }: Props) {
 async function ImportContent({ params }: Pick<Props, "params">) {
   const user = await appUser();
   const { classId } = await params;
-  if (!z.uuid().safeParse(classId).success) notFound();
+  if (!z.guid().safeParse(classId).success) notFound();
   const base = await getClassBase(classId, user.id);
   if (!base) notFound();
   const t = await getTranslations("teach.import");

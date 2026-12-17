@@ -38,7 +38,7 @@ export default async function AdminTicketPage({ params }: Props) {
 async function AdminTicket({ params }: Pick<Props, "params">) {
   await appUser();
   const { ticketId } = await params;
-  if (!z.uuid().safeParse(ticketId).success) notFound();
+  if (!z.guid().safeParse(ticketId).success) notFound();
   const perms = await getMyPermissions();
   if (!perms.has("support.manage")) return <NoPermission />;
   const ticket = await getTicket(ticketId);

@@ -51,6 +51,10 @@ export async function checkPage(page: Page, path: string, axe: boolean): Promise
     if (await page.getByText("Etwas ist schiefgelaufen").filter({ visible: true }).count()) {
       problems.push({ path, problem: "error boundary" });
     }
+    // Verlinkte Seiten dürfen nie „nicht gefunden“ zeigen (Status ist wegen Streaming trotzdem 200).
+    if (await page.getByText("Diese Seite gibt es nicht").filter({ visible: true }).count()) {
+      problems.push({ path, problem: "not found page" });
+    }
     if (await page.locator("nextjs-portal").count()) {
       const text = await page
         .locator("nextjs-portal")

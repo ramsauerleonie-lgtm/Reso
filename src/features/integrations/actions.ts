@@ -47,7 +47,7 @@ export async function claimPurchasesAction(): Promise<IntegrationResult<{ count:
 export async function setProductRefAction(productId: string, ref: string): Promise<IntegrationResult> {
   const v = z
     .object({
-      productId: z.uuid(),
+      productId: z.guid(),
       ref: z
         .string()
         .trim()
@@ -64,7 +64,7 @@ export async function setProductRefAction(productId: string, ref: string): Promi
 }
 
 export async function retryPurchaseEventAction(id: string): Promise<IntegrationResult<{ status: string }>> {
-  const v = z.uuid().safeParse(id);
+  const v = z.guid().safeParse(id);
   const supabase = await client();
   if (!supabase || !v.success) return { ok: false, error: "invalidInput" };
   const { data, error } = await supabase.rpc("retry_purchase_event", { p_id: v.data });
@@ -74,7 +74,7 @@ export async function retryPurchaseEventAction(id: string): Promise<IntegrationR
 }
 
 export async function ignorePurchaseEventAction(id: string): Promise<IntegrationResult> {
-  const v = z.uuid().safeParse(id);
+  const v = z.guid().safeParse(id);
   const supabase = await client();
   if (!supabase || !v.success) return { ok: false, error: "invalidInput" };
   const { error } = await supabase.rpc("ignore_purchase_event", { p_id: v.data });
@@ -150,7 +150,7 @@ export async function saveAiSettingsAction(input: z.input<typeof aiSchema>): Pro
 const noticeSchema = z
   .object({
     roles: z.array(z.enum(NOTICE_ROLES)).min(1).max(4),
-    schoolId: z.uuid().nullable(),
+    schoolId: z.guid().nullable(),
     title: z.string().trim().min(1).max(120),
     body: z.string().trim().max(2000),
   })
@@ -174,7 +174,7 @@ export async function sendAdminNoticeAction(
 }
 
 export async function dismissAiFlagAction(type: string, id: string): Promise<IntegrationResult> {
-  const v = z.object({ type: z.enum(["post", "comment"]), id: z.uuid() }).safeParse({ type, id });
+  const v = z.object({ type: z.enum(["post", "comment"]), id: z.guid() }).safeParse({ type, id });
   const supabase = await client();
   if (!supabase || !v.success) return { ok: false, error: "invalidInput" };
   const { error } = await supabase.rpc("dismiss_ai_flag", { p_type: v.data.type, p_id: v.data.id });

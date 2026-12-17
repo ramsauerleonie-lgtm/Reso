@@ -25,7 +25,7 @@ export default async function ResultPage({ params }: Props) {
 /** Ergebnis/Präsentation – für Mitglieder; nach Freigabe auch für Klasse/Schule (ohne Personennamen). */
 async function Result({ params }: Pick<Props, "params">) {
   const { resultId } = await params;
-  if (!z.uuid().safeParse(resultId).success) notFound();
+  if (!z.guid().safeParse(resultId).success) notFound();
   const t = await getTranslations("projects");
   const format = await getFormatter();
   const result = await getResult(resultId);

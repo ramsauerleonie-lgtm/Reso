@@ -40,13 +40,13 @@ export default async function ProjectPage({ params, searchParams }: Props) {
 async function Project({ params, searchParams }: Pick<Props, "params" | "searchParams">) {
   const { projectId } = await params;
   const sp = await searchParams;
-  if (!z.uuid().safeParse(projectId).success) notFound();
+  if (!z.guid().safeParse(projectId).success) notFound();
   const t = await getTranslations("projects");
   const project = await getProject(projectId);
   if (!project) notFound();
   const tabParam = typeof sp.tab === "string" ? sp.tab : undefined;
   const tab: ProjectTab = isProjectTab(tabParam) ? tabParam : "overview";
-  const taskParam = typeof sp.task === "string" && z.uuid().safeParse(sp.task).success ? sp.task : null;
+  const taskParam = typeof sp.task === "string" && z.guid().safeParse(sp.task).success ? sp.task : null;
   const task = taskParam ? project.tasks.find((x) => x.id === taskParam) : undefined;
   const Icon = THEME_ICONS[project.theme];
 

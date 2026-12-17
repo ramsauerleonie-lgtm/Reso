@@ -48,7 +48,7 @@ async function ClassDetail({ params, searchParams }: Pick<Props, "params" | "sea
   const user = await appUser();
   const { classId } = await params;
   const { tab: rawTab } = await searchParams;
-  if (!z.uuid().safeParse(classId).success) notFound();
+  if (!z.guid().safeParse(classId).success) notFound();
   const base = await getClassBase(classId, user.id);
   if (!base) notFound();
   const tab: ClassTab = CLASS_TABS.includes(rawTab as ClassTab) ? (rawTab as ClassTab) : "overview";
@@ -98,7 +98,7 @@ async function OverviewTab({
     { icon: <Package />, value: overview.productCount, label: t("class.statProducts"), tone: "green" as const },
   ];
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_22rem] lg:items-start">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_22rem] lg:items-start">
       <div className="flex flex-col gap-6">
         <div className="grid gap-3 sm:grid-cols-3">
           {stats.map((s) => (
@@ -123,7 +123,7 @@ async function OverviewTab({
                 <li key={p.membershipId}>
                   <Card className="flex flex-wrap items-center gap-4">
                     <Avatar name={p.name} />
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 flex-1 basis-48">
                       <p className="font-semibold text-foreground">{p.name}</p>
                       <p className="text-small text-body">@{p.username}</p>
                     </div>
@@ -169,7 +169,7 @@ async function StudentsTab({
   const t = await getTranslations("teach.students");
   const [students, moveTargets] = await Promise.all([getStudents(classId), getMoveTargets(userId, schoolId, classId)]);
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_22rem] lg:items-start">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_22rem] lg:items-start">
       <StudentList students={students} classId={classId} moveTargets={moveTargets} readOnly={archived} />
       {!archived ? (
         <div className="flex flex-col gap-4">

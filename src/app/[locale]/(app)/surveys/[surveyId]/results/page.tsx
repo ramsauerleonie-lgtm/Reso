@@ -31,7 +31,7 @@ export default async function SurveyResultsPage({ params, searchParams }: Props)
 async function Results({ params, searchParams }: Props) {
   await appUser();
   const { surveyId } = await params;
-  if (!z.uuid().safeParse(surveyId).success) notFound();
+  if (!z.guid().safeParse(surveyId).success) notFound();
   const sp = await searchParams;
   const round = typeof sp.round === "string" && /^\d{4}-\d{2}-\d{2}$/.test(sp.round) ? sp.round : undefined;
   const managed = await getManagedSurveys();

@@ -6,7 +6,7 @@ import { codeSchemaOfLength, displayNameSchema, emailSchema, usernameSchema } fr
  * Schlüssel im Namespace "validation".
  */
 
-export const uuidSchema = z.uuid();
+export const uuidSchema = z.guid();
 
 export const SCHOOL_TYPES = ["primary", "secondary", "grammar", "vocational", "special_needs", "other"] as const;
 export type SchoolType = (typeof SCHOOL_TYPES)[number];

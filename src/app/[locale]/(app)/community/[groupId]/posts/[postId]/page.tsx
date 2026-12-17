@@ -23,7 +23,7 @@ export default async function PostPage({ params }: Props) {
 
 async function PostDetail({ params }: Pick<Props, "params">) {
   const { groupId, postId } = await params;
-  if (!z.uuid().safeParse(groupId).success || !z.uuid().safeParse(postId).success) notFound();
+  if (!z.guid().safeParse(groupId).success || !z.guid().safeParse(postId).success) notFound();
   const locale = await getLocale();
   const t = await getTranslations("community");
   const [group, post, categories, status] = await Promise.all([

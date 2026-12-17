@@ -78,19 +78,19 @@ export async function saveSurveyAction(input: SurveyInput): Promise<SurveyResult
 }
 
 export async function setSurveyStatusAction(surveyId: string, status: string): Promise<SurveyResult> {
-  const v = z.object({ id: z.uuid(), status: z.enum(SURVEY_STATUSES) }).safeParse({ id: surveyId, status });
+  const v = z.object({ id: z.guid(), status: z.enum(SURVEY_STATUSES) }).safeParse({ id: surveyId, status });
   if (!v.success) return { ok: false, error: "invalidInput" };
   return call("set_survey_status", { p_id: v.data.id, p_status: v.data.status });
 }
 
 export async function deleteSurveyAction(surveyId: string): Promise<SurveyResult> {
-  const v = z.uuid().safeParse(surveyId);
+  const v = z.guid().safeParse(surveyId);
   if (!v.success) return { ok: false, error: "invalidInput" };
   return call("delete_survey", { p_id: v.data });
 }
 
 export async function submitSurveyAction(surveyId: string, answers: Answers): Promise<SurveyResult> {
-  const v = z.object({ id: z.uuid(), answers: answersSchema }).safeParse({ id: surveyId, answers });
+  const v = z.object({ id: z.guid(), answers: answersSchema }).safeParse({ id: surveyId, answers });
   if (!v.success) return { ok: false, error: "invalidInput" };
   return call("submit_survey", { p_id: v.data.id, p_answers: v.data.answers });
 }
@@ -106,7 +106,7 @@ export type ExportRow = {
 /** Rohdaten nur für namentliche Umfragen (Erwachsene); die Datenbank lehnt anonyme ab und protokolliert. */
 export async function exportSurveyAction(surveyId: string, round: string): Promise<SurveyResult<ExportRow[]>> {
   const v = z
-    .object({ id: z.uuid(), round: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })
+    .object({ id: z.guid(), round: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })
     .safeParse({ id: surveyId, round });
   if (!v.success) return { ok: false, error: "invalidInput" };
   return call<ExportRow[]>("survey_export", { p_id: v.data.id, p_round: v.data.round }, false);

@@ -21,7 +21,7 @@ export default async function EditJournalPage({ params }: Props) {
 
 async function EditJournal({ params }: Pick<Props, "params">) {
   const { id } = await params;
-  if (!z.uuid().safeParse(id).success) notFound();
+  if (!z.guid().safeParse(id).success) notFound();
   const t = await getTranslations("growth.journal");
   const entry = await getJournalEntry(id);
   if (!entry || entry.unreadable) notFound();

@@ -24,7 +24,7 @@ export default async function NewContentPage({ params }: Props) {
 async function NewContent({ params }: Pick<Props, "params">) {
   await appUser();
   const { moduleId } = await params;
-  if (!z.uuid().safeParse(moduleId).success) notFound();
+  if (!z.guid().safeParse(moduleId).success) notFound();
   const t = await getTranslations("cms");
   if (!(await getCmsAccess()).canEdit) return <CmsNoAccess />;
   const mod = await getCmsModule(moduleId, await getLocale());

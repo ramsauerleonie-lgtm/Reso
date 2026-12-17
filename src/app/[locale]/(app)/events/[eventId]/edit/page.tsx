@@ -25,7 +25,7 @@ export default async function EditEventPage({ params }: Props) {
 async function EditEvent({ params }: Pick<Props, "params">) {
   await appUser();
   const { eventId } = await params;
-  if (!z.uuid().safeParse(eventId).success) notFound();
+  if (!z.guid().safeParse(eventId).success) notFound();
   const [event, scopes] = await Promise.all([getEventDetail(eventId), getOrganizerScopes("events")]);
   if (!event) notFound();
   if (!event.canManage) return <NoPermission />;

@@ -166,6 +166,7 @@ Phasen laut Master-Prompt: 1 Analyse · 2 Designsystem · 3 Technische Grundlage
 - **Originallogo** (PNG) ersetzt den Platzhalter in App, App-Icons und Favicon; Seitenleiste schneidet es auf niedrigen Bildschirmen nicht mehr ab.
 - **Demo-Zugang** `/demo` für vier Rollen ohne Passwort. Migration `20261217000100_demo_access.sql`, Beispieldaten `supabase/demo.sql`.
 - Ohne gesonderte Rückfrage umgesetzt, Einwände jederzeit möglich: Demo nur lesend (gemeinsam genutzte Konten, sonst sähen Besucher:innen Texte anderer) · Schalter standardmäßig aus · bisherige Demo-Konten im Testprojekt werden durch `demo.sql` ebenfalls nur lesend, zum Ausprobieren mit Speichern dienen die `[TEST]`-Konten.
+- Behoben: Klassen- und Lektionsseiten der Demo-/Testdaten zeigten „Seite gibt es nicht“ (`z.uuid()` → `z.guid()`); die Browsertests melden solche Seiten jetzt. Außerdem: Schülerliste der Klasse auf dem Handy zu breit, doppeltes Logo im Audioplayer, überlappende Beitrittsanfrage.
 - **Noch nicht** im Supabase-Testprojekt eingespielt. Abweichung bekannt: `03 – Design – Reso.pdf` (21 Seiten, mit Lehrkräfte-/Eltern-Screens) ist noch nicht ausgewertet.
 
 ## Offen (nach Phase 12)

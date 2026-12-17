@@ -31,7 +31,7 @@ export default async function TicketPage({ params }: Props) {
 async function Ticket({ params }: Pick<Props, "params">) {
   const user = await appUser();
   const { ticketId } = await params;
-  if (!z.uuid().safeParse(ticketId).success) notFound();
+  if (!z.guid().safeParse(ticketId).success) notFound();
   const ticket = await getTicket(ticketId);
   if (!ticket) notFound();
   const t = await getTranslations("support");
